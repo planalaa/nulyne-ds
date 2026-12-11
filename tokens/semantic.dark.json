@@ -1,0 +1,2880 @@
+{
+  "bg": {
+    "page": {
+      "$type": "color",
+      "$value": "{color.primary.900}",
+      "$description": "Page background behind content.\nLight: gray/25 · Dark: primary/900",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "bg/page",
+          "id": "VariableID:32:3",
+          "codeSyntax": {
+            "WEB": "var(--nl-bg-page)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ]
+        }
+      }
+    },
+    "surface": {
+      "$type": "color",
+      "$value": "{color.primary.800}",
+      "$description": "Cards, panels, inputs, tables.\nLight: gray/0 · Dark: primary/800",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "bg/surface",
+          "id": "VariableID:32:4",
+          "codeSyntax": {
+            "WEB": "var(--nl-bg-surface)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ]
+        }
+      }
+    },
+    "surfaceRaised": {
+      "$type": "color",
+      "$value": "{color.primary.700}",
+      "$description": "Surfaces above the page: dropdowns, popovers, modals (with elevation).\nLight: gray/0 · Dark: primary/700",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "bg/surfaceRaised",
+          "id": "VariableID:32:5",
+          "codeSyntax": {
+            "WEB": "var(--nl-bg-surface-raised)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ]
+        }
+      }
+    },
+    "surfaceSunken": {
+      "$type": "color",
+      "$value": "{color.primary.1000}",
+      "$description": "Recessed areas: table headers, wells.\nLight: gray/50 · Dark: primary/1000",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "bg/surfaceSunken",
+          "id": "VariableID:32:6",
+          "codeSyntax": {
+            "WEB": "var(--nl-bg-surface-sunken)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ]
+        }
+      }
+    },
+    "hover": {
+      "$type": "color",
+      "$value": "{color.primary.700}",
+      "$description": "Neutral hover on rows, menu items, outline buttons.\nLight: gray/25 · Dark: primary/700",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "bg/hover",
+          "id": "VariableID:32:7",
+          "codeSyntax": {
+            "WEB": "var(--nl-bg-hover)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ]
+        }
+      }
+    },
+    "selected": {
+      "$type": "color",
+      "$value": "{color.secondary.a20}",
+      "$description": "Selected rows, active menu items.\nLight: secondary/a12 · Dark: secondary/a20",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "bg/selected",
+          "id": "VariableID:32:8",
+          "codeSyntax": {
+            "WEB": "var(--nl-bg-selected)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ]
+        }
+      }
+    },
+    "disabled": {
+      "$type": "color",
+      "$value": "{color.primary.500}",
+      "$description": "Disabled controls and buttons.\nLight: gray/150 · Dark: primary/500",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "bg/disabled",
+          "id": "VariableID:32:9",
+          "codeSyntax": {
+            "WEB": "var(--nl-bg-disabled)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ]
+        }
+      }
+    },
+    "primary": {
+      "$type": "color",
+      "$value": "{color.secondary.400}",
+      "$description": "Main action (Insights \"Secondary\" button, #0081A1).\nLight: secondary/800 · Dark: secondary/400",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "bg/primary",
+          "id": "VariableID:32:10",
+          "codeSyntax": {
+            "WEB": "var(--nl-bg-primary)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ]
+        }
+      }
+    },
+    "primaryHover": {
+      "$type": "color",
+      "$value": "{color.secondary.300}",
+      "$description": "Main action hover.\nLight: secondary/900 · Dark: secondary/300",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "bg/primaryHover",
+          "id": "VariableID:32:11",
+          "codeSyntax": {
+            "WEB": "var(--nl-bg-primary-hover)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ]
+        }
+      }
+    },
+    "primaryPressed": {
+      "$type": "color",
+      "$value": "{color.secondary.200}",
+      "$description": "Main action pressed.\nLight: secondary/1000 · Dark: secondary/200",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "bg/primaryPressed",
+          "id": "VariableID:32:12",
+          "codeSyntax": {
+            "WEB": "var(--nl-bg-primary-pressed)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ]
+        }
+      }
+    },
+    "primarySubtle": {
+      "$type": "color",
+      "$value": "{color.secondary.a20}",
+      "$description": "Ghost main action, info/secondary badges.\nLight: secondary/a20 · Dark: secondary/a20",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "bg/primarySubtle",
+          "id": "VariableID:32:13",
+          "codeSyntax": {
+            "WEB": "var(--nl-bg-primary-subtle)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ]
+        }
+      }
+    },
+    "primarySubtleHover": {
+      "$type": "color",
+      "$value": "{color.secondary.a34}",
+      "$description": "Ghost main action hover.\nLight: secondary/a34 · Dark: secondary/a34",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "bg/primarySubtleHover",
+          "id": "VariableID:32:14",
+          "codeSyntax": {
+            "WEB": "var(--nl-bg-primary-subtle-hover)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ]
+        }
+      }
+    },
+    "brand": {
+      "$type": "color",
+      "$value": "{color.primary.200}",
+      "$description": "Navy brand fill (rare in Insights).\nLight: primary/600 · Dark: primary/200",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "bg/brand",
+          "id": "VariableID:32:15",
+          "codeSyntax": {
+            "WEB": "var(--nl-bg-brand)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ]
+        }
+      }
+    },
+    "brandHover": {
+      "$type": "color",
+      "$value": "{color.primary.100}",
+      "$description": "Navy brand fill hover.\nLight: primary/800 · Dark: primary/100",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "bg/brandHover",
+          "id": "VariableID:32:16",
+          "codeSyntax": {
+            "WEB": "var(--nl-bg-brand-hover)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ]
+        }
+      }
+    },
+    "brandSubtle": {
+      "$type": "color",
+      "$value": "{color.primary.700}",
+      "$description": "Navy ghost buttons and badges.\nLight: primary/200 · Dark: primary/700",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "bg/brandSubtle",
+          "id": "VariableID:32:17",
+          "codeSyntax": {
+            "WEB": "var(--nl-bg-brand-subtle)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ]
+        }
+      }
+    },
+    "brandSubtleHover": {
+      "$type": "color",
+      "$value": "{color.primary.600}",
+      "$description": "Navy ghost hover.\nLight: primary/250 · Dark: primary/600",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "bg/brandSubtleHover",
+          "id": "VariableID:32:18",
+          "codeSyntax": {
+            "WEB": "var(--nl-bg-brand-subtle-hover)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ]
+        }
+      }
+    },
+    "inverse": {
+      "$type": "color",
+      "$value": "{color.primary.1000}",
+      "$description": "Sidebar and other dark areas in the light theme.\nLight: primary/700 · Dark: primary/1000",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "bg/inverse",
+          "id": "VariableID:32:19",
+          "codeSyntax": {
+            "WEB": "var(--nl-bg-inverse)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ]
+        }
+      }
+    },
+    "overlay": {
+      "$type": "color",
+      "$value": "{color.primary.a60}",
+      "$description": "Backdrop behind modals and drawers.\nLight: primary/a60 · Dark: primary/a60",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "bg/overlay",
+          "id": "VariableID:32:20",
+          "codeSyntax": {
+            "WEB": "var(--nl-bg-overlay)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ]
+        }
+      }
+    },
+    "accent": {
+      "$type": "color",
+      "$value": "{color.indigo.400}",
+      "$description": "Checked checkboxes, radios, switches.\nLight: indigo/600 · Dark: indigo/400",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "bg/accent",
+          "id": "VariableID:32:21",
+          "codeSyntax": {
+            "WEB": "var(--nl-bg-accent)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ]
+        }
+      }
+    },
+    "accentSubtle": {
+      "$type": "color",
+      "$value": "{color.indigo.1000}",
+      "$description": "\"New\" badge.\nLight: indigo/100 · Dark: indigo/1000",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "bg/accentSubtle",
+          "id": "VariableID:32:22",
+          "codeSyntax": {
+            "WEB": "var(--nl-bg-accent-subtle)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ]
+        }
+      }
+    },
+    "error": {
+      "$type": "color",
+      "$value": "{color.red.400}",
+      "$description": "Filled error badge or banner.\nLight: red/600 · Dark: red/400",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "bg/error",
+          "id": "VariableID:32:23",
+          "codeSyntax": {
+            "WEB": "var(--nl-bg-error)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ]
+        }
+      }
+    },
+    "errorSubtle": {
+      "$type": "color",
+      "$value": "{color.red.1000}",
+      "$description": "Error ghost badge, error banner background.\nLight: red/100 · Dark: red/1000",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "bg/errorSubtle",
+          "id": "VariableID:32:24",
+          "codeSyntax": {
+            "WEB": "var(--nl-bg-error-subtle)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ]
+        }
+      }
+    },
+    "success": {
+      "$type": "color",
+      "$value": "{color.green.400}",
+      "$description": "Filled success badge.\nLight: green/700 · Dark: green/400",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "bg/success",
+          "id": "VariableID:32:25",
+          "codeSyntax": {
+            "WEB": "var(--nl-bg-success)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ]
+        }
+      }
+    },
+    "successSubtle": {
+      "$type": "color",
+      "$value": "{color.green.1000}",
+      "$description": "Success ghost badge.\nLight: green/100 · Dark: green/1000",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "bg/successSubtle",
+          "id": "VariableID:32:26",
+          "codeSyntax": {
+            "WEB": "var(--nl-bg-success-subtle)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ]
+        }
+      }
+    },
+    "warning": {
+      "$type": "color",
+      "$value": "{color.amber.400}",
+      "$description": "Filled warning badge (use dark text: text.onWarning).\nLight: amber/600 · Dark: amber/400",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "bg/warning",
+          "id": "VariableID:32:27",
+          "codeSyntax": {
+            "WEB": "var(--nl-bg-warning)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ]
+        }
+      }
+    },
+    "warningSubtle": {
+      "$type": "color",
+      "$value": "{color.amber.1000}",
+      "$description": "Warning ghost badge.\nLight: amber/200 · Dark: amber/1000",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "bg/warningSubtle",
+          "id": "VariableID:32:28",
+          "codeSyntax": {
+            "WEB": "var(--nl-bg-warning-subtle)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ]
+        }
+      }
+    },
+    "info": {
+      "$type": "color",
+      "$value": "{color.secondary.400}",
+      "$description": "Filled info badge.\nLight: secondary/800 · Dark: secondary/400",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "bg/info",
+          "id": "VariableID:32:29",
+          "codeSyntax": {
+            "WEB": "var(--nl-bg-info)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ]
+        }
+      }
+    },
+    "infoSubtle": {
+      "$type": "color",
+      "$value": "{color.secondary.a20}",
+      "$description": "Info ghost badge.\nLight: secondary/a20 · Dark: secondary/a20",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "bg/infoSubtle",
+          "id": "VariableID:32:30",
+          "codeSyntax": {
+            "WEB": "var(--nl-bg-info-subtle)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ]
+        }
+      }
+    },
+    "progress": {
+      "$type": "color",
+      "$value": "{color.secondary.400}",
+      "$description": "Progress bar fill and simple chart bars (Insights #4DB7D8).\nLight: secondary/500 · Dark: secondary/400",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "bg/progress",
+          "id": "VariableID:44:2",
+          "codeSyntax": {
+            "WEB": "var(--nl-bg-progress)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ]
+        }
+      }
+    },
+    "progressTrack": {
+      "$type": "color",
+      "$value": "{color.primary.700}",
+      "$description": "Progress bar track (Insights #D9D9D9).\nLight: gray/150 · Dark: primary/700",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "bg/progressTrack",
+          "id": "VariableID:44:3",
+          "codeSyntax": {
+            "WEB": "var(--nl-bg-progress-track)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ]
+        }
+      }
+    },
+    "inverseSelected": {
+      "$type": "color",
+      "$value": "{color.white.a18}",
+      "$description": "Active item on bg.inverse, e.g. the sidebar (Insights white 18%).\nLight: white/a18 · Dark: white/a18",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "bg/inverseSelected",
+          "id": "VariableID:44:4",
+          "codeSyntax": {
+            "WEB": "var(--nl-bg-inverse-selected)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ]
+        }
+      }
+    },
+    "neutralSubtle": {
+      "$type": "color",
+      "$value": "{color.primary.700}",
+      "$description": "Neutral subtle badge (Insights #CCCCCC).\nLight: gray/200 · Dark: primary/700",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "bg/neutralSubtle",
+          "id": "VariableID:58:2",
+          "codeSyntax": {
+            "WEB": "var(--nl-bg-neutral-subtle)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ]
+        }
+      }
+    },
+    "neutral": {
+      "$type": "color",
+      "$value": "{color.gray.150}",
+      "$description": "Neutral solid badge (old kit #1A1A1A). Text: text.onPrimary.\nLight: gray/800 · Dark: gray/150",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "bg/neutral",
+          "id": "VariableID:58:3",
+          "codeSyntax": {
+            "WEB": "var(--nl-bg-neutral)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ]
+        }
+      }
+    },
+    "accentStrong": {
+      "$type": "color",
+      "$value": "{color.indigo.300}",
+      "$description": "Solid accent badge with white text (indigo/600 is 4.43:1 with white, below AA).\nLight: indigo/700 · Dark: indigo/300",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "bg/accentStrong",
+          "id": "VariableID:58:4",
+          "codeSyntax": {
+            "WEB": "var(--nl-bg-accent-strong)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ]
+        }
+      }
+    },
+    "accentHover": {
+      "$type": "color",
+      "$value": "{color.indigo.300}",
+      "$description": "Hover on checked controls (checkbox, radio, toggle).\nLight: indigo/700 · Dark: indigo/300",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "bg/accentHover",
+          "id": "VariableID:65:2",
+          "codeSyntax": {
+            "WEB": "var(--nl-bg-accent-hover)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ]
+        }
+      }
+    },
+    "toggleOff": {
+      "$type": "color",
+      "$value": "{color.primary.400}",
+      "$description": "Toggle track when off. Insights #E6E6E6 is 1.2:1, so the nearest grey that passes 3:1 (WCAG 1.4.11).\nLight: gray/400 · Dark: primary/400",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "bg/toggleOff",
+          "id": "VariableID:65:3",
+          "codeSyntax": {
+            "WEB": "var(--nl-bg-toggle-off)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ]
+        }
+      }
+    },
+    "toggleKnob": {
+      "$type": "color",
+      "$value": "{color.gray.0}",
+      "$description": "Toggle knob: white in both modes.\nLight: gray/0 · Dark: gray/0",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "bg/toggleKnob",
+          "id": "VariableID:66:376",
+          "codeSyntax": {
+            "WEB": "var(--nl-bg-toggle-knob)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ]
+        }
+      }
+    },
+    "fieldDisabled": {
+      "$type": "color",
+      "$value": "{color.primary.500}",
+      "$description": "Disabled input / select field. Light: white, as the old kit. Dark: same as bg.disabled so it reads as inactive.",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "bg/fieldDisabled",
+          "id": "VariableID:87:2",
+          "codeSyntax": {
+            "WEB": "var(--nl-bg-field-disabled)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ]
+        }
+      }
+    },
+    "inverseHover": {
+      "$type": "color",
+      "$value": "{color.white.a08}",
+      "$description": "Hover on bg.inverse, e.g. sidebar items. Light / Dark: white/a08.",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "bg/inverseHover",
+          "id": "VariableID:107:797",
+          "codeSyntax": {
+            "WEB": "var(--nl-bg-inverse-hover)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ]
+        }
+      }
+    },
+    "progressSuccess": {
+      "$type": "color",
+      "$value": "{color.green.500}",
+      "$description": "Progress fill, success (Insights green #22C55E).",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "bg/progressSuccess",
+          "id": "VariableID:135:2",
+          "codeSyntax": {
+            "WEB": "var(--nl-bg-progress-success)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ]
+        }
+      }
+    },
+    "progressWarning": {
+      "$type": "color",
+      "$value": "{color.amber.600}",
+      "$description": "Progress fill, warning.",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "bg/progressWarning",
+          "id": "VariableID:135:3",
+          "codeSyntax": {
+            "WEB": "var(--nl-bg-progress-warning)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ]
+        }
+      }
+    },
+    "progressError": {
+      "$type": "color",
+      "$value": "{color.red.500}",
+      "$description": "Progress fill, error.",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "bg/progressError",
+          "id": "VariableID:135:4",
+          "codeSyntax": {
+            "WEB": "var(--nl-bg-progress-error)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ]
+        }
+      }
+    },
+    "errorSubtleHover": {
+      "$type": "color",
+      "$value": "{color.red.900}",
+      "$description": "Hover on errorSubtle surfaces (soft error buttons)",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "bg/errorSubtleHover",
+          "id": "VariableID:174:618",
+          "codeSyntax": {
+            "WEB": "var(--nl-bg-error-subtle-hover)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ]
+        }
+      }
+    },
+    "backdrop": {
+      "$type": "color",
+      "$value": "{color.black.a50}",
+      "$description": "Dimmed layer behind modals and drawers",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "bg/backdrop",
+          "id": "VariableID:197:4",
+          "codeSyntax": {
+            "WEB": "var(--nl-bg-backdrop)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ]
+        }
+      }
+    },
+    "errorHover": {
+      "$type": "color",
+      "$value": "{color.red.300}",
+      "$description": "Hover on solid error / danger buttons",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "bg/errorHover",
+          "id": "VariableID:197:5",
+          "codeSyntax": {
+            "WEB": "var(--nl-bg-error-hover)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ]
+        }
+      }
+    },
+    "errorPressed": {
+      "$type": "color",
+      "$value": "{color.red.200}",
+      "$description": "Pressed solid error / danger buttons",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "bg/errorPressed",
+          "id": "VariableID:197:6",
+          "codeSyntax": {
+            "WEB": "var(--nl-bg-error-pressed)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ]
+        }
+      }
+    },
+    "unread": {
+      "$type": "color",
+      "$value": "{color.secondary.a12}",
+      "$description": "Highlight for unread or selected rows, info cards and selected menu items",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "bg/unread",
+          "id": "VariableID:219:173",
+          "codeSyntax": {
+            "WEB": "var(--nl-bg-unread)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ]
+        }
+      }
+    },
+    "successAction": {
+      "$type": "color",
+      "$value": "{color.green.900}",
+      "$description": "Button successSubtle background.",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "bg/successAction",
+          "id": "VariableID:616:3",
+          "codeSyntax": {
+            "WEB": "var(--nl-bg-success-action)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ]
+        }
+      }
+    },
+    "successActionHover": {
+      "$type": "color",
+      "$value": "{color.green.1000}",
+      "$description": "Button successSubtle hover / pressed.",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "bg/successActionHover",
+          "id": "VariableID:616:4",
+          "codeSyntax": {
+            "WEB": "var(--nl-bg-success-action-hover)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ]
+        }
+      }
+    },
+    "warningAction": {
+      "$type": "color",
+      "$value": "{color.amber.900}",
+      "$description": "Button warningSubtle background.",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "bg/warningAction",
+          "id": "VariableID:616:6",
+          "codeSyntax": {
+            "WEB": "var(--nl-bg-warning-action)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ]
+        }
+      }
+    },
+    "warningActionHover": {
+      "$type": "color",
+      "$value": "{color.amber.1000}",
+      "$description": "Button warningSubtle hover / pressed.",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "bg/warningActionHover",
+          "id": "VariableID:616:7",
+          "codeSyntax": {
+            "WEB": "var(--nl-bg-warning-action-hover)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ]
+        }
+      }
+    },
+    "errorAction": {
+      "$type": "color",
+      "$value": "{color.red.900}",
+      "$description": "Button errorSubtle background.",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "bg/errorAction",
+          "id": "VariableID:616:9",
+          "codeSyntax": {
+            "WEB": "var(--nl-bg-error-action)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ]
+        }
+      }
+    },
+    "errorActionHover": {
+      "$type": "color",
+      "$value": "{color.red.1000}",
+      "$description": "Button errorSubtle hover / pressed.",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "bg/errorActionHover",
+          "id": "VariableID:616:10",
+          "codeSyntax": {
+            "WEB": "var(--nl-bg-error-action-hover)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ]
+        }
+      }
+    },
+    "category": {
+      "1": {
+        "$type": "color",
+        "$value": "{color.secondary.600}",
+        "$description": "Categorical identity colour 1 (not a status). Pillar tag, info notification icon, unread dot. Light: secondary/600 · Dark: secondary/600 (same: white mark stays readable).",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Semantic",
+            "name": "bg/category/1",
+            "id": "VariableID:1786:480",
+            "codeSyntax": {
+              "WEB": "var(--nl-bg-category-1)"
+            },
+            "scopes": [
+              "FRAME_FILL",
+              "SHAPE_FILL",
+              "STROKE_COLOR"
+            ]
+          }
+        }
+      },
+      "2": {
+        "$type": "color",
+        "$value": "{color.purple.500}",
+        "$description": "Categorical identity colour 2 (not a status). Accent notification icon. Light: purple/500 · Dark: purple/500 (same: white mark stays readable).",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Semantic",
+            "name": "bg/category/2",
+            "id": "VariableID:1786:481",
+            "codeSyntax": {
+              "WEB": "var(--nl-bg-category-2)"
+            },
+            "scopes": [
+              "FRAME_FILL",
+              "SHAPE_FILL",
+              "STROKE_COLOR"
+            ]
+          }
+        }
+      },
+      "3": {
+        "$type": "color",
+        "$value": "{color.purple.600}",
+        "$description": "Categorical identity colour 3 (not a status). Initiative tag, dimension tree icon. Light: purple/600 · Dark: purple/600 (same: white mark stays readable).",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Semantic",
+            "name": "bg/category/3",
+            "id": "VariableID:1786:482",
+            "codeSyntax": {
+              "WEB": "var(--nl-bg-category-3)"
+            },
+            "scopes": [
+              "FRAME_FILL",
+              "SHAPE_FILL",
+              "STROKE_COLOR"
+            ]
+          }
+        }
+      },
+      "4": {
+        "$type": "color",
+        "$value": "{color.green.500}",
+        "$description": "Categorical identity colour 4 (not a status). Success notification icon. Light: green/500 · Dark: green/500 (same: white mark stays readable).",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Semantic",
+            "name": "bg/category/4",
+            "id": "VariableID:1786:483",
+            "codeSyntax": {
+              "WEB": "var(--nl-bg-category-4)"
+            },
+            "scopes": [
+              "FRAME_FILL",
+              "SHAPE_FILL",
+              "STROKE_COLOR"
+            ]
+          }
+        }
+      },
+      "5": {
+        "$type": "color",
+        "$value": "{color.amber.600}",
+        "$description": "Categorical identity colour 5 (not a status). Goal tag, warning notification icon. Light: amber/600 · Dark: amber/600 (same: white mark stays readable).",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Semantic",
+            "name": "bg/category/5",
+            "id": "VariableID:1786:484",
+            "codeSyntax": {
+              "WEB": "var(--nl-bg-category-5)"
+            },
+            "scopes": [
+              "FRAME_FILL",
+              "SHAPE_FILL",
+              "STROKE_COLOR"
+            ]
+          }
+        }
+      },
+      "6": {
+        "$type": "color",
+        "$value": "{color.red.600}",
+        "$description": "Categorical identity colour 6 (not a status). Error notification icon. Light: red/600 · Dark: red/600 (same: white mark stays readable).",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Semantic",
+            "name": "bg/category/6",
+            "id": "VariableID:1786:485",
+            "codeSyntax": {
+              "WEB": "var(--nl-bg-category-6)"
+            },
+            "scopes": [
+              "FRAME_FILL",
+              "SHAPE_FILL",
+              "STROKE_COLOR"
+            ]
+          }
+        }
+      },
+      "7": {
+        "$type": "color",
+        "$value": "{color.indigo.600}",
+        "$description": "Categorical identity colour 7 (not a status). Mission tag. Light: indigo/600 · Dark: indigo/600 (same: white mark stays readable).",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Semantic",
+            "name": "bg/category/7",
+            "id": "VariableID:1786:486",
+            "codeSyntax": {
+              "WEB": "var(--nl-bg-category-7)"
+            },
+            "scopes": [
+              "FRAME_FILL",
+              "SHAPE_FILL",
+              "STROKE_COLOR"
+            ]
+          }
+        }
+      },
+      "8": {
+        "$type": "color",
+        "$value": "{color.green.700}",
+        "$description": "Categorical identity colour 8 (not a status). Project tag. Light: green/700 · Dark: green/700 (same: white mark stays readable).",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Semantic",
+            "name": "bg/category/8",
+            "id": "VariableID:1786:487",
+            "codeSyntax": {
+              "WEB": "var(--nl-bg-category-8)"
+            },
+            "scopes": [
+              "FRAME_FILL",
+              "SHAPE_FILL",
+              "STROKE_COLOR"
+            ]
+          }
+        }
+      },
+      "9": {
+        "$type": "color",
+        "$value": "{color.primary.400}",
+        "$description": "Categorical identity colour 9 (not a status). Enabler tag. Light: primary/500 · Dark: primary/400 (lighter so it shows on the dark page; white mark stays readable).",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Semantic",
+            "name": "bg/category/9",
+            "id": "VariableID:1786:488",
+            "codeSyntax": {
+              "WEB": "var(--nl-bg-category-9)"
+            },
+            "scopes": [
+              "FRAME_FILL",
+              "SHAPE_FILL",
+              "STROKE_COLOR"
+            ]
+          }
+        }
+      },
+      "10": {
+        "$type": "color",
+        "$value": "{color.primary.500}",
+        "$description": "Categorical identity colour 10 (not a status). Aspiration tag. Light: primary/900 · Dark: primary/500 (lighter so it shows on the dark page; white mark stays readable).",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Semantic",
+            "name": "bg/category/10",
+            "id": "VariableID:1786:489",
+            "codeSyntax": {
+              "WEB": "var(--nl-bg-category-10)"
+            },
+            "scopes": [
+              "FRAME_FILL",
+              "SHAPE_FILL",
+              "STROKE_COLOR"
+            ]
+          }
+        }
+      },
+      "11": {
+        "$type": "color",
+        "$value": "{color.gray.500}",
+        "$description": "Categorical identity colour 11 (not a status). Value tag. Light: gray/700 · Dark: gray/500 (lighter so it shows on the dark page; white mark stays readable).",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Semantic",
+            "name": "bg/category/11",
+            "id": "VariableID:1786:490",
+            "codeSyntax": {
+              "WEB": "var(--nl-bg-category-11)"
+            },
+            "scopes": [
+              "FRAME_FILL",
+              "SHAPE_FILL",
+              "STROKE_COLOR"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "text": {
+    "primary": {
+      "$type": "color",
+      "$value": "{color.gray.50}",
+      "$description": "Main text (Insights #212B37).\nLight: slate/900 · Dark: gray/50",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "text/primary",
+          "id": "VariableID:32:31",
+          "codeSyntax": {
+            "WEB": "var(--nl-text-primary)"
+          },
+          "scopes": [
+            "TEXT_FILL"
+          ]
+        }
+      }
+    },
+    "secondary": {
+      "$type": "color",
+      "$value": "{color.primary.300}",
+      "$description": "Supporting text. Replaces #808080 / #6E829F (3.9:1) with the nearest grey that passes AA.\nLight: gray/500 · Dark: primary/300",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "text/secondary",
+          "id": "VariableID:32:32",
+          "codeSyntax": {
+            "WEB": "var(--nl-text-secondary)"
+          },
+          "scopes": [
+            "TEXT_FILL"
+          ]
+        }
+      }
+    },
+    "placeholder": {
+      "$type": "color",
+      "$value": "{color.primary.300}",
+      "$description": "Placeholder and helper text. Replaces #A6A6A6 (fails AA).\nLight: gray/500 · Dark: primary/300",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "text/placeholder",
+          "id": "VariableID:32:33",
+          "codeSyntax": {
+            "WEB": "var(--nl-text-placeholder)"
+          },
+          "scopes": [
+            "TEXT_FILL"
+          ]
+        }
+      }
+    },
+    "disabled": {
+      "$type": "color",
+      "$value": "{color.primary.400}",
+      "$description": "Disabled text (exempt from contrast).\nLight: gray/300 · Dark: primary/400",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "text/disabled",
+          "id": "VariableID:32:34",
+          "codeSyntax": {
+            "WEB": "var(--nl-text-disabled)"
+          },
+          "scopes": [
+            "TEXT_FILL"
+          ]
+        }
+      }
+    },
+    "inverse": {
+      "$type": "color",
+      "$value": "{color.white.a90}",
+      "$description": "Text on bg.inverse (sidebar).\nLight: white/a90 · Dark: white/a90",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "text/inverse",
+          "id": "VariableID:32:35",
+          "codeSyntax": {
+            "WEB": "var(--nl-text-inverse)"
+          },
+          "scopes": [
+            "TEXT_FILL"
+          ]
+        }
+      }
+    },
+    "onPrimary": {
+      "$type": "color",
+      "$value": "{color.primary.1000}",
+      "$description": "Text on bg.primary, bg.brand, bg.error, bg.success, bg.info, bg.accent.\nLight: gray/0 · Dark: primary/1000",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "text/onPrimary",
+          "id": "VariableID:32:36",
+          "codeSyntax": {
+            "WEB": "var(--nl-text-on-primary)"
+          },
+          "scopes": [
+            "TEXT_FILL"
+          ]
+        }
+      }
+    },
+    "onWarning": {
+      "$type": "color",
+      "$value": "{color.primary.1000}",
+      "$description": "Text on bg.warning.\nLight: primary/900 · Dark: primary/1000",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "text/onWarning",
+          "id": "VariableID:32:37",
+          "codeSyntax": {
+            "WEB": "var(--nl-text-on-warning)"
+          },
+          "scopes": [
+            "TEXT_FILL"
+          ]
+        }
+      }
+    },
+    "link": {
+      "$type": "color",
+      "$value": "{color.secondary.400}",
+      "$description": "Links and cyan ghost/outline button text (Insights #0081A1, 4.51:1 on white).\nLight: secondary/800 · Dark: secondary/400",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "text/link",
+          "id": "VariableID:32:38",
+          "codeSyntax": {
+            "WEB": "var(--nl-text-link)"
+          },
+          "scopes": [
+            "TEXT_FILL"
+          ]
+        }
+      }
+    },
+    "linkHover": {
+      "$type": "color",
+      "$value": "{color.secondary.300}",
+      "$description": "Link hover (Insights #005974).\nLight: secondary/900 · Dark: secondary/300",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "text/linkHover",
+          "id": "VariableID:32:39",
+          "codeSyntax": {
+            "WEB": "var(--nl-text-link-hover)"
+          },
+          "scopes": [
+            "TEXT_FILL"
+          ]
+        }
+      }
+    },
+    "brand": {
+      "$type": "color",
+      "$value": "{color.primary.200}",
+      "$description": "Text on navy ghost buttons and badges.\nLight: primary/800 · Dark: primary/200",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "text/brand",
+          "id": "VariableID:32:40",
+          "codeSyntax": {
+            "WEB": "var(--nl-text-brand)"
+          },
+          "scopes": [
+            "TEXT_FILL"
+          ]
+        }
+      }
+    },
+    "accent": {
+      "$type": "color",
+      "$value": "{color.indigo.300}",
+      "$description": "Text on bg.accentSubtle.\nLight: indigo/700 · Dark: indigo/300",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "text/accent",
+          "id": "VariableID:32:41",
+          "codeSyntax": {
+            "WEB": "var(--nl-text-accent)"
+          },
+          "scopes": [
+            "TEXT_FILL"
+          ]
+        }
+      }
+    },
+    "error": {
+      "$type": "color",
+      "$value": "{color.red.400}",
+      "$description": "Error text.\nLight: red/700 · Dark: red/400",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "text/error",
+          "id": "VariableID:32:42",
+          "codeSyntax": {
+            "WEB": "var(--nl-text-error)"
+          },
+          "scopes": [
+            "TEXT_FILL"
+          ]
+        }
+      }
+    },
+    "success": {
+      "$type": "color",
+      "$value": "{color.green.400}",
+      "$description": "Success text. #16A34A fails AA, so green/700.\nLight: green/700 · Dark: green/400",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "text/success",
+          "id": "VariableID:32:43",
+          "codeSyntax": {
+            "WEB": "var(--nl-text-success)"
+          },
+          "scopes": [
+            "TEXT_FILL"
+          ]
+        }
+      }
+    },
+    "warning": {
+      "$type": "color",
+      "$value": "{color.amber.400}",
+      "$description": "Warning text. #D97706 fails AA, so amber/800.\nLight: amber/800 · Dark: amber/400",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "text/warning",
+          "id": "VariableID:32:44",
+          "codeSyntax": {
+            "WEB": "var(--nl-text-warning)"
+          },
+          "scopes": [
+            "TEXT_FILL"
+          ]
+        }
+      }
+    },
+    "info": {
+      "$type": "color",
+      "$value": "{color.secondary.400}",
+      "$description": "Info text and secondary badge text.\nLight: secondary/900 · Dark: secondary/400",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "text/info",
+          "id": "VariableID:32:45",
+          "codeSyntax": {
+            "WEB": "var(--nl-text-info)"
+          },
+          "scopes": [
+            "TEXT_FILL"
+          ]
+        }
+      }
+    },
+    "infoSubtle": {
+      "$type": "color",
+      "$value": "{color.secondary.500}",
+      "$description": "Lighter info text on info-tinted surfaces (StatCard info label)",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "text/infoSubtle",
+          "id": "VariableID:454:2",
+          "codeSyntax": {
+            "WEB": "var(--nl-text-info-subtle)"
+          },
+          "scopes": [
+            "TEXT_FILL"
+          ]
+        }
+      }
+    },
+    "infoStrong": {
+      "$type": "color",
+      "$value": "{color.secondary.300}",
+      "$description": "Strong info text on info-tinted surfaces (StatCard info value)",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "text/infoStrong",
+          "id": "VariableID:454:3",
+          "codeSyntax": {
+            "WEB": "var(--nl-text-info-strong)"
+          },
+          "scopes": [
+            "TEXT_FILL"
+          ]
+        }
+      }
+    },
+    "onPrimarySubtle": {
+      "$type": "color",
+      "$value": "{color.secondary.400}",
+      "$description": "Label and icon on bg/primarySubtle (Button secondary). Darker than text/link in Light so it passes 4.5:1.",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "text/onPrimarySubtle",
+          "id": "VariableID:616:2",
+          "codeSyntax": {
+            "WEB": "var(--nl-text-on-primary-subtle)"
+          },
+          "scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL",
+            "STROKE_COLOR"
+          ]
+        }
+      }
+    },
+    "onSuccessAction": {
+      "$type": "color",
+      "$value": "{color.green.300}",
+      "$description": "Label and icon on bg/successAction.",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "text/onSuccessAction",
+          "id": "VariableID:616:5",
+          "codeSyntax": {
+            "WEB": "var(--nl-text-on-success-action)"
+          },
+          "scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL",
+            "STROKE_COLOR"
+          ]
+        }
+      }
+    },
+    "onWarningAction": {
+      "$type": "color",
+      "$value": "{color.amber.300}",
+      "$description": "Label and icon on bg/warningAction.",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "text/onWarningAction",
+          "id": "VariableID:616:8",
+          "codeSyntax": {
+            "WEB": "var(--nl-text-on-warning-action)"
+          },
+          "scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL",
+            "STROKE_COLOR"
+          ]
+        }
+      }
+    },
+    "onErrorAction": {
+      "$type": "color",
+      "$value": "{color.red.300}",
+      "$description": "Label and icon on bg/errorAction.",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "text/onErrorAction",
+          "id": "VariableID:616:11",
+          "codeSyntax": {
+            "WEB": "var(--nl-text-on-error-action)"
+          },
+          "scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL",
+            "STROKE_COLOR"
+          ]
+        }
+      }
+    },
+    "subtle": {
+      "$type": "color",
+      "$value": "{color.primary.300}",
+      "$description": "Muted, slightly blue meta text (assessment card model name). Insights #6E829F → primary/400 #6C7B90.",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "text/subtle",
+          "id": "VariableID:694:2",
+          "codeSyntax": {
+            "WEB": "var(--nl-text-subtle)"
+          },
+          "scopes": [
+            "TEXT_FILL"
+          ]
+        }
+      }
+    }
+  },
+  "icon": {
+    "default": {
+      "$type": "color",
+      "$value": "{color.gray.50}",
+      "$description": "Default icons.\nLight: slate/900 · Dark: gray/50",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "icon/default",
+          "id": "VariableID:32:46",
+          "codeSyntax": {
+            "WEB": "var(--nl-icon-default)"
+          },
+          "scopes": [
+            "STROKE_COLOR"
+          ]
+        }
+      }
+    },
+    "subtle": {
+      "$type": "color",
+      "$value": "{color.primary.300}",
+      "$description": "Secondary icons (inputs, meta).\nLight: primary/400 · Dark: primary/300",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "icon/subtle",
+          "id": "VariableID:32:47",
+          "codeSyntax": {
+            "WEB": "var(--nl-icon-subtle)"
+          },
+          "scopes": [
+            "STROKE_COLOR"
+          ]
+        }
+      }
+    },
+    "disabled": {
+      "$type": "color",
+      "$value": "{color.primary.400}",
+      "$description": "Disabled icons.\nLight: gray/300 · Dark: primary/400",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "icon/disabled",
+          "id": "VariableID:32:48",
+          "codeSyntax": {
+            "WEB": "var(--nl-icon-disabled)"
+          },
+          "scopes": [
+            "STROKE_COLOR"
+          ]
+        }
+      }
+    },
+    "inverse": {
+      "$type": "color",
+      "$value": "{color.white.a90}",
+      "$description": "Icons on bg.inverse.\nLight: white/a90 · Dark: white/a90",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "icon/inverse",
+          "id": "VariableID:32:49",
+          "codeSyntax": {
+            "WEB": "var(--nl-icon-inverse)"
+          },
+          "scopes": [
+            "STROKE_COLOR"
+          ]
+        }
+      }
+    },
+    "onPrimary": {
+      "$type": "color",
+      "$value": "{color.primary.1000}",
+      "$description": "Icons on filled colour backgrounds.\nLight: gray/0 · Dark: primary/1000",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "icon/onPrimary",
+          "id": "VariableID:32:50",
+          "codeSyntax": {
+            "WEB": "var(--nl-icon-on-primary)"
+          },
+          "scopes": [
+            "STROKE_COLOR"
+          ]
+        }
+      }
+    },
+    "link": {
+      "$type": "color",
+      "$value": "{color.secondary.400}",
+      "$description": "Icons in ghost/outline main actions.\nLight: secondary/800 · Dark: secondary/400",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "icon/link",
+          "id": "VariableID:32:51",
+          "codeSyntax": {
+            "WEB": "var(--nl-icon-link)"
+          },
+          "scopes": [
+            "STROKE_COLOR"
+          ]
+        }
+      }
+    },
+    "brand": {
+      "$type": "color",
+      "$value": "{color.primary.200}",
+      "$description": "Icons on navy ghost buttons.\nLight: primary/700 · Dark: primary/200",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "icon/brand",
+          "id": "VariableID:32:52",
+          "codeSyntax": {
+            "WEB": "var(--nl-icon-brand)"
+          },
+          "scopes": [
+            "STROKE_COLOR"
+          ]
+        }
+      }
+    },
+    "accent": {
+      "$type": "color",
+      "$value": "{color.indigo.300}",
+      "$description": "Accent icons.\nLight: indigo/600 · Dark: indigo/300",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "icon/accent",
+          "id": "VariableID:32:53",
+          "codeSyntax": {
+            "WEB": "var(--nl-icon-accent)"
+          },
+          "scopes": [
+            "STROKE_COLOR"
+          ]
+        }
+      }
+    },
+    "error": {
+      "$type": "color",
+      "$value": "{color.red.400}",
+      "$description": "Error icons.\nLight: red/600 · Dark: red/400",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "icon/error",
+          "id": "VariableID:32:54",
+          "codeSyntax": {
+            "WEB": "var(--nl-icon-error)"
+          },
+          "scopes": [
+            "STROKE_COLOR"
+          ]
+        }
+      }
+    },
+    "success": {
+      "$type": "color",
+      "$value": "{color.green.400}",
+      "$description": "Success icons (3:1 for icons).\nLight: green/600 · Dark: green/400",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "icon/success",
+          "id": "VariableID:32:55",
+          "codeSyntax": {
+            "WEB": "var(--nl-icon-success)"
+          },
+          "scopes": [
+            "STROKE_COLOR"
+          ]
+        }
+      }
+    },
+    "warning": {
+      "$type": "color",
+      "$value": "{color.amber.400}",
+      "$description": "Warning icons.\nLight: amber/700 · Dark: amber/400",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "icon/warning",
+          "id": "VariableID:32:56",
+          "codeSyntax": {
+            "WEB": "var(--nl-icon-warning)"
+          },
+          "scopes": [
+            "STROKE_COLOR"
+          ]
+        }
+      }
+    },
+    "info": {
+      "$type": "color",
+      "$value": "{color.secondary.400}",
+      "$description": "Info icons.\nLight: secondary/700 · Dark: secondary/400",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "icon/info",
+          "id": "VariableID:32:57",
+          "codeSyntax": {
+            "WEB": "var(--nl-icon-info)"
+          },
+          "scopes": [
+            "STROKE_COLOR"
+          ]
+        }
+      }
+    }
+  },
+  "border": {
+    "subtle": {
+      "$type": "color",
+      "$value": "{color.primary.700}",
+      "$description": "Table and list dividers.\nLight: gray/75 · Dark: primary/700",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "border/subtle",
+          "id": "VariableID:32:58",
+          "codeSyntax": {
+            "WEB": "var(--nl-border-subtle)"
+          },
+          "scopes": [
+            "STROKE_COLOR"
+          ]
+        }
+      }
+    },
+    "default": {
+      "$type": "color",
+      "$value": "{color.primary.500}",
+      "$description": "Cards and containers (Insights #CCCCCC).\nLight: gray/200 · Dark: primary/500",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "border/default",
+          "id": "VariableID:32:59",
+          "codeSyntax": {
+            "WEB": "var(--nl-border-default)"
+          },
+          "scopes": [
+            "STROKE_COLOR"
+          ]
+        }
+      }
+    },
+    "strong": {
+      "$type": "color",
+      "$value": "{color.primary.400}",
+      "$description": "Inputs, checkboxes, radios: 3:1 boundary. Replaces #D9D9D9 (1.4:1) with the nearest grey that passes.\nLight: gray/400 · Dark: primary/400",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "border/strong",
+          "id": "VariableID:32:60",
+          "codeSyntax": {
+            "WEB": "var(--nl-border-strong)"
+          },
+          "scopes": [
+            "STROKE_COLOR"
+          ]
+        }
+      }
+    },
+    "disabled": {
+      "$type": "color",
+      "$value": "{color.primary.500}",
+      "$description": "Disabled inputs.\nLight: gray/250 · Dark: primary/500",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "border/disabled",
+          "id": "VariableID:32:61",
+          "codeSyntax": {
+            "WEB": "var(--nl-border-disabled)"
+          },
+          "scopes": [
+            "STROKE_COLOR"
+          ]
+        }
+      }
+    },
+    "focus": {
+      "$type": "color",
+      "$value": "{color.primary.200}",
+      "$description": "Focused inputs (Insights #435369).\nLight: primary/500 · Dark: primary/200",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "border/focus",
+          "id": "VariableID:32:62",
+          "codeSyntax": {
+            "WEB": "var(--nl-border-focus)"
+          },
+          "scopes": [
+            "STROKE_COLOR"
+          ]
+        }
+      }
+    },
+    "selected": {
+      "$type": "color",
+      "$value": "{color.secondary.400}",
+      "$description": "Selected cards and outline main actions.\nLight: secondary/800 · Dark: secondary/400",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "border/selected",
+          "id": "VariableID:32:63",
+          "codeSyntax": {
+            "WEB": "var(--nl-border-selected)"
+          },
+          "scopes": [
+            "STROKE_COLOR"
+          ]
+        }
+      }
+    },
+    "brand": {
+      "$type": "color",
+      "$value": "{color.primary.200}",
+      "$description": "Navy outline badges and buttons.\nLight: primary/600 · Dark: primary/200",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "border/brand",
+          "id": "VariableID:32:64",
+          "codeSyntax": {
+            "WEB": "var(--nl-border-brand)"
+          },
+          "scopes": [
+            "STROKE_COLOR"
+          ]
+        }
+      }
+    },
+    "accent": {
+      "$type": "color",
+      "$value": "{color.indigo.400}",
+      "$description": "Checked controls.\nLight: indigo/600 · Dark: indigo/400",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "border/accent",
+          "id": "VariableID:32:65",
+          "codeSyntax": {
+            "WEB": "var(--nl-border-accent)"
+          },
+          "scopes": [
+            "STROKE_COLOR"
+          ]
+        }
+      }
+    },
+    "error": {
+      "$type": "color",
+      "$value": "{color.red.400}",
+      "$description": "Error inputs.\nLight: red/600 · Dark: red/400",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "border/error",
+          "id": "VariableID:32:66",
+          "codeSyntax": {
+            "WEB": "var(--nl-border-error)"
+          },
+          "scopes": [
+            "STROKE_COLOR"
+          ]
+        }
+      }
+    },
+    "success": {
+      "$type": "color",
+      "$value": "{color.green.400}",
+      "$description": "Success outline.\nLight: green/600 · Dark: green/400",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "border/success",
+          "id": "VariableID:32:67",
+          "codeSyntax": {
+            "WEB": "var(--nl-border-success)"
+          },
+          "scopes": [
+            "STROKE_COLOR"
+          ]
+        }
+      }
+    },
+    "warning": {
+      "$type": "color",
+      "$value": "{color.amber.400}",
+      "$description": "Warning outline.\nLight: amber/600 · Dark: amber/400",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "border/warning",
+          "id": "VariableID:32:68",
+          "codeSyntax": {
+            "WEB": "var(--nl-border-warning)"
+          },
+          "scopes": [
+            "STROKE_COLOR"
+          ]
+        }
+      }
+    },
+    "inverse": {
+      "$type": "color",
+      "$value": "{color.white.a40}",
+      "$description": "Dividers on bg.inverse (sidebar header / footer). Light: white/a40 · Dark: white/a40 (Insights).",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "border/inverse",
+          "id": "VariableID:32:69",
+          "codeSyntax": {
+            "WEB": "var(--nl-border-inverse)"
+          },
+          "scopes": [
+            "STROKE_COLOR"
+          ]
+        }
+      }
+    },
+    "info": {
+      "$type": "color",
+      "$value": "{color.secondary.400}",
+      "$description": "Info outline badge (old kit #15A3C7).\nLight: secondary/600 · Dark: secondary/400",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "border/info",
+          "id": "VariableID:58:5",
+          "codeSyntax": {
+            "WEB": "var(--nl-border-info)"
+          },
+          "scopes": [
+            "STROKE_COLOR"
+          ]
+        }
+      }
+    },
+    "focusHalo": {
+      "$type": "color",
+      "$value": "{color.primary.a35}",
+      "$description": "Soft focus halo for inputs (old kit Input Focus: 4px, #435369 at 25%).",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "border/focusHalo",
+          "id": "VariableID:85:3",
+          "codeSyntax": {
+            "WEB": "var(--nl-border-focus-halo)"
+          },
+          "scopes": [
+            "EFFECT_COLOR"
+          ]
+        }
+      }
+    },
+    "focusInverse": {
+      "$type": "color",
+      "$value": "{color.gray.0}",
+      "$description": "Focus ring on bg.inverse (sidebar). White.",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "border/focusInverse",
+          "id": "VariableID:107:798",
+          "codeSyntax": {
+            "WEB": "var(--nl-border-focus-inverse)"
+          },
+          "scopes": [
+            "STROKE_COLOR",
+            "EFFECT_COLOR"
+          ]
+        }
+      }
+    },
+    "accentSubtle": {
+      "$type": "color",
+      "$value": "{color.indigo.a20}",
+      "$description": "Card border (Insights): accent at 20%.",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "border/accentSubtle",
+          "id": "VariableID:185:3",
+          "codeSyntax": {
+            "WEB": "var(--nl-border-accent-subtle)"
+          },
+          "scopes": [
+            "STROKE_COLOR"
+          ]
+        }
+      }
+    },
+    "infoSubtle": {
+      "$type": "color",
+      "$value": "{color.secondary.a34}",
+      "$description": "Soft info border (info StatCard, SettingsLinkCard)",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "border/infoSubtle",
+          "id": "VariableID:454:4",
+          "codeSyntax": {
+            "WEB": "var(--nl-border-info-subtle)"
+          },
+          "scopes": [
+            "STROKE_COLOR"
+          ]
+        }
+      }
+    },
+    "input": {
+      "$type": "color",
+      "$value": "{color.primary.500}",
+      "$description": "Text field outline (TextInput, Textarea, Select, NumberInput): default and filled states, add-on dividers. Matches Insights #D9D9D9. Pending Mustafa sign-off (replaces border/strong #808080 approved 11 Nov).",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "border/input",
+          "id": "VariableID:590:2",
+          "codeSyntax": {
+            "WEB": "var(--nl-border-input)"
+          },
+          "scopes": [
+            "STROKE_COLOR"
+          ]
+        }
+      }
+    }
+  },
+  "space": {
+    "none": {
+      "$type": "dimension",
+      "$value": "{space.0}",
+      "$description": "0 — no gap",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "space/none",
+          "id": "VariableID:32:70",
+          "codeSyntax": {
+            "WEB": "var(--nl-space-none)"
+          },
+          "scopes": [
+            "WIDTH_HEIGHT",
+            "GAP"
+          ]
+        }
+      }
+    },
+    "3xs": {
+      "$type": "dimension",
+      "$value": "{space.2}",
+      "$description": "2 — hairline gaps (icon to badge)",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "space/3xs",
+          "id": "VariableID:32:71",
+          "codeSyntax": {
+            "WEB": "var(--nl-space-3xs)"
+          },
+          "scopes": [
+            "WIDTH_HEIGHT",
+            "GAP"
+          ]
+        }
+      }
+    },
+    "2xs": {
+      "$type": "dimension",
+      "$value": "{space.4}",
+      "$description": "4 — tight gaps inside small controls",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "space/2xs",
+          "id": "VariableID:32:72",
+          "codeSyntax": {
+            "WEB": "var(--nl-space-2xs)"
+          },
+          "scopes": [
+            "WIDTH_HEIGHT",
+            "GAP"
+          ]
+        }
+      }
+    },
+    "xs": {
+      "$type": "dimension",
+      "$value": "{space.8}",
+      "$description": "8 — gaps between related items, compact padding",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "space/xs",
+          "id": "VariableID:32:73",
+          "codeSyntax": {
+            "WEB": "var(--nl-space-xs)"
+          },
+          "scopes": [
+            "WIDTH_HEIGHT",
+            "GAP"
+          ]
+        }
+      }
+    },
+    "sm": {
+      "$type": "dimension",
+      "$value": "{space.12}",
+      "$description": "12 — control padding, small gaps",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "space/sm",
+          "id": "VariableID:32:74",
+          "codeSyntax": {
+            "WEB": "var(--nl-space-sm)"
+          },
+          "scopes": [
+            "WIDTH_HEIGHT",
+            "GAP"
+          ]
+        }
+      }
+    },
+    "md": {
+      "$type": "dimension",
+      "$value": "{space.16}",
+      "$description": "16 — default padding and gap (compact panels, cards)",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "space/md",
+          "id": "VariableID:32:75",
+          "codeSyntax": {
+            "WEB": "var(--nl-space-md)"
+          },
+          "scopes": [
+            "WIDTH_HEIGHT",
+            "GAP"
+          ]
+        }
+      }
+    },
+    "lg": {
+      "$type": "dimension",
+      "$value": "{space.24}",
+      "$description": "24 — section gap, comfortable padding, grid gutter",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "space/lg",
+          "id": "VariableID:32:76",
+          "codeSyntax": {
+            "WEB": "var(--nl-space-lg)"
+          },
+          "scopes": [
+            "WIDTH_HEIGHT",
+            "GAP"
+          ]
+        }
+      }
+    },
+    "xl": {
+      "$type": "dimension",
+      "$value": "{space.32}",
+      "$description": "32 — large gaps between blocks",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "space/xl",
+          "id": "VariableID:32:77",
+          "codeSyntax": {
+            "WEB": "var(--nl-space-xl)"
+          },
+          "scopes": [
+            "WIDTH_HEIGHT",
+            "GAP"
+          ]
+        }
+      }
+    },
+    "2xl": {
+      "$type": "dimension",
+      "$value": "{space.48}",
+      "$description": "48 — page-level spacing, tree indents",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "space/2xl",
+          "id": "VariableID:32:78",
+          "codeSyntax": {
+            "WEB": "var(--nl-space-2xl)"
+          },
+          "scopes": [
+            "WIDTH_HEIGHT",
+            "GAP"
+          ]
+        }
+      }
+    },
+    "3xl": {
+      "$type": "dimension",
+      "$value": "{space.64}",
+      "$description": "64 — largest spacing, deep tree indents",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "space/3xl",
+          "id": "VariableID:32:79",
+          "codeSyntax": {
+            "WEB": "var(--nl-space-3xl)"
+          },
+          "scopes": [
+            "WIDTH_HEIGHT",
+            "GAP"
+          ]
+        }
+      }
+    },
+    "2xsPlus": {
+      "$type": "dimension",
+      "$value": "{space.6}",
+      "$description": "6 — off-scale gap kept from Insights (tile icon gap, step text offset, level lists)",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "space/2xsPlus",
+          "id": "VariableID:808:3",
+          "codeSyntax": {
+            "WEB": "var(--nl-space-2xs-plus)"
+          },
+          "scopes": [
+            "GAP"
+          ]
+        }
+      }
+    },
+    "xsPlus": {
+      "$type": "dimension",
+      "$value": "{space.10}",
+      "$description": "10 — off-scale padding kept from Insights (ChoiceCard rows)",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "space/xsPlus",
+          "id": "VariableID:808:5",
+          "codeSyntax": {
+            "WEB": "var(--nl-space-xs-plus)"
+          },
+          "scopes": [
+            "GAP"
+          ]
+        }
+      }
+    }
+  },
+  "radius": {
+    "none": {
+      "$type": "dimension",
+      "$value": "{radius.0}",
+      "$description": "0 — square corners",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "radius/none",
+          "id": "VariableID:32:80",
+          "codeSyntax": {
+            "WEB": "var(--nl-radius-none)"
+          },
+          "scopes": [
+            "CORNER_RADIUS"
+          ]
+        }
+      }
+    },
+    "xs": {
+      "$type": "dimension",
+      "$value": "{radius.2}",
+      "$description": "2 — tiny elements (checkbox mark)",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "radius/xs",
+          "id": "VariableID:32:81",
+          "codeSyntax": {
+            "WEB": "var(--nl-radius-xs)"
+          },
+          "scopes": [
+            "CORNER_RADIUS"
+          ]
+        }
+      }
+    },
+    "sm": {
+      "$type": "dimension",
+      "$value": "{radius.4}",
+      "$description": "4 — controls: inputs, buttons, badges",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "radius/sm",
+          "id": "VariableID:32:82",
+          "codeSyntax": {
+            "WEB": "var(--nl-radius-sm)"
+          },
+          "scopes": [
+            "CORNER_RADIUS"
+          ]
+        }
+      }
+    },
+    "md": {
+      "$type": "dimension",
+      "$value": "{radius.8}",
+      "$description": "8 — cards, panels, modals, menus",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "radius/md",
+          "id": "VariableID:32:83",
+          "codeSyntax": {
+            "WEB": "var(--nl-radius-md)"
+          },
+          "scopes": [
+            "CORNER_RADIUS"
+          ]
+        }
+      }
+    },
+    "lg": {
+      "$type": "dimension",
+      "$value": "{radius.16}",
+      "$description": "16 — large surfaces (auth hero)",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "radius/lg",
+          "id": "VariableID:32:84",
+          "codeSyntax": {
+            "WEB": "var(--nl-radius-lg)"
+          },
+          "scopes": [
+            "CORNER_RADIUS"
+          ]
+        }
+      }
+    },
+    "xl": {
+      "$type": "dimension",
+      "$value": "{radius.24}",
+      "$description": "24 — extra large surfaces",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "radius/xl",
+          "id": "VariableID:32:85",
+          "codeSyntax": {
+            "WEB": "var(--nl-radius-xl)"
+          },
+          "scopes": [
+            "CORNER_RADIUS"
+          ]
+        }
+      }
+    },
+    "full": {
+      "$type": "dimension",
+      "$value": "{radius.fullPrimitive}",
+      "$description": "Fully rounded corners (pill or circle). Use for avatars, badges, toggles, chips and pill buttons.",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "radius/full",
+          "id": "VariableID:32:86",
+          "codeSyntax": {
+            "WEB": "var(--nl-radius-full)"
+          },
+          "scopes": [
+            "CORNER_RADIUS"
+          ]
+        }
+      }
+    }
+  },
+  "borderWidth": {
+    "default": {
+      "$type": "dimension",
+      "$value": "{borderWidth.1}",
+      "$description": "Default border: inputs, cards, outline buttons.",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "borderWidth/default",
+          "id": "VariableID:51:4",
+          "codeSyntax": {
+            "WEB": "var(--nl-border-width-default)"
+          },
+          "scopes": [
+            "STROKE_FLOAT"
+          ]
+        }
+      }
+    },
+    "strong": {
+      "$type": "dimension",
+      "$value": "{borderWidth.2}",
+      "$description": "Emphasis border: selected states.",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "borderWidth/strong",
+          "id": "VariableID:51:5",
+          "codeSyntax": {
+            "WEB": "var(--nl-border-width-strong)"
+          },
+          "scopes": [
+            "STROKE_FLOAT"
+          ]
+        }
+      }
+    },
+    "accent": {
+      "$type": "dimension",
+      "$value": "{borderWidth.4}",
+      "$description": "Start accent bar on grouped rows and open sections (Disclosure section, ProgressTree goal / initiative).",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "borderWidth/accent",
+          "id": "VariableID:1351:240",
+          "codeSyntax": {
+            "WEB": "var(--nl-border-width-accent)"
+          },
+          "scopes": [
+            "STROKE_FLOAT"
+          ]
+        }
+      }
+    }
+  },
+  "chart": {
+    "series": {
+      "1": {
+        "$type": "color",
+        "$value": "{color.primary.200}",
+        "$description": "Series 1, navy (Insights \"Current level\" bars).",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Semantic",
+            "name": "chart/series/1",
+            "id": "VariableID:140:2",
+            "codeSyntax": {
+              "WEB": "var(--nl-chart-series-1)"
+            },
+            "scopes": [
+              "FRAME_FILL",
+              "SHAPE_FILL",
+              "STROKE_COLOR"
+            ]
+          }
+        }
+      },
+      "2": {
+        "$type": "color",
+        "$value": "{color.secondary.800}",
+        "$description": "Series 2, cyan (Insights \"Target level\" bars).",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Semantic",
+            "name": "chart/series/2",
+            "id": "VariableID:140:3",
+            "codeSyntax": {
+              "WEB": "var(--nl-chart-series-2)"
+            },
+            "scopes": [
+              "FRAME_FILL",
+              "SHAPE_FILL",
+              "STROKE_COLOR"
+            ]
+          }
+        }
+      },
+      "3": {
+        "$type": "color",
+        "$value": "{color.secondary.500}",
+        "$description": "Series 3, light cyan (Insights line chart).",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Semantic",
+            "name": "chart/series/3",
+            "id": "VariableID:140:4",
+            "codeSyntax": {
+              "WEB": "var(--nl-chart-series-3)"
+            },
+            "scopes": [
+              "FRAME_FILL",
+              "SHAPE_FILL",
+              "STROKE_COLOR"
+            ]
+          }
+        }
+      },
+      "4": {
+        "$type": "color",
+        "$value": "{color.indigo.600}",
+        "$description": "Series 4, indigo accent (replaces the Insights radar purple #9884DC).",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Semantic",
+            "name": "chart/series/4",
+            "id": "VariableID:140:5",
+            "codeSyntax": {
+              "WEB": "var(--nl-chart-series-4)"
+            },
+            "scopes": [
+              "FRAME_FILL",
+              "SHAPE_FILL",
+              "STROKE_COLOR"
+            ]
+          }
+        }
+      },
+      "5": {
+        "$type": "color",
+        "$value": "{color.amber.600}",
+        "$description": "Series 5, amber.",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Semantic",
+            "name": "chart/series/5",
+            "id": "VariableID:140:6",
+            "codeSyntax": {
+              "WEB": "var(--nl-chart-series-5)"
+            },
+            "scopes": [
+              "FRAME_FILL",
+              "SHAPE_FILL",
+              "STROKE_COLOR"
+            ]
+          }
+        }
+      },
+      "6": {
+        "$type": "color",
+        "$value": "{color.green.500}",
+        "$description": "Series 6, green.",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Semantic",
+            "name": "chart/series/6",
+            "id": "VariableID:140:7",
+            "codeSyntax": {
+              "WEB": "var(--nl-chart-series-6)"
+            },
+            "scopes": [
+              "FRAME_FILL",
+              "SHAPE_FILL",
+              "STROKE_COLOR"
+            ]
+          }
+        }
+      }
+    },
+    "grid": {
+      "$type": "color",
+      "$value": "{color.primary.700}",
+      "$description": "Grid lines and radar rings (Insights #F0F0F0).",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "chart/grid",
+          "id": "VariableID:140:8",
+          "codeSyntax": {
+            "WEB": "var(--nl-chart-grid)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL",
+            "STROKE_COLOR"
+          ]
+        }
+      }
+    },
+    "axis": {
+      "$type": "color",
+      "$value": "{color.primary.300}",
+      "$description": "Axis labels and ticks. Was #828898 in Insights (3.6:1), now text.secondary for AA.",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "chart/axis",
+          "id": "VariableID:140:9",
+          "codeSyntax": {
+            "WEB": "var(--nl-chart-axis)"
+          },
+          "scopes": [
+            "TEXT_FILL",
+            "STROKE_COLOR"
+          ]
+        }
+      }
+    },
+    "band": {
+      "$type": "color",
+      "$value": "{color.primary.800}",
+      "$description": "Alternating background bands behind bar charts (Insights #828898 at 4–12%).",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "chart/band",
+          "id": "VariableID:140:10",
+          "codeSyntax": {
+            "WEB": "var(--nl-chart-band)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ]
+        }
+      }
+    },
+    "level": {
+      "1": {
+        "$type": "color",
+        "$value": "{color.red.400}",
+        "$description": "Level 1 colour (Initial) in level scales and charts",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Semantic",
+            "name": "chart/level/1",
+            "id": "VariableID:528:2",
+            "codeSyntax": {
+              "WEB": "var(--nl-chart-level-1)"
+            },
+            "scopes": [
+              "FRAME_FILL",
+              "SHAPE_FILL",
+              "STROKE_COLOR"
+            ]
+          }
+        }
+      },
+      "2": {
+        "$type": "color",
+        "$value": "{color.amber.600}",
+        "$description": "Level 2 colour (Repeatable)",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Semantic",
+            "name": "chart/level/2",
+            "id": "VariableID:528:3",
+            "codeSyntax": {
+              "WEB": "var(--nl-chart-level-2)"
+            },
+            "scopes": [
+              "FRAME_FILL",
+              "SHAPE_FILL",
+              "STROKE_COLOR"
+            ]
+          }
+        }
+      },
+      "3": {
+        "$type": "color",
+        "$value": "{color.amber.400}",
+        "$description": "Level 3 colour (Defined)",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Semantic",
+            "name": "chart/level/3",
+            "id": "VariableID:528:4",
+            "codeSyntax": {
+              "WEB": "var(--nl-chart-level-3)"
+            },
+            "scopes": [
+              "FRAME_FILL",
+              "SHAPE_FILL",
+              "STROKE_COLOR"
+            ]
+          }
+        }
+      },
+      "4": {
+        "$type": "color",
+        "$value": "{color.secondary.500}",
+        "$description": "Level 4 colour (Managed)",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Semantic",
+            "name": "chart/level/4",
+            "id": "VariableID:528:5",
+            "codeSyntax": {
+              "WEB": "var(--nl-chart-level-4)"
+            },
+            "scopes": [
+              "FRAME_FILL",
+              "SHAPE_FILL",
+              "STROKE_COLOR"
+            ]
+          }
+        }
+      },
+      "5": {
+        "$type": "color",
+        "$value": "{color.green.400}",
+        "$description": "Level 5 colour (Optimized)",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Semantic",
+            "name": "chart/level/5",
+            "id": "VariableID:528:6",
+            "codeSyntax": {
+              "WEB": "var(--nl-chart-level-5)"
+            },
+            "scopes": [
+              "FRAME_FILL",
+              "SHAPE_FILL",
+              "STROKE_COLOR"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

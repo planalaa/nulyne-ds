@@ -1,0 +1,2276 @@
+{
+  "control": {
+    "height": {
+      "sm": {
+        "$type": "dimension",
+        "$value": "{size.32}",
+        "$description": "Height of small controls: Button, IconButton, Text Input, Select.",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Component",
+            "name": "control/height/sm",
+            "id": "VariableID:51:7",
+            "codeSyntax": {
+              "WEB": "var(--nl-control-height-sm)"
+            },
+            "scopes": [
+              "WIDTH_HEIGHT"
+            ]
+          }
+        }
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "{size.36}",
+        "$description": "Height of medium controls (default).",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Component",
+            "name": "control/height/md",
+            "id": "VariableID:51:8",
+            "codeSyntax": {
+              "WEB": "var(--nl-control-height-md)"
+            },
+            "scopes": [
+              "WIDTH_HEIGHT"
+            ]
+          }
+        }
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "{size.40}",
+        "$description": "Height of large controls.",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Component",
+            "name": "control/height/lg",
+            "id": "VariableID:51:9",
+            "codeSyntax": {
+              "WEB": "var(--nl-control-height-lg)"
+            },
+            "scopes": [
+              "WIDTH_HEIGHT"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "button": {
+    "iconSize": {
+      "sm": {
+        "$type": "dimension",
+        "$value": "{size.16}",
+        "$description": "Icon next to a label, small button.",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Component",
+            "name": "button/iconSize/sm",
+            "id": "VariableID:51:13",
+            "codeSyntax": {
+              "WEB": "var(--nl-button-icon-size-sm)"
+            },
+            "scopes": [
+              "WIDTH_HEIGHT"
+            ]
+          }
+        }
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "{size.20}",
+        "$description": "Icon next to a label, medium button.",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Component",
+            "name": "button/iconSize/md",
+            "id": "VariableID:51:14",
+            "codeSyntax": {
+              "WEB": "var(--nl-button-icon-size-md)"
+            },
+            "scopes": [
+              "WIDTH_HEIGHT"
+            ]
+          }
+        }
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "{size.20}",
+        "$description": "Icon next to a label, large button.",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Component",
+            "name": "button/iconSize/lg",
+            "id": "VariableID:51:15",
+            "codeSyntax": {
+              "WEB": "var(--nl-button-icon-size-lg)"
+            },
+            "scopes": [
+              "WIDTH_HEIGHT"
+            ]
+          }
+        }
+      }
+    },
+    "padding": {
+      "inlineStart": {
+        "sm": {
+          "$type": "dimension",
+          "$value": "{space.xs}",
+          "$description": "Button start padding, sm. Start = left in LTR, right in RTL (CSS padding-inline-start).",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Component",
+              "name": "button/padding/inlineStart/sm",
+              "id": "VariableID:55:2",
+              "codeSyntax": {
+                "WEB": "var(--nl-button-padding-inline-start-sm)"
+              },
+              "scopes": [
+                "GAP"
+              ]
+            }
+          }
+        },
+        "md": {
+          "$type": "dimension",
+          "$value": "{space.sm}",
+          "$description": "Button start padding, md. Start = left in LTR, right in RTL (CSS padding-inline-start).",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Component",
+              "name": "button/padding/inlineStart/md",
+              "id": "VariableID:55:4",
+              "codeSyntax": {
+                "WEB": "var(--nl-button-padding-inline-start-md)"
+              },
+              "scopes": [
+                "GAP"
+              ]
+            }
+          }
+        },
+        "lg": {
+          "$type": "dimension",
+          "$value": "{space.sm}",
+          "$description": "Button start padding, lg. Start = left in LTR, right in RTL (CSS padding-inline-start).",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Component",
+              "name": "button/padding/inlineStart/lg",
+              "id": "VariableID:55:6",
+              "codeSyntax": {
+                "WEB": "var(--nl-button-padding-inline-start-lg)"
+              },
+              "scopes": [
+                "GAP"
+              ]
+            }
+          }
+        }
+      },
+      "inlineEnd": {
+        "sm": {
+          "$type": "dimension",
+          "$value": "{space.xs}",
+          "$description": "Button end padding, sm. Start = left in LTR, right in RTL (CSS padding-inline-end).",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Component",
+              "name": "button/padding/inlineEnd/sm",
+              "id": "VariableID:55:3",
+              "codeSyntax": {
+                "WEB": "var(--nl-button-padding-inline-end-sm)"
+              },
+              "scopes": [
+                "GAP"
+              ]
+            }
+          }
+        },
+        "md": {
+          "$type": "dimension",
+          "$value": "{space.sm}",
+          "$description": "Button end padding, md. Start = left in LTR, right in RTL (CSS padding-inline-end).",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Component",
+              "name": "button/padding/inlineEnd/md",
+              "id": "VariableID:55:5",
+              "codeSyntax": {
+                "WEB": "var(--nl-button-padding-inline-end-md)"
+              },
+              "scopes": [
+                "GAP"
+              ]
+            }
+          }
+        },
+        "lg": {
+          "$type": "dimension",
+          "$value": "{space.sm}",
+          "$description": "Button end padding, lg. Start = left in LTR, right in RTL (CSS padding-inline-end).",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Component",
+              "name": "button/padding/inlineEnd/lg",
+              "id": "VariableID:55:7",
+              "codeSyntax": {
+                "WEB": "var(--nl-button-padding-inline-end-lg)"
+              },
+              "scopes": [
+                "GAP"
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "iconButton": {
+    "iconSize": {
+      "sm": {
+        "$type": "dimension",
+        "$value": "{size.16}",
+        "$description": "Icon in a small icon-only button (32).",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Component",
+            "name": "iconButton/iconSize/sm",
+            "id": "VariableID:51:16",
+            "codeSyntax": {
+              "WEB": "var(--nl-icon-button-icon-size-sm)"
+            },
+            "scopes": [
+              "WIDTH_HEIGHT"
+            ]
+          }
+        }
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "{size.20}",
+        "$description": "Icon in a medium icon-only button (36).",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Component",
+            "name": "iconButton/iconSize/md",
+            "id": "VariableID:51:17",
+            "codeSyntax": {
+              "WEB": "var(--nl-icon-button-icon-size-md)"
+            },
+            "scopes": [
+              "WIDTH_HEIGHT"
+            ]
+          }
+        }
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "{size.24}",
+        "$description": "Icon in a large icon-only button (40).",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Component",
+            "name": "iconButton/iconSize/lg",
+            "id": "VariableID:51:18",
+            "codeSyntax": {
+              "WEB": "var(--nl-icon-button-icon-size-lg)"
+            },
+            "scopes": [
+              "WIDTH_HEIGHT"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "badge": {
+    "iconSize": {
+      "$type": "dimension",
+      "$value": "{size.12}",
+      "$description": "Icon size inside Badge (12).",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Component",
+          "name": "badge/iconSize",
+          "id": "VariableID:58:6",
+          "codeSyntax": {
+            "WEB": "var(--nl-badge-icon-size)"
+          },
+          "scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      }
+    },
+    "height": {
+      "$type": "dimension",
+      "$value": "{size.24}",
+      "$description": "Badge height (24), the same in every language. Text is centred; Arabic 14/20 and English 12/16 both fit.",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Component",
+          "name": "badge/height",
+          "id": "VariableID:62:213",
+          "codeSyntax": {
+            "WEB": "var(--nl-badge-height)"
+          },
+          "scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      }
+    }
+  },
+  "avatar": {
+    "size": {
+      "3xs": {
+        "$type": "dimension",
+        "$value": "{size.20}",
+        "$description": "Avatar width and height, 3xs (20).",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Component",
+            "name": "avatar/size/3xs",
+            "id": "VariableID:63:8",
+            "codeSyntax": {
+              "WEB": "var(--nl-avatar-size-3xs)"
+            },
+            "scopes": [
+              "WIDTH_HEIGHT"
+            ]
+          }
+        }
+      },
+      "2xs": {
+        "$type": "dimension",
+        "$value": "{size.24}",
+        "$description": "Avatar width and height, 2xs (24).",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Component",
+            "name": "avatar/size/2xs",
+            "id": "VariableID:63:11",
+            "codeSyntax": {
+              "WEB": "var(--nl-avatar-size-2xs)"
+            },
+            "scopes": [
+              "WIDTH_HEIGHT"
+            ]
+          }
+        }
+      },
+      "xs": {
+        "$type": "dimension",
+        "$value": "{size.28}",
+        "$description": "Avatar width and height, xs (28).",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Component",
+            "name": "avatar/size/xs",
+            "id": "VariableID:63:14",
+            "codeSyntax": {
+              "WEB": "var(--nl-avatar-size-xs)"
+            },
+            "scopes": [
+              "WIDTH_HEIGHT"
+            ]
+          }
+        }
+      },
+      "sm": {
+        "$type": "dimension",
+        "$value": "{size.32}",
+        "$description": "Avatar width and height, sm (32).",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Component",
+            "name": "avatar/size/sm",
+            "id": "VariableID:63:17",
+            "codeSyntax": {
+              "WEB": "var(--nl-avatar-size-sm)"
+            },
+            "scopes": [
+              "WIDTH_HEIGHT"
+            ]
+          }
+        }
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "{size.36}",
+        "$description": "Avatar width and height, md (36).",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Component",
+            "name": "avatar/size/md",
+            "id": "VariableID:63:20",
+            "codeSyntax": {
+              "WEB": "var(--nl-avatar-size-md)"
+            },
+            "scopes": [
+              "WIDTH_HEIGHT"
+            ]
+          }
+        }
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "{size.40}",
+        "$description": "Avatar width and height, lg (40).",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Component",
+            "name": "avatar/size/lg",
+            "id": "VariableID:63:23",
+            "codeSyntax": {
+              "WEB": "var(--nl-avatar-size-lg)"
+            },
+            "scopes": [
+              "WIDTH_HEIGHT"
+            ]
+          }
+        }
+      },
+      "xl": {
+        "$type": "dimension",
+        "$value": "{size.48}",
+        "$description": "Avatar width and height, xl (48).",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Component",
+            "name": "avatar/size/xl",
+            "id": "VariableID:63:26",
+            "codeSyntax": {
+              "WEB": "var(--nl-avatar-size-xl)"
+            },
+            "scopes": [
+              "WIDTH_HEIGHT"
+            ]
+          }
+        }
+      },
+      "2xl": {
+        "$type": "dimension",
+        "$value": "{size.64}",
+        "$description": "Avatar width and height, 2xl (64).",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Component",
+            "name": "avatar/size/2xl",
+            "id": "VariableID:63:29",
+            "codeSyntax": {
+              "WEB": "var(--nl-avatar-size-2xl)"
+            },
+            "scopes": [
+              "WIDTH_HEIGHT"
+            ]
+          }
+        }
+      },
+      "3xl": {
+        "$type": "dimension",
+        "$value": "{size.96}",
+        "$description": "Avatar width and height, 3xl (96).",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Component",
+            "name": "avatar/size/3xl",
+            "id": "VariableID:63:32",
+            "codeSyntax": {
+              "WEB": "var(--nl-avatar-size-3xl)"
+            },
+            "scopes": [
+              "WIDTH_HEIGHT"
+            ]
+          }
+        }
+      }
+    },
+    "iconSize": {
+      "3xs": {
+        "$type": "dimension",
+        "$value": "{size.12}",
+        "$description": "User icon inside an icon avatar, 3xs (12).",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Component",
+            "name": "avatar/iconSize/3xs",
+            "id": "VariableID:63:9",
+            "codeSyntax": {
+              "WEB": "var(--nl-avatar-icon-size-3xs)"
+            },
+            "scopes": [
+              "WIDTH_HEIGHT"
+            ]
+          }
+        }
+      },
+      "2xs": {
+        "$type": "dimension",
+        "$value": "{size.16}",
+        "$description": "User icon inside an icon avatar, 2xs (16).",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Component",
+            "name": "avatar/iconSize/2xs",
+            "id": "VariableID:63:12",
+            "codeSyntax": {
+              "WEB": "var(--nl-avatar-icon-size-2xs)"
+            },
+            "scopes": [
+              "WIDTH_HEIGHT"
+            ]
+          }
+        }
+      },
+      "xs": {
+        "$type": "dimension",
+        "$value": "{size.16}",
+        "$description": "User icon inside an icon avatar, xs (16).",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Component",
+            "name": "avatar/iconSize/xs",
+            "id": "VariableID:63:15",
+            "codeSyntax": {
+              "WEB": "var(--nl-avatar-icon-size-xs)"
+            },
+            "scopes": [
+              "WIDTH_HEIGHT"
+            ]
+          }
+        }
+      },
+      "sm": {
+        "$type": "dimension",
+        "$value": "{size.20}",
+        "$description": "User icon inside an icon avatar, sm (20).",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Component",
+            "name": "avatar/iconSize/sm",
+            "id": "VariableID:63:18",
+            "codeSyntax": {
+              "WEB": "var(--nl-avatar-icon-size-sm)"
+            },
+            "scopes": [
+              "WIDTH_HEIGHT"
+            ]
+          }
+        }
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "{size.20}",
+        "$description": "User icon inside an icon avatar, md (20).",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Component",
+            "name": "avatar/iconSize/md",
+            "id": "VariableID:63:21",
+            "codeSyntax": {
+              "WEB": "var(--nl-avatar-icon-size-md)"
+            },
+            "scopes": [
+              "WIDTH_HEIGHT"
+            ]
+          }
+        }
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "{size.24}",
+        "$description": "User icon inside an icon avatar, lg (24).",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Component",
+            "name": "avatar/iconSize/lg",
+            "id": "VariableID:63:24",
+            "codeSyntax": {
+              "WEB": "var(--nl-avatar-icon-size-lg)"
+            },
+            "scopes": [
+              "WIDTH_HEIGHT"
+            ]
+          }
+        }
+      },
+      "xl": {
+        "$type": "dimension",
+        "$value": "{size.24}",
+        "$description": "User icon inside an icon avatar, xl (24).",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Component",
+            "name": "avatar/iconSize/xl",
+            "id": "VariableID:63:27",
+            "codeSyntax": {
+              "WEB": "var(--nl-avatar-icon-size-xl)"
+            },
+            "scopes": [
+              "WIDTH_HEIGHT"
+            ]
+          }
+        }
+      },
+      "2xl": {
+        "$type": "dimension",
+        "$value": "{size.32}",
+        "$description": "User icon inside an icon avatar, 2xl (32).",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Component",
+            "name": "avatar/iconSize/2xl",
+            "id": "VariableID:63:30",
+            "codeSyntax": {
+              "WEB": "var(--nl-avatar-icon-size-2xl)"
+            },
+            "scopes": [
+              "WIDTH_HEIGHT"
+            ]
+          }
+        }
+      },
+      "3xl": {
+        "$type": "dimension",
+        "$value": "{size.48}",
+        "$description": "User icon inside an icon avatar, 3xl (48).",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Component",
+            "name": "avatar/iconSize/3xl",
+            "id": "VariableID:63:33",
+            "codeSyntax": {
+              "WEB": "var(--nl-avatar-icon-size-3xl)"
+            },
+            "scopes": [
+              "WIDTH_HEIGHT"
+            ]
+          }
+        }
+      }
+    },
+    "statusSize": {
+      "3xs": {
+        "$type": "dimension",
+        "$value": "{size.8}",
+        "$description": "Status dot diameter, 3xs (8).",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Component",
+            "name": "avatar/statusSize/3xs",
+            "id": "VariableID:63:10",
+            "codeSyntax": {
+              "WEB": "var(--nl-avatar-status-size-3xs)"
+            },
+            "scopes": [
+              "WIDTH_HEIGHT"
+            ]
+          }
+        }
+      },
+      "2xs": {
+        "$type": "dimension",
+        "$value": "{size.8}",
+        "$description": "Status dot diameter, 2xs (8).",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Component",
+            "name": "avatar/statusSize/2xs",
+            "id": "VariableID:63:13",
+            "codeSyntax": {
+              "WEB": "var(--nl-avatar-status-size-2xs)"
+            },
+            "scopes": [
+              "WIDTH_HEIGHT"
+            ]
+          }
+        }
+      },
+      "xs": {
+        "$type": "dimension",
+        "$value": "{size.8}",
+        "$description": "Status dot diameter, xs (8).",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Component",
+            "name": "avatar/statusSize/xs",
+            "id": "VariableID:63:16",
+            "codeSyntax": {
+              "WEB": "var(--nl-avatar-status-size-xs)"
+            },
+            "scopes": [
+              "WIDTH_HEIGHT"
+            ]
+          }
+        }
+      },
+      "sm": {
+        "$type": "dimension",
+        "$value": "{size.10}",
+        "$description": "Status dot diameter, sm (10).",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Component",
+            "name": "avatar/statusSize/sm",
+            "id": "VariableID:63:19",
+            "codeSyntax": {
+              "WEB": "var(--nl-avatar-status-size-sm)"
+            },
+            "scopes": [
+              "WIDTH_HEIGHT"
+            ]
+          }
+        }
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "{size.10}",
+        "$description": "Status dot diameter, md (10).",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Component",
+            "name": "avatar/statusSize/md",
+            "id": "VariableID:63:22",
+            "codeSyntax": {
+              "WEB": "var(--nl-avatar-status-size-md)"
+            },
+            "scopes": [
+              "WIDTH_HEIGHT"
+            ]
+          }
+        }
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "{size.12}",
+        "$description": "Status dot diameter, lg (12).",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Component",
+            "name": "avatar/statusSize/lg",
+            "id": "VariableID:63:25",
+            "codeSyntax": {
+              "WEB": "var(--nl-avatar-status-size-lg)"
+            },
+            "scopes": [
+              "WIDTH_HEIGHT"
+            ]
+          }
+        }
+      },
+      "xl": {
+        "$type": "dimension",
+        "$value": "{size.12}",
+        "$description": "Status dot diameter, xl (12).",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Component",
+            "name": "avatar/statusSize/xl",
+            "id": "VariableID:63:28",
+            "codeSyntax": {
+              "WEB": "var(--nl-avatar-status-size-xl)"
+            },
+            "scopes": [
+              "WIDTH_HEIGHT"
+            ]
+          }
+        }
+      },
+      "2xl": {
+        "$type": "dimension",
+        "$value": "{size.16}",
+        "$description": "Status dot diameter, 2xl (16).",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Component",
+            "name": "avatar/statusSize/2xl",
+            "id": "VariableID:63:31",
+            "codeSyntax": {
+              "WEB": "var(--nl-avatar-status-size-2xl)"
+            },
+            "scopes": [
+              "WIDTH_HEIGHT"
+            ]
+          }
+        }
+      },
+      "3xl": {
+        "$type": "dimension",
+        "$value": "{size.20}",
+        "$description": "Status dot diameter, 3xl (20).",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Component",
+            "name": "avatar/statusSize/3xl",
+            "id": "VariableID:63:34",
+            "codeSyntax": {
+              "WEB": "var(--nl-avatar-status-size-3xl)"
+            },
+            "scopes": [
+              "WIDTH_HEIGHT"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "checkbox": {
+    "size": {
+      "$type": "dimension",
+      "$value": "{size.20}",
+      "$description": "Checkbox box (20).",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Component",
+          "name": "checkbox/size",
+          "id": "VariableID:65:4",
+          "codeSyntax": {
+            "WEB": "var(--nl-checkbox-size)"
+          },
+          "scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      }
+    },
+    "iconSize": {
+      "$type": "dimension",
+      "$value": "{size.16}",
+      "$description": "Check / minus mark inside Checkbox (16).",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Component",
+          "name": "checkbox/iconSize",
+          "id": "VariableID:65:5",
+          "codeSyntax": {
+            "WEB": "var(--nl-checkbox-icon-size)"
+          },
+          "scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      }
+    }
+  },
+  "radio": {
+    "size": {
+      "$type": "dimension",
+      "$value": "{size.20}",
+      "$description": "Radio circle (20).",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Component",
+          "name": "radio/size",
+          "id": "VariableID:65:6",
+          "codeSyntax": {
+            "WEB": "var(--nl-radio-size)"
+          },
+          "scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      }
+    },
+    "dotSize": {
+      "$type": "dimension",
+      "$value": "{size.8}",
+      "$description": "Radio checked dot (8).",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Component",
+          "name": "radio/dotSize",
+          "id": "VariableID:65:7",
+          "codeSyntax": {
+            "WEB": "var(--nl-radio-dot-size)"
+          },
+          "scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      }
+    }
+  },
+  "toggle": {
+    "width": {
+      "$type": "dimension",
+      "$value": "{size.32}",
+      "$description": "Toggle track width (32).",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Component",
+          "name": "toggle/width",
+          "id": "VariableID:65:8",
+          "codeSyntax": {
+            "WEB": "var(--nl-toggle-width)"
+          },
+          "scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      }
+    },
+    "height": {
+      "$type": "dimension",
+      "$value": "{size.20}",
+      "$description": "Toggle track height (20).",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Component",
+          "name": "toggle/height",
+          "id": "VariableID:65:9",
+          "codeSyntax": {
+            "WEB": "var(--nl-toggle-height)"
+          },
+          "scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      }
+    },
+    "knobSize": {
+      "$type": "dimension",
+      "$value": "{size.16}",
+      "$description": "Toggle knob (16), 2px inset.",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Component",
+          "name": "toggle/knobSize",
+          "id": "VariableID:65:10",
+          "codeSyntax": {
+            "WEB": "var(--nl-toggle-knob-size)"
+          },
+          "scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      }
+    }
+  },
+  "link": {
+    "iconSize": {
+      "$type": "dimension",
+      "$value": "{size.16}",
+      "$description": "Icon next to a Link (16).",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Component",
+          "name": "link/iconSize",
+          "id": "VariableID:69:2",
+          "codeSyntax": {
+            "WEB": "var(--nl-link-icon-size)"
+          },
+          "scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      }
+    }
+  },
+  "input": {
+    "padding": {
+      "inlineStart": {
+        "$type": "dimension",
+        "$value": "{space.xs}",
+        "$description": "TextInput start padding (8).",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Component",
+            "name": "input/padding/inlineStart",
+            "id": "VariableID:71:2",
+            "codeSyntax": {
+              "WEB": "var(--nl-input-padding-inline-start)"
+            },
+            "scopes": [
+              "GAP"
+            ]
+          }
+        }
+      },
+      "inlineEnd": {
+        "$type": "dimension",
+        "$value": "{space.xs}",
+        "$description": "TextInput end padding (8).",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Component",
+            "name": "input/padding/inlineEnd",
+            "id": "VariableID:71:3",
+            "codeSyntax": {
+              "WEB": "var(--nl-input-padding-inline-end)"
+            },
+            "scopes": [
+              "GAP"
+            ]
+          }
+        }
+      }
+    },
+    "iconSize": {
+      "$type": "dimension",
+      "$value": "{size.16}",
+      "$description": "Icons inside TextInput (16).",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Component",
+          "name": "input/iconSize",
+          "id": "VariableID:71:4",
+          "codeSyntax": {
+            "WEB": "var(--nl-input-icon-size)"
+          },
+          "scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      }
+    }
+  },
+  "menuItem": {
+    "iconSize": {
+      "md": {
+        "$type": "dimension",
+        "$value": "{size.20}",
+        "$description": "Leading icon size in md menu items",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Component",
+            "name": "menuItem/iconSize/md",
+            "id": "VariableID:89:32",
+            "codeSyntax": {
+              "WEB": "var(--nl-menu-item-icon-size-md)"
+            },
+            "scopes": [
+              "WIDTH_HEIGHT"
+            ]
+          }
+        }
+      },
+      "sm": {
+        "$type": "dimension",
+        "$value": "{size.16}",
+        "$description": "Leading icon size in sm menu items",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Component",
+            "name": "menuItem/iconSize/sm",
+            "id": "VariableID:92:559",
+            "codeSyntax": {
+              "WEB": "var(--nl-menu-item-icon-size-sm)"
+            },
+            "scopes": [
+              "WIDTH_HEIGHT"
+            ]
+          }
+        }
+      }
+    },
+    "minHeight": {
+      "md": {
+        "$type": "dimension",
+        "$value": "{control.height.lg}",
+        "$description": "Minimum row height, md menu items",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Component",
+            "name": "menuItem/minHeight/md",
+            "id": "VariableID:89:33",
+            "codeSyntax": {
+              "WEB": "var(--nl-menu-item-min-height-md)"
+            },
+            "scopes": [
+              "WIDTH_HEIGHT"
+            ]
+          }
+        }
+      },
+      "sm": {
+        "$type": "dimension",
+        "$value": "{control.height.sm}",
+        "$description": "Minimum row height, sm menu items",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Component",
+            "name": "menuItem/minHeight/sm",
+            "id": "VariableID:92:560",
+            "codeSyntax": {
+              "WEB": "var(--nl-menu-item-min-height-sm)"
+            },
+            "scopes": [
+              "WIDTH_HEIGHT"
+            ]
+          }
+        }
+      }
+    },
+    "dotSize": {
+      "$type": "dimension",
+      "$value": "{size.8}",
+      "$description": "MenuItem status dot, width and height (8).",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Component",
+          "name": "menuItem/dotSize",
+          "id": "VariableID:1786:52456",
+          "codeSyntax": {
+            "WEB": "var(--nl-menu-item-dot-size)"
+          },
+          "scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      }
+    }
+  },
+  "tab": {
+    "iconSize": {
+      "$type": "dimension",
+      "$value": "{size.16}",
+      "$description": "Leading icon size in tabs",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Component",
+          "name": "tab/iconSize",
+          "id": "VariableID:94:69",
+          "codeSyntax": {
+            "WEB": "var(--nl-tab-icon-size)"
+          },
+          "scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      }
+    },
+    "countSize": {
+      "$type": "dimension",
+      "$value": "{size.18}",
+      "$description": "Count badge height in tabs",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Component",
+          "name": "tab/countSize",
+          "id": "VariableID:282:167",
+          "codeSyntax": {
+            "WEB": "var(--nl-tab-count-size)"
+          },
+          "scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      }
+    }
+  },
+  "sidebarItem": {
+    "iconSize": {
+      "$type": "dimension",
+      "$value": "{size.20}",
+      "$description": "Icon size in sidebar items",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Component",
+          "name": "sidebarItem/iconSize",
+          "id": "VariableID:107:882",
+          "codeSyntax": {
+            "WEB": "var(--nl-sidebar-item-icon-size)"
+          },
+          "scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      }
+    },
+    "paddingInlineStart": {
+      "nested": {
+        "$type": "dimension",
+        "$value": "{size.40}",
+        "$description": "Start padding for nested (level 2) sidebar items",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Component",
+            "name": "sidebarItem/paddingInlineStart/nested",
+            "id": "VariableID:114:608",
+            "codeSyntax": {
+              "WEB": "var(--nl-sidebar-item-padding-inline-start-nested)"
+            },
+            "scopes": [
+              "WIDTH_HEIGHT",
+              "GAP"
+            ]
+          }
+        }
+      }
+    },
+    "chevronSize": {
+      "$type": "dimension",
+      "$value": "{size.16}",
+      "$description": "Expand chevron size in sidebar items",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Component",
+          "name": "sidebarItem/chevronSize",
+          "id": "VariableID:114:609",
+          "codeSyntax": {
+            "WEB": "var(--nl-sidebar-item-chevron-size)"
+          },
+          "scopes": [
+            "WIDTH_HEIGHT",
+            "GAP"
+          ]
+        }
+      }
+    }
+  },
+  "progressBar": {
+    "height": {
+      "md": {
+        "$type": "dimension",
+        "$value": "{size.12}",
+        "$description": "Track height, md progress bar",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Component",
+            "name": "progressBar/height/md",
+            "id": "VariableID:135:7",
+            "codeSyntax": {
+              "WEB": "var(--nl-progress-bar-height-md)"
+            },
+            "scopes": [
+              "WIDTH_HEIGHT"
+            ]
+          }
+        }
+      },
+      "sm": {
+        "$type": "dimension",
+        "$value": "{size.6}",
+        "$description": "Track height, sm progress bar",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Component",
+            "name": "progressBar/height/sm",
+            "id": "VariableID:135:8",
+            "codeSyntax": {
+              "WEB": "var(--nl-progress-bar-height-sm)"
+            },
+            "scopes": [
+              "WIDTH_HEIGHT"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "segmentedProgress": {
+    "height": {
+      "$type": "dimension",
+      "$value": "{size.10}",
+      "$description": "Segment height in segmented progress",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Component",
+          "name": "segmentedProgress/height",
+          "id": "VariableID:135:9",
+          "codeSyntax": {
+            "WEB": "var(--nl-segmented-progress-height)"
+          },
+          "scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      }
+    }
+  },
+  "circularProgress": {
+    "size": {
+      "sm": {
+        "$type": "dimension",
+        "$value": "{size.48}",
+        "$description": "Diameter, sm circular progress",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Component",
+            "name": "circularProgress/size/sm",
+            "id": "VariableID:135:10",
+            "codeSyntax": {
+              "WEB": "var(--nl-circular-progress-size-sm)"
+            },
+            "scopes": [
+              "WIDTH_HEIGHT"
+            ]
+          }
+        }
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "{size.80}",
+        "$description": "Diameter, lg circular progress",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Component",
+            "name": "circularProgress/size/lg",
+            "id": "VariableID:135:11",
+            "codeSyntax": {
+              "WEB": "var(--nl-circular-progress-size-lg)"
+            },
+            "scopes": [
+              "WIDTH_HEIGHT"
+            ]
+          }
+        }
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "{size.64}",
+        "$description": "Diameter, md circular progress",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Component",
+            "name": "circularProgress/size/md",
+            "id": "VariableID:140:11",
+            "codeSyntax": {
+              "WEB": "var(--nl-circular-progress-size-md)"
+            },
+            "scopes": [
+              "WIDTH_HEIGHT"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "featuredIcon": {
+    "size": {
+      "$type": "dimension",
+      "$value": "{size.32}",
+      "$description": "Featured icon container size",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Component",
+          "name": "featuredIcon/size",
+          "id": "VariableID:142:2",
+          "codeSyntax": {
+            "WEB": "var(--nl-featured-icon-size)"
+          },
+          "scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      }
+    },
+    "iconSize": {
+      "$type": "dimension",
+      "$value": "{size.16}",
+      "$description": "Icon size inside a featured icon",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Component",
+          "name": "featuredIcon/iconSize",
+          "id": "VariableID:142:3",
+          "codeSyntax": {
+            "WEB": "var(--nl-featured-icon-icon-size)"
+          },
+          "scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      }
+    }
+  },
+  "scoreCard": {
+    "metaIconSize": {
+      "$type": "dimension",
+      "$value": "{size.16}",
+      "$description": "Meta icon size in score cards",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Component",
+          "name": "scoreCard/metaIconSize",
+          "id": "VariableID:142:4",
+          "codeSyntax": {
+            "WEB": "var(--nl-score-card-meta-icon-size)"
+          },
+          "scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      }
+    }
+  },
+  "alert": {
+    "iconSize": {
+      "$type": "dimension",
+      "$value": "{size.20}",
+      "$description": "Status icon size in alerts",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Component",
+          "name": "alert/iconSize",
+          "id": "VariableID:150:3",
+          "codeSyntax": {
+            "WEB": "var(--nl-alert-icon-size)"
+          },
+          "scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      }
+    },
+    "dismissSize": {
+      "$type": "dimension",
+      "$value": "{size.16}",
+      "$description": "Alert dismiss (close) icon, width and height (16).",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Component",
+          "name": "alert/dismissSize",
+          "id": "VariableID:1818:3",
+          "codeSyntax": {
+            "WEB": "var(--nl-alert-dismiss-size)"
+          },
+          "scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      }
+    }
+  },
+  "stepper": {
+    "indicatorSize": {
+      "$type": "dimension",
+      "$value": "{size.32}",
+      "$description": "Step indicator circle size",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Component",
+          "name": "stepper/indicatorSize",
+          "id": "VariableID:152:3",
+          "codeSyntax": {
+            "WEB": "var(--nl-stepper-indicator-size)"
+          },
+          "scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      }
+    },
+    "iconSize": {
+      "$type": "dimension",
+      "$value": "{size.16}",
+      "$description": "Icon size inside a step indicator",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Component",
+          "name": "stepper/iconSize",
+          "id": "VariableID:152:4",
+          "codeSyntax": {
+            "WEB": "var(--nl-stepper-icon-size)"
+          },
+          "scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      }
+    }
+  },
+  "fileUpload": {
+    "iconSize": {
+      "$type": "dimension",
+      "$value": "{size.24}",
+      "$description": "Upload icon size in the drop zone",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Component",
+          "name": "fileUpload/iconSize",
+          "id": "VariableID:154:3",
+          "codeSyntax": {
+            "WEB": "var(--nl-file-upload-icon-size)"
+          },
+          "scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      }
+    }
+  },
+  "fileItem": {
+    "iconSize": {
+      "$type": "dimension",
+      "$value": "{size.20}",
+      "$description": "File type icon size in file items",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Component",
+          "name": "fileItem/iconSize",
+          "id": "VariableID:154:4",
+          "codeSyntax": {
+            "WEB": "var(--nl-file-item-icon-size)"
+          },
+          "scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      }
+    },
+    "actionSize": {
+      "$type": "dimension",
+      "$value": "{size.16}",
+      "$description": "FileItem action icon (remove / download), width and height (16).",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Component",
+          "name": "fileItem/actionSize",
+          "id": "VariableID:1818:2",
+          "codeSyntax": {
+            "WEB": "var(--nl-file-item-action-size)"
+          },
+          "scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      }
+    }
+  },
+  "table": {
+    "headerHeight": {
+      "$type": "dimension",
+      "$value": "{size.48}",
+      "$description": "Table header row height",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Component",
+          "name": "table/headerHeight",
+          "id": "VariableID:170:180",
+          "codeSyntax": {
+            "WEB": "var(--nl-table-header-height)"
+          },
+          "scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      }
+    },
+    "rowMinHeight": {
+      "$type": "dimension",
+      "$value": "{size.54}",
+      "$description": "Minimum table body row height",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Component",
+          "name": "table/rowMinHeight",
+          "id": "VariableID:170:181",
+          "codeSyntax": {
+            "WEB": "var(--nl-table-row-min-height)"
+          },
+          "scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      }
+    },
+    "checkboxColumnWidth": {
+      "$type": "dimension",
+      "$value": "{size.48}",
+      "$description": "Width of the checkbox column",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Component",
+          "name": "table/checkboxColumnWidth",
+          "id": "VariableID:170:182",
+          "codeSyntax": {
+            "WEB": "var(--nl-table-checkbox-column-width)"
+          },
+          "scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      }
+    }
+  },
+  "textarea": {
+    "minHeight": {
+      "$type": "dimension",
+      "$value": "{size.80}",
+      "$description": "Minimum textarea height",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Component",
+          "name": "textarea/minHeight",
+          "id": "VariableID:207:494",
+          "codeSyntax": {
+            "WEB": "var(--nl-textarea-min-height)"
+          },
+          "scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      }
+    }
+  },
+  "topBar": {
+    "paddingInlineEnd": {
+      "$type": "dimension",
+      "$value": "{space.40}",
+      "$description": "Top bar end padding (Insights 40).",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Component",
+          "name": "topBar/paddingInlineEnd",
+          "id": "VariableID:217:2",
+          "codeSyntax": {
+            "WEB": "var(--nl-top-bar-padding-inline-end)"
+          },
+          "scopes": [
+            "GAP"
+          ]
+        }
+      }
+    }
+  },
+  "notificationItem": {
+    "iconBg": {
+      "info": {
+        "$type": "color",
+        "$value": "{bg.category.1}",
+        "$description": "Icon circle background, info notifications (Insights colour) Aliases bg/category/1.",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Component",
+            "name": "notificationItem/iconBg/info",
+            "id": "VariableID:224:3",
+            "codeSyntax": {
+              "WEB": "var(--nl-notification-item-icon-bg-info)"
+            },
+            "scopes": [
+              "FRAME_FILL",
+              "SHAPE_FILL"
+            ]
+          }
+        }
+      },
+      "accent": {
+        "$type": "color",
+        "$value": "{bg.category.2}",
+        "$description": "Icon circle background, accent notifications Aliases bg/category/2.",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Component",
+            "name": "notificationItem/iconBg/accent",
+            "id": "VariableID:224:4",
+            "codeSyntax": {
+              "WEB": "var(--nl-notification-item-icon-bg-accent)"
+            },
+            "scopes": [
+              "FRAME_FILL",
+              "SHAPE_FILL"
+            ]
+          }
+        }
+      },
+      "success": {
+        "$type": "color",
+        "$value": "{bg.category.4}",
+        "$description": "Icon circle background, success notifications Aliases bg/category/4.",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Component",
+            "name": "notificationItem/iconBg/success",
+            "id": "VariableID:224:5",
+            "codeSyntax": {
+              "WEB": "var(--nl-notification-item-icon-bg-success)"
+            },
+            "scopes": [
+              "FRAME_FILL",
+              "SHAPE_FILL"
+            ]
+          }
+        }
+      },
+      "warning": {
+        "$type": "color",
+        "$value": "{bg.category.5}",
+        "$description": "Icon circle background, warning notifications Aliases bg/category/5.",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Component",
+            "name": "notificationItem/iconBg/warning",
+            "id": "VariableID:224:6",
+            "codeSyntax": {
+              "WEB": "var(--nl-notification-item-icon-bg-warning)"
+            },
+            "scopes": [
+              "FRAME_FILL",
+              "SHAPE_FILL"
+            ]
+          }
+        }
+      },
+      "error": {
+        "$type": "color",
+        "$value": "{bg.category.6}",
+        "$description": "Icon circle background, error notifications Aliases bg/category/6.",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Component",
+            "name": "notificationItem/iconBg/error",
+            "id": "VariableID:224:7",
+            "codeSyntax": {
+              "WEB": "var(--nl-notification-item-icon-bg-error)"
+            },
+            "scopes": [
+              "FRAME_FILL",
+              "SHAPE_FILL"
+            ]
+          }
+        }
+      }
+    },
+    "unreadDot": {
+      "$type": "color",
+      "$value": "{bg.category.1}",
+      "$description": "Unread dot in notification items Aliases bg/category/1.",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Component",
+          "name": "notificationItem/unreadDot",
+          "id": "VariableID:224:8",
+          "codeSyntax": {
+            "WEB": "var(--nl-notification-item-unread-dot)"
+          },
+          "scopes": [
+            "SHAPE_FILL"
+          ]
+        }
+      }
+    }
+  },
+  "numberInput": {
+    "stepSize": {
+      "sm": {
+        "$type": "dimension",
+        "$value": "{size.20}",
+        "$description": "Step button size, sm number input",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Component",
+            "name": "numberInput/stepSize/sm",
+            "id": "VariableID:247:911",
+            "codeSyntax": {
+              "WEB": "var(--nl-number-input-step-size-sm)"
+            },
+            "scopes": [
+              "WIDTH_HEIGHT"
+            ]
+          }
+        }
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "{size.24}",
+        "$description": "Step button size, md number input",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Component",
+            "name": "numberInput/stepSize/md",
+            "id": "VariableID:247:912",
+            "codeSyntax": {
+              "WEB": "var(--nl-number-input-step-size-md)"
+            },
+            "scopes": [
+              "WIDTH_HEIGHT"
+            ]
+          }
+        }
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "{size.28}",
+        "$description": "Step button size, lg number input",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Component",
+            "name": "numberInput/stepSize/lg",
+            "id": "VariableID:247:913",
+            "codeSyntax": {
+              "WEB": "var(--nl-number-input-step-size-lg)"
+            },
+            "scopes": [
+              "WIDTH_HEIGHT"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "appShell": {
+    "contentPadding": {
+      "$type": "dimension",
+      "$value": "{space.40}",
+      "$description": "Padding around the page content inside the AppShell, on all sides (Insights 42 → 40).",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Component",
+          "name": "appShell/contentPadding",
+          "id": "VariableID:370:28",
+          "codeSyntax": {
+            "WEB": "var(--nl-app-shell-content-padding)"
+          },
+          "scopes": [
+            "GAP"
+          ]
+        }
+      }
+    }
+  },
+  "filterBar": {
+    "searchMaxWidth": {
+      "$type": "dimension",
+      "$value": "{size.440}",
+      "$description": "Max width of the FilterBar search field (Insights 435 → 440).",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Component",
+          "name": "filterBar/searchMaxWidth",
+          "id": "VariableID:406:2090",
+          "codeSyntax": {
+            "WEB": "var(--nl-filter-bar-search-max-width)"
+          },
+          "scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      }
+    },
+    "filterWidth": {
+      "$type": "dimension",
+      "$value": "{size.200}",
+      "$description": "Width of each Select in the FilterBar (Insights 173–180 → 200).",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Component",
+          "name": "filterBar/filterWidth",
+          "id": "VariableID:406:2091",
+          "codeSyntax": {
+            "WEB": "var(--nl-filter-bar-filter-width)"
+          },
+          "scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      }
+    }
+  },
+  "statCard": {
+    "infoLabel": {
+      "$type": "color",
+      "$value": "{text.infoSubtle}",
+      "$description": "Label colour in info StatCards",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Component",
+          "name": "statCard/infoLabel",
+          "id": "VariableID:447:2",
+          "codeSyntax": {
+            "WEB": "var(--nl-stat-card-info-label)"
+          },
+          "scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL",
+            "STROKE_COLOR"
+          ]
+        }
+      }
+    },
+    "infoValue": {
+      "$type": "color",
+      "$value": "{text.infoStrong}",
+      "$description": "Value colour in info StatCards",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Component",
+          "name": "statCard/infoValue",
+          "id": "VariableID:447:3",
+          "codeSyntax": {
+            "WEB": "var(--nl-stat-card-info-value)"
+          },
+          "scopes": [
+            "TEXT_FILL"
+          ]
+        }
+      }
+    },
+    "infoBorder": {
+      "$type": "color",
+      "$value": "{border.infoSubtle}",
+      "$description": "Border of info StatCards",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Component",
+          "name": "statCard/infoBorder",
+          "id": "VariableID:447:4",
+          "codeSyntax": {
+            "WEB": "var(--nl-stat-card-info-border)"
+          },
+          "scopes": [
+            "STROKE_COLOR"
+          ]
+        }
+      }
+    },
+    "trendLabel": {
+      "$type": "color",
+      "$value": "{text.secondary}",
+      "$description": "Trend label colour in StatCards",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Component",
+          "name": "statCard/trendLabel",
+          "id": "VariableID:454:5",
+          "codeSyntax": {
+            "WEB": "var(--nl-stat-card-trend-label)"
+          },
+          "scopes": [
+            "TEXT_FILL"
+          ]
+        }
+      }
+    }
+  },
+  "treeNodeIcon": {
+    "dimension": {
+      "$type": "color",
+      "$value": "{bg.category.3}",
+      "$description": "Dimension icon colour in trees (purple, as Insights) Aliases bg/category/3.",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Component",
+          "name": "treeNodeIcon/dimension",
+          "id": "VariableID:514:16",
+          "codeSyntax": {
+            "WEB": "var(--nl-tree-node-icon-dimension)"
+          },
+          "scopes": [
+            "SHAPE_FILL",
+            "STROKE_COLOR"
+          ]
+        }
+      }
+    }
+  },
+  "cardText": {
+    "subtitle": {
+      "$type": "color",
+      "$value": "{text.subtle}",
+      "$description": "Subtitle text in cards (model name)",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Component",
+          "name": "cardText/subtitle",
+          "id": "VariableID:694:3",
+          "codeSyntax": {
+            "WEB": "var(--nl-card-text-subtitle)"
+          },
+          "scopes": [
+            "TEXT_FILL"
+          ]
+        }
+      }
+    }
+  },
+  "authLayout": {
+    "formOffsetTop": {
+      "$type": "dimension",
+      "$value": "{size.200}",
+      "$description": "Distance from the top of the auth page to the form (Insights ≈ 200).",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Component",
+          "name": "authLayout/formOffsetTop",
+          "id": "VariableID:720:26",
+          "codeSyntax": {
+            "WEB": "var(--nl-auth-layout-form-offset-top)"
+          },
+          "scopes": [
+            "GAP"
+          ]
+        }
+      }
+    }
+  },
+  "detailItem": {
+    "labelWidth": {
+      "$type": "dimension",
+      "$value": "{size.200}",
+      "$description": "Width of the label column in DetailItem layout=inline (label beside value). 200.",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Component",
+          "name": "detailItem/labelWidth",
+          "id": "VariableID:876:2",
+          "codeSyntax": {
+            "WEB": "var(--nl-detail-item-label-width)"
+          },
+          "scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      }
+    }
+  },
+  "entityTag": {
+    "pillar": {
+      "$type": "color",
+      "$value": "{bg.category.1}",
+      "$description": "EntityTag square for a Pillar reference (P). white letter. Aliases bg/category/1.",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Component",
+          "name": "entityTag/pillar",
+          "id": "VariableID:941:765",
+          "codeSyntax": {
+            "WEB": "var(--nl-entity-tag-pillar)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ]
+        }
+      }
+    },
+    "goal": {
+      "$type": "color",
+      "$value": "{bg.category.5}",
+      "$description": "EntityTag square for a Goal reference (G). white letter. Aliases bg/category/5.",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Component",
+          "name": "entityTag/goal",
+          "id": "VariableID:941:766",
+          "codeSyntax": {
+            "WEB": "var(--nl-entity-tag-goal)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ]
+        }
+      }
+    },
+    "enabler": {
+      "$type": "color",
+      "$value": "{bg.category.9}",
+      "$description": "EntityTag square for an Enabler reference (E). white letter. Aliases bg/category/9.",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Component",
+          "name": "entityTag/enabler",
+          "id": "VariableID:941:767",
+          "codeSyntax": {
+            "WEB": "var(--nl-entity-tag-enabler)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ]
+        }
+      }
+    },
+    "aspiration": {
+      "$type": "color",
+      "$value": "{bg.category.10}",
+      "$description": "EntityTag letter square for Aspiration (white letter on it). Aliases bg/category/10.",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Component",
+          "name": "entityTag/aspiration",
+          "id": "VariableID:1204:24891",
+          "codeSyntax": {
+            "WEB": "var(--nl-entity-tag-aspiration)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ]
+        }
+      }
+    },
+    "mission": {
+      "$type": "color",
+      "$value": "{bg.category.7}",
+      "$description": "EntityTag letter square for Mission (white letter on it). Aliases bg/category/7.",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Component",
+          "name": "entityTag/mission",
+          "id": "VariableID:1204:24900",
+          "codeSyntax": {
+            "WEB": "var(--nl-entity-tag-mission)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ]
+        }
+      }
+    },
+    "initiative": {
+      "$type": "color",
+      "$value": "{bg.category.3}",
+      "$description": "EntityTag letter square for Initiative (white letter on it). Aliases bg/category/3.",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Component",
+          "name": "entityTag/initiative",
+          "id": "VariableID:1204:24909",
+          "codeSyntax": {
+            "WEB": "var(--nl-entity-tag-initiative)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ]
+        }
+      }
+    },
+    "project": {
+      "$type": "color",
+      "$value": "{bg.category.8}",
+      "$description": "EntityTag letter square for Project (white letter on it). Aliases bg/category/8.",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Component",
+          "name": "entityTag/project",
+          "id": "VariableID:1204:24918",
+          "codeSyntax": {
+            "WEB": "var(--nl-entity-tag-project)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ]
+        }
+      }
+    },
+    "value": {
+      "$type": "color",
+      "$value": "{bg.category.11}",
+      "$description": "EntityTag letter square for Value (white letter on it). Aliases bg/category/11.",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Component",
+          "name": "entityTag/value",
+          "id": "VariableID:1204:24927",
+          "codeSyntax": {
+            "WEB": "var(--nl-entity-tag-value)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ]
+        }
+      }
+    }
+  },
+  "tooltip": {
+    "maxWidth": {
+      "$type": "dimension",
+      "$value": "{size.240}",
+      "$description": "Maximum width of a Tooltip (240). Longer text wraps.",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Component",
+          "name": "tooltip/maxWidth",
+          "id": "VariableID:1091:3",
+          "codeSyntax": {
+            "WEB": "var(--nl-tooltip-max-width)"
+          },
+          "scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      }
+    }
+  },
+  "cardMetaItem": {
+    "dotSize": {
+      "$type": "dimension",
+      "$value": "{size.8}",
+      "$description": "Status dot in CardMetaItem type=status (8).",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Component",
+          "name": "cardMetaItem/dotSize",
+          "id": "VariableID:1157:1780",
+          "codeSyntax": {
+            "WEB": "var(--nl-card-meta-item-dot-size)"
+          },
+          "scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      }
+    }
+  },
+  "modal": {
+    "splitContent": {
+      "paddingBlock": {
+        "$type": "dimension",
+        "$value": "{space.80}",
+        "$description": "Top and bottom padding of the main panel content in a split Modal (size xl), as the Strategy reference (80).",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Component",
+            "name": "modal/splitContent/paddingBlock",
+            "id": "VariableID:1274:3",
+            "codeSyntax": {
+              "WEB": "var(--nl-modal-split-content-padding-block)"
+            },
+            "scopes": [
+              "GAP"
+            ]
+          }
+        }
+      },
+      "paddingInline": {
+        "$type": "dimension",
+        "$value": "{space.40}",
+        "$description": "Start and end padding of the main panel content in a split Modal (size xl), as the Strategy reference (40).",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Component",
+            "name": "modal/splitContent/paddingInline",
+            "id": "VariableID:1274:4",
+            "codeSyntax": {
+              "WEB": "var(--nl-modal-split-content-padding-inline)"
+            },
+            "scopes": [
+              "GAP"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "chartLegendItem": {
+    "swatchSize": {
+      "$type": "dimension",
+      "$value": "{size.10}",
+      "$description": "ChartLegendItem colour swatch, width and height (10).",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Component",
+          "name": "chartLegendItem/swatchSize",
+          "id": "VariableID:1786:52457",
+          "codeSyntax": {
+            "WEB": "var(--nl-chart-legend-item-swatch-size)"
+          },
+          "scopes": [
+            "WIDTH_HEIGHT"
+          ]
+        }
+      }
+    }
+  }
+}

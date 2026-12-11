@@ -1,0 +1,2927 @@
+{
+  "color": {
+    "primary": {
+      "100": {
+        "$type": "color",
+        "$value": "#f2fdff",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "color/primary/100",
+            "id": "VariableID:3:23",
+            "codeSyntax": {
+              "WEB": "var(--nl-color-primary-100)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#c6d2e3",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "color/primary/200",
+            "id": "VariableID:3:24",
+            "codeSyntax": {
+              "WEB": "var(--nl-color-primary-200)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "250": {
+        "$type": "color",
+        "$value": "#afc4e2",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "color/primary/250",
+            "id": "VariableID:31:13",
+            "codeSyntax": {
+              "WEB": "var(--nl-color-primary-250)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#98a6b9",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "color/primary/300",
+            "id": "VariableID:3:25",
+            "codeSyntax": {
+              "WEB": "var(--nl-color-primary-300)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#6c7b90",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "color/primary/400",
+            "id": "VariableID:3:26",
+            "codeSyntax": {
+              "WEB": "var(--nl-color-primary-400)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#435369",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "color/primary/500",
+            "id": "VariableID:3:27",
+            "codeSyntax": {
+              "WEB": "var(--nl-color-primary-500)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#1e2e44",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "color/primary/600",
+            "id": "VariableID:3:28",
+            "codeSyntax": {
+              "WEB": "var(--nl-color-primary-600)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#1b2b40",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "color/primary/700",
+            "id": "VariableID:3:29",
+            "codeSyntax": {
+              "WEB": "var(--nl-color-primary-700)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#142236",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "color/primary/800",
+            "id": "VariableID:3:30",
+            "codeSyntax": {
+              "WEB": "var(--nl-color-primary-800)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#081424",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "color/primary/900",
+            "id": "VariableID:3:31",
+            "codeSyntax": {
+              "WEB": "var(--nl-color-primary-900)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "1000": {
+        "$type": "color",
+        "$value": "#01040e",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "color/primary/1000",
+            "id": "VariableID:3:32",
+            "codeSyntax": {
+              "WEB": "var(--nl-color-primary-1000)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "a60": {
+        "$type": "color",
+        "$value": "#01040e99",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "color/primary/a60",
+            "id": "VariableID:31:17",
+            "codeSyntax": {
+              "WEB": "var(--nl-color-primary-a60)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "a25": {
+        "$type": "color",
+        "$value": "#43536940",
+        "$description": "primary/500 at 25% — focus halo (Light)",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "color/primary/a25",
+            "id": "VariableID:806:2",
+            "codeSyntax": {
+              "WEB": "var(--nl-color-primary-a25)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "a35": {
+        "$type": "color",
+        "$value": "#c6d2e359",
+        "$description": "primary/200 at 35% — focus halo (Dark)",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "color/primary/a35",
+            "id": "VariableID:806:3",
+            "codeSyntax": {
+              "WEB": "var(--nl-color-primary-a35)"
+            },
+            "scopes": []
+          }
+        }
+      }
+    },
+    "secondary": {
+      "25": {
+        "$type": "color",
+        "$value": "#f2fdff",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "color/secondary/25",
+            "id": "VariableID:219:172",
+            "codeSyntax": {
+              "WEB": "var(--nl-color-secondary-25)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#d0ffff",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "color/secondary/100",
+            "id": "VariableID:3:33",
+            "codeSyntax": {
+              "WEB": "var(--nl-color-secondary-100)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#b4f4ff",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "color/secondary/200",
+            "id": "VariableID:3:34",
+            "codeSyntax": {
+              "WEB": "var(--nl-color-secondary-200)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#94e0fa",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "color/secondary/300",
+            "id": "VariableID:3:35",
+            "codeSyntax": {
+              "WEB": "var(--nl-color-secondary-300)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#72cbe9",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "color/secondary/400",
+            "id": "VariableID:3:36",
+            "codeSyntax": {
+              "WEB": "var(--nl-color-secondary-400)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#4db7d8",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "color/secondary/500",
+            "id": "VariableID:3:37",
+            "codeSyntax": {
+              "WEB": "var(--nl-color-secondary-500)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#15a3c7",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "color/secondary/600",
+            "id": "VariableID:3:38",
+            "codeSyntax": {
+              "WEB": "var(--nl-color-secondary-600)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#069abd",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "color/secondary/700",
+            "id": "VariableID:3:39",
+            "codeSyntax": {
+              "WEB": "var(--nl-color-secondary-700)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#0081a1",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "color/secondary/800",
+            "id": "VariableID:3:40",
+            "codeSyntax": {
+              "WEB": "var(--nl-color-secondary-800)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#005974",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "color/secondary/900",
+            "id": "VariableID:3:41",
+            "codeSyntax": {
+              "WEB": "var(--nl-color-secondary-900)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "1000": {
+        "$type": "color",
+        "$value": "#00263a",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "color/secondary/1000",
+            "id": "VariableID:3:42",
+            "codeSyntax": {
+              "WEB": "var(--nl-color-secondary-1000)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "a12": {
+        "$type": "color",
+        "$value": "#0081a11f",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "color/secondary/a12",
+            "id": "VariableID:31:14",
+            "codeSyntax": {
+              "WEB": "var(--nl-color-secondary-a12)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "a20": {
+        "$type": "color",
+        "$value": "#0081a133",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "color/secondary/a20",
+            "id": "VariableID:31:15",
+            "codeSyntax": {
+              "WEB": "var(--nl-color-secondary-a20)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "a34": {
+        "$type": "color",
+        "$value": "#0081a157",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "color/secondary/a34",
+            "id": "VariableID:31:16",
+            "codeSyntax": {
+              "WEB": "var(--nl-color-secondary-a34)"
+            },
+            "scopes": []
+          }
+        }
+      }
+    },
+    "red": {
+      "100": {
+        "$type": "color",
+        "$value": "#ffe6e6",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "color/red/100",
+            "id": "VariableID:3:43",
+            "codeSyntax": {
+              "WEB": "var(--nl-color-red-100)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#ffcccc",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "color/red/200",
+            "id": "VariableID:3:44",
+            "codeSyntax": {
+              "WEB": "var(--nl-color-red-200)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#fca5a5",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "color/red/300",
+            "id": "VariableID:3:45",
+            "codeSyntax": {
+              "WEB": "var(--nl-color-red-300)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#f87171",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "color/red/400",
+            "id": "VariableID:3:46",
+            "codeSyntax": {
+              "WEB": "var(--nl-color-red-400)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#ef4444",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "color/red/500",
+            "id": "VariableID:3:47",
+            "codeSyntax": {
+              "WEB": "var(--nl-color-red-500)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#dc2626",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "color/red/600",
+            "id": "VariableID:3:48",
+            "codeSyntax": {
+              "WEB": "var(--nl-color-red-600)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#b91c1c",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "color/red/700",
+            "id": "VariableID:3:49",
+            "codeSyntax": {
+              "WEB": "var(--nl-color-red-700)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#990000",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "color/red/800",
+            "id": "VariableID:3:50",
+            "codeSyntax": {
+              "WEB": "var(--nl-color-red-800)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#660000",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "color/red/900",
+            "id": "VariableID:3:51",
+            "codeSyntax": {
+              "WEB": "var(--nl-color-red-900)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "1000": {
+        "$type": "color",
+        "$value": "#330000",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "color/red/1000",
+            "id": "VariableID:3:52",
+            "codeSyntax": {
+              "WEB": "var(--nl-color-red-1000)"
+            },
+            "scopes": []
+          }
+        }
+      }
+    },
+    "green": {
+      "100": {
+        "$type": "color",
+        "$value": "#dcfce7",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "color/green/100",
+            "id": "VariableID:3:53",
+            "codeSyntax": {
+              "WEB": "var(--nl-color-green-100)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#bbf7d0",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "color/green/200",
+            "id": "VariableID:3:54",
+            "codeSyntax": {
+              "WEB": "var(--nl-color-green-200)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#86efac",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "color/green/300",
+            "id": "VariableID:3:55",
+            "codeSyntax": {
+              "WEB": "var(--nl-color-green-300)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#4ade80",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "color/green/400",
+            "id": "VariableID:3:56",
+            "codeSyntax": {
+              "WEB": "var(--nl-color-green-400)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#22c55e",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "color/green/500",
+            "id": "VariableID:3:57",
+            "codeSyntax": {
+              "WEB": "var(--nl-color-green-500)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#16a34a",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "color/green/600",
+            "id": "VariableID:3:58",
+            "codeSyntax": {
+              "WEB": "var(--nl-color-green-600)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#15803d",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "color/green/700",
+            "id": "VariableID:3:59",
+            "codeSyntax": {
+              "WEB": "var(--nl-color-green-700)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#009900",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "color/green/800",
+            "id": "VariableID:3:60",
+            "codeSyntax": {
+              "WEB": "var(--nl-color-green-800)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#006600",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "color/green/900",
+            "id": "VariableID:3:61",
+            "codeSyntax": {
+              "WEB": "var(--nl-color-green-900)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "1000": {
+        "$type": "color",
+        "$value": "#003300",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "color/green/1000",
+            "id": "VariableID:3:62",
+            "codeSyntax": {
+              "WEB": "var(--nl-color-green-1000)"
+            },
+            "scopes": []
+          }
+        }
+      }
+    },
+    "amber": {
+      "100": {
+        "$type": "color",
+        "$value": "#fffbeb",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "color/amber/100",
+            "id": "VariableID:3:63",
+            "codeSyntax": {
+              "WEB": "var(--nl-color-amber-100)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#fef3c7",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "color/amber/200",
+            "id": "VariableID:3:64",
+            "codeSyntax": {
+              "WEB": "var(--nl-color-amber-200)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#fde68a",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "color/amber/300",
+            "id": "VariableID:3:65",
+            "codeSyntax": {
+              "WEB": "var(--nl-color-amber-300)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#fcd34d",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "color/amber/400",
+            "id": "VariableID:3:66",
+            "codeSyntax": {
+              "WEB": "var(--nl-color-amber-400)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#fbbf24",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "color/amber/500",
+            "id": "VariableID:3:67",
+            "codeSyntax": {
+              "WEB": "var(--nl-color-amber-500)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#f59e0b",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "color/amber/600",
+            "id": "VariableID:3:68",
+            "codeSyntax": {
+              "WEB": "var(--nl-color-amber-600)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#d97706",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "color/amber/700",
+            "id": "VariableID:3:69",
+            "codeSyntax": {
+              "WEB": "var(--nl-color-amber-700)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#b45309",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "color/amber/800",
+            "id": "VariableID:3:70",
+            "codeSyntax": {
+              "WEB": "var(--nl-color-amber-800)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#92400e",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "color/amber/900",
+            "id": "VariableID:3:71",
+            "codeSyntax": {
+              "WEB": "var(--nl-color-amber-900)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "1000": {
+        "$type": "color",
+        "$value": "#78350f",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "color/amber/1000",
+            "id": "VariableID:3:72",
+            "codeSyntax": {
+              "WEB": "var(--nl-color-amber-1000)"
+            },
+            "scopes": []
+          }
+        }
+      }
+    },
+    "gray": {
+      "0": {
+        "$type": "color",
+        "$value": "#ffffff",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "color/gray/0",
+            "id": "VariableID:3:73",
+            "codeSyntax": {
+              "WEB": "var(--nl-color-gray-0)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "25": {
+        "$type": "color",
+        "$value": "#fafafa",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "color/gray/25",
+            "id": "VariableID:3:74",
+            "codeSyntax": {
+              "WEB": "var(--nl-color-gray-25)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "50": {
+        "$type": "color",
+        "$value": "#f5f5f5",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "color/gray/50",
+            "id": "VariableID:3:75",
+            "codeSyntax": {
+              "WEB": "var(--nl-color-gray-50)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "75": {
+        "$type": "color",
+        "$value": "#f0f0f0",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "color/gray/75",
+            "id": "VariableID:3:76",
+            "codeSyntax": {
+              "WEB": "var(--nl-color-gray-75)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#e6e6e6",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "color/gray/100",
+            "id": "VariableID:3:77",
+            "codeSyntax": {
+              "WEB": "var(--nl-color-gray-100)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "150": {
+        "$type": "color",
+        "$value": "#d9d9d9",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "color/gray/150",
+            "id": "VariableID:3:78",
+            "codeSyntax": {
+              "WEB": "var(--nl-color-gray-150)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#cccccc",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "color/gray/200",
+            "id": "VariableID:3:79",
+            "codeSyntax": {
+              "WEB": "var(--nl-color-gray-200)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "250": {
+        "$type": "color",
+        "$value": "#bfbfbf",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "color/gray/250",
+            "id": "VariableID:3:80",
+            "codeSyntax": {
+              "WEB": "var(--nl-color-gray-250)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#b3b3b3",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "color/gray/300",
+            "id": "VariableID:3:81",
+            "codeSyntax": {
+              "WEB": "var(--nl-color-gray-300)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "350": {
+        "$type": "color",
+        "$value": "#a6a6a6",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "color/gray/350",
+            "id": "VariableID:3:82",
+            "codeSyntax": {
+              "WEB": "var(--nl-color-gray-350)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#808080",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "color/gray/400",
+            "id": "VariableID:3:83",
+            "codeSyntax": {
+              "WEB": "var(--nl-color-gray-400)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#666666",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "color/gray/500",
+            "id": "VariableID:3:84",
+            "codeSyntax": {
+              "WEB": "var(--nl-color-gray-500)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#4d4d4d",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "color/gray/600",
+            "id": "VariableID:3:85",
+            "codeSyntax": {
+              "WEB": "var(--nl-color-gray-600)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#333333",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "color/gray/700",
+            "id": "VariableID:3:86",
+            "codeSyntax": {
+              "WEB": "var(--nl-color-gray-700)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#1a1a1a",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "color/gray/800",
+            "id": "VariableID:3:87",
+            "codeSyntax": {
+              "WEB": "var(--nl-color-gray-800)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "850": {
+        "$type": "color",
+        "$value": "#141414",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "color/gray/850",
+            "id": "VariableID:3:88",
+            "codeSyntax": {
+              "WEB": "var(--nl-color-gray-850)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#0d0d0d",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "color/gray/900",
+            "id": "VariableID:3:89",
+            "codeSyntax": {
+              "WEB": "var(--nl-color-gray-900)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "925": {
+        "$type": "color",
+        "$value": "#070707",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "color/gray/925",
+            "id": "VariableID:3:90",
+            "codeSyntax": {
+              "WEB": "var(--nl-color-gray-925)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "950": {
+        "$type": "color",
+        "$value": "#040404",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "color/gray/950",
+            "id": "VariableID:3:91",
+            "codeSyntax": {
+              "WEB": "var(--nl-color-gray-950)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "1000": {
+        "$type": "color",
+        "$value": "#000000",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "color/gray/1000",
+            "id": "VariableID:3:92",
+            "codeSyntax": {
+              "WEB": "var(--nl-color-gray-1000)"
+            },
+            "scopes": []
+          }
+        }
+      }
+    },
+    "indigo": {
+      "100": {
+        "$type": "color",
+        "$value": "#eff0fe",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "color/indigo/100",
+            "id": "VariableID:31:2",
+            "codeSyntax": {
+              "WEB": "var(--nl-color-indigo-100)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#d6d9fd",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "color/indigo/200",
+            "id": "VariableID:31:3",
+            "codeSyntax": {
+              "WEB": "var(--nl-color-indigo-200)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#b6bbfb",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "color/indigo/300",
+            "id": "VariableID:31:4",
+            "codeSyntax": {
+              "WEB": "var(--nl-color-indigo-300)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#959cfa",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "color/indigo/400",
+            "id": "VariableID:31:5",
+            "codeSyntax": {
+              "WEB": "var(--nl-color-indigo-400)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#747ef8",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "color/indigo/500",
+            "id": "VariableID:31:6",
+            "codeSyntax": {
+              "WEB": "var(--nl-color-indigo-500)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#5c67f7",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "color/indigo/600",
+            "id": "VariableID:31:7",
+            "codeSyntax": {
+              "WEB": "var(--nl-color-indigo-600)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#4e58d2",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "color/indigo/700",
+            "id": "VariableID:31:8",
+            "codeSyntax": {
+              "WEB": "var(--nl-color-indigo-700)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#4048ad",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "color/indigo/800",
+            "id": "VariableID:31:9",
+            "codeSyntax": {
+              "WEB": "var(--nl-color-indigo-800)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#2e347c",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "color/indigo/900",
+            "id": "VariableID:31:10",
+            "codeSyntax": {
+              "WEB": "var(--nl-color-indigo-900)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "1000": {
+        "$type": "color",
+        "$value": "#1c1f4a",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "color/indigo/1000",
+            "id": "VariableID:31:11",
+            "codeSyntax": {
+              "WEB": "var(--nl-color-indigo-1000)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "a20": {
+        "$type": "color",
+        "$value": "#5c67f733",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "color/indigo/a20",
+            "id": "VariableID:185:2",
+            "codeSyntax": {
+              "WEB": "var(--nl-color-indigo-a20)"
+            },
+            "scopes": []
+          }
+        }
+      }
+    },
+    "slate": {
+      "900": {
+        "$type": "color",
+        "$value": "#212b37",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "color/slate/900",
+            "id": "VariableID:31:12",
+            "codeSyntax": {
+              "WEB": "var(--nl-color-slate-900)"
+            },
+            "scopes": []
+          }
+        }
+      }
+    },
+    "white": {
+      "a18": {
+        "$type": "color",
+        "$value": "#ffffff2e",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "color/white/a18",
+            "id": "VariableID:31:18",
+            "codeSyntax": {
+              "WEB": "var(--nl-color-white-a18)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "a90": {
+        "$type": "color",
+        "$value": "#ffffffe5",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "color/white/a90",
+            "id": "VariableID:31:19",
+            "codeSyntax": {
+              "WEB": "var(--nl-color-white-a90)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "a08": {
+        "$type": "color",
+        "$value": "#ffffff14",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "color/white/a08",
+            "id": "VariableID:107:795",
+            "codeSyntax": {
+              "WEB": "var(--nl-color-white-a08)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "a40": {
+        "$type": "color",
+        "$value": "#ffffff66",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "color/white/a40",
+            "id": "VariableID:107:796",
+            "codeSyntax": {
+              "WEB": "var(--nl-color-white-a40)"
+            },
+            "scopes": []
+          }
+        }
+      }
+    },
+    "black": {
+      "a20": {
+        "$type": "color",
+        "$value": "#00000033",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "color/black/a20",
+            "id": "VariableID:197:2",
+            "codeSyntax": {
+              "WEB": "var(--nl-color-black-a20)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "a50": {
+        "$type": "color",
+        "$value": "#00000080",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "color/black/a50",
+            "id": "VariableID:197:3",
+            "codeSyntax": {
+              "WEB": "var(--nl-color-black-a50)"
+            },
+            "scopes": []
+          }
+        }
+      }
+    },
+    "purple": {
+      "500": {
+        "$type": "color",
+        "$value": "#9e5cf7",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "color/purple/500",
+            "id": "VariableID:224:2",
+            "codeSyntax": {
+              "WEB": "var(--nl-color-purple-500)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#9333ea",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "color/purple/600",
+            "id": "VariableID:514:15",
+            "codeSyntax": {
+              "WEB": "var(--nl-color-purple-600)"
+            },
+            "scopes": []
+          }
+        }
+      }
+    }
+  },
+  "space": {
+    "0": {
+      "$type": "dimension",
+      "$value": "0px",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Primitives",
+          "name": "space/0",
+          "id": "VariableID:3:93",
+          "codeSyntax": {
+            "WEB": "var(--nl-space-0)"
+          },
+          "scopes": []
+        }
+      }
+    },
+    "2": {
+      "$type": "dimension",
+      "$value": "2px",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Primitives",
+          "name": "space/2",
+          "id": "VariableID:3:94",
+          "codeSyntax": {
+            "WEB": "var(--nl-space-2)"
+          },
+          "scopes": []
+        }
+      }
+    },
+    "4": {
+      "$type": "dimension",
+      "$value": "4px",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Primitives",
+          "name": "space/4",
+          "id": "VariableID:3:95",
+          "codeSyntax": {
+            "WEB": "var(--nl-space-4)"
+          },
+          "scopes": []
+        }
+      }
+    },
+    "6": {
+      "$type": "dimension",
+      "$value": "6px",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Primitives",
+          "name": "space/6",
+          "id": "VariableID:808:2",
+          "codeSyntax": {
+            "WEB": "var(--nl-space-6)"
+          },
+          "scopes": []
+        }
+      }
+    },
+    "8": {
+      "$type": "dimension",
+      "$value": "8px",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Primitives",
+          "name": "space/8",
+          "id": "VariableID:3:96",
+          "codeSyntax": {
+            "WEB": "var(--nl-space-8)"
+          },
+          "scopes": []
+        }
+      }
+    },
+    "10": {
+      "$type": "dimension",
+      "$value": "10px",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Primitives",
+          "name": "space/10",
+          "id": "VariableID:808:4",
+          "codeSyntax": {
+            "WEB": "var(--nl-space-10)"
+          },
+          "scopes": []
+        }
+      }
+    },
+    "12": {
+      "$type": "dimension",
+      "$value": "12px",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Primitives",
+          "name": "space/12",
+          "id": "VariableID:3:97",
+          "codeSyntax": {
+            "WEB": "var(--nl-space-12)"
+          },
+          "scopes": []
+        }
+      }
+    },
+    "16": {
+      "$type": "dimension",
+      "$value": "16px",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Primitives",
+          "name": "space/16",
+          "id": "VariableID:3:98",
+          "codeSyntax": {
+            "WEB": "var(--nl-space-16)"
+          },
+          "scopes": []
+        }
+      }
+    },
+    "20": {
+      "$type": "dimension",
+      "$value": "20px",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Primitives",
+          "name": "space/20",
+          "id": "VariableID:3:99",
+          "codeSyntax": {
+            "WEB": "var(--nl-space-20)"
+          },
+          "scopes": []
+        }
+      }
+    },
+    "24": {
+      "$type": "dimension",
+      "$value": "24px",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Primitives",
+          "name": "space/24",
+          "id": "VariableID:3:100",
+          "codeSyntax": {
+            "WEB": "var(--nl-space-24)"
+          },
+          "scopes": []
+        }
+      }
+    },
+    "32": {
+      "$type": "dimension",
+      "$value": "32px",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Primitives",
+          "name": "space/32",
+          "id": "VariableID:3:101",
+          "codeSyntax": {
+            "WEB": "var(--nl-space-32)"
+          },
+          "scopes": []
+        }
+      }
+    },
+    "40": {
+      "$type": "dimension",
+      "$value": "40px",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Primitives",
+          "name": "space/40",
+          "id": "VariableID:3:102",
+          "codeSyntax": {
+            "WEB": "var(--nl-space-40)"
+          },
+          "scopes": []
+        }
+      }
+    },
+    "48": {
+      "$type": "dimension",
+      "$value": "48px",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Primitives",
+          "name": "space/48",
+          "id": "VariableID:3:103",
+          "codeSyntax": {
+            "WEB": "var(--nl-space-48)"
+          },
+          "scopes": []
+        }
+      }
+    },
+    "64": {
+      "$type": "dimension",
+      "$value": "64px",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Primitives",
+          "name": "space/64",
+          "id": "VariableID:3:104",
+          "codeSyntax": {
+            "WEB": "var(--nl-space-64)"
+          },
+          "scopes": []
+        }
+      }
+    },
+    "80": {
+      "$type": "dimension",
+      "$value": "80px",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Primitives",
+          "name": "space/80",
+          "id": "VariableID:1274:2",
+          "codeSyntax": {
+            "WEB": "var(--nl-space-80)"
+          },
+          "scopes": []
+        }
+      }
+    }
+  },
+  "radius": {
+    "0": {
+      "$type": "dimension",
+      "$value": "0px",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Primitives",
+          "name": "radius/0",
+          "id": "VariableID:3:105",
+          "codeSyntax": {
+            "WEB": "var(--nl-radius-0)"
+          },
+          "scopes": []
+        }
+      }
+    },
+    "1": {
+      "$type": "dimension",
+      "$value": "1px",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Primitives",
+          "name": "radius/1",
+          "id": "VariableID:3:106",
+          "codeSyntax": {
+            "WEB": "var(--nl-radius-1)"
+          },
+          "scopes": []
+        }
+      }
+    },
+    "2": {
+      "$type": "dimension",
+      "$value": "2px",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Primitives",
+          "name": "radius/2",
+          "id": "VariableID:3:107",
+          "codeSyntax": {
+            "WEB": "var(--nl-radius-2)"
+          },
+          "scopes": []
+        }
+      }
+    },
+    "4": {
+      "$type": "dimension",
+      "$value": "4px",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Primitives",
+          "name": "radius/4",
+          "id": "VariableID:3:108",
+          "codeSyntax": {
+            "WEB": "var(--nl-radius-4)"
+          },
+          "scopes": []
+        }
+      }
+    },
+    "6": {
+      "$type": "dimension",
+      "$value": "6px",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Primitives",
+          "name": "radius/6",
+          "id": "VariableID:3:109",
+          "codeSyntax": {
+            "WEB": "var(--nl-radius-6)"
+          },
+          "scopes": []
+        }
+      }
+    },
+    "8": {
+      "$type": "dimension",
+      "$value": "8px",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Primitives",
+          "name": "radius/8",
+          "id": "VariableID:3:110",
+          "codeSyntax": {
+            "WEB": "var(--nl-radius-8)"
+          },
+          "scopes": []
+        }
+      }
+    },
+    "16": {
+      "$type": "dimension",
+      "$value": "16px",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Primitives",
+          "name": "radius/16",
+          "id": "VariableID:3:111",
+          "codeSyntax": {
+            "WEB": "var(--nl-radius-16)"
+          },
+          "scopes": []
+        }
+      }
+    },
+    "24": {
+      "$type": "dimension",
+      "$value": "24px",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Primitives",
+          "name": "radius/24",
+          "id": "VariableID:3:112",
+          "codeSyntax": {
+            "WEB": "var(--nl-radius-24)"
+          },
+          "scopes": []
+        }
+      }
+    },
+    "32": {
+      "$type": "dimension",
+      "$value": "32px",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Primitives",
+          "name": "radius/32",
+          "id": "VariableID:3:113",
+          "codeSyntax": {
+            "WEB": "var(--nl-radius-32)"
+          },
+          "scopes": []
+        }
+      }
+    },
+    "48": {
+      "$type": "dimension",
+      "$value": "48px",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Primitives",
+          "name": "radius/48",
+          "id": "VariableID:3:114",
+          "codeSyntax": {
+            "WEB": "var(--nl-radius-48)"
+          },
+          "scopes": []
+        }
+      }
+    },
+    "64": {
+      "$type": "dimension",
+      "$value": "64px",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Primitives",
+          "name": "radius/64",
+          "id": "VariableID:3:115",
+          "codeSyntax": {
+            "WEB": "var(--nl-radius-64)"
+          },
+          "scopes": []
+        }
+      }
+    },
+    "fullPrimitive": {
+      "$type": "dimension",
+      "$value": "9999px",
+      "$description": "Pill and circle shapes (avatars, dots, progress bars)",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Primitives",
+          "name": "radius/full",
+          "id": "VariableID:3:116",
+          "codeSyntax": {
+            "WEB": "var(--nl-radius-full-primitive)"
+          },
+          "scopes": []
+        }
+      }
+    }
+  },
+  "borderWidth": {
+    "1": {
+      "$type": "dimension",
+      "$value": "1px",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Primitives",
+          "name": "borderWidth/1",
+          "id": "VariableID:3:117",
+          "codeSyntax": {
+            "WEB": "var(--nl-border-width-1)"
+          },
+          "scopes": []
+        }
+      }
+    },
+    "2": {
+      "$type": "dimension",
+      "$value": "2px",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Primitives",
+          "name": "borderWidth/2",
+          "id": "VariableID:3:118",
+          "codeSyntax": {
+            "WEB": "var(--nl-border-width-2)"
+          },
+          "scopes": []
+        }
+      }
+    },
+    "4": {
+      "$type": "dimension",
+      "$value": "4px",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Primitives",
+          "name": "borderWidth/4",
+          "id": "VariableID:1351:239",
+          "codeSyntax": {
+            "WEB": "var(--nl-border-width-4)"
+          },
+          "scopes": []
+        }
+      }
+    }
+  },
+  "size": {
+    "6": {
+      "$type": "dimension",
+      "$value": "6px",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Primitives",
+          "name": "size/6",
+          "id": "VariableID:135:5",
+          "codeSyntax": {
+            "WEB": "var(--nl-size-6)"
+          },
+          "scopes": []
+        }
+      }
+    },
+    "8": {
+      "$type": "dimension",
+      "$value": "8px",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Primitives",
+          "name": "size/8",
+          "id": "VariableID:63:2",
+          "codeSyntax": {
+            "WEB": "var(--nl-size-8)"
+          },
+          "scopes": []
+        }
+      }
+    },
+    "10": {
+      "$type": "dimension",
+      "$value": "10px",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Primitives",
+          "name": "size/10",
+          "id": "VariableID:63:3",
+          "codeSyntax": {
+            "WEB": "var(--nl-size-10)"
+          },
+          "scopes": []
+        }
+      }
+    },
+    "12": {
+      "$type": "dimension",
+      "$value": "12px",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Primitives",
+          "name": "size/12",
+          "id": "VariableID:3:119",
+          "codeSyntax": {
+            "WEB": "var(--nl-size-12)"
+          },
+          "scopes": []
+        }
+      }
+    },
+    "16": {
+      "$type": "dimension",
+      "$value": "16px",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Primitives",
+          "name": "size/16",
+          "id": "VariableID:3:120",
+          "codeSyntax": {
+            "WEB": "var(--nl-size-16)"
+          },
+          "scopes": []
+        }
+      }
+    },
+    "18": {
+      "$type": "dimension",
+      "$value": "18px",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Primitives",
+          "name": "size/18",
+          "id": "VariableID:282:166",
+          "codeSyntax": {
+            "WEB": "var(--nl-size-18)"
+          },
+          "scopes": []
+        }
+      }
+    },
+    "20": {
+      "$type": "dimension",
+      "$value": "20px",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Primitives",
+          "name": "size/20",
+          "id": "VariableID:3:121",
+          "codeSyntax": {
+            "WEB": "var(--nl-size-20)"
+          },
+          "scopes": []
+        }
+      }
+    },
+    "24": {
+      "$type": "dimension",
+      "$value": "24px",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Primitives",
+          "name": "size/24",
+          "id": "VariableID:3:122",
+          "codeSyntax": {
+            "WEB": "var(--nl-size-24)"
+          },
+          "scopes": []
+        }
+      }
+    },
+    "28": {
+      "$type": "dimension",
+      "$value": "28px",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Primitives",
+          "name": "size/28",
+          "id": "VariableID:63:4",
+          "codeSyntax": {
+            "WEB": "var(--nl-size-28)"
+          },
+          "scopes": []
+        }
+      }
+    },
+    "32": {
+      "$type": "dimension",
+      "$value": "32px",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Primitives",
+          "name": "size/32",
+          "id": "VariableID:3:123",
+          "codeSyntax": {
+            "WEB": "var(--nl-size-32)"
+          },
+          "scopes": []
+        }
+      }
+    },
+    "36": {
+      "$type": "dimension",
+      "$value": "36px",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Primitives",
+          "name": "size/36",
+          "id": "VariableID:51:2",
+          "codeSyntax": {
+            "WEB": "var(--nl-size-36)"
+          },
+          "scopes": []
+        }
+      }
+    },
+    "40": {
+      "$type": "dimension",
+      "$value": "40px",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Primitives",
+          "name": "size/40",
+          "id": "VariableID:51:3",
+          "codeSyntax": {
+            "WEB": "var(--nl-size-40)"
+          },
+          "scopes": []
+        }
+      }
+    },
+    "48": {
+      "$type": "dimension",
+      "$value": "48px",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Primitives",
+          "name": "size/48",
+          "id": "VariableID:63:5",
+          "codeSyntax": {
+            "WEB": "var(--nl-size-48)"
+          },
+          "scopes": []
+        }
+      }
+    },
+    "54": {
+      "$type": "dimension",
+      "$value": "54px",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Primitives",
+          "name": "size/54",
+          "id": "VariableID:170:179",
+          "codeSyntax": {
+            "WEB": "var(--nl-size-54)"
+          },
+          "scopes": []
+        }
+      }
+    },
+    "64": {
+      "$type": "dimension",
+      "$value": "64px",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Primitives",
+          "name": "size/64",
+          "id": "VariableID:63:6",
+          "codeSyntax": {
+            "WEB": "var(--nl-size-64)"
+          },
+          "scopes": []
+        }
+      }
+    },
+    "80": {
+      "$type": "dimension",
+      "$value": "80px",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Primitives",
+          "name": "size/80",
+          "id": "VariableID:135:6",
+          "codeSyntax": {
+            "WEB": "var(--nl-size-80)"
+          },
+          "scopes": []
+        }
+      }
+    },
+    "96": {
+      "$type": "dimension",
+      "$value": "96px",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Primitives",
+          "name": "size/96",
+          "id": "VariableID:63:7",
+          "codeSyntax": {
+            "WEB": "var(--nl-size-96)"
+          },
+          "scopes": []
+        }
+      }
+    },
+    "200": {
+      "$type": "dimension",
+      "$value": "200px",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Primitives",
+          "name": "size/200",
+          "id": "VariableID:406:2088",
+          "codeSyntax": {
+            "WEB": "var(--nl-size-200)"
+          },
+          "scopes": []
+        }
+      }
+    },
+    "240": {
+      "$type": "dimension",
+      "$value": "240px",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Primitives",
+          "name": "size/240",
+          "id": "VariableID:1091:2",
+          "codeSyntax": {
+            "WEB": "var(--nl-size-240)"
+          },
+          "scopes": []
+        }
+      }
+    },
+    "440": {
+      "$type": "dimension",
+      "$value": "440px",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Primitives",
+          "name": "size/440",
+          "id": "VariableID:406:2089",
+          "codeSyntax": {
+            "WEB": "var(--nl-size-440)"
+          },
+          "scopes": []
+        }
+      }
+    }
+  },
+  "font": {
+    "family": {
+      "poppins": {
+        "$type": "fontFamily",
+        "$value": "Poppins",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "font/family/poppins",
+            "id": "VariableID:3:124",
+            "codeSyntax": {
+              "WEB": "var(--nl-font-family-poppins)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "ibmPlexSansArabic": {
+        "$type": "fontFamily",
+        "$value": "IBM Plex Sans Arabic",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "font/family/ibmPlexSansArabic",
+            "id": "VariableID:3:125",
+            "codeSyntax": {
+              "WEB": "var(--nl-font-family-ibm-plex-sans-arabic)"
+            },
+            "scopes": []
+          }
+        }
+      }
+    },
+    "weight": {
+      "regular": {
+        "$type": "fontWeight",
+        "$value": 400,
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "font/weight/regular",
+            "id": "VariableID:3:127",
+            "codeSyntax": {
+              "WEB": "var(--nl-font-weight-regular)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "medium": {
+        "$type": "fontWeight",
+        "$value": 500,
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "font/weight/medium",
+            "id": "VariableID:3:128",
+            "codeSyntax": {
+              "WEB": "var(--nl-font-weight-medium)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "semibold": {
+        "$type": "fontWeight",
+        "$value": 600,
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "font/weight/semibold",
+            "id": "VariableID:3:129",
+            "codeSyntax": {
+              "WEB": "var(--nl-font-weight-semibold)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "light": {
+        "$type": "fontWeight",
+        "$value": 300,
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "font/weight/light",
+            "id": "VariableID:227:10",
+            "codeSyntax": {
+              "WEB": "var(--nl-font-weight-light)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "bold": {
+        "$type": "fontWeight",
+        "$value": 700,
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "font/weight/bold",
+            "id": "VariableID:227:11",
+            "codeSyntax": {
+              "WEB": "var(--nl-font-weight-bold)"
+            },
+            "scopes": []
+          }
+        }
+      }
+    },
+    "size": {
+      "10": {
+        "$type": "dimension",
+        "$value": "10px",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "font/size/10",
+            "id": "VariableID:3:131",
+            "codeSyntax": {
+              "WEB": "var(--nl-font-size-10)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "11": {
+        "$type": "dimension",
+        "$value": "11px",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "font/size/11",
+            "id": "VariableID:8:2",
+            "codeSyntax": {
+              "WEB": "var(--nl-font-size-11)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "12": {
+        "$type": "dimension",
+        "$value": "12px",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "font/size/12",
+            "id": "VariableID:3:132",
+            "codeSyntax": {
+              "WEB": "var(--nl-font-size-12)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "13": {
+        "$type": "dimension",
+        "$value": "13px",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "font/size/13",
+            "id": "VariableID:8:3",
+            "codeSyntax": {
+              "WEB": "var(--nl-font-size-13)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "14": {
+        "$type": "dimension",
+        "$value": "14px",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "font/size/14",
+            "id": "VariableID:3:133",
+            "codeSyntax": {
+              "WEB": "var(--nl-font-size-14)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "16": {
+        "$type": "dimension",
+        "$value": "16px",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "font/size/16",
+            "id": "VariableID:3:134",
+            "codeSyntax": {
+              "WEB": "var(--nl-font-size-16)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "18": {
+        "$type": "dimension",
+        "$value": "18px",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "font/size/18",
+            "id": "VariableID:3:135",
+            "codeSyntax": {
+              "WEB": "var(--nl-font-size-18)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "20": {
+        "$type": "dimension",
+        "$value": "20px",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "font/size/20",
+            "id": "VariableID:3:136",
+            "codeSyntax": {
+              "WEB": "var(--nl-font-size-20)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "24": {
+        "$type": "dimension",
+        "$value": "24px",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "font/size/24",
+            "id": "VariableID:3:137",
+            "codeSyntax": {
+              "WEB": "var(--nl-font-size-24)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "30": {
+        "$type": "dimension",
+        "$value": "30px",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "font/size/30",
+            "id": "VariableID:3:138",
+            "codeSyntax": {
+              "WEB": "var(--nl-font-size-30)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "36": {
+        "$type": "dimension",
+        "$value": "36px",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "font/size/36",
+            "id": "VariableID:3:139",
+            "codeSyntax": {
+              "WEB": "var(--nl-font-size-36)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "48": {
+        "$type": "dimension",
+        "$value": "48px",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "font/size/48",
+            "id": "VariableID:3:140",
+            "codeSyntax": {
+              "WEB": "var(--nl-font-size-48)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "60": {
+        "$type": "dimension",
+        "$value": "60px",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "font/size/60",
+            "id": "VariableID:3:141",
+            "codeSyntax": {
+              "WEB": "var(--nl-font-size-60)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "72": {
+        "$type": "dimension",
+        "$value": "72px",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "font/size/72",
+            "id": "VariableID:227:12",
+            "codeSyntax": {
+              "WEB": "var(--nl-font-size-72)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "80": {
+        "$type": "dimension",
+        "$value": "80px",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "font/size/80",
+            "id": "VariableID:8:4",
+            "codeSyntax": {
+              "WEB": "var(--nl-font-size-80)"
+            },
+            "scopes": []
+          }
+        }
+      }
+    },
+    "lineHeight": {
+      "16": {
+        "$type": "dimension",
+        "$value": "16px",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "font/lineHeight/16",
+            "id": "VariableID:3:143",
+            "codeSyntax": {
+              "WEB": "var(--nl-font-line-height-16)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "18": {
+        "$type": "dimension",
+        "$value": "18px",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "font/lineHeight/18",
+            "id": "VariableID:3:144",
+            "codeSyntax": {
+              "WEB": "var(--nl-font-line-height-18)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "20": {
+        "$type": "dimension",
+        "$value": "20px",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "font/lineHeight/20",
+            "id": "VariableID:3:145",
+            "codeSyntax": {
+              "WEB": "var(--nl-font-line-height-20)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "22": {
+        "$type": "dimension",
+        "$value": "22px",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "font/lineHeight/22",
+            "id": "VariableID:227:6",
+            "codeSyntax": {
+              "WEB": "var(--nl-font-line-height-22)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "24": {
+        "$type": "dimension",
+        "$value": "24px",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "font/lineHeight/24",
+            "id": "VariableID:3:146",
+            "codeSyntax": {
+              "WEB": "var(--nl-font-line-height-24)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "28": {
+        "$type": "dimension",
+        "$value": "28px",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "font/lineHeight/28",
+            "id": "VariableID:14:3",
+            "codeSyntax": {
+              "WEB": "var(--nl-font-line-height-28)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "30": {
+        "$type": "dimension",
+        "$value": "30px",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "font/lineHeight/30",
+            "id": "VariableID:227:3",
+            "codeSyntax": {
+              "WEB": "var(--nl-font-line-height-30)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "32": {
+        "$type": "dimension",
+        "$value": "32px",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "font/lineHeight/32",
+            "id": "VariableID:3:148",
+            "codeSyntax": {
+              "WEB": "var(--nl-font-line-height-32)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "36": {
+        "$type": "dimension",
+        "$value": "36px",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "font/lineHeight/36",
+            "id": "VariableID:14:4",
+            "codeSyntax": {
+              "WEB": "var(--nl-font-line-height-36)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "38": {
+        "$type": "dimension",
+        "$value": "38px",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "font/lineHeight/38",
+            "id": "VariableID:227:4",
+            "codeSyntax": {
+              "WEB": "var(--nl-font-line-height-38)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "40": {
+        "$type": "dimension",
+        "$value": "40px",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "font/lineHeight/40",
+            "id": "VariableID:15:6",
+            "codeSyntax": {
+              "WEB": "var(--nl-font-line-height-40)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "44": {
+        "$type": "dimension",
+        "$value": "44px",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "font/lineHeight/44",
+            "id": "VariableID:3:150",
+            "codeSyntax": {
+              "WEB": "var(--nl-font-line-height-44)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "48": {
+        "$type": "dimension",
+        "$value": "48px",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "font/lineHeight/48",
+            "id": "VariableID:15:7",
+            "codeSyntax": {
+              "WEB": "var(--nl-font-line-height-48)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "52": {
+        "$type": "dimension",
+        "$value": "52px",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "font/lineHeight/52",
+            "id": "VariableID:227:7",
+            "codeSyntax": {
+              "WEB": "var(--nl-font-line-height-52)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "60": {
+        "$type": "dimension",
+        "$value": "60px",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "font/lineHeight/60",
+            "id": "VariableID:3:151",
+            "codeSyntax": {
+              "WEB": "var(--nl-font-line-height-60)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "64": {
+        "$type": "dimension",
+        "$value": "64px",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "font/lineHeight/64",
+            "id": "VariableID:15:8",
+            "codeSyntax": {
+              "WEB": "var(--nl-font-line-height-64)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "68": {
+        "$type": "dimension",
+        "$value": "68px",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "font/lineHeight/68",
+            "id": "VariableID:227:8",
+            "codeSyntax": {
+              "WEB": "var(--nl-font-line-height-68)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "72": {
+        "$type": "dimension",
+        "$value": "72px",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "font/lineHeight/72",
+            "id": "VariableID:3:152",
+            "codeSyntax": {
+              "WEB": "var(--nl-font-line-height-72)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "76": {
+        "$type": "dimension",
+        "$value": "76px",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "font/lineHeight/76",
+            "id": "VariableID:15:9",
+            "codeSyntax": {
+              "WEB": "var(--nl-font-line-height-76)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "84": {
+        "$type": "dimension",
+        "$value": "84px",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "font/lineHeight/84",
+            "id": "VariableID:227:9",
+            "codeSyntax": {
+              "WEB": "var(--nl-font-line-height-84)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "90": {
+        "$type": "dimension",
+        "$value": "90px",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "font/lineHeight/90",
+            "id": "VariableID:227:5",
+            "codeSyntax": {
+              "WEB": "var(--nl-font-line-height-90)"
+            },
+            "scopes": []
+          }
+        }
+      },
+      "96": {
+        "$type": "dimension",
+        "$value": "96px",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "name": "font/lineHeight/96",
+            "id": "VariableID:8:5",
+            "codeSyntax": {
+              "WEB": "var(--nl-font-line-height-96)"
+            },
+            "scopes": []
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "nulyne-ds-tokens",
+  "private": true,
+  "description": "NuLyne Design System tokens: DTCG export of the Figma variables and a local CSS build (proof; the real build is owned by front-end).",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "tokens": "node build-tokens.mjs && node scripts/check-tokens.mjs",
+    "tokens:export": "node scripts/figma-to-dtcg.mjs"
+  },
+  "devDependencies": {
+    "style-dictionary": "4.4.0"
+  }
+}

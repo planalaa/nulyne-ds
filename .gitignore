@@ -3,3 +3,6 @@
 
 # Local Claude settings (per machine)
 .claude/settings.local.json
+
+# Node
+node_modules/

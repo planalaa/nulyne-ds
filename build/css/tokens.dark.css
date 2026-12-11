@@ -1,0 +1,463 @@
+/**
+ * Generated from tokens/ by `npm run tokens`. Do not edit by hand.
+ * Source: NuLyne Design System Figma variables (Primitives, Semantic, Component).
+ */
+
+[data-theme="dark"] {
+  --nl-space-none: var(--nl-space-0); /** 0 — no gap */
+  --nl-space-3xs: var(--nl-space-2); /** 2 — hairline gaps (icon to badge) */
+  --nl-space-2xs: var(--nl-space-4); /** 4 — tight gaps inside small controls */
+  --nl-space-xs: var(--nl-space-8); /** 8 — gaps between related items, compact padding */
+  --nl-space-sm: var(--nl-space-12); /** 12 — control padding, small gaps */
+  --nl-space-md: var(--nl-space-16); /** 16 — default padding and gap (compact panels, cards) */
+  --nl-space-lg: var(--nl-space-24); /** 24 — section gap, comfortable padding, grid gutter */
+  --nl-space-xl: var(--nl-space-32); /** 32 — large gaps between blocks */
+  --nl-space-2xl: var(--nl-space-48); /** 48 — page-level spacing, tree indents */
+  --nl-space-3xl: var(--nl-space-64); /** 64 — largest spacing, deep tree indents */
+  --nl-space-2xs-plus: var(--nl-space-6); /** 6 — off-scale gap kept from Insights (tile icon gap, step text offset, level lists) */
+  --nl-space-xs-plus: var(--nl-space-10); /** 10 — off-scale padding kept from Insights (ChoiceCard rows) */
+  --nl-radius-none: var(--nl-radius-0); /** 0 — square corners */
+  --nl-radius-xs: var(--nl-radius-2); /** 2 — tiny elements (checkbox mark) */
+  --nl-radius-sm: var(--nl-radius-4); /** 4 — controls: inputs, buttons, badges */
+  --nl-radius-md: var(--nl-radius-8); /** 8 — cards, panels, modals, menus */
+  --nl-radius-lg: var(--nl-radius-16); /** 16 — large surfaces (auth hero) */
+  --nl-radius-xl: var(--nl-radius-24); /** 24 — extra large surfaces */
+  --nl-radius-full: var(--nl-radius-full-primitive); /** Fully rounded corners (pill or circle). Use for avatars, badges, toggles, chips and pill buttons. */
+  --nl-border-width-default: var(--nl-border-width-1); /** Default border: inputs, cards, outline buttons. */
+  --nl-border-width-strong: var(--nl-border-width-2); /** Emphasis border: selected states. */
+  --nl-border-width-accent: var(--nl-border-width-4); /** Start accent bar on grouped rows and open sections (Disclosure section, ProgressTree goal / initiative). */
+  /**
+   * Page background behind content.
+   * Light: gray/25 · Dark: primary/900
+   */
+  --nl-bg-page: var(--nl-color-primary-900);
+  /**
+   * Cards, panels, inputs, tables.
+   * Light: gray/0 · Dark: primary/800
+   */
+  --nl-bg-surface: var(--nl-color-primary-800);
+  /**
+   * Surfaces above the page: dropdowns, popovers, modals (with elevation).
+   * Light: gray/0 · Dark: primary/700
+   */
+  --nl-bg-surface-raised: var(--nl-color-primary-700);
+  /**
+   * Recessed areas: table headers, wells.
+   * Light: gray/50 · Dark: primary/1000
+   */
+  --nl-bg-surface-sunken: var(--nl-color-primary-1000);
+  /**
+   * Neutral hover on rows, menu items, outline buttons.
+   * Light: gray/25 · Dark: primary/700
+   */
+  --nl-bg-hover: var(--nl-color-primary-700);
+  /**
+   * Selected rows, active menu items.
+   * Light: secondary/a12 · Dark: secondary/a20
+   */
+  --nl-bg-selected: var(--nl-color-secondary-a20);
+  /**
+   * Disabled controls and buttons.
+   * Light: gray/150 · Dark: primary/500
+   */
+  --nl-bg-disabled: var(--nl-color-primary-500);
+  /**
+   * Main action (Insights "Secondary" button, #0081A1).
+   * Light: secondary/800 · Dark: secondary/400
+   */
+  --nl-bg-primary: var(--nl-color-secondary-400);
+  /**
+   * Main action hover.
+   * Light: secondary/900 · Dark: secondary/300
+   */
+  --nl-bg-primary-hover: var(--nl-color-secondary-300);
+  /**
+   * Main action pressed.
+   * Light: secondary/1000 · Dark: secondary/200
+   */
+  --nl-bg-primary-pressed: var(--nl-color-secondary-200);
+  /**
+   * Ghost main action, info/secondary badges.
+   * Light: secondary/a20 · Dark: secondary/a20
+   */
+  --nl-bg-primary-subtle: var(--nl-color-secondary-a20);
+  /**
+   * Ghost main action hover.
+   * Light: secondary/a34 · Dark: secondary/a34
+   */
+  --nl-bg-primary-subtle-hover: var(--nl-color-secondary-a34);
+  /**
+   * Navy brand fill (rare in Insights).
+   * Light: primary/600 · Dark: primary/200
+   */
+  --nl-bg-brand: var(--nl-color-primary-200);
+  /**
+   * Navy brand fill hover.
+   * Light: primary/800 · Dark: primary/100
+   */
+  --nl-bg-brand-hover: var(--nl-color-primary-100);
+  /**
+   * Navy ghost buttons and badges.
+   * Light: primary/200 · Dark: primary/700
+   */
+  --nl-bg-brand-subtle: var(--nl-color-primary-700);
+  /**
+   * Navy ghost hover.
+   * Light: primary/250 · Dark: primary/600
+   */
+  --nl-bg-brand-subtle-hover: var(--nl-color-primary-600);
+  /**
+   * Sidebar and other dark areas in the light theme.
+   * Light: primary/700 · Dark: primary/1000
+   */
+  --nl-bg-inverse: var(--nl-color-primary-1000);
+  /**
+   * Backdrop behind modals and drawers.
+   * Light: primary/a60 · Dark: primary/a60
+   */
+  --nl-bg-overlay: var(--nl-color-primary-a60);
+  /**
+   * Checked checkboxes, radios, switches.
+   * Light: indigo/600 · Dark: indigo/400
+   */
+  --nl-bg-accent: var(--nl-color-indigo-400);
+  /**
+   * "New" badge.
+   * Light: indigo/100 · Dark: indigo/1000
+   */
+  --nl-bg-accent-subtle: var(--nl-color-indigo-1000);
+  /**
+   * Filled error badge or banner.
+   * Light: red/600 · Dark: red/400
+   */
+  --nl-bg-error: var(--nl-color-red-400);
+  /**
+   * Error ghost badge, error banner background.
+   * Light: red/100 · Dark: red/1000
+   */
+  --nl-bg-error-subtle: var(--nl-color-red-1000);
+  /**
+   * Filled success badge.
+   * Light: green/700 · Dark: green/400
+   */
+  --nl-bg-success: var(--nl-color-green-400);
+  /**
+   * Success ghost badge.
+   * Light: green/100 · Dark: green/1000
+   */
+  --nl-bg-success-subtle: var(--nl-color-green-1000);
+  /**
+   * Filled warning badge (use dark text: text.onWarning).
+   * Light: amber/600 · Dark: amber/400
+   */
+  --nl-bg-warning: var(--nl-color-amber-400);
+  /**
+   * Warning ghost badge.
+   * Light: amber/200 · Dark: amber/1000
+   */
+  --nl-bg-warning-subtle: var(--nl-color-amber-1000);
+  /**
+   * Filled info badge.
+   * Light: secondary/800 · Dark: secondary/400
+   */
+  --nl-bg-info: var(--nl-color-secondary-400);
+  /**
+   * Info ghost badge.
+   * Light: secondary/a20 · Dark: secondary/a20
+   */
+  --nl-bg-info-subtle: var(--nl-color-secondary-a20);
+  /**
+   * Progress bar fill and simple chart bars (Insights #4DB7D8).
+   * Light: secondary/500 · Dark: secondary/400
+   */
+  --nl-bg-progress: var(--nl-color-secondary-400);
+  /**
+   * Progress bar track (Insights #D9D9D9).
+   * Light: gray/150 · Dark: primary/700
+   */
+  --nl-bg-progress-track: var(--nl-color-primary-700);
+  /**
+   * Active item on bg.inverse, e.g. the sidebar (Insights white 18%).
+   * Light: white/a18 · Dark: white/a18
+   */
+  --nl-bg-inverse-selected: var(--nl-color-white-a18);
+  /**
+   * Neutral subtle badge (Insights #CCCCCC).
+   * Light: gray/200 · Dark: primary/700
+   */
+  --nl-bg-neutral-subtle: var(--nl-color-primary-700);
+  /**
+   * Neutral solid badge (old kit #1A1A1A). Text: text.onPrimary.
+   * Light: gray/800 · Dark: gray/150
+   */
+  --nl-bg-neutral: var(--nl-color-gray-150);
+  /**
+   * Solid accent badge with white text (indigo/600 is 4.43:1 with white, below AA).
+   * Light: indigo/700 · Dark: indigo/300
+   */
+  --nl-bg-accent-strong: var(--nl-color-indigo-300);
+  /**
+   * Hover on checked controls (checkbox, radio, toggle).
+   * Light: indigo/700 · Dark: indigo/300
+   */
+  --nl-bg-accent-hover: var(--nl-color-indigo-300);
+  /**
+   * Toggle track when off. Insights #E6E6E6 is 1.2:1, so the nearest grey that passes 3:1 (WCAG 1.4.11).
+   * Light: gray/400 · Dark: primary/400
+   */
+  --nl-bg-toggle-off: var(--nl-color-primary-400);
+  /**
+   * Toggle knob: white in both modes.
+   * Light: gray/0 · Dark: gray/0
+   */
+  --nl-bg-toggle-knob: var(--nl-color-gray-0);
+  --nl-bg-field-disabled: var(--nl-color-primary-500); /** Disabled input / select field. Light: white, as the old kit. Dark: same as bg.disabled so it reads as inactive. */
+  --nl-bg-inverse-hover: var(--nl-color-white-a08); /** Hover on bg.inverse, e.g. sidebar items. Light / Dark: white/a08. */
+  --nl-bg-progress-success: var(--nl-color-green-500); /** Progress fill, success (Insights green #22C55E). */
+  --nl-bg-progress-warning: var(--nl-color-amber-600); /** Progress fill, warning. */
+  --nl-bg-progress-error: var(--nl-color-red-500); /** Progress fill, error. */
+  --nl-bg-error-subtle-hover: var(--nl-color-red-900); /** Hover on errorSubtle surfaces (soft error buttons) */
+  --nl-bg-backdrop: var(--nl-color-black-a50); /** Dimmed layer behind modals and drawers */
+  --nl-bg-error-hover: var(--nl-color-red-300); /** Hover on solid error / danger buttons */
+  --nl-bg-error-pressed: var(--nl-color-red-200); /** Pressed solid error / danger buttons */
+  --nl-bg-unread: var(--nl-color-secondary-a12); /** Highlight for unread or selected rows, info cards and selected menu items */
+  --nl-bg-success-action: var(--nl-color-green-900); /** Button successSubtle background. */
+  --nl-bg-success-action-hover: var(--nl-color-green-1000); /** Button successSubtle hover / pressed. */
+  --nl-bg-warning-action: var(--nl-color-amber-900); /** Button warningSubtle background. */
+  --nl-bg-warning-action-hover: var(--nl-color-amber-1000); /** Button warningSubtle hover / pressed. */
+  --nl-bg-error-action: var(--nl-color-red-900); /** Button errorSubtle background. */
+  --nl-bg-error-action-hover: var(--nl-color-red-1000); /** Button errorSubtle hover / pressed. */
+  --nl-bg-category-1: var(--nl-color-secondary-600); /** Categorical identity colour 1 (not a status). Pillar tag, info notification icon, unread dot. Light: secondary/600 · Dark: secondary/600 (same: white mark stays readable). */
+  --nl-bg-category-2: var(--nl-color-purple-500); /** Categorical identity colour 2 (not a status). Accent notification icon. Light: purple/500 · Dark: purple/500 (same: white mark stays readable). */
+  --nl-bg-category-3: var(--nl-color-purple-600); /** Categorical identity colour 3 (not a status). Initiative tag, dimension tree icon. Light: purple/600 · Dark: purple/600 (same: white mark stays readable). */
+  --nl-bg-category-4: var(--nl-color-green-500); /** Categorical identity colour 4 (not a status). Success notification icon. Light: green/500 · Dark: green/500 (same: white mark stays readable). */
+  --nl-bg-category-5: var(--nl-color-amber-600); /** Categorical identity colour 5 (not a status). Goal tag, warning notification icon. Light: amber/600 · Dark: amber/600 (same: white mark stays readable). */
+  --nl-bg-category-6: var(--nl-color-red-600); /** Categorical identity colour 6 (not a status). Error notification icon. Light: red/600 · Dark: red/600 (same: white mark stays readable). */
+  --nl-bg-category-7: var(--nl-color-indigo-600); /** Categorical identity colour 7 (not a status). Mission tag. Light: indigo/600 · Dark: indigo/600 (same: white mark stays readable). */
+  --nl-bg-category-8: var(--nl-color-green-700); /** Categorical identity colour 8 (not a status). Project tag. Light: green/700 · Dark: green/700 (same: white mark stays readable). */
+  --nl-bg-category-9: var(--nl-color-primary-400); /** Categorical identity colour 9 (not a status). Enabler tag. Light: primary/500 · Dark: primary/400 (lighter so it shows on the dark page; white mark stays readable). */
+  --nl-bg-category-10: var(--nl-color-primary-500); /** Categorical identity colour 10 (not a status). Aspiration tag. Light: primary/900 · Dark: primary/500 (lighter so it shows on the dark page; white mark stays readable). */
+  --nl-bg-category-11: var(--nl-color-gray-500); /** Categorical identity colour 11 (not a status). Value tag. Light: gray/700 · Dark: gray/500 (lighter so it shows on the dark page; white mark stays readable). */
+  /**
+   * Main text (Insights #212B37).
+   * Light: slate/900 · Dark: gray/50
+   */
+  --nl-text-primary: var(--nl-color-gray-50);
+  /**
+   * Supporting text. Replaces #808080 / #6E829F (3.9:1) with the nearest grey that passes AA.
+   * Light: gray/500 · Dark: primary/300
+   */
+  --nl-text-secondary: var(--nl-color-primary-300);
+  /**
+   * Placeholder and helper text. Replaces #A6A6A6 (fails AA).
+   * Light: gray/500 · Dark: primary/300
+   */
+  --nl-text-placeholder: var(--nl-color-primary-300);
+  /**
+   * Disabled text (exempt from contrast).
+   * Light: gray/300 · Dark: primary/400
+   */
+  --nl-text-disabled: var(--nl-color-primary-400);
+  /**
+   * Text on bg.inverse (sidebar).
+   * Light: white/a90 · Dark: white/a90
+   */
+  --nl-text-inverse: var(--nl-color-white-a90);
+  /**
+   * Text on bg.primary, bg.brand, bg.error, bg.success, bg.info, bg.accent.
+   * Light: gray/0 · Dark: primary/1000
+   */
+  --nl-text-on-primary: var(--nl-color-primary-1000);
+  /**
+   * Text on bg.warning.
+   * Light: primary/900 · Dark: primary/1000
+   */
+  --nl-text-on-warning: var(--nl-color-primary-1000);
+  /**
+   * Links and cyan ghost/outline button text (Insights #0081A1, 4.51:1 on white).
+   * Light: secondary/800 · Dark: secondary/400
+   */
+  --nl-text-link: var(--nl-color-secondary-400);
+  /**
+   * Link hover (Insights #005974).
+   * Light: secondary/900 · Dark: secondary/300
+   */
+  --nl-text-link-hover: var(--nl-color-secondary-300);
+  /**
+   * Text on navy ghost buttons and badges.
+   * Light: primary/800 · Dark: primary/200
+   */
+  --nl-text-brand: var(--nl-color-primary-200);
+  /**
+   * Text on bg.accentSubtle.
+   * Light: indigo/700 · Dark: indigo/300
+   */
+  --nl-text-accent: var(--nl-color-indigo-300);
+  /**
+   * Error text.
+   * Light: red/700 · Dark: red/400
+   */
+  --nl-text-error: var(--nl-color-red-400);
+  /**
+   * Success text. #16A34A fails AA, so green/700.
+   * Light: green/700 · Dark: green/400
+   */
+  --nl-text-success: var(--nl-color-green-400);
+  /**
+   * Warning text. #D97706 fails AA, so amber/800.
+   * Light: amber/800 · Dark: amber/400
+   */
+  --nl-text-warning: var(--nl-color-amber-400);
+  /**
+   * Info text and secondary badge text.
+   * Light: secondary/900 · Dark: secondary/400
+   */
+  --nl-text-info: var(--nl-color-secondary-400);
+  --nl-text-info-subtle: var(--nl-color-secondary-500); /** Lighter info text on info-tinted surfaces (StatCard info label) */
+  --nl-text-info-strong: var(--nl-color-secondary-300); /** Strong info text on info-tinted surfaces (StatCard info value) */
+  --nl-text-on-primary-subtle: var(--nl-color-secondary-400); /** Label and icon on bg/primarySubtle (Button secondary). Darker than text/link in Light so it passes 4.5:1. */
+  --nl-text-on-success-action: var(--nl-color-green-300); /** Label and icon on bg/successAction. */
+  --nl-text-on-warning-action: var(--nl-color-amber-300); /** Label and icon on bg/warningAction. */
+  --nl-text-on-error-action: var(--nl-color-red-300); /** Label and icon on bg/errorAction. */
+  --nl-text-subtle: var(--nl-color-primary-300); /** Muted, slightly blue meta text (assessment card model name). Insights #6E829F → primary/400 #6C7B90. */
+  /**
+   * Default icons.
+   * Light: slate/900 · Dark: gray/50
+   */
+  --nl-icon-default: var(--nl-color-gray-50);
+  /**
+   * Secondary icons (inputs, meta).
+   * Light: primary/400 · Dark: primary/300
+   */
+  --nl-icon-subtle: var(--nl-color-primary-300);
+  /**
+   * Disabled icons.
+   * Light: gray/300 · Dark: primary/400
+   */
+  --nl-icon-disabled: var(--nl-color-primary-400);
+  /**
+   * Icons on bg.inverse.
+   * Light: white/a90 · Dark: white/a90
+   */
+  --nl-icon-inverse: var(--nl-color-white-a90);
+  /**
+   * Icons on filled colour backgrounds.
+   * Light: gray/0 · Dark: primary/1000
+   */
+  --nl-icon-on-primary: var(--nl-color-primary-1000);
+  /**
+   * Icons in ghost/outline main actions.
+   * Light: secondary/800 · Dark: secondary/400
+   */
+  --nl-icon-link: var(--nl-color-secondary-400);
+  /**
+   * Icons on navy ghost buttons.
+   * Light: primary/700 · Dark: primary/200
+   */
+  --nl-icon-brand: var(--nl-color-primary-200);
+  /**
+   * Accent icons.
+   * Light: indigo/600 · Dark: indigo/300
+   */
+  --nl-icon-accent: var(--nl-color-indigo-300);
+  /**
+   * Error icons.
+   * Light: red/600 · Dark: red/400
+   */
+  --nl-icon-error: var(--nl-color-red-400);
+  /**
+   * Success icons (3:1 for icons).
+   * Light: green/600 · Dark: green/400
+   */
+  --nl-icon-success: var(--nl-color-green-400);
+  /**
+   * Warning icons.
+   * Light: amber/700 · Dark: amber/400
+   */
+  --nl-icon-warning: var(--nl-color-amber-400);
+  /**
+   * Info icons.
+   * Light: secondary/700 · Dark: secondary/400
+   */
+  --nl-icon-info: var(--nl-color-secondary-400);
+  /**
+   * Table and list dividers.
+   * Light: gray/75 · Dark: primary/700
+   */
+  --nl-border-subtle: var(--nl-color-primary-700);
+  /**
+   * Cards and containers (Insights #CCCCCC).
+   * Light: gray/200 · Dark: primary/500
+   */
+  --nl-border-default: var(--nl-color-primary-500);
+  /**
+   * Inputs, checkboxes, radios: 3:1 boundary. Replaces #D9D9D9 (1.4:1) with the nearest grey that passes.
+   * Light: gray/400 · Dark: primary/400
+   */
+  --nl-border-strong: var(--nl-color-primary-400);
+  /**
+   * Disabled inputs.
+   * Light: gray/250 · Dark: primary/500
+   */
+  --nl-border-disabled: var(--nl-color-primary-500);
+  /**
+   * Focused inputs (Insights #435369).
+   * Light: primary/500 · Dark: primary/200
+   */
+  --nl-border-focus: var(--nl-color-primary-200);
+  /**
+   * Selected cards and outline main actions.
+   * Light: secondary/800 · Dark: secondary/400
+   */
+  --nl-border-selected: var(--nl-color-secondary-400);
+  /**
+   * Navy outline badges and buttons.
+   * Light: primary/600 · Dark: primary/200
+   */
+  --nl-border-brand: var(--nl-color-primary-200);
+  /**
+   * Checked controls.
+   * Light: indigo/600 · Dark: indigo/400
+   */
+  --nl-border-accent: var(--nl-color-indigo-400);
+  /**
+   * Error inputs.
+   * Light: red/600 · Dark: red/400
+   */
+  --nl-border-error: var(--nl-color-red-400);
+  /**
+   * Success outline.
+   * Light: green/600 · Dark: green/400
+   */
+  --nl-border-success: var(--nl-color-green-400);
+  /**
+   * Warning outline.
+   * Light: amber/600 · Dark: amber/400
+   */
+  --nl-border-warning: var(--nl-color-amber-400);
+  --nl-border-inverse: var(--nl-color-white-a40); /** Dividers on bg.inverse (sidebar header / footer). Light: white/a40 · Dark: white/a40 (Insights). */
+  /**
+   * Info outline badge (old kit #15A3C7).
+   * Light: secondary/600 · Dark: secondary/400
+   */
+  --nl-border-info: var(--nl-color-secondary-400);
+  --nl-border-focus-halo: var(--nl-color-primary-a35); /** Soft focus halo for inputs (old kit Input Focus: 4px, #435369 at 25%). */
+  --nl-border-focus-inverse: var(--nl-color-gray-0); /** Focus ring on bg.inverse (sidebar). White. */
+  --nl-border-accent-subtle: var(--nl-color-indigo-a20); /** Card border (Insights): accent at 20%. */
+  --nl-border-info-subtle: var(--nl-color-secondary-a34); /** Soft info border (info StatCard, SettingsLinkCard) */
+  --nl-border-input: var(--nl-color-primary-500); /** Text field outline (TextInput, Textarea, Select, NumberInput): default and filled states, add-on dividers. Matches Insights #D9D9D9. Pending Mustafa sign-off (replaces border/strong #808080 approved 11 Nov). */
+  --nl-chart-series-1: var(--nl-color-primary-200); /** Series 1, navy (Insights "Current level" bars). */
+  --nl-chart-series-2: var(--nl-color-secondary-800); /** Series 2, cyan (Insights "Target level" bars). */
+  --nl-chart-series-3: var(--nl-color-secondary-500); /** Series 3, light cyan (Insights line chart). */
+  --nl-chart-series-4: var(--nl-color-indigo-600); /** Series 4, indigo accent (replaces the Insights radar purple #9884DC). */
+  --nl-chart-series-5: var(--nl-color-amber-600); /** Series 5, amber. */
+  --nl-chart-series-6: var(--nl-color-green-500); /** Series 6, green. */
+  --nl-chart-grid: var(--nl-color-primary-700); /** Grid lines and radar rings (Insights #F0F0F0). */
+  --nl-chart-axis: var(--nl-color-primary-300); /** Axis labels and ticks. Was #828898 in Insights (3.6:1), now text.secondary for AA. */
+  --nl-chart-band: var(--nl-color-primary-800); /** Alternating background bands behind bar charts (Insights #828898 at 4–12%). */
+  --nl-chart-level-1: var(--nl-color-red-400); /** Level 1 colour (Initial) in level scales and charts */
+  --nl-chart-level-2: var(--nl-color-amber-600); /** Level 2 colour (Repeatable) */
+  --nl-chart-level-3: var(--nl-color-amber-400); /** Level 3 colour (Defined) */
+  --nl-chart-level-4: var(--nl-color-secondary-500); /** Level 4 colour (Managed) */
+  --nl-chart-level-5: var(--nl-color-green-400); /** Level 5 colour (Optimized) */
+}
