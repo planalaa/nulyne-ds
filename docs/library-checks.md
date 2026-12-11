@@ -15,6 +15,8 @@ The same 8 checks as the Agentic Design System guide. Run them on the variables 
 
 Latest run: docs/audit-2026-12-11.md (run 7)
 
+From the next run (run 8), each run also checks contrast on every component set, in Light and Dark: text 4.5:1, UI parts 3:1 (CLAUDE.md rule 10).
+
 ## Status — run 6 (9 Dec 2026)
 - ✅ T2, T3, C2, C5.
 - ⚠️ T1: component-token padding in 4 forms; colour tokens that don't name the property (`entityTag/*`, `statCard/*`, `cardText/subtitle`, `treeNodeIcon/dimension`); 3-part semantic groups (`chart/series/N`, `chart/level/N`, `bg/category/N`).
