@@ -8,9 +8,20 @@
   },
   "scripts": {
     "tokens": "node build-tokens.mjs && node scripts/check-tokens.mjs",
-    "tokens:export": "node scripts/figma-to-dtcg.mjs"
+    "tokens:export": "node scripts/figma-to-dtcg.mjs",
+    "dev": "npm run tokens && vite --config sandbox/vite.config.ts",
+    "sandbox:check": "npm run tokens && tsc -p sandbox/tsconfig.json && node scripts/check-sandbox.mjs"
   },
   "devDependencies": {
-    "style-dictionary": "4.4.0"
+    "@fontsource/ibm-plex-sans-arabic": "5.3.1",
+    "@fontsource/poppins": "5.3.1",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "style-dictionary": "4.4.0",
+    "typescript": "7.0.2",
+    "vite": "8.4.2"
   }
 }

@@ -1,0 +1,40 @@
+/* Button, primary, md — as Button 51:980 in Figma. Label style font/body/md (font/ar/body/md in RTL). */
+.nl-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--nl-space-2xs);
+  block-size: var(--nl-control-height-md);
+  padding-block: var(--nl-space-none);
+  padding-inline-start: var(--nl-button-padding-inline-start-md);
+  padding-inline-end: var(--nl-button-padding-inline-end-md);
+  border: none;
+  border-radius: var(--nl-radius-sm);
+  background-color: var(--nl-bg-primary);
+  color: var(--nl-text-on-primary);
+  font-family: var(--nl-font-family-poppins);
+  font-size: var(--nl-font-size-14);
+  font-weight: var(--nl-font-weight-regular);
+  line-height: var(--nl-font-line-height-20);
+  cursor: pointer;
+}
+
+.nl-button:hover {
+  background-color: var(--nl-bg-primary-hover);
+}
+
+.nl-button:active {
+  background-color: var(--nl-bg-primary-pressed);
+}
+
+.nl-button:focus-visible {
+  /* A transparent outline keeps a visible ring in forced-colours mode. */
+  outline: var(--sandbox-focus-gap) solid transparent;
+  box-shadow:
+    0 0 0 var(--sandbox-focus-gap) var(--nl-bg-surface),
+    0 0 0 var(--sandbox-focus-ring) var(--nl-border-focus);
+}
+
+[dir='rtl'] .nl-button {
+  font-family: var(--nl-font-family-ibm-plex-sans-arabic);
+}
