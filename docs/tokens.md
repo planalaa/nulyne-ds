@@ -14,7 +14,7 @@ Scopes: `bg` = fills, `text` = text fill, `icon` and `border` = strokes, spacing
 - Shared sizes go in a shared group: `control.height.sm/md/lg` = 32 / 36 / 40 (Button, IconButton, TextInput, Select).
 - Component-only sizes use the component name: `button.padding.inlineStart.*`, `button.iconSize.*`.
 - Dark is designed now (browsers can force dark on light-only pages); code ships Light first.
-- Effect styles (`elevation/1–4`, `elevation/card`, `elevation/header`, `focus/ring*`) aren't bound to variables: a variable would drop the shadow alpha.
+- Effect styles: `focus/ring`, `focus/ringInput` and `focus/ringInverse` bind their colours to Semantic tokens. Only the six `elevation/*` styles (`elevation/1–4`, `elevation/card`, `elevation/header`) use raw alpha colours (a known exception).
 
 ## Typography
 - English: Poppins. Arabic: IBM Plex Sans Arabic. 54 text styles (12 Dec): 24 each (`font/*`, `font/ar/*`) + `font/overline`, plus 5 added since: `font/ar/overline`, `font/title/xs`, `font/ar/title/xs`, `font/bodyStrong/xl`, `font/ar/bodyStrong/xl`.
