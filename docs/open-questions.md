@@ -1,0 +1,21 @@
+# Open questions
+
+## Mustafa (review page "Review · v0.6", FigJam section 9)
+- **A · Accessibility exceptions:** #1 `border/input` #D9D9D9 · #2 `text/subtle` #6C7B90 · #3 StatCard `tone=info` Light colours.
+- **B · Changes from the references:** #4 field labels Medium 14 · #5 Button secondary label #005974 · #6 soft Alert buttons · #7 selected card `bg.unread` · #8 Modal sm 560 · #9 Create New Strategy as a split modal · #10 FilterPanel · #11 Toast (reverses "Alert replaces Toast").
+- **C · Sets to approve:** #12 Change Package · #13 Strategy Elements (EntityTag "PR") · #14 Strategy Details, Dashboard, Analysis · #25 library check fixes.
+- **D · Open:** #16 naming convention · #17 phase plan (durations, deliverables, acceptance, milestones) · #23 Arabic digits (A keep our rule / B all Arabic-Indic).
+
+## Front-end (Ahmed, Hani, Mohammed Bash)
+- Grid breakpoints; lucide-react version, stroke scaling, RTL icon flip; forced dark opt-out; chart library; date input approach.
+- Names: `control.*` group, `space.2xsPlus` / `xsPlus`, `bg/category/N`, split-modal component tokens.
+- Token build: where the JSON lives, Style Dictionary setup, CSS output.
+
+## Alaa
+- Link `variant`: name for the brand link (`brand`?).
+- `rangeField`, `selectedItem`, `goalRow` as patterns; AlertList (use or remove).
+- EntityTag project letter "PR".
+- "Data display" page (142:85): move it from "— Patterns —" to "— Components —"?
+
+## Product owners
+- Status thresholds (green / amber / red), heatmap bands, budget measure options, Strategy House initiative categories, Arabic copy review.

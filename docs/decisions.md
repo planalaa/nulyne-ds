@@ -1,0 +1,21 @@
+# Decisions log (newest wins)
+
+| Date | Decision |
+|---|---|
+| 11 Dec | Make the DS agentic, following the "Agentic Design System – Guide 2026". Start: this folder, CLAUDE.md and docs/. |
+| 9 Dec | v0.6 for Mustafa's review (page "Review · v0.6"). |
+| 9 Dec | Sidebar (Mustafa): one design for all products — the Insights sidebar; each product's items are defined with the business; Strategy uses the newer items (workspace switcher, sections) inside it. |
+| 9 Dec | Property conventions: `isExpanded`; danger → `error`; colour base `default` → `neutral`; `isCollapsed`; NotificationItem and ConfirmDialog `tone`; CardDivider `variant`. |
+| 9 Dec | New semantic `bg/category/1–11` for categorical identity fills. CardGrid uses a `cards` slot. |
+| 9 Dec | Strategy House is its own page with no app shell, as the reference. |
+| 8 Dec | Strategy Dashboard = Option E (Mustafa). Strategy Campus is a separate page, not the Overview tab. |
+| 30 Nov | Build process: options on the Playground → Alaa approves → LTR → RTL. |
+| 30 Nov | Strategy dashboard: build only the options in the Strategy file. StrategyDetails and AnalyticsDashboard are two templates; StrategyWorkspace becomes Detail cases; ProjectWorkspace last. |
+| 29 Nov | Templates and dialogs from Strategy references use the reference copy word for word. When docs conflict, follow the newer decision. Each pattern has its own page. |
+| 23 Nov | My Projects and the project workspace are Strategy screens, not PMO. Workflow Management (Admin) is in scope. Detail-page header = PageHeader options, not a new pattern. |
+| 17 Nov | Mustafa approved the V1.0 components (v0.3). Next: patterns (atomic, scalable), desktop 1728 only. |
+| 12 Nov | Reference = Insights + old kit; Strategy only for which parts are needed. |
+| 11 Nov | Mustafa approved foundations (colours with AA fixes, type scale incl. 11 and 13px). Component token rule. Heights don't change with language. |
+| 9 Nov | New, independent DS; old kit is reference only. Naming convention agreed with Ahmed and Hani. One theme for all products; Arabic in V1.0; Dark designed, Light ships first. |
+
+Full detail and API per component: the front-end handoff (see `docs/sources.md`).
