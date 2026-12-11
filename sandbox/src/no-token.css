@@ -4,7 +4,7 @@
  */
 :root {
   --sandbox-focus-gap: 2px; /* no token: focus ring gap (focus/ring effect style; shadow tokens are only proposed) */
-  --sandbox-focus-ring: 4px; /* no token: focus ring outer size (focus/ring effect style) */
+  --sandbox-focus-ring-outer: 4px; /* no token: focus ring outer edge, 4px from the control (2px gap + 2px visible ring; focus/ring effect style) */
   --sandbox-line-height-72: 1.2; /* no token: line height for font/size/72, which no text style uses */
   --sandbox-icon-stroke: 2; /* no token: Lucide icon stroke width (icons are drawn at stroke 2) */
   --sandbox-font-mono: ui-monospace, SFMono-Regular, Menlo, monospace; /* no token: code font for the CSS and token chains */

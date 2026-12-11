@@ -32,7 +32,7 @@
   outline: var(--sandbox-focus-gap) solid transparent;
   box-shadow:
     0 0 0 var(--sandbox-focus-gap) var(--nl-bg-surface),
-    0 0 0 var(--sandbox-focus-ring) var(--nl-border-focus);
+    0 0 0 var(--sandbox-focus-ring-outer) var(--nl-border-focus);
 }
 
 [dir='rtl'] .nl-button {

@@ -86,7 +86,7 @@ body {
   outline: var(--sandbox-focus-gap) solid transparent;
   box-shadow:
     0 0 0 var(--sandbox-focus-gap) var(--nl-bg-page),
-    0 0 0 var(--sandbox-focus-ring) var(--nl-border-focus);
+    0 0 0 var(--sandbox-focus-ring-outer) var(--nl-border-focus);
 }
 
 /* Sections */
