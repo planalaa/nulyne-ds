@@ -1,5 +1,6 @@
 import { ChevronDown, ChevronUp, LayoutDashboard, type LucideIcon } from 'lucide-react';
-import type { AnchorHTMLAttributes, ReactNode } from 'react';
+import { useContext, type AnchorHTMLAttributes, type ReactNode } from 'react';
+import { SidebarContext } from '../Sidebar/SidebarContext';
 import { cx } from '../shared/cx';
 import type { SidebarItemVariantProps } from './SidebarItem.variants';
 import './SidebarItem.css';
@@ -21,7 +22,9 @@ export interface SidebarItemProps extends AnchorHTMLAttributes<HTMLAnchorElement
   isCollapsed?: boolean;
 }
 
-export function SidebarItem({ label, icon: Icon = LayoutDashboard, badge, isExpanded, level = 1, isSelected = false, isCollapsed = false, href = '#', className, ...rest }: SidebarItemProps) {
+export function SidebarItem({ label, icon: Icon = LayoutDashboard, badge, isExpanded, level = 1, isSelected = false, isCollapsed: isCollapsedProp, href = '#', className, ...rest }: SidebarItemProps) {
+  const sidebar = useContext(SidebarContext);
+  const isCollapsed = isCollapsedProp ?? sidebar?.isCollapsed ?? false;
   const hasChevron = isExpanded !== undefined;
   const Chevron = isExpanded ? ChevronUp : ChevronDown;
   return (

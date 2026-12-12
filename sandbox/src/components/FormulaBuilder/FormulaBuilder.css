@@ -1,0 +1,98 @@
+/*
+ * FormulaBuilder — Figma 907:105. Column gap space.md. Expression: wrap, gap space.xs, padding space.sm / space.md,
+ * radius.md; edit = bg.surface + 2px border.focus (as Figma), readOnly = bg.surfaceSunken + 1px border.subtle.
+ * Tokens: Badge info (parameter) / warning (operator), number font.bodyStrong.md. Toolbar space-between, groups gap space.sm,
+ * Buttons outline sm. Preview bg.surfaceSunken, radius.md, padding space.sm / space.md, gap space.2xs: label font.body.xs
+ * text.secondary, formula font.body.md text.primary. Validation: Alert success. Tokens only.
+ */
+.nl-formula-builder {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nl-space-md);
+  font-family: var(--nl-font-family-poppins);
+}
+
+[dir='rtl'] .nl-formula-builder { font-family: var(--nl-font-family-ibm-plex-sans-arabic); }
+
+.nl-formula-builder__expression {
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--nl-space-xs);
+  margin: 0;
+  padding: var(--nl-space-sm) var(--nl-space-md);
+  border: var(--nl-border-width-strong) solid var(--nl-border-focus);
+  border-radius: var(--nl-radius-md);
+  background-color: var(--nl-bg-surface);
+  list-style: none;
+  /* The expression stays LTR and in Poppins (handoff). */
+  font-family: var(--nl-font-family-poppins);
+}
+
+.nl-formula-builder--readOnly .nl-formula-builder__expression {
+  border-width: var(--nl-border-width-default);
+  border-color: var(--nl-border-subtle);
+  background-color: var(--nl-bg-surface-sunken);
+}
+
+.nl-formula-builder__token {
+  display: inline-flex;
+  border-radius: var(--nl-radius-sm);
+}
+
+.nl-formula-builder__token:focus-visible {
+  outline: var(--sandbox-focus-gap) solid transparent;
+  box-shadow:
+    0 0 0 var(--sandbox-focus-gap) var(--nl-bg-surface),
+    0 0 0 var(--sandbox-focus-ring-outer) var(--nl-border-focus);
+}
+
+.nl-formula-builder__number {
+  color: var(--nl-text-primary);
+  font-size: var(--nl-font-size-14);
+  font-weight: var(--nl-font-weight-medium);
+  line-height: var(--nl-font-line-height-20);
+}
+
+.nl-formula-builder__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--nl-space-sm);
+}
+
+.nl-formula-builder__group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--nl-space-sm);
+}
+
+.nl-formula-builder__preview {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nl-space-2xs);
+  padding: var(--nl-space-sm) var(--nl-space-md);
+  border-radius: var(--nl-radius-md);
+  background-color: var(--nl-bg-surface-sunken);
+}
+
+.nl-formula-builder__preview-label {
+  color: var(--nl-text-secondary);
+  font-size: var(--nl-font-size-12);
+  line-height: var(--nl-font-line-height-16);
+}
+
+.nl-formula-builder__formula {
+  align-self: flex-start;
+  color: var(--nl-text-primary);
+  font-family: var(--nl-font-family-poppins);
+  font-size: var(--nl-font-size-14);
+  line-height: var(--nl-font-line-height-20);
+}
+
+/* RTL: Arabic text is never below 14px (handoff §3). */
+[dir='rtl'] .nl-formula-builder__preview-label {
+  font-size: var(--nl-font-size-14);
+  line-height: var(--nl-font-line-height-20);
+}

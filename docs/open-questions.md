@@ -20,6 +20,8 @@
 - `rangeField`, `selectedItem`, `goalRow` as patterns; AlertList (use or remove).
 - EntityTag project letter "PR".
 - "Data display" page (142:85): move it from "— Patterns —" to "— Components —"?
+- Count badges in RTL (12 Dec, batch 9): counts are Arabic-Indic, but CountBadge (TopBar bell, 16px) can't show a 14px Arabic digit. The sandbox keeps Latin digits in CountBadge (as built in batch 4) and puts the Arabic-Indic count in the bell's name. A: Latin digits in CountBadge (an exception to the digits rule) · B: Arabic-Indic digits at the badge's size (an exception to the 14px rule).
+- ProjectPerformanceCard Arabic achievement label (12 Dec): Figma says "نسبة الإنجاز", the handoff "نسبة التحقيق". The sandbox follows the handoff.
 
 ## Product owners
 - Status thresholds (green / amber / red), heatmap bands, budget measure options, Strategy House initiative categories, Arabic copy review.

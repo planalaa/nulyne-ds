@@ -1,0 +1,92 @@
+/*
+ * NotificationPanel — Figma 220:357. bg.surface, 1px border.subtle, radius.md, elevation/card; header and footer padding
+ * space.sm / space.md with border.subtle dividers. Title font.title.sm text.primary; "Mark all as read" font.bodyStrong.xs
+ * text.link; footer link font.bodyStrong.md text.primary, centred. Width 384 (no token). Tokens only.
+ */
+.nl-notification-panel {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  inline-size: var(--sandbox-notification-panel-width);
+  max-inline-size: 100%;
+  overflow: hidden;
+  border: var(--nl-border-width-default) solid var(--nl-border-subtle);
+  border-radius: var(--nl-radius-md);
+  background-color: var(--nl-bg-surface);
+  box-shadow: var(--sandbox-elevation-card);
+  font-family: var(--nl-font-family-poppins);
+}
+
+[dir='rtl'] .nl-notification-panel { font-family: var(--nl-font-family-ibm-plex-sans-arabic); }
+
+.nl-notification-panel__header,
+.nl-notification-panel__footer {
+  display: flex;
+  align-items: center;
+  padding: var(--nl-space-sm) var(--nl-space-md);
+}
+
+.nl-notification-panel__header {
+  justify-content: space-between;
+  gap: var(--nl-space-sm);
+  border-block-end: var(--nl-border-width-default) solid var(--nl-border-subtle);
+}
+
+.nl-notification-panel__footer {
+  justify-content: center;
+  border-block-start: var(--nl-border-width-default) solid var(--nl-border-subtle);
+}
+
+.nl-notification-panel__title {
+  margin: 0;
+  color: var(--nl-text-primary);
+  font-size: var(--nl-font-size-16);
+  font-weight: var(--nl-font-weight-semibold);
+  line-height: var(--nl-font-line-height-24);
+}
+
+.nl-notification-panel__mark-all {
+  padding: 0;
+  border: none;
+  border-radius: var(--nl-radius-xs);
+  background: transparent;
+  color: var(--nl-text-link);
+  font: inherit;
+  font-size: var(--nl-font-size-12);
+  font-weight: var(--nl-font-weight-medium);
+  line-height: var(--nl-font-line-height-16);
+  cursor: pointer;
+}
+
+.nl-notification-panel__mark-all:hover { text-decoration: underline; }
+
+.nl-notification-panel__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nl-notification-panel__view-all {
+  border-radius: var(--nl-radius-xs);
+  color: var(--nl-text-primary);
+  font-size: var(--nl-font-size-14);
+  font-weight: var(--nl-font-weight-medium);
+  line-height: var(--nl-font-line-height-20);
+  text-decoration: none;
+}
+
+.nl-notification-panel__view-all:hover { text-decoration: underline; }
+
+.nl-notification-panel__mark-all:focus-visible,
+.nl-notification-panel__view-all:focus-visible {
+  outline: var(--sandbox-focus-gap) solid transparent;
+  box-shadow:
+    0 0 0 var(--sandbox-focus-gap) var(--nl-bg-surface),
+    0 0 0 var(--sandbox-focus-ring-outer) var(--nl-border-focus);
+}
+
+/* RTL: Arabic text is never below 14px (handoff §3). */
+[dir='rtl'] .nl-notification-panel__mark-all {
+  font-size: var(--nl-font-size-14);
+  line-height: var(--nl-font-line-height-20);
+}

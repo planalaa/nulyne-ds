@@ -1,0 +1,147 @@
+/*
+ * TableCell — Figma 171:265. bg.surface, bottom 1px border.default; padding space.sm / space.md (space.xs block for
+ * avatar, actions, menu, twoLine, entity), gap space.xs. hover bg.hover, selected bg.selected. Text font.body.md
+ * text.primary; title font.bodyStrong.md; subtitle / caption font.body.xs text.secondary (caption error / warning tones);
+ * score font.bodyStrong.md text.link + "out of 5" font.body.2xs text.secondary; progressDetail value font.title.xs
+ * text.link; labeledText overline + one line with an ellipsis; checkbox column table.checkboxColumnWidth. Tokens only.
+ */
+.nl-table-cell {
+  box-sizing: border-box;
+  padding: var(--nl-space-sm) var(--nl-space-md);
+  border-block-end: var(--nl-border-width-default) solid var(--nl-border-default);
+  background-color: var(--nl-bg-surface);
+  color: var(--nl-text-primary);
+  font-family: var(--nl-font-family-poppins);
+  font-size: var(--nl-font-size-14);
+  font-weight: var(--nl-font-weight-regular);
+  line-height: var(--nl-font-line-height-20);
+  text-align: start;
+  vertical-align: middle;
+}
+
+[dir='rtl'] .nl-table-cell { font-family: var(--nl-font-family-ibm-plex-sans-arabic); }
+
+.nl-table-cell--avatar,
+.nl-table-cell--actions,
+.nl-table-cell--menu,
+.nl-table-cell--twoLine,
+.nl-table-cell--entity { padding-block: var(--nl-space-xs); }
+
+.nl-table-cell--checkbox {
+  inline-size: var(--nl-table-checkbox-column-width);
+  padding-inline: 0;
+}
+
+.nl-table-cell:hover,
+[data-nl-state='hover'] .nl-table-cell { background-color: var(--nl-bg-hover); }
+
+.nl-table-cell--selected,
+.nl-table-cell--selected:hover { background-color: var(--nl-bg-selected); }
+
+.nl-table-cell__content {
+  display: flex;
+  align-items: center;
+  gap: var(--nl-space-xs);
+  min-inline-size: 0;
+}
+
+.nl-table-cell--end .nl-table-cell__content { justify-content: flex-end; text-align: end; }
+.nl-table-cell--checkbox .nl-table-cell__content { justify-content: center; }
+
+.nl-table-cell__text { flex: 1; min-inline-size: 0; }
+.nl-table-cell__grow { flex: 1; }
+
+.nl-table-cell__stack {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+
+.nl-table-cell__stack--badge { gap: var(--nl-space-2xs); align-items: flex-start; }
+.nl-table-cell__stack--entity { gap: var(--nl-space-2xs-plus); }
+.nl-table-cell__stack--detail { flex: 1; gap: var(--nl-space-2xs); }
+.nl-table-cell__stack--labeled { flex: 1; gap: var(--nl-space-3xs); }
+
+.nl-table-cell__title-row,
+.nl-table-cell__badges,
+.nl-table-cell__actions,
+.nl-table-cell__score-level {
+  display: flex;
+  align-items: center;
+  gap: var(--nl-space-xs);
+}
+
+.nl-table-cell__score-level { gap: var(--nl-space-2xs); }
+
+.nl-table-cell__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--nl-space-sm);
+}
+
+.nl-table-cell__tags--stacked { flex-direction: column; align-items: flex-start; gap: var(--nl-space-2xs); }
+
+.nl-table-cell__title,
+.nl-table-cell__score,
+.nl-table-cell__score-level-value { font-weight: var(--nl-font-weight-medium); }
+
+.nl-table-cell__score { color: var(--nl-text-link); }
+
+.nl-table-cell__subtitle,
+.nl-table-cell__caption {
+  color: var(--nl-text-secondary);
+  font-size: var(--nl-font-size-12);
+  line-height: var(--nl-font-line-height-16);
+}
+
+.nl-table-cell__caption--error { color: var(--nl-text-error); }
+.nl-table-cell__caption--warning { color: var(--nl-text-warning); }
+
+.nl-table-cell__score-max {
+  color: var(--nl-text-secondary);
+  font-size: var(--nl-font-size-10);
+  line-height: var(--nl-font-line-height-16);
+}
+
+.nl-table-cell__detail-value {
+  color: var(--nl-text-link);
+  font-weight: var(--nl-font-weight-semibold);
+}
+
+.nl-table-cell__overline {
+  color: var(--nl-text-secondary);
+  font-size: var(--nl-font-size-12);
+  font-weight: var(--nl-font-weight-semibold);
+  line-height: var(--nl-font-line-height-16);
+  letter-spacing: var(--sandbox-overline-tracking);
+  text-transform: uppercase;
+}
+
+.nl-table-cell__line,
+.nl-table-cell__field {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nl-table-cell__field { flex: 1; min-inline-size: 0; }
+.nl-table-cell__input { inline-size: var(--sandbox-table-input-width); }
+
+.nl-table-cell__suffix { color: var(--nl-text-secondary); }
+
+.nl-table-cell__icon {
+  inline-size: var(--nl-sidebar-item-icon-size);
+  block-size: var(--nl-sidebar-item-icon-size);
+  color: var(--nl-icon-success);
+}
+
+/* RTL: Arabic text is never below 14px (handoff §3); the overline is not uppercased or tracked. */
+[dir='rtl'] .nl-table-cell__subtitle,
+[dir='rtl'] .nl-table-cell__caption,
+[dir='rtl'] .nl-table-cell__score-max,
+[dir='rtl'] .nl-table-cell__overline {
+  font-size: var(--nl-font-size-14);
+  line-height: var(--nl-font-line-height-20);
+  letter-spacing: normal;
+  text-transform: none;
+}

@@ -1,0 +1,92 @@
+/*
+ * PageHeader — Figma 239:55. default: row, gap space.lg; title block fills (flex 1), title font.title.lg (h1) + badge
+ * (gap space.xs), description font.body.md text.secondary (gap space.sm); actions gap space.lg, centred.
+ * detail: column gap space.lg: back link / breadcrumb, then a card (bg.surface, radius.md, padding space.lg,
+ * elevation/card, gap space.md) with the row and an optional Alert. Meta font.body.sm text.secondary, gap space.xs.
+ * Tokens only.
+ */
+.nl-page-header {
+  display: flex;
+  align-items: center;
+  gap: var(--nl-space-lg);
+  margin: 0;
+  font-family: var(--nl-font-family-poppins);
+}
+
+[dir='rtl'] .nl-page-header { font-family: var(--nl-font-family-ibm-plex-sans-arabic); }
+
+.nl-page-header--detail {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.nl-page-header__back { align-self: flex-start; }
+
+/* The handoff's RTL rule: the same arrow-left, mirrored. */
+[dir='rtl'] .nl-page-header__back svg { transform: scaleX(-1); }
+
+.nl-page-header__card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nl-space-md);
+  padding: var(--nl-space-lg);
+  border-radius: var(--nl-radius-md);
+  background-color: var(--nl-bg-surface);
+  box-shadow: var(--sandbox-elevation-card);
+}
+
+.nl-page-header__row {
+  display: flex;
+  align-items: center;
+  gap: var(--nl-space-lg);
+}
+
+.nl-page-header__title-block {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--nl-space-sm);
+  min-inline-size: 0;
+  text-align: start;
+}
+
+.nl-page-header__title-row,
+.nl-page-header__status-row,
+.nl-page-header__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--nl-space-xs);
+}
+
+.nl-page-header__title {
+  margin: 0;
+  color: var(--nl-text-primary);
+  font-size: var(--nl-font-size-20);
+  font-weight: var(--nl-font-weight-semibold);
+  line-height: var(--nl-font-line-height-28);
+}
+
+.nl-page-header__description {
+  margin: 0;
+  color: var(--nl-text-secondary);
+  font-size: var(--nl-font-size-14);
+  line-height: var(--nl-font-line-height-20);
+}
+
+.nl-page-header__meta {
+  margin: 0;
+  color: var(--nl-text-secondary);
+  font-size: var(--nl-font-size-13);
+  line-height: var(--nl-font-line-height-20);
+}
+
+.nl-page-header__actions {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--nl-space-lg);
+}
+
+/* RTL: Arabic text is never below 14px (handoff §3). */
+[dir='rtl'] .nl-page-header__meta { font-size: var(--nl-font-size-14); }

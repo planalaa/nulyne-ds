@@ -1,3 +1,18 @@
+import { Card } from './Card';
+import { figmaVariants as cardVariants } from './Card/Card.variants';
+import { ProjectPerformanceCard } from './ProjectPerformanceCard';
+import { figmaVariants as projectPerformanceCardVariants } from './ProjectPerformanceCard/ProjectPerformanceCard.variants';
+import { TopBar } from './TopBar';
+import { NotificationPanel } from './NotificationPanel';
+import { figmaVariants as notificationPanelVariants } from './NotificationPanel/NotificationPanel.variants';
+import { PageHeader } from './PageHeader';
+import { figmaVariants as pageHeaderVariants } from './PageHeader/PageHeader.variants';
+import { FormulaBuilder } from './FormulaBuilder';
+import { figmaVariants as formulaBuilderVariants } from './FormulaBuilder/FormulaBuilder.variants';
+import { TableCellSample } from './TableCell/TableCell.preview';
+import { figmaVariants as tableCellVariants } from './TableCell/TableCell.variants';
+import { SidebarSample } from './Sidebar/Sidebar.preview';
+import { figmaVariants as sidebarVariants } from './Sidebar/Sidebar.variants';
 import { ArrowRight, Check, EllipsisVertical, Plus, Search } from 'lucide-react';
 import { AvatarStatus } from './AvatarStatus';
 import { figmaVariants as avatarStatusVariants } from './AvatarStatus/AvatarStatus.variants';
@@ -504,4 +519,52 @@ export const catalog: Record<string, () => ReactNode> = {
   Drawer: () => <Drawer inline open onClose={() => {}} title={t('Edit Recommendation', 'تعديل التوصية')} secondaryAction={<Button variant="neutral">{t('Cancel', 'إلغاء')}</Button>} primaryAction={<Button>{t('Save', 'حفظ')}</Button>}><Textarea label={t('Recommendation', 'التوصية')} /></Drawer>,
   Tooltip: () => <VariantMatrix variants={tooltipVariants} render={(p) => <div style={{ padding: 'var(--nl-space-3xl)' }}><Tooltip {...p} open content={t('Delete unavailable: this element already has an edit.', 'لا يمكن الحذف: يوجد تعديل على هذا العنصر.')}><button type="button" aria-label={t('Why?', 'لماذا؟')}>?</button></Tooltip></div>} />,
   Menu: () => <VariantMatrix variants={menuVariants} render={(p) => <Menu {...p} aria-label={t('Preview', 'معاينة')} title={t('Select pillar', 'اختر المحور')} searchable searchPlaceholder={t('Search...', 'بحث...')} selectAllLabel={t('Select all', 'تحديد الكل')} clearLabel={t('Clear', 'مسح')} items={[{ value: 'a', label: t('Leadership & Vision', 'القيادة والرؤية'), hasLeadingIcon: false }, { value: 'b', label: t('Strategy & Planning', 'الاستراتيجية والتخطيط'), hasLeadingIcon: false }]} value={p.selection === 'multi' ? ['a'] : 'a'} />} />,
+  Card: () => <VariantMatrix variants={cardVariants} render={(p) => <div style={fieldWidth}><Card {...p}><CardHeader title={t('Leadership & Vision', 'القيادة والرؤية')} /><CardText>{t('Defines the direction and priorities of the organization.', 'يحدد اتجاه المؤسسة وأولوياتها.')}</CardText></Card></div>} />,
+  ProjectPerformanceCard: () => (
+    <VariantMatrix
+      variants={projectPerformanceCardVariants}
+      render={(p) => {
+        const s = { success: ['On track', 'على المسار', '91%'], warning: ['At risk', 'معرّض للخطر', '62%'], error: ['Off track', 'خارج المسار', '41%'] }[p.achievementTone];
+        return (
+          <div style={{ inlineSize: 'var(--sandbox-project-card-width)' }}>
+            <ProjectPerformanceCard achievementTone={p.achievementTone} title={t('Identity Access Hardening', 'تعزيز إدارة الهوية والوصول')} status={<Badge tone={p.achievementTone}>{t(s[0], s[1])}</Badge>} parent={t('Trusted Data and Cyber Foundations › Establish secure and trusted data foundations', 'أسس البيانات والأمن السيبراني الموثوقة › إرساء أسس بيانات آمنة وموثوقة')} planned="70%" actual="64%" achievement={s[2]} />
+          </div>
+        );
+      }}
+    />
+  ),
+  TopBar: () => <TopBar title={t('Admin Dashboard', 'لوحة تحكم المسؤول')} subtitle={t('Assessment Management System', 'نظام إدارة التقييمات')} user={{ name: t('Ahmed Hassan', 'أحمد حسن'), role: t('Admin', 'مسؤول'), initials: t('AH', 'أح') }} />,
+  NotificationPanel: () => (
+    <VariantMatrix
+      variants={notificationPanelVariants}
+      render={(p) => (
+        <NotificationPanel {...p}>
+          <NotificationItem tone="info" state="unread" title={t('New execution assigned', 'تم إسناد تنفيذ جديد')} message={t('You were assigned to Q2 Leadership Review.', 'تم إسنادك إلى مراجعة القيادة للربع الثاني.')} time={t('2 min ago', 'قبل ٢ دقيقة')} />
+          <NotificationItem tone="success" state="read" title={t('Execution results published', 'تم نشر نتائج التنفيذ')} message={t('Results for Digital Maturity are ready.', 'نتائج النضج الرقمي جاهزة.')} time={t('Yesterday', 'أمس')} />
+        </NotificationPanel>
+      )}
+    />
+  ),
+  PageHeader: () => (
+    <VariantMatrix
+      variants={pageHeaderVariants}
+      render={(p) => (
+        <div style={{ inlineSize: 'var(--sandbox-page-header-preview-width)', maxInlineSize: '100%' }}>
+          <PageHeader {...p} title={t('Assessment Models Library', 'مكتبة نماذج التقييم')} description={t('Choose from built-in models or create your own assessment framework', 'اختر من النماذج المدمجة أو أنشئ إطار تقييم خاصاً بك')} backLink={p.type === 'detail' ? { label: t('Back to Workshops', 'العودة إلى ورش العمل'), href: '#components' } : undefined} viewToggle={p.type === 'default' ? { value: 'grid', onChange: () => {} } : undefined} primaryAction={<Button size="lg" variant={p.type === 'detail' ? 'errorOutline' : 'primary'}>{p.type === 'detail' ? t('Delete', 'حذف') : t('Build New Model', 'إنشاء نموذج جديد')}</Button>} />
+        </div>
+      )}
+    />
+  ),
+  FormulaBuilder: () => (
+    <VariantMatrix
+      variants={formulaBuilderVariants}
+      render={(p) => (
+        <div style={{ inlineSize: 'var(--sandbox-page-header-preview-width)', maxInlineSize: '100%' }}>
+          <FormulaBuilder {...p} formula="(Revenue − Cost) / Revenue × 100" value={[{ kind: 'operator', label: '(' }, { kind: 'parameter', label: 'Revenue' }, { kind: 'operator', label: '−' }, { kind: 'parameter', label: 'Cost' }, { kind: 'operator', label: ')' }, { kind: 'operator', label: '/' }, { kind: 'parameter', label: 'Revenue' }, { kind: 'operator', label: '×' }, { kind: 'number', label: '100' }]} />
+        </div>
+      )}
+    />
+  ),
+  TableCell: () => <VariantMatrix variants={tableCellVariants} render={(p) => <table style={{ borderCollapse: 'collapse', inlineSize: 'var(--sandbox-table-preview-width)' }}><tbody><tr><TableCellSample p={p} t={t} /></tr></tbody></table>} />,
+  Sidebar: () => <VariantMatrix variants={sidebarVariants} render={(p) => <div style={{ display: 'flex', paddingInlineEnd: 'var(--nl-space-md)' }}><SidebarSample p={p} t={t} /></div>} />,
 };

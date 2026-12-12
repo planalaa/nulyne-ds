@@ -1,0 +1,27 @@
+/*
+ * ProjectPerformanceCard — Figma 1687:1271. Card + CardHeader (badge below) + CardText + CardDivider + CardMeta row,
+ * then the achievement row: label font.body.md text.secondary, value font.bodyStrong.md text.{success|warning|error},
+ * space-between, padding space.xs / space.md. Tokens only.
+ */
+.nl-project-performance-card__achievement {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--nl-space-sm);
+  padding: var(--nl-space-xs) var(--nl-space-md);
+  font-family: var(--nl-font-family-poppins);
+  font-size: var(--nl-font-size-14);
+  line-height: var(--nl-font-line-height-20);
+}
+
+[dir='rtl'] .nl-project-performance-card__achievement { font-family: var(--nl-font-family-ibm-plex-sans-arabic); }
+
+.nl-project-performance-card__label {
+  color: var(--nl-text-secondary);
+  font-weight: var(--nl-font-weight-regular);
+}
+
+.nl-project-performance-card__value { font-weight: var(--nl-font-weight-medium); }
+.nl-project-performance-card__value--success { color: var(--nl-text-success); }
+.nl-project-performance-card__value--warning { color: var(--nl-text-warning); }
+.nl-project-performance-card__value--error { color: var(--nl-text-error); }

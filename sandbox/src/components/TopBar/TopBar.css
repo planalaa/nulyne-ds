@@ -1,0 +1,86 @@
+/*
+ * TopBar — Figma 213:67. bg.surface, elevation/header (no token), padding block space.md, inline-start space.xl,
+ * inline-end topBar.paddingInlineEnd; title font.title.lg text.primary, subtitle font.body.xs text.secondary;
+ * actions gap space.lg, buttons gap space.sm; user gap space.sm: name font.title.xs, role font.body.xs text.secondary.
+ * Tokens only.
+ */
+.nl-top-bar {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--nl-space-lg);
+  padding-block: var(--nl-space-md);
+  padding-inline: var(--nl-space-xl) var(--nl-top-bar-padding-inline-end);
+  background-color: var(--nl-bg-surface);
+  box-shadow: var(--sandbox-elevation-header);
+  font-family: var(--nl-font-family-poppins);
+}
+
+[dir='rtl'] .nl-top-bar { font-family: var(--nl-font-family-ibm-plex-sans-arabic); }
+
+.nl-top-bar__title-block { min-inline-size: 0; }
+
+.nl-top-bar__actions { flex-shrink: 0; }
+.nl-top-bar__user-text { white-space: nowrap; }
+
+.nl-top-bar__title {
+  margin: 0;
+  color: var(--nl-text-primary);
+  font-size: var(--nl-font-size-20);
+  font-weight: var(--nl-font-weight-semibold);
+  line-height: var(--nl-font-line-height-28);
+}
+
+.nl-top-bar__subtitle {
+  margin: 0;
+  color: var(--nl-text-secondary);
+  font-size: var(--nl-font-size-12);
+  line-height: var(--nl-font-line-height-16);
+}
+
+.nl-top-bar__actions,
+.nl-top-bar__buttons,
+.nl-top-bar__user {
+  display: flex;
+  align-items: center;
+}
+
+.nl-top-bar__actions { gap: var(--nl-space-lg); }
+.nl-top-bar__buttons,
+.nl-top-bar__user { gap: var(--nl-space-sm); }
+
+.nl-top-bar__notifications { position: relative; display: inline-flex; }
+
+.nl-top-bar__count {
+  position: absolute;
+  inset-block-start: calc(-1 * var(--nl-space-2xs));
+  inset-inline-end: calc(-1 * var(--nl-space-2xs));
+  pointer-events: none;
+}
+
+.nl-top-bar__user-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.nl-top-bar__user-name {
+  color: var(--nl-text-primary);
+  font-size: var(--nl-font-size-14);
+  font-weight: var(--nl-font-weight-semibold);
+  line-height: var(--nl-font-line-height-20);
+}
+
+.nl-top-bar__user-role {
+  color: var(--nl-text-secondary);
+  font-size: var(--nl-font-size-12);
+  line-height: var(--nl-font-line-height-16);
+}
+
+/* RTL: Arabic text is never below 14px (handoff §3). */
+[dir='rtl'] .nl-top-bar__subtitle,
+[dir='rtl'] .nl-top-bar__user-role {
+  font-size: var(--nl-font-size-14);
+  line-height: var(--nl-font-line-height-20);
+}

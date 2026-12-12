@@ -149,6 +149,16 @@ All 10 sets + FeaturedIcon: T2, T3, C2 and Rule 6 pass; slots walked (no raw val
 - **Reviewer (Figma side):** new F102 (Tooltip `list` slots attached to nothing, a), F103 (Menu item restyled by overrides, b), F104 (Tabs test labels, b); F71, F72 (FormFooter, ConfirmDialog, Menu), F78 (FormFooter "·"), F79, F82 extended. OPEN: F8, F10, F16, F17, F26, F41. Nothing to fix in code.
 - **Arabic we wrote (flag for the content owner):** "إغلاق", Pagination "السابق" / "التالي" / "الصفحة" / "التنقل بين الصفحات", Breadcrumb "مسار التنقل" / "مستويات أخرى".
 
+## Batch 9 notes (12 Dec)
+- **Logo / LogoMark:** all 3 tones of each exported from Figma as SVG (`exportAsync`, read-only), saved unchanged in `sandbox/src/assets/logo/`. Sidebar uses the inverse tone.
+- **How Figma was compared:** bindings and inner parts of every set; Figma screenshots of Sidebar, FormulaBuilder and ProjectPerformanceCard next to Storybook in LTR and RTL. Variant coverage: all 88 sets + FeaturedIcon pass; Components page 88 of 88, 1273 cells, no console errors.
+- **Keyboard:** Sidebar collapse button (Enter toggles, aria-expanded and label follow, focus stays); FormulaBuilder token delete (Backspace / Delete, focus moves to the previous token; fixed: focus was lost).
+- **Accessibility (axe):** Dark + RTL clean apart from matrix-only duplicate landmarks (6 Sidebars, 2 NotificationPanels on one page). Light: known `text.link` 4.32:1 (F41: TableCell score, back link, outline Buttons) and `text.secondary` on `bg.infoSubtle` 4.23:1 (tinted Card text, as MetricCard). Fixed: PageHeader `<header>` made a second banner → div; TableCell progress bars and selects had no name → `fieldLabel`. No Arabic text below 14px.
+- **Reviewer (Figma side):** new F105 (ProjectPerformanceCard raw padding, a), F106 (3 stale descriptions, a), F107 (achievement label vs handoff, b), F108 (PageHeader RTL meta test copy, b), F109 (Logo / LogoMark raw colours, b), F110 (ProjectPerformanceCard has no content props, c), F111 (TableCell `captionTone` base value, c); F41, F71, F72, F78, F82, F87, F95 extended. OPEN: F3, F20, F21, F26. Each set has its own docs container. Nothing to fix in code (code already uses Latin scores, `space.md`, the handoff label).
+- **Decisions taken from the docs:** PageHeader keeps Figma's `type` (handoff writes `variant`); TopBar's CountBadge keeps Latin digits like CountBadge (batch 4) — see the open question on count badges; FormulaBuilder validation uses Alert's description (regular text, as Figma).
+- **No token, in `no-token.css`:** elevation/header shadow, Sidebar 256 / 68 and collapse top 22, Logo 132, NotificationPanel 384, ProjectPerformanceCard 256, TableCell input 96.
+- **Arabic we wrote (flag for the content owner):** Sidebar item labels, TopBar button names ("تبديل المظهر", "تبديل اللغة"), NotificationPanel empty title "لا جديد لديك", FormulaBuilder toolbar labels, TableCell action names, collapse / expand labels.
+
 ## Icons (lucide-react 1.90.0)
 1,666 Figma `icon/*` names compared with lucide-react 1.90.0 (2,505 icons, 12 Dec): **1,648 match exactly** (the kebab name is the same); 18 don't:
 - **Brand logos, not in lucide-react 1.x (16):** chromium, codepen, codesandbox, dribbble, facebook, figma, framer, github, gitlab, instagram, linkedin, slack, trello, twitch, twitter, youtube.
@@ -265,20 +275,20 @@ Not yet checked: whether any of the 18 is the default icon of a component set. E
 | 78 | Drawer | Modal | 199:510 | 2 | IconButton, TextInput, Button | 1 | 8 | committed | Built + Figma compared: matches. Keyboard tested LTR + RTL: from the inline end (left in RTL), focus in / trapped / Esc / backdrop / back to the trigger. |
 | 79 | Tooltip | Tooltip | 1091:37 | 8 | TooltipListItem | 1 | 8 | committed | Built + Figma compared: matches; placements mirror in RTL. Tested: hover opens at ~300 ms (hidden at 250, shown at 350), focus opens at once, Esc and leave close, aria-describedby. No flip yet (product code). Audit: F16, F17 |
 | 80 | Menu | Select | 89:399 | 4 | TextInput, MenuItem, Button | 2 | 8 | committed | Built + Figma compared: matches. Keyboard tested LTR + RTL: focus to the selected item, ↑ ↓ wrap, Home / End, Enter chooses and returns focus, Esc closes, type-ahead. Audit: F2, F8, F14 |
-| 81 | FormulaBuilder | Formula builder | 907:105 | 4 | Badge, Button, Alert | 2 | 9 | todo | Audit: F3 |
-| 82 | TableCell | Table | 171:265 | 150 | Avatar, Badge, Link, IconButton, ProgressBar, Checkbox, Select, TextInput, EntityTag, Button, StatusTrend | 2 | 9 | todo | 1 icon |
-| 83 | Card | Card | 193:703 | 12 | CardHeader, CardText | 2 | 9 | todo | Audit: F20 |
-| 84 | Sidebar | Sidebar | 108:214 | 12 | SidebarItem, Avatar (Logo@Logo, LogoMark@Logo) | 2 | 9 | todo | Needs the Logo and LogoMark SVG assets (row 0b, before batch 9). 6 icons |
-| 85 | TopBar | Top bar | 213:67 | 2 | IconButton, CountBadge, Avatar | 2 | 9 | todo |  |
-| 86 | NotificationPanel | Top bar | 220:357 | 4 | NotificationItem, EmptyState | 2 | 9 | todo | Audit: F21 |
-| 87 | PageHeader | Page header & footer | 239:55 | 4 | Badge, Select, ButtonGroupItem, Button, Breadcrumb, Link, Alert | 2 | 9 | todo |  |
-| 88 | ProjectPerformanceCard | Card | 1687:1271 | 6 | Card | 3 | 9 | todo |  |
+| 81 | FormulaBuilder | Formula builder | 907:105 | 4 | Badge, Button, Alert | 2 | 9 | committed | Built + Figma compared: matches (edit box 2px border.focus, readOnly sunken). Expression is an LTR list; Backspace / Delete removes a focused token and focus moves to the previous one (tested). Validation in aria-live. Audit: F3 |
+| 82 | TableCell | Table | 171:265 | 150 | Avatar, Badge, Link, IconButton, ProgressBar, Checkbox, Select, TextInput, EntityTag, Button, StatusTrend | 2 | 9 | committed | Built + Figma compared: all 19 types, 75 variants. A td; hover CSS, selected bg.selected. Scores Latin (Figma RTL "٣٫٨ / من ٥" — F95). Progress bars and selects named by `fieldLabel`. |
+| 83 | Card | Card | 193:703 | 12 | CardHeader, CardText | 2 | 9 | committed | Built + Figma compared: matches. An article; hover / focus-within border.accent, selected bg.unread + border.info + aria-current. Audit: F20 |
+| 84 | Sidebar | Sidebar | 108:214 | 12 | SidebarItem, Avatar (Logo@Logo, LogoMark@Logo) | 2 | 9 | committed | Built + Figma compared: 3 products × collapsed, LTR + RTL; Logo / LogoMark from the exported SVGs. Collapse button tested by keyboard (aria-expanded, label, focus kept). SidebarItem follows the Sidebar's collapsed state (context). |
+| 85 | TopBar | Top bar | 213:67 | 2 | IconButton, CountBadge, Avatar | 2 | 9 | committed | Built + Figma compared: matches. A banner; bell / theme / language IconButtons named; CountBadge decorative (count in the bell's name). |
+| 86 | NotificationPanel | Top bar | 220:357 | 4 | NotificationItem, EmptyState | 2 | 9 | committed | Built + Figma compared: matches (list and empty). Section named by its h2; Mark all as read is a button. Audit: F21 |
+| 87 | PageHeader | Page header & footer | 239:55 | 4 | Badge, Select, ButtonGroupItem, Button, Breadcrumb, Link, Alert | 2 | 9 | committed | Built + Figma compared: default and detail, LTR + RTL. A div (TopBar is the banner); h1 title; view toggle a radiogroup; RTL back arrow mirrored. |
+| 88 | ProjectPerformanceCard | Card | 1687:1271 | 6 | Card | 3 | 9 | committed | Built + Figma compared: matches; RTL achievement label is the handoff's "نسبة التحقيق" (Figma: "نسبة الإنجاز"). |
 
 ### Helpers outside the 88 (decided 12 Dec)
 | # | Helper | From | Needed by | Before | Status | Notes |
 |---|---|---|---|---|---|---|
 | 0a | FeaturedIcon | Data display (142:85), set 142:104 | EmptyState, ConfirmDialog | batch 7 | built (12 Dec) | Built with the skill: 6 tones, all bound (`featuredIcon.size`, `featuredIcon.iconSize`, `bg.<tone>Subtle`, `icon.<tone>`); aria-hidden. Storybook "Helpers"; variant check reads `docs/figma/helper-sets.txt`. Not on the Components page (it lists the 88). |
-| 0b | Logo, LogoMark | Logo page (120:2) | Sidebar | batch 9 | todo | SVG assets exported from Figma (read-only export), not redrawn. |
+| 0b | Logo, LogoMark | Logo page (120:2) | Sidebar | batch 9 | built | Exported 12 Dec with Figma's own SVG export (read-only), not redrawn: `sandbox/src/assets/logo/` logo-{default,inverse,dark}.svg, logomark-{default,inverse,dark}.svg. |
 
 ## Batches
 | Batch | Sets | Variants | Status |
@@ -291,5 +301,5 @@ Not yet checked: whether any of the 18 is the default icon of a component set. E
 | 6 | 10 | 82 | committed (12 Dec) |
 | 7 | 10 | 222 | committed (12 Dec) |
 | 8 | 10 | 76 | committed (12 Dec) |
-| 9 | 8 | 194 | todo |
+| 9 | 8 | 194 | committed (12 Dec) |
 | **Total** | **88** | **2353** | |

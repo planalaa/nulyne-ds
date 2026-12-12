@@ -61,4 +61,15 @@
   --sandbox-menu-width: 320px; /* no token: Menu width 320 (Figma fixed) */
   --sandbox-menu-max-height: 320px; /* no token: Menu list max height ~320 (handoff) */
   --sandbox-font-mono: ui-monospace, SFMono-Regular, Menlo, monospace; /* no token: code font for the CSS and token chains */
+  --sandbox-elevation-header: 0 4px 16px rgb(0 0 0 / 6%); /* no token: elevation/header effect style (handoff §5 TopBar; shadow tokens only proposed) */
+  --sandbox-sidebar-width: 256px; /* no token: Sidebar width 256 (handoff, unbound) */
+  --sandbox-sidebar-collapsed-width: 68px; /* no token: Sidebar collapsed width 68 (unbound) */
+  --sandbox-sidebar-collapse-top: 22px; /* no token: Sidebar collapse button top offset 22 (absolute in Figma) */
+  --sandbox-logo-width: 132px; /* no token: Logo instance width 132 in the Sidebar header */
+  --sandbox-notification-panel-width: 384px; /* no token: NotificationPanel width 384 (unbound) */
+  --sandbox-project-card-width: 256px; /* no token: ProjectPerformanceCard width 256 (handoff, card grid) */
+  --sandbox-table-input-width: 96px; /* no token: TableCell input width 96 (handoff "TextInput sm, 96") */
+  --sandbox-table-preview-width: 320px; /* preview only: table width in the variant matrix */
+  --sandbox-page-header-preview-width: 1000px; /* preview only: PageHeader / FormulaBuilder width in the variant matrix */
+  --sandbox-sidebar-preview-height: 820px; /* preview only: Sidebar story height (Figma 820) */
 }

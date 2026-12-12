@@ -848,6 +848,82 @@ An `<ol>` with `aria-label`; the current step has `aria-current="step"`.
 
 `bg.surface`, `border.subtle`, `radius.md`, `elevation/1`; list padding `space.2xs`; rows full width (MenuItem sm). `role="menu"`: ↑ ↓ (wrap), Home / End, Enter / Space select, Esc closes, type-ahead on the first letters.
 
+## Batch 9 (12 Dec)
+
+Sources: Figma bindings read 12 Dec (every type of TableCell; Sidebar per product; inner parts) and handoff §5 Table, Sidebar (+ strategyWorkspace, 29 Nov), TopBar and notification panel, §7 PageHeader (22–26 Nov, 7 Dec), Card (12 Nov), FormulaBuilder (25 Nov), ProjectPerformanceCard (9 Dec). Logo / LogoMark are SVG assets exported from Figma, not components.
+
+### FormulaBuilder (907:105, page Formula builder) — batch 9
+| Figma property | Kind | Code prop | Type | Default | Notes |
+|---|---|---|---|---|---|
+| expression (slot) | slot | `value` | `{ kind: 'parameter' \| 'operator' \| 'number'; label }[]` | — | A list (`ul`, `dir="ltr"` in RTL pages). Parameter = Badge info, operator = Badge warning, number = text. |
+| mode | variant | `mode` | `'edit' \| 'readOnly'` | `'edit'` | readOnly: no toolbar, sunken box. |
+| formula | text | `formula` | `string` | — | Preview line, LTR. |
+| hasPreview, previewLabel / previewLabelAr | boolean + text | `hasPreview`, `previewLabel` | `boolean`, `ReactNode` | `true`, "Preview formula" / "معاينة المعادلة" | |
+| hasValidation | boolean | `hasValidation`, `validationMessage` | `boolean`, `ReactNode` | `true` | Alert success in `aria-live="polite"`. |
+| — (handoff) | — | `onRemoveToken`, `onAddParameter`, `onAddOperator`, `onAddFunction`, `onValidate`, `onPreview` | functions | — | Backspace / Delete on a focused token removes it (handoff a11y suggestion, to agree with Ahmed / Hani). |
+
+### TableCell (171:265, page Table) — batch 9
+| Figma property | Kind | Code prop | Type | Default | Notes |
+|---|---|---|---|---|---|
+| type | variant | `type` | 19 values | `'text'` | text, avatar, badge, actions, menu, progress, checkbox, score, twoLine, select, icon, input, entity, link, progressDetail, scoreLevel, button, trend, labeledText. |
+| align | variant | `align` | `'start' \| 'end'` | `'start'` | |
+| state | variant | `isSelected` (+ CSS :hover) | `boolean` | `false` | |
+| captionTone | variant | `captionTone` | `'secondary' \| 'error' \| 'warning'` | `'secondary'` | |
+| text / textAr, title / titleAr, subtitle / subtitleAr | text | `text`, `title`, `subtitle` | | — | `hasTitle` (entity) = whether `title` is given. |
+| score / scoreAr, scoreMax / scoreMaxAr, level / levelAr | text | `score`, `scoreMax`, `level` | `string`, `string`, `ReactNode` | — | Scores Latin in both directions (digits rule). |
+| hasBadge, hasSecondaryBadge, hasCaption + caption / captionAr, hasLink | booleans | `badge`, `secondaryBadge`, `caption`, `link` | `ReactNode` | — | Exposed instances. |
+| hasDeleteAction | boolean | `onDelete` | function | — | Also the delete action of `actions`. |
+| icon | instance swap | `icon`, `iconLabel` | `LucideIcon`, `string` | — | |
+| hasSuffix, suffix / suffixAr | boolean + text | `suffix` | `ReactNode` | — | input type. |
+| tags (slot) | slot | `tags` | `ReactNode` | — | EntityTags. |
+| — (handoff) | — | `progress`, `checked`, `onCheckedChange`, `value`, `options`, `onValueChange`, `fieldLabel`, `onView`, `onPrint`, `onMenu`, `children` | | — | `fieldLabel` names the select, input or progress bar. link / button / trend take the exposed instance as `children`. |
+
+### Card (193:703, page Card) — batch 9
+| Figma property | Kind | Code prop | Type | Default | Notes |
+|---|---|---|---|---|---|
+| content (slot) | slot | `children` | `ReactNode` | — | An `article`. |
+| state | variant | `isSelected`, `isDisabled` (+ CSS :hover, :focus-within) | `boolean` | `false` | selected sets `aria-current="true"`. |
+| surface | variant | `surface` | `'default' \| 'tinted'` | `'default'` | |
+
+### Sidebar (108:214, page Sidebar) — batch 9
+| Figma property | Kind | Code prop | Type | Default | Notes |
+|---|---|---|---|---|---|
+| product | variant | `product` | `'insights' \| 'strategy' \| 'strategyWorkspace'` | `'insights'` | strategyWorkspace is an open question (handoff 29 Nov). |
+| isCollapsed | variant | `isCollapsed`, `onCollapsedChange` | `boolean`, function | `false` | SidebarItems follow it through context. |
+| hasConfiguration | boolean | `children` | `ReactNode` | — | Navigation content: SidebarItems and `SidebarSection`s; the Configuration section is a child. |
+| — (handoff) | — | `user`, `workspace`, `license`, `helpHref`, `onUserMenu` | | — | Footer and workspace switcher (strategyWorkspace). |
+
+### TopBar (213:67, page Top bar) — batch 9
+| Figma property | Kind | Code prop | Type | Default | Notes |
+|---|---|---|---|---|---|
+| title / titleAr, hasSubtitle + subtitle / subtitleAr | text | `title`, `subtitle` | `ReactNode` | — | |
+| userName / userNameAr, userRole / userRoleAr | text | `user` | `{ name, role?, initials? }` | — | |
+| hasUnread | boolean | `hasUnread`, `unreadCount` | `boolean`, `number` | `true`, `4` | |
+| hasThemeToggle, hasLanguageSwitch | booleans | `hasThemeToggle`, `hasLanguageSwitch` | `boolean` | `true` | + `onNotifications`, `onThemeToggle`, `onLanguageSwitch`. |
+
+### NotificationPanel (220:357, page Top bar) — batch 9
+| Figma property | Kind | Code prop | Type | Default | Notes |
+|---|---|---|---|---|---|
+| title / titleAr | text | `title` | `ReactNode` | "Notifications" / "الإشعارات" | h2. |
+| list (slot) | slot | `children` | NotificationItems | — | |
+| content | variant | `content` | `'list' \| 'empty'` | `'list'` | + `onMarkAllRead`, `viewAllHref`. |
+
+### PageHeader (239:55, page Page header & footer) — batch 9
+| Figma property | Kind | Code prop | Type | Default | Notes |
+|---|---|---|---|---|---|
+| type | variant | `type` | `'default' \| 'detail'` | `'default'` | Handoff writes `variant`; code keeps the Figma name (rule 3). |
+| title / titleAr, hasDescription + description / descriptionAr | text | `title`, `description` | `ReactNode` | — | h1. |
+| hasBadge, hasStatusRow + statusRow, hasMeta + meta | booleans + slots | `badge`, `statusRow`, `meta` | `ReactNode`, `ReactNode`, `string[]` | — | meta joined by "·" ("،" in RTL). |
+| hasViewToggle | boolean | `viewToggle` | `{ value, onChange }` | — | Radiogroup, icon-only items named. |
+| hasControl, hasTertiaryAction, hasSecondaryAction, hasPrimaryAction | booleans | `control`, `tertiaryAction`, `secondaryAction`, `primaryAction` | `ReactNode` | — | |
+| hasBackLink, hasBreadcrumb, hasAlert | booleans | `backLink`, `breadcrumb`, `alert` | `{ label, href }`, `ReactNode`, `ReactNode` | — | detail only. |
+
+### ProjectPerformanceCard (1687:1271, page Card) — batch 9
+| Figma property | Kind | Code prop | Type | Default | Notes |
+|---|---|---|---|---|---|
+| achievementTone | variant | `achievementTone` | `'success' \| 'warning' \| 'error'` | `'success'` | |
+| — (handoff) | — | `title`, `status`, `parent`, `planned`, `actual`, `achievement` | | — | Labels fixed copy; Arabic achievement label from the handoff. |
+
 ## Not in Figma yet
 | Set | What the handoff asks for | Handoff section | Status |
 |---|---|---|---|
