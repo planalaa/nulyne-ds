@@ -1,0 +1,11 @@
+/* CardDivider — Figma 193:561. 1px border.subtle top line, solid or dashed (Figma dash 4/4; CSS dashed). Tokens only. */
+.nl-card-divider {
+  align-self: stretch;
+  margin: 0;
+  border: none;
+  border-block-start: var(--nl-border-width-default) solid var(--nl-border-subtle);
+}
+
+.nl-card-divider--dashed {
+  border-block-start-style: dashed;
+}

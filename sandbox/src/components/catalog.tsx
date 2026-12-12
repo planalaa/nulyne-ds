@@ -24,6 +24,26 @@ import { Button } from './Button';
 import { figmaVariants as buttonVariants } from './Button/Button.variants';
 import { ButtonGroupItemPreview } from './ButtonGroupItem/ButtonGroupItemPreview';
 import { figmaVariants as buttonGroupItemVariants } from './ButtonGroupItem/ButtonGroupItem.variants';
+import { BulletItem } from './BulletItem';
+import { figmaVariants as bulletItemVariants } from './BulletItem/BulletItem.variants';
+import { CardDivider } from './CardDivider';
+import { figmaVariants as cardDividerVariants } from './CardDivider/CardDivider.variants';
+import { CardMetaItem } from './CardMetaItem';
+import { figmaVariants as cardMetaItemVariants } from './CardMetaItem/CardMetaItem.variants';
+import { CardText } from './CardText';
+import { figmaVariants as cardTextVariants } from './CardText/CardText.variants';
+import { ChangeLine } from './ChangeLine';
+import { figmaVariants as changeLineVariants } from './ChangeLine/ChangeLine.variants';
+import { CircularProgress } from './CircularProgress';
+import { figmaVariants as circularProgressVariants } from './CircularProgress/CircularProgress.variants';
+import { FactCard } from './FactCard';
+import { figmaVariants as factCardVariants } from './FactCard/FactCard.variants';
+import { PeriodChip } from './PeriodChip';
+import { figmaVariants as periodChipVariants } from './PeriodChip/PeriodChip.variants';
+import { RaciCell } from './RaciCell';
+import { figmaVariants as raciCellVariants } from './RaciCell/RaciCell.variants';
+import { TreeNodeIcon } from './TreeNodeIcon';
+import { figmaVariants as treeNodeIconVariants } from './TreeNodeIcon/TreeNodeIcon.variants';
 import { Checkbox } from './Checkbox';
 import { figmaVariants as checkboxVariants } from './Checkbox/Checkbox.variants';
 import { IconButton } from './IconButton';
@@ -144,4 +164,31 @@ export const catalog: Record<string, () => ReactNode> = {
   ),
   ProgressBar: () => <VariantMatrix variants={progressBarVariants} render={(p) => <div style={fieldWidth}><ProgressBar {...p} aria-label={t('Progress', 'التقدم')} /></div>} />,
   SegmentedProgress: () => <VariantMatrix variants={segmentedProgressVariants} render={(p) => <div style={fieldWidth}><SegmentedProgress {...p} aria-label={t('Progress', 'التقدم')} /></div>} />,
+  CircularProgress: () => <VariantMatrix variants={circularProgressVariants} render={(p) => <CircularProgress {...p} aria-label={t('Progress', 'التقدم')} />} />,
+  BulletItem: () => (
+    <VariantMatrix
+      variants={bulletItemVariants}
+      render={(p) => {
+        const item = <BulletItem {...p} number={t('1.', '١.')}>{t('Define a balanced set of KPIs aligned to strategic objectives.', 'حدد مجموعة متوازنة من مؤشرات الأداء المرتبطة بالأهداف الاستراتيجية.')}</BulletItem>;
+        return p.type === 'numbered' ? <ol style={{ ...wideWidth, margin: 0, padding: 0 }}>{item}</ol> : <ul style={{ ...wideWidth, margin: 0, padding: 0 }}>{item}</ul>;
+      }}
+    />
+  ),
+  CardText: () => <VariantMatrix variants={cardTextVariants} render={(p) => <div style={wideWidth}><CardText {...p}>{t('Capability Maturity Model Integration for Development.', 'نموذج تكامل نضج القدرات للتطوير.')}</CardText></div>} />,
+  CardMetaItem: () => <VariantMatrix variants={cardMetaItemVariants} render={(p) => <CardMetaItem {...p} label={t('7 Pillars', '٧ محاور')} />} />,
+  CardDivider: () => <VariantMatrix variants={cardDividerVariants} render={(p) => <div style={{ ...wideWidth, display: 'flex', flexDirection: 'column' }}><CardDivider {...p} /></div>} />,
+  TreeNodeIcon: () => <VariantMatrix variants={treeNodeIconVariants} render={(p) => <TreeNodeIcon {...p} />} />,
+  FactCard: () => (
+    <VariantMatrix
+      variants={factCardVariants}
+      render={(p) => (
+        <div style={wideWidth}>
+          <FactCard {...p} label={t('Published · v.2', 'منشور · الإصدار ٢')} subtitle={t('Description', 'الوصف')}>{t('Raise satisfaction through faster service delivery.', 'رفع الرضا من خلال تقديم خدمة أسرع.')}</FactCard>
+        </div>
+      )}
+    />
+  ),
+  RaciCell: () => <VariantMatrix variants={raciCellVariants} render={(p) => <RaciCell {...p} />} />,
+  ChangeLine: () => <VariantMatrix variants={changeLineVariants} render={(p) => <ChangeLine {...p} label={t('Project Status:', 'حالة المشروع:')} oldValue={t('On Track', 'على المسار')} newValue={t('At Risk', 'معرّض للخطر')} />} />,
+  PeriodChip: () => <VariantMatrix variants={periodChipVariants} render={(p) => <PeriodChip {...p} label={t('Jan', 'يناير')} date={t('31 Jan', '٣١ يناير')} />} />,
 };

@@ -1,0 +1,19 @@
+/* CardText — Figma 193:467. Padding space.md / space.xs; description font.body.xs text.secondary; subtitle font.bodyStrong.xs cardText.subtitle. Tokens only. */
+.nl-card-text {
+  margin: 0;
+  padding: var(--nl-space-xs) var(--nl-space-md);
+  color: var(--nl-text-secondary);
+  font-family: var(--nl-font-family-poppins);
+  font-size: var(--nl-font-size-12);
+  font-weight: var(--nl-font-weight-regular);
+  line-height: var(--nl-font-line-height-16);
+}
+
+.nl-card-text--subtitle {
+  color: var(--nl-card-text-subtitle);
+  font-weight: var(--nl-font-weight-medium);
+}
+
+[dir='rtl'] .nl-card-text {
+  font-family: var(--nl-font-family-ibm-plex-sans-arabic);
+}

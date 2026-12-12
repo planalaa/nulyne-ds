@@ -242,6 +242,96 @@ Accessibility: `role="progressbar"` with `aria-valuenow` / `aria-valuemin` / `ar
 
 Accessibility: `role="progressbar"` with the value; segments are decorative.
 
+## Batch 3 (12 Dec)
+
+Sources: Figma bindings read 12 Dec (every LTR variant; CircularProgress values 0/50 per size and tone) and handoff §5 Progress, Result parts (22 Nov), Activity & RACI (12 Nov), Tree (TreeNodeIcon), Change Package (CardMetaItem, FactCard, 29 Nov), Analysis parts (PeriodChip, ChangeLine), §19.4 (`tone` base `neutral`, CardDivider `style` → `variant`). Arabic text styles have the same sizes as English (read 12 Dec).
+
+### CircularProgress (135:917, page Progress) — batch 3
+| Figma property | Kind | Code prop | Type | Default | Notes |
+|---|---|---|---|---|---|
+| hasLabel | boolean | `hasLabel` | `boolean` | `true` | Value text in the centre: sm `font.bodyStrong.xs`, md / lg `font.title.lg`. |
+| size | variant | `size` | `'sm' \| 'md' \| 'lg'` | `'sm'` | `circularProgress.size.*` 48 / 64 / 80. Ring thickness from Figma's arc (inner radius 0.80 / 0.86 / 0.88) — geometry, drawn in SVG units. |
+| tone | variant | `tone` | `'neutral' \| 'success' \| 'warning' \| 'error'` | `'neutral'` | Fill `bg.progress*`, track `bg.progressTrack`. |
+| value | variant | `value` | `number` (0–100) | `0` | Starts at 12 o'clock, clockwise (handoff §5). |
+| — | — | `label` | `string` | `"{value}%"` | Handoff §5 (`label="3/5"`). Latin (F4). |
+
+Accessibility: `role="progressbar"` + `aria-valuenow/min/max`; name via native `aria-label`.
+
+### BulletItem (650:19, page Result parts) — batch 3
+| Figma property | Kind | Code prop | Type | Default | Notes |
+|---|---|---|---|---|---|
+| text / textAr | text | `children` | `ReactNode` | — | `font.body.md` (md) / `font.body.xs` (sm), `text.secondary`. |
+| number / numberAr | text | `number` | `string` | — | `type="numbered"` only ("1." / "١."). |
+| tone | variant | `tone` | `'neutral' \| 'success' \| 'error' \| 'accent'` | `'neutral'` | Dot `icon.info` (neutral) / `icon.success` / `icon.error` / `icon.accent`. Figma has tones for `bullet` only. |
+| size | variant | `size` | `'md' \| 'sm'` | `'md'` | |
+| type | variant | `type` | `'bullet' \| 'numbered'` | `'bullet'` | |
+
+Accessibility: an `<li>`; the list (`<ul>` / `<ol>`) belongs to the parent. The dot is decorative. Dot 6 has no token.
+
+### CardText (193:467, page Card) — batch 3
+| Figma property | Kind | Code prop | Type | Default | Notes |
+|---|---|---|---|---|---|
+| text / textAr | text | `children` | `ReactNode` | — | Padding `space.md` / `space.xs`. |
+| type | variant | `type` | `'description' \| 'subtitle'` | `'description'` | description `font.body.xs text.secondary`; subtitle `font.bodyStrong.xs cardText.subtitle`. |
+
+### CardMetaItem (193:476, page Card) — batch 3
+| Figma property | Kind | Code prop | Type | Default | Notes |
+|---|---|---|---|---|---|
+| label / labelAr | text | `label` | `ReactNode` | — | `font.bodyStrong.xs`. |
+| icon | instance swap | `icon` | `LucideIcon` | `GalleryVerticalEnd` | `type="icon"`: 18 icon (no token) in `icon.subtle`. |
+| type | variant | `type` | `'icon' \| 'status'` | `'icon'` | `status`: dot `cardMetaItem.dotSize` (8) in `icon.<tone>`. |
+| tone | variant | `tone` | `'neutral' \| 'info' \| 'success' \| 'warning' \| 'error'` | `'neutral'` | `status` only (handoff §9): label `text.<tone>` (neutral `text.secondary`). |
+
+### CardDivider (193:561, page Card) — batch 3
+| Figma property | Kind | Code prop | Type | Default | Notes |
+|---|---|---|---|---|---|
+| variant | variant | `variant` | `'solid' \| 'dashed'` | `'solid'` | §19.4 (`style` → `variant`). 1px `border.subtle`; Figma dash 4/4, CSS `dashed`. |
+
+Accessibility: `<hr>`.
+
+### TreeNodeIcon (472:243, page Tree) — batch 3
+| Figma property | Kind | Code prop | Type | Default | Notes |
+|---|---|---|---|---|---|
+| type | variant | `type` | `'pillar' \| 'dimension' \| 'subDimension' \| 'question'` | `'pillar'` | Icons `layers` · `folder` · `list` · `circle-question-mark`, 16; colours `icon.info` · `treeNodeIcon.dimension` · `icon.warning` · `icon.success` (handoff Tree). |
+
+Accessibility: decorative (`aria-hidden`); the tree item names the node.
+
+### FactCard (251:83, page Activity & RACI) — batch 3
+| Figma property | Kind | Code prop | Type | Default | Notes |
+|---|---|---|---|---|---|
+| label / labelAr | text | `label` | `ReactNode` | — | `font.title.xs`. |
+| subtitle / subtitleAr | text | `subtitle` | `ReactNode` | — | `font.body.md text.secondary`. |
+| text / textAr | text | `children` | `ReactNode` | — | `font.body.md`. |
+| tone | variant | `tone` | `'neutral' \| 'warning' \| 'success'` | `'neutral'` | neutral `bg.surface` + `border.subtle`; warning / success `bg.<tone>Subtle`, no border (handoff §9). |
+
+### RaciCell (251:108, page Activity & RACI) — batch 3
+| Figma property | Kind | Code prop | Type | Default | Notes |
+|---|---|---|---|---|---|
+| state | variant | `state` | `'allowed' \| 'denied' \| 'none'` | `'allowed'` | allowed `check` `icon.link`, denied `minus` `icon.disabled`, none empty; cell 48 × 24 (no token). |
+
+Accessibility: content of a `<td>` in a real `<table>` (handoff). Visually hidden text "Allowed" / "Not allowed" ("مسموح" / "غير مسموح", our translation).
+
+### ChangeLine (1622:724, page Activity & RACI) — batch 3
+| Figma property | Kind | Code prop | Type | Default | Notes |
+|---|---|---|---|---|---|
+| label / labelAr | text | `label` | `ReactNode` | — | `font.body.md`. |
+| oldValue / oldValueAr, hasOldValue | text + boolean | `oldValue`, `hasOldValue` | `ReactNode`, `boolean` | —, `true` | Hides the old value and the arrow. |
+| newValue / newValueAr | text | `newValue` | `ReactNode` | — | `font.bodyStrong.md` (neutral) / `font.body.md` (muted). |
+| tone | variant | `tone` | `'neutral' \| 'muted'` | `'neutral'` | §19.4 (`default` → `neutral`); muted = all `text.secondary`. |
+
+Accessibility: arrow "→" / "←" is `aria-hidden`; visually hidden "changed from … to …" ("تغيّر من … إلى …", our translation), as the handoff asks.
+
+### PeriodChip (1507:75, page Analysis parts) — batch 3
+| Figma property | Kind | Code prop | Type | Default | Notes |
+|---|---|---|---|---|---|
+| label / labelAr | text | `label` | `ReactNode` | — | `font.bodyStrong.xs`. |
+| date / dateAr | text | `date` | `ReactNode` | — | `font.body.2xs`. Dates use Arabic-Indic digits in RTL (content). |
+| status | variant | `status` | `'published' \| 'due' \| 'missing' \| 'notRequired' \| 'notEnded' \| 'outside'` | `'published'` | Fill / border / text per status (Figma). Width 96 (no token). |
+| hasDraft | boolean | `hasDraft` | `boolean` | `false` | 8 dot `bg.info` in the top end corner, inset `space.2xs`. |
+| hasCount, count / countAr | boolean + text | `hasCount`, `count` | `boolean`, `string` | `false`, — | Pill `bg.info`, `font.label.xs text.inverse`, in the top end corner. |
+
+Accessibility: the draft dot is `role="img"` "Draft" ("مسودة", our translation). Colour isn't the only signal: the status is also in the parent (CoverageGrid legend).
+
 ## Not in Figma yet
 | Set | What the handoff asks for | Handoff section | Status |
 |---|---|---|---|

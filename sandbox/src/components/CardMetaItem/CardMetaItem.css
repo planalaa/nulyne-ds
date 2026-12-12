@@ -1,0 +1,41 @@
+/*
+ * CardMetaItem — Figma 193:476. Gap space.2xs; label font.bodyStrong.xs. icon: 18 icon (no token) icon.subtle,
+ * label text.secondary. status: dot cardMetaItem.dotSize in icon.<tone> (neutral icon.subtle), label text.<tone>
+ * (neutral text.secondary). Tokens only.
+ */
+.nl-card-meta-item {
+  --_dot: var(--nl-icon-subtle);
+  --_fg: var(--nl-text-secondary);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--nl-space-2xs);
+  color: var(--_fg);
+  font-family: var(--nl-font-family-poppins);
+  font-size: var(--nl-font-size-12);
+  font-weight: var(--nl-font-weight-medium);
+  line-height: var(--nl-font-line-height-16);
+}
+
+[dir='rtl'] .nl-card-meta-item {
+  font-family: var(--nl-font-family-ibm-plex-sans-arabic);
+}
+
+.nl-card-meta-item__icon {
+  flex: none;
+  inline-size: var(--sandbox-card-meta-icon);
+  block-size: var(--sandbox-card-meta-icon);
+  color: var(--nl-icon-subtle);
+}
+
+.nl-card-meta-item__dot {
+  flex: none;
+  inline-size: var(--nl-card-meta-item-dot-size);
+  block-size: var(--nl-card-meta-item-dot-size);
+  border-radius: var(--nl-radius-full);
+  background-color: var(--_dot);
+}
+
+.nl-card-meta-item--info { --_dot: var(--nl-icon-info); --_fg: var(--nl-text-info); }
+.nl-card-meta-item--success { --_dot: var(--nl-icon-success); --_fg: var(--nl-text-success); }
+.nl-card-meta-item--warning { --_dot: var(--nl-icon-warning); --_fg: var(--nl-text-warning); }
+.nl-card-meta-item--error { --_dot: var(--nl-icon-error); --_fg: var(--nl-text-error); }

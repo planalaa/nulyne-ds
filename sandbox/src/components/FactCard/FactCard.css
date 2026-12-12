@@ -1,0 +1,41 @@
+/*
+ * FactCard — Figma 251:83. Padding space.sm / space.md, gap space.2xs, radius.md. neutral bg.surface +
+ * 1px border.subtle (adds to the box, as Figma); warning / success bg.<tone>Subtle, no border. Label
+ * font.title.xs text.primary; subtitle font.body.md text.secondary; text font.body.md text.primary. Tokens only.
+ */
+.nl-fact-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nl-space-2xs);
+  padding: var(--nl-space-sm) var(--nl-space-md);
+  border-radius: var(--nl-radius-md);
+  background-color: var(--nl-bg-surface);
+  color: var(--nl-text-primary);
+  font-family: var(--nl-font-family-poppins);
+  font-size: var(--nl-font-size-14);
+  font-weight: var(--nl-font-weight-regular);
+  line-height: var(--nl-font-line-height-20);
+}
+
+[dir='rtl'] .nl-fact-card {
+  font-family: var(--nl-font-family-ibm-plex-sans-arabic);
+}
+
+.nl-fact-card--neutral {
+  border: var(--nl-border-width-default) solid var(--nl-border-subtle);
+}
+
+.nl-fact-card--warning { background-color: var(--nl-bg-warning-subtle); }
+.nl-fact-card--success { background-color: var(--nl-bg-success-subtle); }
+
+.nl-fact-card p {
+  margin: 0;
+}
+
+.nl-fact-card__label {
+  font-weight: var(--nl-font-weight-semibold);
+}
+
+.nl-fact-card__subtitle {
+  color: var(--nl-text-secondary);
+}

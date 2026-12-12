@@ -1,0 +1,53 @@
+/*
+ * BulletItem — Figma 650:19. Gap space.xs; text font.body.md (md) / font.body.xs (sm), text.secondary; dot 6
+ * (no token) centred on the first line, icon.info / success / error / accent. Tokens only.
+ */
+.nl-bullet-item {
+  --_dot: var(--nl-icon-info);
+  --_line: var(--nl-font-line-height-20);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--nl-space-xs);
+  color: var(--nl-text-secondary);
+  font-family: var(--nl-font-family-poppins);
+  font-size: var(--nl-font-size-14);
+  font-weight: var(--nl-font-weight-regular);
+  line-height: var(--_line);
+  list-style: none;
+}
+
+.nl-bullet-item--sm {
+  --_line: var(--nl-font-line-height-16);
+  font-size: var(--nl-font-size-12);
+}
+
+[dir='rtl'] .nl-bullet-item {
+  font-family: var(--nl-font-family-ibm-plex-sans-arabic);
+}
+
+.nl-bullet-item--success { --_dot: var(--nl-icon-success); }
+.nl-bullet-item--error { --_dot: var(--nl-icon-error); }
+.nl-bullet-item--accent { --_dot: var(--nl-icon-accent); }
+
+.nl-bullet-item__marker {
+  display: flex;
+  flex: none;
+  align-items: center;
+  block-size: var(--_line);
+}
+
+.nl-bullet-item__dot {
+  inline-size: var(--sandbox-bullet-dot);
+  block-size: var(--sandbox-bullet-dot);
+  border-radius: var(--nl-radius-full);
+  background-color: var(--_dot);
+}
+
+.nl-bullet-item__number {
+  flex: none;
+}
+
+.nl-bullet-item__text {
+  flex: 1;
+  min-inline-size: 0;
+}

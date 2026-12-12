@@ -58,6 +58,26 @@ All 10 Figma sets: no unbound fill, stroke, radius, padding, gap, text style or 
 - **Skipped (closed in docs):** C1-R4 RatingOption RTL score style, C1-R5 EntityTag RTL letter styles (F4); N-11 docs containers per page.
 - **Checked as fine:** Tag RTL sample "وسم ١" is a count (Arabic-Indic allowed).
 
+## Batch 3 notes (12 Dec)
+- **How Figma was compared:** bindings read for every LTR variant (CircularProgress values 0 / 50 per size and tone, plus ring geometry), hidden layers and RTL variants; Figma screenshots next to Storybook for PeriodChip, CircularProgress, ChangeLine and BulletItem. Variant coverage 98 / 98 (30 components); Components page 30 of 88, 763 cells, no console errors.
+- **Arabic text styles** have the same sizes as English (all 54 styles read 12 Dec). Two earlier RTL sizes were wrong and are fixed: Tag label is `font.ar.body.xs` 12/16 (code had 14/20), Textarea helper text is `font.ar.body.xs` 12/16 (shared field CSS forced 14/20).
+- **Accessibility (axe, Light + LTR and Dark + RTL):** token contrast only, for Mustafa: CardText subtitle `cardText.subtitle` (`text.subtle`) on `bg.page` 4.12:1 (Light) · PeriodChip `outside` `text.disabled` 2:1 (Light; it states a fact, so the disabled exemption may not apply). Dark + RTL clean.
+- **Shared:** `VisuallyHidden` helper (RaciCell, ChangeLine).
+- **No token, written once in `no-token.css`:** BulletItem dot 6, CardMetaItem icon 18, TreeNodeIcon 16, RaciCell 48 × 24 and icon 16, PeriodChip width 96, draft dot 8, count inset 3; visually hidden box 1px (technique). CircularProgress ring thickness is SVG geometry in the TSX.
+- **Arabic we wrote (flag for the content owner):** RaciCell "مسموح" / "غير مسموح", ChangeLine "تغيّر من … إلى", PeriodChip "مسودة". Sample texts are Figma's own.
+
+### Reviewer, batch 3 (12 Dec)
+All 10 Figma sets: no unbound fill, stroke, radius, padding, gap, text style or effect; every RTL text uses `font/ar/*`; booleans are booleans; instances local; every bound token described. No code FAIL.
+- **OPEN (known):** T1-5 / F25 `cardText/subtitle`, `treeNodeIcon/dimension` · C3-7 / F10 CircularProgress `size=[sm,lg,md]` · C3-11 / F21 TreeNodeIcon entity kinds · C3-13 / F12 ChangeLine `tone=muted` · C3-10 / F21 PeriodChip status scale.
+- **FAIL (new, Figma only — not in the audit yet):**
+  - N-27 RaciCell (251:108) `state=[allowed,denied,none]`: `state` means interaction state elsewhere (same call as F13). Medium.
+  - N-28 to N-31 descriptions with escape codes: CircularProgress (`&amp;#39;`, `&amp;quot;`), CardMetaItem (`&amp;quot;`, `&lt;`, `&gt;`; also says "16px icon", the icon is 18), FactCard (`&lt;tone&gt;`), RaciCell (`&quot;`). High.
+  - N-32 FactCard RTL `labelAr` default "منشور · الإصدار ٢": version number in Arabic-Indic digits (versions stay Latin) and "·" where Arabic uses "،". Sample copied word for word in code (rule 7), flagged here. High.
+  - N-33 Unbound sizes (same kind as F71): PeriodChip width 96, draft dot 8, count inset 3 · BulletItem dot 6 · CardMetaItem icon 18 · TreeNodeIcon 16 · RaciCell 48 × 24 and icon 16 · CircularProgress ring thickness (arc inner radius). High that they are unbound.
+  - N-34 No "· docs" container of their own (same kind as F65): CircularProgress, BulletItem, CardText, CardMetaItem, CardDivider, TreeNodeIcon, FactCard, RaciCell (ChangeLine and PeriodChip have one). High as a fact.
+- **Low, not counted:** BulletItem description says "default dot icon.info" while the value is `neutral`; `dir` listed before `type`.
+- **Skipped:** N1 (`font/*` from text styles); PeriodChip `radius/full` is the Semantic token, not F23.
+
 ## Icons (lucide-react 1.90.0)
 1,666 Figma `icon/*` names compared with lucide-react 1.90.0 (2,505 icons, 12 Dec): **1,648 match exactly** (the kebab name is the same); 18 don't:
 - **Brand logos, not in lucide-react 1.x (16):** chromium, codepen, codesandbox, dribbble, facebook, figma, framer, github, gitlab, instagram, linkedin, slack, trello, twitch, twitter, youtube.
@@ -114,16 +134,16 @@ Not yet checked: whether any of the 18 is the default icon of a component set. E
 | 18 | Divider | Divider | 69:32 | 2 | — | 0 | 2 | committed | Built + Figma compared: matches. `<hr>` / `role=separator`. Audit: F9 |
 | 19 | ProgressBar | Progress | 135:333 | 208 | — | 0 | 2 | committed | Built + Figma compared: matches; fills from the start (right in RTL). Value Latin digits, our rule (Figma RTL shows ٥٠٪: F61). Audit: F10 |
 | 20 | SegmentedProgress | Progress | 135:679 | 46 | — | 0 | 2 | committed | Built + Figma compared: matches the bindings. Figma's own render of `count=5` shows black segments (F52). Title "Progress:" / "التقدم:" fixed copy (matches Figma). count=5 height 6 no token. Audit: F10 |
-| 21 | CircularProgress | Progress | 135:917 | 60 | — | 0 | 3 | todo | Audit: F10 |
-| 22 | BulletItem | Result parts | 650:19 | 20 | — | 0 | 3 | todo |  |
-| 23 | CardText | Card | 193:467 | 4 | — | 0 | 3 | todo | Audit: F25 |
-| 24 | CardMetaItem | Card | 193:476 | 12 | — | 0 | 3 | todo | 1 icon |
-| 25 | CardDivider | Card | 193:561 | 2 | — | 0 | 3 | todo |  |
-| 26 | TreeNodeIcon | Tree | 472:243 | 4 | — | 0 | 3 | todo | Audit: F21, F25 4 icons |
-| 27 | FactCard | Activity & RACI | 251:83 | 6 | — | 0 | 3 | todo |  |
-| 28 | RaciCell | Activity & RACI | 251:108 | 3 | — | 0 | 3 | todo | 2 icons |
-| 29 | ChangeLine | Activity & RACI | 1622:724 | 4 | — | 0 | 3 | todo | Audit: F12 |
-| 30 | PeriodChip | Analysis parts | 1507:75 | 12 | — | 0 | 3 | todo | Audit: F21 |
+| 21 | CircularProgress | Progress | 135:917 | 60 | — | 0 | 3 | committed | Built + Figma compared: matches. SVG ring from 12 o'clock, clockwise; thickness from Figma's arc (geometry in the SVG). `label` prop from handoff §5. Audit: F10 |
+| 22 | BulletItem | Result parts | 650:19 | 20 | — | 0 | 3 | committed | Built + Figma compared: matches. An `<li>`; dot 6 no token. |
+| 23 | CardText | Card | 193:467 | 4 | — | 0 | 3 | committed | Built + Figma compared: matches. Subtitle `cardText.subtitle` 4.12:1 on `bg.page` (axe, Light). Audit: F25 |
+| 24 | CardMetaItem | Card | 193:476 | 12 | — | 0 | 3 | committed | Built + Figma compared: matches. Icon 18 no token. 1 icon |
+| 25 | CardDivider | Card | 193:561 | 2 | — | 0 | 3 | committed | Built + Figma compared: matches. `<hr>`, CSS `dashed` (Figma 4/4). Figma frame is 2 high with a 1px top line; code draws the 1px line only. |
+| 26 | TreeNodeIcon | Tree | 472:243 | 4 | — | 0 | 3 | committed | Built + Figma compared: matches; decorative. Icon 16 no token. Audit: F21, F25 4 icons |
+| 27 | FactCard | Activity & RACI | 251:83 | 6 | — | 0 | 3 | committed | Built + Figma compared: matches (neutral border adds to the box, as Figma). |
+| 28 | RaciCell | Activity & RACI | 251:108 | 3 | — | 0 | 3 | committed | Built + Figma compared: matches. Visually hidden "Allowed" / "Not allowed" (Arabic ours). 48 × 24 and icon 16 no token. 2 icons |
+| 29 | ChangeLine | Activity & RACI | 1622:724 | 4 | — | 0 | 3 | committed | Built + Figma compared: matches (arrow → / ← by direction, aria-hidden; hidden "changed from … to", Arabic ours). Audit: F12 |
+| 30 | PeriodChip | Analysis parts | 1507:75 | 12 | — | 0 | 3 | committed | Built + Figma compared: matches. Width 96, dot 8, count inset 3 no token. `outside` text 2:1 (axe). Draft dot "Draft" / "مسودة" (ours). Audit: F21 |
 | 31 | StatusTrendDot | Analysis parts | 1507:83 | 7 | — | 0 | 4 | todo | Audit: F21 |
 | 32 | MatrixCell | Analysis parts | 1507:203 | 38 | — | 0 | 4 | todo | Audit: F21 |
 | 33 | Toast | Alert | 1502:776 | 6 | — | 0 | 4 | todo | Audit: F12 3 icons |
@@ -194,7 +214,7 @@ Not yet checked: whether any of the 18 is the default icon of a component set. E
 |---|---|---|---|
 | 1 | 10 | 807 | committed (12 Dec) |
 | 2 | 10 | 384 | committed (12 Dec) |
-| 3 | 10 | 127 | todo |
+| 3 | 10 | 127 | committed (12 Dec) |
 | 4 | 10 | 149 | todo |
 | 5 | 10 | 312 | todo |
 | 6 | 10 | 82 | todo |

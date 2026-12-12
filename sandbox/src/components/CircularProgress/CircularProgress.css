@@ -1,0 +1,50 @@
+/*
+ * CircularProgress — Figma 135:917. Size circularProgress.size.sm / md / lg (48 / 64 / 80); track
+ * bg.progressTrack, fill bg.progress / Success / Warning / Error; ring thickness from Figma's arc inner radius
+ * (geometry in the SVG, set in the TSX). Label sm font.bodyStrong.xs, md / lg font.title.lg, text.primary. Tokens only.
+ */
+.nl-circular-progress {
+  --_size: var(--nl-circular-progress-size-sm);
+  --_fill: var(--nl-bg-progress);
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  inline-size: var(--_size);
+  block-size: var(--_size);
+}
+
+.nl-circular-progress--md { --_size: var(--nl-circular-progress-size-md); }
+.nl-circular-progress--lg { --_size: var(--nl-circular-progress-size-lg); }
+.nl-circular-progress--success { --_fill: var(--nl-bg-progress-success); }
+.nl-circular-progress--warning { --_fill: var(--nl-bg-progress-warning); }
+.nl-circular-progress--error { --_fill: var(--nl-bg-progress-error); }
+
+.nl-circular-progress__ring {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  transform: rotate(-90deg);
+}
+
+.nl-circular-progress__ring circle {
+  fill: none;
+}
+
+.nl-circular-progress__track { stroke: var(--nl-bg-progress-track); }
+.nl-circular-progress__fill { stroke: var(--_fill); }
+
+.nl-circular-progress__label {
+  position: relative;
+  color: var(--nl-text-primary);
+  font-family: var(--nl-font-family-poppins);
+  font-size: var(--nl-font-size-12);
+  font-weight: var(--nl-font-weight-medium);
+  line-height: var(--nl-font-line-height-16);
+}
+
+:is(.nl-circular-progress--md, .nl-circular-progress--lg) .nl-circular-progress__label {
+  font-size: var(--nl-font-size-20);
+  font-weight: var(--nl-font-weight-semibold);
+  line-height: var(--nl-font-line-height-28);
+}

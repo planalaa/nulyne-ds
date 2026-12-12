@@ -1,0 +1,11 @@
+/* TreeNodeIcon — Figma 472:243. 16 icon (no token): pillar icon.info, dimension treeNodeIcon.dimension, subDimension icon.warning, question icon.success. Tokens only. */
+.nl-tree-node-icon {
+  flex: none;
+  inline-size: var(--sandbox-tree-node-icon);
+  block-size: var(--sandbox-tree-node-icon);
+  color: var(--nl-icon-info);
+}
+
+.nl-tree-node-icon--dimension { color: var(--nl-tree-node-icon-dimension); }
+.nl-tree-node-icon--subDimension { color: var(--nl-icon-warning); }
+.nl-tree-node-icon--question { color: var(--nl-icon-success); }

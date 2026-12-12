@@ -1,0 +1,88 @@
+/*
+ * PeriodChip — Figma 1507:75. Width 96 (no token), padding space.2xs / space.xs, radius.sm; label
+ * font.bodyStrong.xs + date font.body.2xs, centred. Status: published bg.successSubtle text.success · due
+ * bg.warningSubtle + 2px border.warning, text.warning · missing bg.errorSubtle text.error · notRequired
+ * bg.surfaceSunken text.secondary · notEnded bg.surface + 1px border.default, text.secondary · outside 1px dashed
+ * border.default (Figma 4/3), text.disabled. Width stays 96; borders add to the height, as in Figma. Draft dot 8 and count pill
+ * bg.info in the top end corner. Tokens only.
+ */
+.nl-period-chip {
+  --_fg: var(--nl-text-success);
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  inline-size: var(--sandbox-period-chip-width);
+  padding: var(--nl-space-2xs) var(--nl-space-xs);
+  border-radius: var(--nl-radius-sm);
+  background-color: var(--nl-bg-success-subtle);
+  color: var(--_fg);
+  font-family: var(--nl-font-family-poppins);
+  line-height: var(--nl-font-line-height-16);
+}
+
+[dir='rtl'] .nl-period-chip {
+  font-family: var(--nl-font-family-ibm-plex-sans-arabic);
+}
+
+.nl-period-chip__label {
+  font-size: var(--nl-font-size-12);
+  font-weight: var(--nl-font-weight-medium);
+}
+
+.nl-period-chip__date {
+  font-size: var(--nl-font-size-11);
+  font-weight: var(--nl-font-weight-regular);
+}
+
+.nl-period-chip--due {
+  --_fg: var(--nl-text-warning);
+  border: var(--nl-border-width-strong) solid var(--nl-border-warning);
+  background-color: var(--nl-bg-warning-subtle);
+}
+
+.nl-period-chip--missing {
+  --_fg: var(--nl-text-error);
+  background-color: var(--nl-bg-error-subtle);
+}
+
+.nl-period-chip--notRequired {
+  --_fg: var(--nl-text-secondary);
+  background-color: var(--nl-bg-surface-sunken);
+}
+
+.nl-period-chip--notEnded {
+  --_fg: var(--nl-text-secondary);
+  border: var(--nl-border-width-default) solid var(--nl-border-default);
+  background-color: var(--nl-bg-surface);
+}
+
+.nl-period-chip--outside {
+  --_fg: var(--nl-text-disabled);
+  border: var(--nl-border-width-default) dashed var(--nl-border-default);
+  background-color: transparent;
+}
+
+.nl-period-chip__draft {
+  position: absolute;
+  inset-block-start: var(--nl-space-2xs);
+  inset-inline-end: var(--nl-space-2xs);
+  inline-size: var(--sandbox-period-chip-dot);
+  block-size: var(--sandbox-period-chip-dot);
+  border-radius: var(--nl-radius-full);
+  background-color: var(--nl-bg-info);
+}
+
+.nl-period-chip__count {
+  position: absolute;
+  inset-block-start: var(--sandbox-period-chip-count-inset);
+  inset-inline-end: var(--sandbox-period-chip-count-inset);
+  padding-inline: var(--nl-space-2xs);
+  border-radius: var(--nl-radius-full);
+  background-color: var(--nl-bg-info);
+  color: var(--nl-text-inverse);
+  font-size: var(--nl-font-size-10);
+  font-weight: var(--nl-font-weight-medium);
+  line-height: var(--nl-font-line-height-16);
+}

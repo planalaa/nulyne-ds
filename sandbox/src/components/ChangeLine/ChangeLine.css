@@ -1,0 +1,33 @@
+/*
+ * ChangeLine — Figma 1622:724. Gap space.2xs; label, old value, arrow font.body.md text.primary; new value
+ * font.bodyStrong.md. muted: everything text.secondary, new value font.body.md. Tokens only.
+ */
+.nl-change-line {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--nl-space-2xs);
+  margin: 0;
+  color: var(--nl-text-primary);
+  font-family: var(--nl-font-family-poppins);
+  font-size: var(--nl-font-size-14);
+  font-weight: var(--nl-font-weight-regular);
+  line-height: var(--nl-font-line-height-20);
+}
+
+[dir='rtl'] .nl-change-line {
+  font-family: var(--nl-font-family-ibm-plex-sans-arabic);
+}
+
+.nl-change-line__new {
+  font-weight: var(--nl-font-weight-medium);
+}
+
+.nl-change-line--muted {
+  color: var(--nl-text-secondary);
+}
+
+.nl-change-line--muted .nl-change-line__new {
+  font-weight: var(--nl-font-weight-regular);
+}

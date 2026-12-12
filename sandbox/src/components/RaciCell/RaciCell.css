@@ -1,0 +1,17 @@
+/* RaciCell — Figma 251:108. 48 × 24 (no token), icon 16 (no token) centred: allowed check icon.link, denied minus icon.disabled, none empty. Tokens only. */
+.nl-raci-cell {
+  display: inline-grid;
+  place-items: center;
+  inline-size: var(--sandbox-raci-cell-width);
+  block-size: var(--sandbox-raci-cell-height);
+}
+
+.nl-raci-cell__icon {
+  inline-size: var(--sandbox-raci-icon);
+  block-size: var(--sandbox-raci-icon);
+  color: var(--nl-icon-link);
+}
+
+.nl-raci-cell--denied .nl-raci-cell__icon {
+  color: var(--nl-icon-disabled);
+}

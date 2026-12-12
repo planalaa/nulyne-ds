@@ -17,5 +17,15 @@
   --sandbox-entity-letter-sm: 16px; /* no token: EntityTag sm letter box 16 × 16 (unbound in Figma) */
   --sandbox-entity-letter-lg: 32px; /* no token: EntityTag lg letter box 32 × 32 (unbound in Figma) */
   --sandbox-segment-height-5: 6px; /* no token: SegmentedProgress count=5 segment height 6 (unbound in Figma) */
+  --sandbox-visually-hidden-size: 1px; /* no token: visually hidden text box (a11y technique, not design) */
+  --sandbox-bullet-dot: 6px; /* no token: BulletItem dot 6 (unbound in Figma) */
+  --sandbox-card-meta-icon: 18px; /* no token: CardMetaItem icon 18 (unbound in Figma) */
+  --sandbox-tree-node-icon: 16px; /* no token: TreeNodeIcon 16 (unbound in Figma) */
+  --sandbox-raci-cell-width: 48px; /* no token: RaciCell 48 × 24 (unbound in Figma; handoff "cells 48 wide") */
+  --sandbox-raci-cell-height: 24px;
+  --sandbox-raci-icon: 16px; /* no token: RaciCell icon 16 (unbound in Figma) */
+  --sandbox-period-chip-width: 96px; /* no token: PeriodChip width 96 (unbound in Figma) */
+  --sandbox-period-chip-dot: 8px; /* no token: PeriodChip draft dot 8 (unbound in Figma) */
+  --sandbox-period-chip-count-inset: 3px; /* no token: PeriodChip count pill inset 3 (unbound in Figma) */
   --sandbox-font-mono: ui-monospace, SFMono-Regular, Menlo, monospace; /* no token: code font for the CSS and token chains */
 }
