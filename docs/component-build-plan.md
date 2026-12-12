@@ -7,6 +7,9 @@ Source of truth for building the 88 component sets on the "— Components —" p
 - Props: `docs/component-registry.md` (filled batch by batch).
 - Order: a set is built after every set it contains (nested instances). Depth 0 contains no other set from the 88.
 
+## Done (12 Dec)
+All 88 component sets are built in `sandbox/src/components/`, compared with Figma, reviewed and committed (batches 1–9), plus the FeaturedIcon helper and the exported Logo / LogoMark SVGs. Every Figma variant (without `dir`) exists in code: `npm run build` checks 89 variant files against the snapshot. Components page: 88 of 88. Final axe pass over every Storybook story: see "Wrap-up pass" below. Open after this step: the Data display page (22 sets, under Patterns) and the Figma fixes in the audit.
+
 ## Status
 `todo` → `built` (component, CSS, stories, sandbox:check pass) → `checked` (Figma comparison and reviewer done) → `committed` (batch commit).
 
@@ -159,6 +162,14 @@ All 10 sets + FeaturedIcon: T2, T3, C2 and Rule 6 pass; slots walked (no raw val
 - **No token, in `no-token.css`:** elevation/header shadow, Sidebar 256 / 68 and collapse top 22, Logo 132, NotificationPanel 384, ProjectPerformanceCard 256, TableCell input 96.
 - **Arabic we wrote (flag for the content owner):** Sidebar item labels, TopBar button names ("تبديل المظهر", "تبديل اللغة"), NotificationPanel empty title "لا جديد لديك", FormulaBuilder toolbar labels, TableCell action names, collapse / expand labels.
 
+## Wrap-up pass (12 Dec)
+- **axe on every Storybook story:** 417 stories × 2 (Light + LTR, Dark + RTL), 834 runs.
+- **Dark + RTL:** clean apart from disabled Tag (exempt), the decorative EntityTag letter (known), MenuItem help button (F113) and matrix-only duplicate landmarks. No Arabic text below 14px anywhere.
+- **Light, already in the audit:** `text.link` 4.32:1 (F41: Link, outline Button, underline Tab, SegmentedProgress, TableCell score, PageHeader back link), ChoiceCard tile 3.32 (F96), CardText subtitle 4.12 (Mustafa #2), FileUpload hint 4.23 (F68), EntityTag letter 4.37, MatrixCell faded (F84), PeriodChip outside 2:1 (F80).
+- **New, added to the audit:** F41 extended (outline Button pressed 3.32, hover 3.68), F68 extended (tinted Card text 4.23, MetricCard tinted labels 4.23 and brand 3.75), F84 extended (every faded tone), F114 MatrixCell neutral 3.57:1, F113 MenuItem help button inside a menu item (nested interactive).
+- **Fixed in code:** Sidebar `strategyWorkspace` is taller than a screen; its footer spilled out of the dark background (white text on the page, 1.04:1). The nav now scrolls and header and footer stay in view.
+- **Accepted, no change:** Tab with a count named "Overview, 3 items" (axe label-content-name-mismatch): the name starts with the visible label, as WCAG 2.5.3 asks, and adds the count in words (handoff). Disabled Tag (1.48 / 1.81:1): disabled controls are exempt. Duplicate landmarks on matrix stories (several Sidebars / NotificationPanels on one page).
+
 ## Icons (lucide-react 1.90.0)
 1,666 Figma `icon/*` names compared with lucide-react 1.90.0 (2,505 icons, 12 Dec): **1,648 match exactly** (the kebab name is the same); 18 don't:
 - **Brand logos, not in lucide-react 1.x (16):** chromium, codepen, codesandbox, dribbble, facebook, figma, framer, github, gitlab, instagram, linkedin, slack, trello, twitch, twitter, youtube.
@@ -302,4 +313,4 @@ Not yet checked: whether any of the 18 is the default icon of a component set. E
 | 7 | 10 | 222 | committed (12 Dec) |
 | 8 | 10 | 76 | committed (12 Dec) |
 | 9 | 8 | 194 | committed (12 Dec) |
-| **Total** | **88** | **2353** | |
+| **Total** | **88** | **2353** | **all 88 built, checked and committed (12 Dec)** |
