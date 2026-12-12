@@ -25,9 +25,11 @@
   padding-inline-end: var(--nl-space-xs);
 }
 
-/* RTL: font.ar.body.xs, same 12/16 (Figma 237:272). */
+/* RTL: Arabic text is never below 14px (handoff §3): 14/20. Figma uses font.ar.body.xs 12/16 (audit F72). */
 [dir='rtl'] .nl-tag {
   font-family: var(--nl-font-family-ibm-plex-sans-arabic);
+  font-size: var(--nl-font-size-14);
+  line-height: var(--nl-font-line-height-20);
 }
 
 .nl-tag__remove {

@@ -16,8 +16,11 @@
   line-height: var(--nl-font-line-height-16);
 }
 
+/* RTL: Arabic text is never below 14px (handoff §3). Figma uses font.ar.bodyStrong.xs 12/16 (audit F72). */
 [dir='rtl'] .nl-card-meta-item {
   font-family: var(--nl-font-family-ibm-plex-sans-arabic);
+  font-size: var(--nl-font-size-14);
+  line-height: var(--nl-font-line-height-20);
 }
 
 .nl-card-meta-item__icon {

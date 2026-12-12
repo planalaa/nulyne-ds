@@ -41,8 +41,10 @@
   line-height: var(--nl-font-line-height-20);
 }
 
+/* RTL: Arabic text is never below 14px (handoff §3). Figma uses font.ar.body.sm 13/20 (audit F72). */
 [dir='rtl'] .nl-rating-option__label {
   font-family: var(--nl-font-family-ibm-plex-sans-arabic);
+  font-size: var(--nl-font-size-14);
 }
 
 .nl-rating-option:hover .nl-rating-option__tile,

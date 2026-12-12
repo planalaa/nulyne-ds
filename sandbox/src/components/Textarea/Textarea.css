@@ -67,8 +67,3 @@
   color: var(--nl-text-disabled);
 }
 
-/* RTL helper text: font.ar.body.xs 12/16 in Figma (207:585), unlike TextInput (font.ar.body.md). */
-[dir='rtl'] .nl-textarea .nl-field__message {
-  font-size: var(--nl-font-size-12);
-  line-height: var(--nl-font-line-height-16);
-}

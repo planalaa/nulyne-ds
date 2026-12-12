@@ -1,7 +1,7 @@
 # Open questions
 
 ## Mustafa (review page "Review · v0.6", FigJam section 9)
-- **A · Accessibility exceptions:** #1 `border/input` #D9D9D9 (Light 1.41:1); also #435369 in Dark, 2.0:1 on `bg/surface` (TagInput review, 11 Dec) · #2 `text/subtle` #6C7B90 · #3 StatCard `tone=info` Light colours.
+- **A · Accessibility exceptions:** #1 `border/input` #D9D9D9 (Light 1.41:1); also #435369 in Dark, 2.0:1 on `bg/surface` (TagInput review, 11 Dec) · #2 `text/subtle` #6C7B90 (also 4.12:1 on `bg.page`: CardText subtitle, batch 3) · #3 StatCard `tone=info` Light colours.
 - **B · Changes from the references:** #4 field labels Medium 14 · #5 Button secondary label #005974 · #6 soft Alert buttons · #7 selected card `bg.unread` · #8 Modal sm 560 · #9 Create New Strategy as a split modal · #10 FilterPanel · #11 Toast (reverses "Alert replaces Toast").
 - **C · Sets to approve:** #12 Change Package · #13 Strategy Elements (EntityTag "PR") · #14 Strategy Details, Dashboard, Analysis · #25 library check fixes.
 - **D · Open:** #16 naming convention · #17 phase plan (durations, deliverables, acceptance, milestones) · #23 Arabic digits (A keep our rule / B all Arabic-Indic).

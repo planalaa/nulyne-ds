@@ -86,3 +86,9 @@
   font-weight: var(--nl-font-weight-medium);
   line-height: var(--nl-font-line-height-16);
 }
+
+/* RTL: Arabic text is never below 14px (handoff §3): label, date and count at 14/20. Figma uses 12 / 11 / 10 (audit F72). */
+[dir='rtl'] :is(.nl-period-chip__label, .nl-period-chip__date, .nl-period-chip__count) {
+  font-size: var(--nl-font-size-14);
+  line-height: var(--nl-font-line-height-20);
+}

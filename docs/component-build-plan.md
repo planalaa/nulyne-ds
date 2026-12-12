@@ -14,7 +14,8 @@ Source of truth for building the 88 component sets on the "— Components —" p
 1. Build each set with the skill, in table order.
 2. Compare each set with its Figma screenshot, next to the same states in Storybook; list every visible difference.
 3. Run reviewer on the batch; fix FAILs in the new code; report OPEN items with their audit ids.
-4. Commit the batch, update this file, then stop and report (built, differences found, open items) and wait for "continue".
+4. Put the reviewer's new findings straight into `docs/audit-2026-12-11.md` with F-numbers (decided 12 Dec): description escapes and visible bugs → (a); Figma content and docs fixes, contrast for Mustafa (next to F41) → (b); naming, prop and token questions, unbound sizes (join F71) → (c).
+5. Commit the batch, update this file, then report (built, differences found, open items) and go on with the next batch. Stop only for decisions that can't be made from the docs.
 
 ## Blockers and open points
 - **Handoff file:** `docs/source/frontend-handoff.md` (the claude.ai Project version, ending with §19.4). Newer sections win.
@@ -60,8 +61,8 @@ All 10 Figma sets: no unbound fill, stroke, radius, padding, gap, text style or 
 
 ## Batch 3 notes (12 Dec)
 - **How Figma was compared:** bindings read for every LTR variant (CircularProgress values 0 / 50 per size and tone, plus ring geometry), hidden layers and RTL variants; Figma screenshots next to Storybook for PeriodChip, CircularProgress, ChangeLine and BulletItem. Variant coverage 98 / 98 (30 components); Components page 30 of 88, 763 cells, no console errors.
-- **Arabic text styles** have the same sizes as English (all 54 styles read 12 Dec). Two earlier RTL sizes were wrong and are fixed: Tag label is `font.ar.body.xs` 12/16 (code had 14/20), Textarea helper text is `font.ar.body.xs` 12/16 (shared field CSS forced 14/20).
-- **Accessibility (axe, Light + LTR and Dark + RTL):** token contrast only, for Mustafa: CardText subtitle `cardText.subtitle` (`text.subtle`) on `bg.page` 4.12:1 (Light) · PeriodChip `outside` `text.disabled` 2:1 (Light; it states a fact, so the disabled exemption may not apply). Dark + RTL clean.
+- **Arabic text is never below 14px** (handoff §3; decided again 12 Dec): every Arabic text in code is at least 14/20 in RTL — Tag, Textarea helper, RatingOption, PeriodChip (label, date, count), CardMetaItem, CardText, BulletItem `sm`. Figma's small `font/ar/*` styles are below 14 (F72, group a). Scan of all 30 built components in RTL: none below 14.
+- **Accessibility (axe, Light + LTR and Dark + RTL):** token contrast only, for Mustafa: CardText subtitle `cardText.subtitle` (`text.subtle`) on `bg.page` 4.12:1 (Light) · PeriodChip `outside` `text.disabled` 2:1 (Light; F80). CardText subtitle added to Mustafa #2. Dark + RTL clean.
 - **Shared:** `VisuallyHidden` helper (RaciCell, ChangeLine).
 - **No token, written once in `no-token.css`:** BulletItem dot 6, CardMetaItem icon 18, TreeNodeIcon 16, RaciCell 48 × 24 and icon 16, PeriodChip width 96, draft dot 8, count inset 3; visually hidden box 1px (technique). CircularProgress ring thickness is SVG geometry in the TSX.
 - **Arabic we wrote (flag for the content owner):** RaciCell "مسموح" / "غير مسموح", ChangeLine "تغيّر من … إلى", PeriodChip "مسودة". Sample texts are Figma's own.
@@ -69,12 +70,12 @@ All 10 Figma sets: no unbound fill, stroke, radius, padding, gap, text style or 
 ### Reviewer, batch 3 (12 Dec)
 All 10 Figma sets: no unbound fill, stroke, radius, padding, gap, text style or effect; every RTL text uses `font/ar/*`; booleans are booleans; instances local; every bound token described. No code FAIL.
 - **OPEN (known):** T1-5 / F25 `cardText/subtitle`, `treeNodeIcon/dimension` · C3-7 / F10 CircularProgress `size=[sm,lg,md]` · C3-11 / F21 TreeNodeIcon entity kinds · C3-13 / F12 ChangeLine `tone=muted` · C3-10 / F21 PeriodChip status scale.
-- **FAIL (new, Figma only — not in the audit yet):**
-  - N-27 RaciCell (251:108) `state=[allowed,denied,none]`: `state` means interaction state elsewhere (same call as F13). Medium.
-  - N-28 to N-31 descriptions with escape codes: CircularProgress (`&amp;#39;`, `&amp;quot;`), CardMetaItem (`&amp;quot;`, `&lt;`, `&gt;`; also says "16px icon", the icon is 18), FactCard (`&lt;tone&gt;`), RaciCell (`&quot;`). High.
-  - N-32 FactCard RTL `labelAr` default "منشور · الإصدار ٢": version number in Arabic-Indic digits (versions stay Latin) and "·" where Arabic uses "،". Sample copied word for word in code (rule 7), flagged here. High.
-  - N-33 Unbound sizes (same kind as F71): PeriodChip width 96, draft dot 8, count inset 3 · BulletItem dot 6 · CardMetaItem icon 18 · TreeNodeIcon 16 · RaciCell 48 × 24 and icon 16 · CircularProgress ring thickness (arc inner radius). High that they are unbound.
-  - N-34 No "· docs" container of their own (same kind as F65): CircularProgress, BulletItem, CardText, CardMetaItem, CardDivider, TreeNodeIcon, FactCard, RaciCell (ChangeLine and PeriodChip have one). High as a fact.
+- **FAIL (new, Figma only — in the audit since 12 Dec):**
+  - F77 (c) · N-27 RaciCell (251:108) `state=[allowed,denied,none]`: `state` means interaction state elsewhere (same call as F13). Medium.
+  - F73–F76 (a) · N-28 to N-31 descriptions with escape codes: CircularProgress (`&amp;#39;`, `&amp;quot;`), CardMetaItem (`&amp;quot;`, `&lt;`, `&gt;`; also says "16px icon", the icon is 18), FactCard (`&lt;tone&gt;`), RaciCell (`&quot;`). High.
+  - F78 (b) · N-32 FactCard RTL `labelAr` default "منشور · الإصدار ٢": version number in Arabic-Indic digits (versions stay Latin) and "·" where Arabic uses "،". Code now uses "منشور، الإصدار 2" (our default text, digits rule; decided 12 Dec). High.
+  - F71 (c) · N-33 Unbound sizes (same kind as F71): PeriodChip width 96, draft dot 8, count inset 3 · BulletItem dot 6 · CardMetaItem icon 18 · TreeNodeIcon 16 · RaciCell 48 × 24 and icon 16 · CircularProgress ring thickness (arc inner radius). High that they are unbound.
+  - F79 (b) · N-34 No "· docs" container of their own (same kind as F65): CircularProgress, BulletItem, CardText, CardMetaItem, CardDivider, TreeNodeIcon, FactCard, RaciCell (ChangeLine and PeriodChip have one). High as a fact.
 - **Low, not counted:** BulletItem description says "default dot icon.info" while the value is `neutral`; `dir` listed before `type`.
 - **Skipped:** N1 (`font/*` from text styles); PeriodChip `radius/full` is the Semantic token, not F23.
 

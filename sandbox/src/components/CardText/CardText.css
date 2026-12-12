@@ -14,6 +14,9 @@
   font-weight: var(--nl-font-weight-medium);
 }
 
+/* RTL: Arabic text is never below 14px (handoff §3). Figma uses 12/16 (audit F72). */
 [dir='rtl'] .nl-card-text {
   font-family: var(--nl-font-family-ibm-plex-sans-arabic);
+  font-size: var(--nl-font-size-14);
+  line-height: var(--nl-font-line-height-20);
 }

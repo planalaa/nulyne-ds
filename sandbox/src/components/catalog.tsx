@@ -183,7 +183,7 @@ export const catalog: Record<string, () => ReactNode> = {
       variants={factCardVariants}
       render={(p) => (
         <div style={wideWidth}>
-          <FactCard {...p} label={t('Published · v.2', 'منشور · الإصدار ٢')} subtitle={t('Description', 'الوصف')}>{t('Raise satisfaction through faster service delivery.', 'رفع الرضا من خلال تقديم خدمة أسرع.')}</FactCard>
+          <FactCard {...p} label={t('Published · v.2', 'منشور، الإصدار 2')} subtitle={t('Description', 'الوصف')}>{t('Raise satisfaction through faster service delivery.', 'رفع الرضا من خلال تقديم خدمة أسرع.')}</FactCard>
         </div>
       )}
     />

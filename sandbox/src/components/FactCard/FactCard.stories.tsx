@@ -8,7 +8,7 @@ type G = Record<string, unknown>;
 const width = { inlineSize: 'var(--nl-filter-bar-search-max-width)' };
 const card = (g: G, tone: 'neutral' | 'warning' | 'success') => (
   <div style={width}>
-    <FactCard tone={tone} label={sample(g, 'Published · v.2', 'منشور · الإصدار ٢')} subtitle={sample(g, 'Description', 'الوصف')}>
+    <FactCard tone={tone} label={sample(g, 'Published · v.2', 'منشور، الإصدار 2')} subtitle={sample(g, 'Description', 'الوصف')}>
       {sample(g, 'Raise satisfaction through faster service delivery.', 'رفع الرضا من خلال تقديم خدمة أسرع.')}
     </FactCard>
   </div>
