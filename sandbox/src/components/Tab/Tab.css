@@ -1,0 +1,101 @@
+/*
+ * Tab — Figma 94:94. Gap space.2xs, icon tab.iconSize, font.bodyStrong.md. segmented: control.height.md,
+ * padding space.sm, radius.sm, text.primary; selected bg.surface + 1px border.subtle + elevation/1 (no token).
+ * underline: padding space.sm / space.md, text.secondary; selected font.title.xs text.link + 2px border.info
+ * indicator at the bottom. Focus: bg.surface + focus ring. Count pill tab.countSize, bg.primarySubtle,
+ * font.label.xs text.link (Arabic 14/20). Tokens only.
+ */
+.nl-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--nl-space-2xs);
+  box-sizing: border-box;
+  margin: 0;
+  border: var(--nl-border-width-default) solid transparent;
+  background: transparent;
+  color: var(--nl-text-primary);
+  font-family: var(--nl-font-family-poppins);
+  font-size: var(--nl-font-size-14);
+  font-weight: var(--nl-font-weight-medium);
+  line-height: var(--nl-font-line-height-20);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+[dir='rtl'] .nl-tab {
+  font-family: var(--nl-font-family-ibm-plex-sans-arabic);
+}
+
+.nl-tab__icon {
+  flex: none;
+  inline-size: var(--nl-tab-icon-size);
+  block-size: var(--nl-tab-icon-size);
+}
+
+.nl-tab__count {
+  display: inline-grid;
+  place-items: center;
+  box-sizing: border-box;
+  min-inline-size: var(--nl-tab-count-size);
+  block-size: var(--nl-tab-count-size);
+  margin-inline-start: var(--nl-space-2xs);
+  padding-inline: var(--nl-space-2xs);
+  border-radius: var(--nl-radius-full);
+  background-color: var(--nl-bg-primary-subtle);
+  color: var(--nl-text-link);
+  font-size: var(--nl-font-size-10);
+  font-weight: var(--nl-font-weight-medium);
+  line-height: var(--nl-font-line-height-16);
+}
+
+/* RTL: Arabic text is never below 14px (handoff §3); the pill grows to 20. Figma uses 10/16 (audit F72). */
+[dir='rtl'] .nl-tab__count {
+  block-size: auto;
+  font-size: var(--nl-font-size-14);
+  line-height: var(--nl-font-line-height-20);
+}
+
+/* segmented */
+.nl-tab--segmented {
+  block-size: var(--nl-control-height-md);
+  padding: 0 calc(var(--nl-space-sm) - var(--nl-border-width-default));
+  border-radius: var(--nl-radius-sm);
+}
+
+.nl-tab--segmented.nl-tab--selected {
+  border-color: var(--nl-border-subtle);
+  background-color: var(--nl-bg-surface);
+  box-shadow: var(--sandbox-elevation-1);
+}
+
+/* underline */
+.nl-tab--underline {
+  padding: calc(var(--nl-space-sm) - var(--nl-border-width-default)) calc(var(--nl-space-md) - var(--nl-border-width-default));
+  color: var(--nl-text-secondary);
+}
+
+.nl-tab--underline.nl-tab--selected {
+  color: var(--nl-text-link);
+  font-weight: var(--nl-font-weight-semibold);
+}
+
+.nl-tab--underline.nl-tab--selected::after {
+  content: '';
+  position: absolute;
+  inset-inline: calc(-1 * var(--nl-border-width-default));
+  inset-block-end: calc(-1 * var(--nl-border-width-default));
+  block-size: var(--nl-border-width-strong);
+  background-color: var(--nl-border-info);
+}
+
+/* focus */
+.nl-tab:focus-visible,
+[data-nl-state='focus'] .nl-tab {
+  outline: var(--sandbox-focus-gap) solid transparent;
+  background-color: var(--nl-bg-surface);
+  box-shadow:
+    0 0 0 var(--sandbox-focus-gap) var(--nl-bg-surface),
+    0 0 0 var(--sandbox-focus-ring-outer) var(--nl-border-focus);
+}

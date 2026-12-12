@@ -27,5 +27,17 @@
   --sandbox-period-chip-width: 96px; /* no token: PeriodChip width 96 (unbound in Figma) */
   --sandbox-period-chip-dot: 8px; /* no token: PeriodChip draft dot 8 (unbound in Figma) */
   --sandbox-period-chip-count-inset: 3px; /* no token: PeriodChip count pill inset 3 (unbound in Figma) */
+  --sandbox-status-dot: 8px; /* no token: StatusTrendDot 8 and CountBadge dot 8 (unbound in Figma) */
+  --sandbox-faded-opacity: 0.5; /* no token: MatrixCell state=faded opacity 50% (Figma layer opacity) */
+  --sandbox-matrix-cell-width: 160px; /* no token: MatrixCell width 160 (unbound in Figma) */
+  --sandbox-count-badge-size: 16px; /* no token: CountBadge min size 16 (unbound in Figma; handoff "min 16") */
+  --sandbox-count-badge-ring: 1.5px; /* no token: CountBadge bg.surface ring 1.5 (audit C1-4) */
+  --sandbox-toast-icon: 20px; /* no token: Toast icons 20 (unbound in Figma) */
+  --sandbox-toast-max-width: 480px; /* no token: Toast max width 480 (handoff) */
+  --sandbox-elevation-1: 0 1px 2px rgb(1 4 14 / 6%), 0 1px 3px rgb(1 4 14 / 10%); /* no token: elevation/1 effect style (shadow tokens only proposed) */
+  --sandbox-elevation-3: 0 4px 6px -2px rgb(1 4 14 / 3%), 0 12px 16px -4px rgb(1 4 14 / 8%); /* no token: elevation/3 effect style (shadow tokens only proposed) */
+  --sandbox-notification-icon-circle: 32px; /* no token: NotificationItem icon circle 32 (unbound in Figma) */
+  --sandbox-notification-icon: 16px; /* no token: NotificationItem icon 16 (unbound in Figma) */
+  --sandbox-tooltip-dot: 6px; /* no token: TooltipListItem dot 6 (unbound in Figma) */
   --sandbox-font-mono: ui-monospace, SFMono-Regular, Menlo, monospace; /* no token: code font for the CSS and token chains */
 }

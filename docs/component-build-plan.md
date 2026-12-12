@@ -79,6 +79,21 @@ All 10 Figma sets: no unbound fill, stroke, radius, padding, gap, text style or 
 - **Low, not counted:** BulletItem description says "default dot icon.info" while the value is `neutral`; `dir` listed before `type`.
 - **Skipped:** N1 (`font/*` from text styles); PeriodChip `radius/full` is the Semantic token, not F23.
 
+## Batch 4 notes (12 Dec)
+- **How Figma was compared:** bindings read for every LTR variant with hidden layers (NotificationItem info / error, PaginationItem start / middle), effect styles `elevation/1` and `/3`; Figma screenshots next to Storybook for Tab and StepItem (LTR + RTL). Variant coverage 79 / 79 (40 components); Components page 40 of 88, 842 cells, no console errors.
+- **Accessibility (axe, Light + LTR and Dark + RTL):** for Mustafa: MatrixCell `faded` (50% opacity) 1.99:1 · Tab underline selected `text.link` on `bg.page` 4.32:1 (F41). Dark + RTL clean. No Arabic text below 14px (scan).
+- **Shadows:** `elevation/1` (Tab selected) and `elevation/3` (Toast) are written once in `no-token.css` until the shadow tokens exist (proposed, `docs/tokens.md`).
+- **Contexts for later batches:** `TabsContext` (Tab, for Tabs in batch 8). PaginationItem has a preview helper like ButtonGroupItem.
+- **No token, in `no-token.css`:** status dot 8 (StatusTrendDot, CountBadge dot), MatrixCell width 160 and faded opacity, CountBadge 16 and ring 1.5, Toast icon 20 and max width 480, NotificationItem circle 32 and icon 16, TooltipListItem dot 6.
+- **Arabic we wrote (flag for the content owner):** Toast "إغلاق", NotificationItem "غير مقروء", BreadcrumbItem "مستويات أخرى", StepItem "مكتمل".
+
+### Reviewer, batch 4 (12 Dec)
+All 10 sets: every RTL text uses `font/ar/*`; booleans are `has…`; default value first and default variant top-left; instances local; every bound token described. No code FAIL. Findings went straight into the audit:
+- **New:** F82 (a) entity codes in 7 descriptions · F83 (a) CountBadge fixed width 16 (code hugs) · F84 (b) MatrixCell faded 1.99:1 · F81 (b) BreadcrumbItem hover underline · F85 (b) PaginationItem `radius/md` vs handoff `radius.sm` · F86 (c) StepItem `state` · F87 (c) MatrixCell `state=faded` and its opacity.
+- **Joined existing rows:** F71 (new unbound sizes), F72 (MatrixCell, NotificationItem, Tab count, StepItem description), F79 (7 sets without their own docs container), F41 (underline Tab label).
+- **OPEN (known):** T1-5 / F25 `notificationItem/unreadDot` · T1-2 / F27 `chart/level/*` · C3-10 / F21 status scales · C3-13 / F12 Toast `tone=progress` · C3-14 / F13 NotificationItem `state` · F39.
+- **Skipped:** C1-4 CountBadge ring; N1.
+
 ## Icons (lucide-react 1.90.0)
 1,666 Figma `icon/*` names compared with lucide-react 1.90.0 (2,505 icons, 12 Dec): **1,648 match exactly** (the kebab name is the same); 18 don't:
 - **Brand logos, not in lucide-react 1.x (16):** chromium, codepen, codesandbox, dribbble, facebook, figma, framer, github, gitlab, instagram, linkedin, slack, trello, twitch, twitter, youtube.
@@ -145,16 +160,16 @@ Not yet checked: whether any of the 18 is the default icon of a component set. E
 | 28 | RaciCell | Activity & RACI | 251:108 | 3 | — | 0 | 3 | committed | Built + Figma compared: matches. Visually hidden "Allowed" / "Not allowed" (Arabic ours). 48 × 24 and icon 16 no token. 2 icons |
 | 29 | ChangeLine | Activity & RACI | 1622:724 | 4 | — | 0 | 3 | committed | Built + Figma compared: matches (arrow → / ← by direction, aria-hidden; hidden "changed from … to", Arabic ours). Audit: F12 |
 | 30 | PeriodChip | Analysis parts | 1507:75 | 12 | — | 0 | 3 | committed | Built + Figma compared: matches. Width 96, dot 8, count inset 3 no token. `outside` text 2:1 (axe). Draft dot "Draft" / "مسودة" (ours). Audit: F21 |
-| 31 | StatusTrendDot | Analysis parts | 1507:83 | 7 | — | 0 | 4 | todo | Audit: F21 |
-| 32 | MatrixCell | Analysis parts | 1507:203 | 38 | — | 0 | 4 | todo | Audit: F21 |
-| 33 | Toast | Alert | 1502:776 | 6 | — | 0 | 4 | todo | Audit: F12 3 icons |
-| 34 | CountBadge | Top bar | 213:7 | 2 | — | 0 | 4 | todo | Audit: C1-4 (1.5px ring, known) |
-| 35 | NotificationItem | Top bar | 219:375 | 20 | — | 0 | 4 | todo | Audit: F13, F25 1 icon |
-| 36 | BreadcrumbItem | Breadcrumb | 98:91 | 10 | — | 0 | 4 | todo |  |
-| 37 | Tab | Tabs | 94:94 | 12 | — | 0 | 4 | todo | 1 icon |
-| 38 | PaginationItem | Pagination | 147:63 | 30 | — | 0 | 4 | todo |  |
-| 39 | StepItem | Stepper | 152:31 | 12 | — | 0 | 4 | todo | 1 icon |
-| 40 | TooltipListItem | Tooltip | 1686:1327 | 12 | — | 0 | 4 | todo | Audit: F21 |
+| 31 | StatusTrendDot | Analysis parts | 1507:83 | 7 | — | 0 | 4 | committed | Built + Figma compared: matches; decorative. Dot 8 no token. |
+| 32 | MatrixCell | Analysis parts | 1507:203 | 38 | — | 0 | 4 | committed | Built + Figma compared: matches. `faded` 50% opacity is 1.99:1 (axe, Light). Width 160 no token. |
+| 33 | Toast | Alert | 1502:776 | 6 | — | 0 | 4 | committed | Built + Figma compared: matches the bindings. `elevation/3` as a no-token shadow; icons 20 and max width 480 no token. Region (placement, auto-dismiss) is product code. Needs Mustafa's OK (B #11). 3 icons |
+| 34 | CountBadge | Top bar | 213:7 | 2 | — | 0 | 4 | committed | Built + Figma compared: matches (code hugs; Figma width fixed 16: F83). "9+" above 9, nothing at 0 (handoff). Ring 1.5 and sizes no token. Audit: C1-4 (1.5px ring, known) |
+| 35 | NotificationItem | Top bar | 219:375 | 20 | — | 0 | 4 | committed | Built + Figma compared: matches. Link `<li>`, `<time dateTime>`, hidden "Unread". Inset focus ring (Figma has none; the panel scrolls). Audit: F13 1 icon |
+| 36 | BreadcrumbItem | Breadcrumb | 98:91 | 10 | — | 0 | 4 | committed | Built + Figma compared: matches; hover underline from the handoff (Figma has none: F81). Ellipsis is a `<button>` "More levels" (Arabic ours). |
+| 37 | Tab | Tabs | 94:94 | 12 | — | 0 | 4 | committed | Built + Figma compared: matches. `role=tab`, selected from Tabs context. Arabic count pill 14/20 (grows to 20). Underline selected `text.link` 4.32:1 (F41). 1 icon |
+| 38 | PaginationItem | Pagination | 147:63 | 30 | — | 0 | 4 | committed | Built + Figma compared: matches; position from `:first-child` / `:last-child`, `radius.md` (handoff says sm; Figma wins). |
+| 39 | StepItem | Stepper | 152:31 | 12 | — | 0 | 4 | committed | Built + Figma compared: matches. `aria-current=step`; hidden "(completed)" (Arabic ours). Description Arabic 14/20. 1 icon |
+| 40 | TooltipListItem | Tooltip | 1686:1327 | 12 | — | 0 | 4 | committed | Built + Figma compared: matches. Dot 6 no token. |
 | 41 | ButtonGroup | ButtonGroup | 103:324 | 2 | ButtonGroupItem | 1 | 5 | todo |  |
 | 42 | Select | Select | 88:364 | 60 | Badge | 1 | 5 | todo | 2 icons |
 | 43 | MenuItem | Select | 89:322 | 76 | Badge, Checkbox | 1 | 5 | todo | Audit: F2, F8, F14 3 icons |
@@ -216,7 +231,7 @@ Not yet checked: whether any of the 18 is the default icon of a component set. E
 | 1 | 10 | 807 | committed (12 Dec) |
 | 2 | 10 | 384 | committed (12 Dec) |
 | 3 | 10 | 127 | committed (12 Dec) |
-| 4 | 10 | 149 | todo |
+| 4 | 10 | 149 | committed (12 Dec) |
 | 5 | 10 | 312 | todo |
 | 6 | 10 | 82 | todo |
 | 7 | 10 | 222 | todo |

@@ -1,0 +1,92 @@
+/*
+ * StepItem — Figma 152:31. Indicator stepper.indicatorSize, radius.full: complete bg.primary + check
+ * stepper.iconSize icon.onPrimary; current bg.surface + 2px border.info, number font.bodyStrong.md text.link;
+ * upcoming bg.surface + 1px border.default, number text.secondary. Label font.body.md text.primary (current
+ * font.bodyStrong.md, upcoming text.secondary); description font.body.xs text.secondary (Arabic 14/20).
+ * stacked: column, gap space.xs. inline: row, gap space.sm; text padding-top space.2xsPlus, gap space.3xs.
+ * Tokens only.
+ */
+.nl-step-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--nl-space-xs);
+  color: var(--nl-text-primary);
+  font-family: var(--nl-font-family-poppins);
+  font-size: var(--nl-font-size-14);
+  font-weight: var(--nl-font-weight-regular);
+  line-height: var(--nl-font-line-height-20);
+  list-style: none;
+  text-align: center;
+}
+
+[dir='rtl'] .nl-step-item {
+  font-family: var(--nl-font-family-ibm-plex-sans-arabic);
+}
+
+.nl-step-item--inline {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: var(--nl-space-sm);
+  text-align: start;
+}
+
+.nl-step-item__indicator {
+  display: grid;
+  flex: none;
+  place-items: center;
+  box-sizing: border-box;
+  inline-size: var(--nl-stepper-indicator-size);
+  block-size: var(--nl-stepper-indicator-size);
+  border: var(--nl-border-width-default) solid var(--nl-border-default);
+  border-radius: var(--nl-radius-full);
+  background-color: var(--nl-bg-surface);
+  color: var(--nl-text-secondary);
+  font-weight: var(--nl-font-weight-medium);
+}
+
+.nl-step-item__icon {
+  inline-size: var(--nl-stepper-icon-size);
+  block-size: var(--nl-stepper-icon-size);
+}
+
+.nl-step-item--complete .nl-step-item__indicator {
+  border-color: transparent;
+  background-color: var(--nl-bg-primary);
+  color: var(--nl-icon-on-primary);
+}
+
+.nl-step-item--current .nl-step-item__indicator {
+  border: var(--nl-border-width-strong) solid var(--nl-border-info);
+  color: var(--nl-text-link);
+}
+
+.nl-step-item__text {
+  display: flex;
+  flex-direction: column;
+}
+
+.nl-step-item--inline .nl-step-item__text {
+  gap: var(--nl-space-3xs);
+  padding-block-start: var(--nl-space-2xs-plus);
+}
+
+.nl-step-item--current .nl-step-item__label {
+  font-weight: var(--nl-font-weight-medium);
+}
+
+.nl-step-item--upcoming .nl-step-item__label {
+  color: var(--nl-text-secondary);
+}
+
+.nl-step-item__description {
+  color: var(--nl-text-secondary);
+  font-size: var(--nl-font-size-12);
+  line-height: var(--nl-font-line-height-16);
+}
+
+/* RTL: Arabic text is never below 14px (handoff §3); Figma uses 12/16 (audit F72). */
+[dir='rtl'] .nl-step-item__description {
+  font-size: var(--nl-font-size-14);
+  line-height: var(--nl-font-line-height-20);
+}

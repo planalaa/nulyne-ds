@@ -1,0 +1,46 @@
+/*
+ * MatrixCell — Figma 1507:203. Width 160 (no token), padding space.xs, radius.md, centred; label
+ * font.bodyStrong.xs, caption font.body.xs; bg.<tone>Subtle + text.<tone> (neutral text.secondary); empty: no
+ * fill, "—". faded 50% opacity (no token); selected 2px border.info (adds to the height, as Figma). Tokens only.
+ */
+.nl-matrix-cell {
+  --_bg: var(--nl-bg-success-subtle);
+  --_fg: var(--nl-text-success);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  inline-size: var(--sandbox-matrix-cell-width);
+  padding: var(--nl-space-xs);
+  border-radius: var(--nl-radius-md);
+  background-color: var(--_bg);
+  color: var(--_fg);
+  font-family: var(--nl-font-family-poppins);
+  font-size: var(--nl-font-size-12);
+  line-height: var(--nl-font-line-height-16);
+  text-align: center;
+}
+
+.nl-matrix-cell__label { font-weight: var(--nl-font-weight-medium); }
+.nl-matrix-cell__caption { font-weight: var(--nl-font-weight-regular); }
+
+/* RTL: Arabic text is never below 14px (handoff §3); Figma uses 12/16 (audit F72). */
+[dir='rtl'] .nl-matrix-cell {
+  font-family: var(--nl-font-family-ibm-plex-sans-arabic);
+  font-size: var(--nl-font-size-14);
+  line-height: var(--nl-font-line-height-20);
+}
+
+.nl-matrix-cell--warning { --_bg: var(--nl-bg-warning-subtle); --_fg: var(--nl-text-warning); }
+.nl-matrix-cell--error { --_bg: var(--nl-bg-error-subtle); --_fg: var(--nl-text-error); }
+.nl-matrix-cell--accent { --_bg: var(--nl-bg-accent-subtle); --_fg: var(--nl-text-accent); }
+.nl-matrix-cell--neutral { --_bg: var(--nl-bg-neutral-subtle); --_fg: var(--nl-text-secondary); }
+.nl-matrix-cell--info { --_bg: var(--nl-bg-info-subtle); --_fg: var(--nl-text-info); }
+.nl-matrix-cell--empty { --_bg: transparent; --_fg: var(--nl-text-secondary); }
+
+.nl-matrix-cell--faded { opacity: var(--sandbox-faded-opacity); }
+
+.nl-matrix-cell--selected {
+  border: var(--nl-border-width-strong) solid var(--nl-border-info);
+}

@@ -332,6 +332,107 @@ Accessibility: arrow "→" / "←" is `aria-hidden`; visually hidden "changed fr
 
 Accessibility: the draft dot is `role="img"` "Draft" ("مسودة", our translation). Colour isn't the only signal: the status is also in the parent (CoverageGrid legend).
 
+## Batch 4 (12 Dec)
+
+Sources: Figma bindings read 12 Dec (every LTR variant with hidden layers; NotificationItem info / error; PaginationItem start / middle) and handoff §5 Tabs (11 + 15 Nov), Breadcrumb (11 Nov), Pagination (12 Nov), Stepper (Extras 12 Nov), TopBar · CountBadge and Notifications (12 Nov), Toast (Alert page), Analysis parts (StatusTrendDot, MatrixCell), Tooltip (TooltipListItem, 7–8 Dec), §19.4. Arabic text is never below 14px (handoff §3).
+
+### StatusTrendDot (1507:83, page Analysis parts) — batch 4
+| Figma property | Kind | Code prop | Type | Default | Notes |
+|---|---|---|---|---|---|
+| tone | variant | `tone` | `'success' \| 'warning' \| 'error' \| 'accent' \| 'neutral' \| 'info' \| 'empty'` | `'success'` | 8 dot (no token): `bg.progressSuccess` / `Warning` / `Error`, `bg.accent`, `bg.neutral`, `bg.info`; empty = 1px `border.default` ring. |
+
+Accessibility: decorative (`aria-hidden`); StatusTrend (batch 7) gives the text.
+
+### MatrixCell (1507:203, page Analysis parts) — batch 4
+| Figma property | Kind | Code prop | Type | Default | Notes |
+|---|---|---|---|---|---|
+| label / labelAr | text | `label` | `ReactNode` | — | `font.bodyStrong.xs`; empty shows "—". |
+| caption / captionAr | text | `caption` | `ReactNode` | — | `font.body.xs`; hidden when empty. |
+| tone | variant | `tone` | `'success' \| 'warning' \| 'error' \| 'accent' \| 'neutral' \| 'info' \| 'empty'` | `'success'` | `bg.<tone>Subtle` + `text.<tone>` (neutral `text.secondary`); empty no fill. |
+| state | variant | `state` | `'default' \| 'faded' \| 'selected'` | `'default'` | faded = 50% opacity (no token); selected = 2px `border.info`. Kept as a prop: these are data states set by the grid, not interaction states. |
+
+Width 160 (no token). Accessibility: a cell of CoverageGrid (batch 9 pattern); the grid adds the interaction (`aria-selected` in a grid).
+
+### Toast (1502:776, page Alert) — batch 4
+| Figma property | Kind | Code prop | Type | Default | Notes |
+|---|---|---|---|---|---|
+| message / messageAr | text | `message` | `ReactNode` | — | `font.body.md text.inverse` on `bg.inverse`. |
+| hasAction, action / actionAr | boolean + text | `hasAction`, `action` | `boolean`, `{ label, onClick }` | `false`, — | Underlined `font.bodyStrong.md` button (handoff `action={{ label, onClick }}`). |
+| hasDismiss | boolean | `hasDismiss` | `boolean` | `false` | 20 `x` button; `onDismiss` (handoff). Name "Dismiss" / "إغلاق" (our translation). |
+| tone | variant | `tone` | `'neutral' \| 'progress' \| 'error'` | `'neutral'` | §19.4 (`default` → `neutral`). progress: spinning `loader-circle`; error: `circle-alert`; icons 20 (no token). |
+
+Padding `space.sm` / `space.lg`, gap `space.sm`, `radius.md`, `elevation/3` (shadow tokens only proposed: no-token). Placement, auto-dismiss and stacking belong to the toast region in product code (handoff). Accessibility: `role="status"`; error `role="alert"`. Needs Mustafa's OK (reverses "Alert replaces Toast").
+
+### CountBadge (213:7, page Top bar) — batch 4
+| Figma property | Kind | Code prop | Type | Default | Notes |
+|---|---|---|---|---|---|
+| count | text | `count` | `number \| string` | — | Numbers above 9 show "9+"; 0 renders nothing (handoff). |
+| type | variant | `type` | `'count' \| 'dot'` | `'count'` | count: min 16 (no token), padding `space.3xs`, `font.label.xs text.onPrimary`; dot 8. `bg.error`, 1.5px `bg.surface` ring (C1-4, no token). |
+
+Accessibility: decorative inside the bell IconButton, whose `aria-label` says the count ("Notifications, 4 unread").
+
+### NotificationItem (219:375, page Top bar) — batch 4
+| Figma property | Kind | Code prop | Type | Default | Notes |
+|---|---|---|---|---|---|
+| title / titleAr | text | `title` | `ReactNode` | — | `font.bodyStrong.xs text.primary`. |
+| message / messageAr | text | `message` | `ReactNode` | — | `font.body.xs text.primary`. |
+| time / timeAr | text | `time` | `ReactNode` | — | `font.body.xs text.secondary`; in `<time>`. |
+| — | — | `dateTime` | `string` | — | Handoff: exact date on the `<time>` (`dateTime` + `title`). |
+| icon | instance swap | `icon` | `LucideIcon` | `ClipboardCheck` | 16 in `icon.onPrimary` in a 32 circle (no token) `notificationItem.iconBg.<tone>`. |
+| state | variant | `state` | `'unread' \| 'read'` | `'unread'` | Data state (F13 proposes renaming to `status`; follows that decision). unread: `bg.unread`, 4px `border.info` start, 8 dot `notificationItem.unreadDot`, hidden "Unread". |
+| tone | variant | `tone` | `'info' \| 'accent' \| 'success' \| 'warning' \| 'error'` | `'info'` | §19.4 (`type` → `tone`). |
+| — | — | `href` | `string` | — | Handoff: a link `<li>`. |
+
+### BreadcrumbItem (98:91, page Breadcrumb) — batch 4
+| Figma property | Kind | Code prop | Type | Default | Notes |
+|---|---|---|---|---|---|
+| label / labelAr | text | `children` | `ReactNode` | — | link `font.body.md text.secondary`; current `font.bodyStrong.md text.primary`. |
+| type | variant | `type` | `'link' \| 'current' \| 'ellipsis'` | `'link'` | link `<a href>`; current plain text with `aria-current="page"`; ellipsis "…" `<button>` (opens a Menu, handoff) named "More levels" / "مستويات أخرى" (our translation). |
+| state | variant | — | — | — | hover (`text.primary` + underline, handoff; Figma has no underline: F81) and focus (`bg.surface` + ring, `radius.xs`) are CSS. |
+| — | — | `href` | `string` | — | Link target. |
+
+Separator "›" belongs to Breadcrumb (batch 8).
+
+### Tab (94:94, page Tabs) — batch 4
+| Figma property | Kind | Code prop | Type | Default | Notes |
+|---|---|---|---|---|---|
+| label / labelAr | text | `label` | `ReactNode` | — | handoff `label`. |
+| hasLeadingIcon / leadingIcon | boolean + swap | `hasLeadingIcon`, `leadingIcon` | `boolean`, `LucideIcon` | `false`, — | `tab.iconSize` (16), gap `space.2xs`. |
+| hasCount, count / countAr | boolean + text | `hasCount`, `count` | `boolean`, `ReactNode` | `false`, — | 18 pill `tab.countSize`, `bg.primarySubtle`, `font.label.xs text.link` (Arabic 14/20); in the accessible name ("Missions, 3 items"). |
+| variant | variant | `variant` | `'segmented' \| 'underline'` | from Tabs, else `'segmented'` | segmented: 36 high, padding `space.sm`, selected `bg.surface` + `border.subtle` + `elevation/1`. underline: padding `space.md` / `space.sm`, `text.secondary`; selected `font.title.xs text.link` + 2px `border.info` indicator. |
+| state | variant | — | — | — | selected from Tabs context (`value`, batch 8); focus is CSS (`focus/ring`). |
+| — | — | `value` | `string` | — | Handoff `<Tab value>`. |
+
+Accessibility: `role="tab"`, `aria-selected`, roving `tabIndex` (Tabs owns the tablist and arrow keys, batch 8).
+
+### PaginationItem (147:63, page Pagination) — batch 4
+| Figma property | Kind | Code prop | Type | Default | Notes |
+|---|---|---|---|---|---|
+| label / labelAr | text | `children` | `ReactNode` | — | `font.body.md`. Page numbers as content (Figma RTL uses Arabic-Indic). |
+| position | variant | — | — | — | From `:first-child` / `:last-child` in Pagination (shared borders, `radius.md` outer corners), like ButtonGroupItem. |
+| state | variant | — and `isSelected`, `disabled` | `boolean` | `false` | selected = current page: `bg.brand` + `text.onPrimary`, `aria-current="page"`; disabled native; hover `bg.surfaceSunken`, focus `bg.surface` + ring are CSS. |
+
+Accessibility: a `<button>` (Pagination, batch 8, wraps them in `<nav aria-label="Pagination">`). Figma radius is `radius.md`; the handoff says `radius.sm` (Figma wins, noted).
+
+### StepItem (152:31, page Stepper) — batch 4
+| Figma property | Kind | Code prop | Type | Default | Notes |
+|---|---|---|---|---|---|
+| label / labelAr | text | `label` | `ReactNode` | — | `font.body.md`; current `font.bodyStrong.md`; upcoming `text.secondary`. |
+| number / numberAr | text | `number` | `ReactNode` | — | In the 32 indicator (`stepper.indicatorSize`), `font.bodyStrong.md`. |
+| description / descriptionAr, hasDescription | text + boolean | `description`, `hasDescription` | `ReactNode`, `boolean` | —, `true` | `font.body.xs text.secondary` (Arabic 14/20). |
+| layout | variant | `layout` | `'stacked' \| 'inline'` | `'stacked'` | stacked: column, gap `space.xs`; inline: row, gap `space.sm`, text padding-top `space.2xsPlus`, gap `space.3xs`. |
+| state | variant | `state` | `'complete' \| 'current' \| 'upcoming'` | `'upcoming'` | complete `bg.primary` + `check` (`stepper.iconSize`) `icon.onPrimary`; current `bg.surface` + 2px `border.info`, number `text.link`; upcoming 1px `border.default`, `text.secondary`. Data state (handoff `state`). |
+
+Accessibility: an `<li>` in Stepper's `<ol>`; current has `aria-current="step"`; complete adds hidden "Completed" ("مكتمل", our translation) because the check replaces the number.
+
+### TooltipListItem (1686:1327, page Tooltip) — batch 4
+| Figma property | Kind | Code prop | Type | Default | Notes |
+|---|---|---|---|---|---|
+| label / labelAr | text | `children` | `ReactNode` | — | `font.body.md text.inverse`. |
+| tone | variant | `tone` | `'severe' \| 'critical' \| 'major' \| 'moderate' \| 'low' \| 'neutral'` | `'neutral'` | 6 dot (no token) `chart.level.1–5`; neutral `text.inverse`. Gap `space.xs`. |
+
+Accessibility: an `<li>` in the Tooltip's list. Dot decorative.
+
 ## Not in Figma yet
 | Set | What the handoff asks for | Handoff section | Status |
 |---|---|---|---|
@@ -340,4 +441,6 @@ Accessibility: the draft dot is `role="img"` "Draft" ("مسودة", our translat
 | TextInput | HTML input type (`email`, `password`, `search`…) — the Figma `type` prop (default / iconInside / phone) has the same name | §7 SignIn, Settings | Open for Ahmed and Hani: name for the HTML type. The sandbox renders `text` (`tel` for phone). |
 | FileUpload | `label`, `maxFiles`, `maxSize` | Extras (12 Nov) | Not built (no Figma property); native `accept` and `multiple` pass through. |
 | SegmentedProgress | `label` ("Progress") | §5 Progress | Not built: Figma's title is fixed copy. |
+| NotificationItem | `href`, `dateTime` | Notifications (12 Nov) | Built (handoff). |
+| Toast | `onDismiss`, `action.onClick` | Toast (Alert page) | Built (handoff). |
 | NumberInput | Arabic `aria-label`s for − / + | §5 NumberInput | Done 12 Dec: "تقليل" / "زيادة" when the field is RTL (our translation, flag for the content owner). |

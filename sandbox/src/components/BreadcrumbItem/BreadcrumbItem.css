@@ -1,0 +1,46 @@
+/*
+ * BreadcrumbItem — Figma 98:91. link font.body.md text.secondary; hover text.primary + underline (handoff; Figma
+ * has no underline, F81); focus bg.surface + focus ring, radius.xs. current font.bodyStrong.md text.primary.
+ * ellipsis "…" text.secondary. Tokens only.
+ */
+.nl-breadcrumb-item {
+  display: inline-block;
+  padding: 0;
+  border: none;
+  border-radius: var(--nl-radius-xs);
+  background: transparent;
+  color: var(--nl-text-secondary);
+  font-family: var(--nl-font-family-poppins);
+  font-size: var(--nl-font-size-14);
+  font-weight: var(--nl-font-weight-regular);
+  line-height: var(--nl-font-line-height-20);
+  text-decoration: none;
+}
+
+[dir='rtl'] .nl-breadcrumb-item {
+  font-family: var(--nl-font-family-ibm-plex-sans-arabic);
+}
+
+.nl-breadcrumb-item--ellipsis {
+  cursor: pointer;
+}
+
+.nl-breadcrumb-item--current {
+  color: var(--nl-text-primary);
+  font-weight: var(--nl-font-weight-medium);
+}
+
+.nl-breadcrumb-item--link:hover,
+[data-nl-state='hover'] .nl-breadcrumb-item--link {
+  color: var(--nl-text-primary);
+  text-decoration: underline;
+}
+
+:is(.nl-breadcrumb-item--link, .nl-breadcrumb-item--ellipsis):focus-visible,
+[data-nl-state='focus'] .nl-breadcrumb-item--link {
+  outline: var(--sandbox-focus-gap) solid transparent;
+  background-color: var(--nl-bg-surface);
+  box-shadow:
+    0 0 0 var(--sandbox-focus-gap) var(--nl-bg-surface),
+    0 0 0 var(--sandbox-focus-ring-outer) var(--nl-border-focus);
+}

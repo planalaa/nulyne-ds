@@ -1,0 +1,77 @@
+/*
+ * Toast — Figma 1502:776. bg.inverse, radius.md, padding space.sm / space.lg, gap space.sm, elevation/3 (no
+ * token). Message font.body.md text.inverse; action font.bodyStrong.md text.inverse, underlined; icons 20 (no
+ * token) in text.inverse. Max width 480 (handoff, no token). Tokens only.
+ */
+.nl-toast {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--nl-space-sm);
+  max-inline-size: var(--sandbox-toast-max-width);
+  padding: var(--nl-space-sm) var(--nl-space-lg);
+  border-radius: var(--nl-radius-md);
+  background-color: var(--nl-bg-inverse);
+  box-shadow: var(--sandbox-elevation-3);
+  color: var(--nl-text-inverse);
+  font-family: var(--nl-font-family-poppins);
+  font-size: var(--nl-font-size-14);
+  font-weight: var(--nl-font-weight-regular);
+  line-height: var(--nl-font-line-height-20);
+}
+
+[dir='rtl'] .nl-toast {
+  font-family: var(--nl-font-family-ibm-plex-sans-arabic);
+}
+
+.nl-toast__icon {
+  flex: none;
+  inline-size: var(--sandbox-toast-icon);
+  block-size: var(--sandbox-toast-icon);
+}
+
+.nl-toast__message {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.nl-toast__action,
+.nl-toast__dismiss {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  padding: 0;
+  border: none;
+  border-radius: var(--nl-radius-xs);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.nl-toast__action {
+  font-weight: var(--nl-font-weight-medium);
+  text-decoration: underline;
+}
+
+:is(.nl-toast__action, .nl-toast__dismiss):focus-visible {
+  outline: var(--sandbox-focus-gap) solid transparent;
+  box-shadow:
+    0 0 0 var(--sandbox-focus-gap) var(--nl-bg-inverse),
+    0 0 0 var(--sandbox-focus-ring-outer) var(--nl-border-focus-inverse);
+}
+
+.nl-toast__spinner {
+  animation: nl-toast-spin var(--sandbox-spin-duration) linear infinite;
+}
+
+@keyframes nl-toast-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nl-toast__spinner {
+    animation: none;
+  }
+}

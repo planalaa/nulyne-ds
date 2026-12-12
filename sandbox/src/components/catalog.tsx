@@ -44,6 +44,26 @@ import { RaciCell } from './RaciCell';
 import { figmaVariants as raciCellVariants } from './RaciCell/RaciCell.variants';
 import { TreeNodeIcon } from './TreeNodeIcon';
 import { figmaVariants as treeNodeIconVariants } from './TreeNodeIcon/TreeNodeIcon.variants';
+import { BreadcrumbItem } from './BreadcrumbItem';
+import { figmaVariants as breadcrumbItemVariants } from './BreadcrumbItem/BreadcrumbItem.variants';
+import { CountBadge } from './CountBadge';
+import { figmaVariants as countBadgeVariants } from './CountBadge/CountBadge.variants';
+import { MatrixCell } from './MatrixCell';
+import { figmaVariants as matrixCellVariants } from './MatrixCell/MatrixCell.variants';
+import { NotificationItem } from './NotificationItem';
+import { figmaVariants as notificationItemVariants } from './NotificationItem/NotificationItem.variants';
+import { StatusTrendDot } from './StatusTrendDot';
+import { figmaVariants as statusTrendDotVariants } from './StatusTrendDot/StatusTrendDot.variants';
+import { StepItem } from './StepItem';
+import { figmaVariants as stepItemVariants } from './StepItem/StepItem.variants';
+import { Toast } from './Toast';
+import { figmaVariants as toastVariants } from './Toast/Toast.variants';
+import { TooltipListItem } from './TooltipListItem';
+import { figmaVariants as tooltipListItemVariants } from './TooltipListItem/TooltipListItem.variants';
+import { PaginationItemPreview } from './PaginationItem/PaginationItemPreview';
+import { figmaVariants as paginationItemVariants } from './PaginationItem/PaginationItem.variants';
+import { Tab, TabsContext } from './Tab';
+import { figmaVariants as tabVariants } from './Tab/Tab.variants';
 import { Checkbox } from './Checkbox';
 import { figmaVariants as checkboxVariants } from './Checkbox/Checkbox.variants';
 import { IconButton } from './IconButton';
@@ -191,4 +211,43 @@ export const catalog: Record<string, () => ReactNode> = {
   RaciCell: () => <VariantMatrix variants={raciCellVariants} render={(p) => <RaciCell {...p} />} />,
   ChangeLine: () => <VariantMatrix variants={changeLineVariants} render={(p) => <ChangeLine {...p} label={t('Project Status:', 'حالة المشروع:')} oldValue={t('On Track', 'على المسار')} newValue={t('At Risk', 'معرّض للخطر')} />} />,
   PeriodChip: () => <VariantMatrix variants={periodChipVariants} render={(p) => <PeriodChip {...p} label={t('Jan', 'يناير')} date={t('31 Jan', '٣١ يناير')} />} />,
+  StatusTrendDot: () => <VariantMatrix variants={statusTrendDotVariants} render={(p) => <StatusTrendDot {...p} />} />,
+  MatrixCell: () => <VariantMatrix variants={matrixCellVariants} render={(p) => <MatrixCell {...p} label={t('On track', 'على المسار')} caption={t('3 gaps · 2 recs', '٣ فجوات، ٢ توصيات')} />} />,
+  Toast: () => <VariantMatrix variants={toastVariants} render={(p) => <Toast {...p} message={t('Analysis saved.', 'تم حفظ التحليل.')} />} />,
+  CountBadge: () => <VariantMatrix variants={countBadgeVariants} render={(p) => <CountBadge {...p} count={4} />} />,
+  NotificationItem: () => (
+    <VariantMatrix
+      variants={notificationItemVariants}
+      render={(p) => (
+        <ul style={{ ...wideWidth, margin: 0, padding: 0 }}>
+          <NotificationItem {...p} title={t('New execution assigned', 'تم إسناد تنفيذ جديد')} message={t('You have been assigned to Q2 2026 Organizational Assessment', 'تم إسنادك إلى تقييم المؤسسة للربع الثاني ٢٠٢٦')} time={t('2h ago', 'قبل ساعتين')} dateTime="2026-12-12T09:00" />
+        </ul>
+      )}
+    />
+  ),
+  BreadcrumbItem: () => <VariantMatrix variants={breadcrumbItemVariants} render={(p) => <BreadcrumbItem {...p}>{t('Strategies', 'الاستراتيجيات')}</BreadcrumbItem>} />,
+  Tab: () => (
+    <VariantMatrix
+      variants={tabVariants}
+      render={(p) => (
+        <div role="tablist" aria-label={t('Preview', 'معاينة')}>
+          <TabsContext.Provider value={{ value: p.isSelected ? 'overview' : 'other' }}>
+            <Tab value="overview" variant={p.variant} label={t('Overview', 'نظرة عامة')} />
+          </TabsContext.Provider>
+        </div>
+      )}
+    />
+  ),
+  PaginationItem: () => <VariantMatrix variants={paginationItemVariants} render={(p, v) => <PaginationItemPreview {...p} state={v.state} label={t('2', '٢')} neighbour={t('3', '٣')} />} />,
+  StepItem: () => <VariantMatrix variants={stepItemVariants} render={(p) => <ol style={{ margin: 0, padding: 0 }}><StepItem {...p} label={t('Questions', 'الأسئلة')} number={t('2', '٢')} description={t('Short description', 'وصف قصير')} /></ol>} />,
+  TooltipListItem: () => (
+    <VariantMatrix
+      variants={tooltipListItemVariants}
+      render={(p) => (
+        <ul style={{ margin: 0, padding: 'var(--nl-space-sm)', inlineSize: 'var(--nl-tooltip-max-width)', backgroundColor: 'var(--nl-bg-inverse)', borderRadius: 'var(--nl-radius-md)' }}>
+          <TooltipListItem {...p}>{t('Mobile Case Status Notifications', 'إشعارات حالة الطلب عبر الجوال')}</TooltipListItem>
+        </ul>
+      )}
+    />
+  ),
 };

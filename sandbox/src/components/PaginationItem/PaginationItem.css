@@ -1,0 +1,70 @@
+/*
+ * PaginationItem — Figma 147:63. control.height.md, min width control.height.md, padding space.sm, font.body.md
+ * text.primary, 1px border.subtle with shared borders (no start border after the first), radius.md on the outer
+ * corners (handoff says radius.sm; Figma wins). hover bg.surfaceSunken; selected bg.brand + text.onPrimary;
+ * focus bg.surface + focus ring; disabled text.disabled. Tokens only.
+ */
+.nl-pagination-item {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  box-sizing: border-box;
+  min-inline-size: var(--nl-control-height-md);
+  block-size: var(--nl-control-height-md);
+  margin: 0;
+  padding: 0 calc(var(--nl-space-sm) - var(--nl-border-width-default));
+  border: var(--nl-border-width-default) solid var(--nl-border-subtle);
+  border-radius: 0;
+  background-color: transparent;
+  color: var(--nl-text-primary);
+  font-family: var(--nl-font-family-poppins);
+  font-size: var(--nl-font-size-14);
+  font-weight: var(--nl-font-weight-regular);
+  line-height: var(--nl-font-line-height-20);
+  cursor: pointer;
+}
+
+[dir='rtl'] .nl-pagination-item {
+  font-family: var(--nl-font-family-ibm-plex-sans-arabic);
+}
+
+.nl-pagination-item:not(:first-child) {
+  border-inline-start-width: 0;
+  padding-inline-start: var(--nl-space-sm);
+}
+
+.nl-pagination-item:first-child {
+  border-start-start-radius: var(--nl-radius-md);
+  border-end-start-radius: var(--nl-radius-md);
+}
+
+.nl-pagination-item:last-child {
+  border-start-end-radius: var(--nl-radius-md);
+  border-end-end-radius: var(--nl-radius-md);
+}
+
+.nl-pagination-item:not(:disabled):hover,
+.nl-pagination-item[data-nl-state='hover']:not(:disabled) {
+  background-color: var(--nl-bg-surface-sunken);
+}
+
+.nl-pagination-item--selected,
+.nl-pagination-item--selected:not(:disabled):hover {
+  background-color: var(--nl-bg-brand);
+  color: var(--nl-text-on-primary);
+}
+
+.nl-pagination-item:focus-visible,
+.nl-pagination-item[data-nl-state='focus'] {
+  z-index: 1;
+  outline: var(--sandbox-focus-gap) solid transparent;
+  background-color: var(--nl-bg-surface);
+  box-shadow:
+    0 0 0 var(--sandbox-focus-gap) var(--nl-bg-surface),
+    0 0 0 var(--sandbox-focus-ring-outer) var(--nl-border-focus);
+}
+
+.nl-pagination-item:disabled {
+  color: var(--nl-text-disabled);
+  cursor: not-allowed;
+}

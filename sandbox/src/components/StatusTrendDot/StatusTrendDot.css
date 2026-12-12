@@ -1,0 +1,22 @@
+/* StatusTrendDot — Figma 1507:83. 8 dot (no token), radius.full: bg.progressSuccess / Warning / Error, bg.accent, bg.neutral, bg.info; empty = 1px border.default ring. Tokens only. */
+.nl-status-trend-dot {
+  --_fill: var(--nl-bg-progress-success);
+  display: inline-block;
+  flex: none;
+  box-sizing: border-box;
+  inline-size: var(--sandbox-status-dot);
+  block-size: var(--sandbox-status-dot);
+  border-radius: var(--nl-radius-full);
+  background-color: var(--_fill);
+}
+
+.nl-status-trend-dot--warning { --_fill: var(--nl-bg-progress-warning); }
+.nl-status-trend-dot--error { --_fill: var(--nl-bg-progress-error); }
+.nl-status-trend-dot--accent { --_fill: var(--nl-bg-accent); }
+.nl-status-trend-dot--neutral { --_fill: var(--nl-bg-neutral); }
+.nl-status-trend-dot--info { --_fill: var(--nl-bg-info); }
+
+.nl-status-trend-dot--empty {
+  --_fill: transparent;
+  border: var(--nl-border-width-default) solid var(--nl-border-default);
+}

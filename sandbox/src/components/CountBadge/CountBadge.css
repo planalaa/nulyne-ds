@@ -1,0 +1,28 @@
+/*
+ * CountBadge — Figma 213:7. bg.error, radius.full, 1.5px bg.surface ring outside (no token, C1-4). count:
+ * min 16 (no token), padding space.3xs, font.label.xs text.onPrimary; dot 8 (no token). Tokens only.
+ */
+.nl-count-badge {
+  display: inline-grid;
+  place-items: center;
+  box-sizing: border-box;
+  border-radius: var(--nl-radius-full);
+  background-color: var(--nl-bg-error);
+  box-shadow: 0 0 0 var(--sandbox-count-badge-ring) var(--nl-bg-surface);
+  color: var(--nl-text-on-primary);
+  font-family: var(--nl-font-family-poppins);
+  font-size: var(--nl-font-size-10);
+  font-weight: var(--nl-font-weight-medium);
+  line-height: var(--nl-font-line-height-16);
+}
+
+.nl-count-badge--count {
+  min-inline-size: var(--sandbox-count-badge-size);
+  block-size: var(--sandbox-count-badge-size);
+  padding-inline: var(--nl-space-3xs);
+}
+
+.nl-count-badge--dot {
+  inline-size: var(--sandbox-status-dot);
+  block-size: var(--sandbox-status-dot);
+}
