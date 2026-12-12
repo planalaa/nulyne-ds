@@ -1,4 +1,4 @@
-import { ArrowRight, EllipsisVertical, Plus, Search } from 'lucide-react';
+import { ArrowRight, Check, EllipsisVertical, Plus, Search } from 'lucide-react';
 import { AvatarStatus } from './AvatarStatus';
 import { figmaVariants as avatarStatusVariants } from './AvatarStatus/AvatarStatus.variants';
 import { Badge } from './Badge';
@@ -120,7 +120,7 @@ export const catalog: Record<string, () => ReactNode> = {
       variants={badgeVariants}
       render={({ variant, tone, isSelected, disabled }) =>
         variant === 'selectable' ? (
-          <Badge variant="selectable" aria-pressed={isSelected} disabled={disabled}>
+          <Badge variant="selectable" aria-pressed={isSelected} disabled={disabled} hasLeadingIcon={isSelected} leadingIcon={Check}>
             {t('Badge', 'شارة')}
           </Badge>
         ) : (

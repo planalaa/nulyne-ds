@@ -14,14 +14,14 @@ const meta = preview.meta({
 
 export const Default = meta.story({});
 
-/** Every Figma variant (without dir): 3 variants × 7 tones, plus the selectable chip's 5 states. */
+/** Every Figma variant (without dir): 3 variants × 7 tones, plus the selectable chip's 5 states. Selected shows the check icon (handoff §7; Figma fix F67). */
 export const AllVariants = meta.story({
   render: (_args, { globals }) => (
     <VariantMatrix
       variants={figmaVariants}
       render={({ variant, tone, isSelected, disabled }) =>
         variant === 'selectable' ? (
-          <Badge variant="selectable" aria-pressed={isSelected} disabled={disabled}>
+          <Badge variant="selectable" aria-pressed={isSelected} disabled={disabled} hasLeadingIcon={isSelected} leadingIcon={Check}>
             {sample(globals, 'Badge', 'شارة')}
           </Badge>
         ) : (

@@ -12,6 +12,7 @@
 - Token build: where the JSON lives, Style Dictionary setup, CSS output.
 - Typography as CSS classes (`.nl-font-body-md`, keeps letter spacing) instead of `font:` shorthand variables (proposed 12 Dec, `docs/tokens.md`).
 - Shadow tokens: `elevation/*` and `focus/*` as DTCG `shadow` tokens → `--nl-elevation-*`, `--nl-focus-ring*`; elevation colours stay raw alpha (proposed 12 Dec).
+- FileUpload border (note, 12 Dec): the sandbox keeps CSS `dashed` at 2px; Figma's dash is 6 / 4, which `dashed` can't set. If the exact dash matters, use an SVG or `background` border in product code.
 - For Mohammed Bash: the token export files — `tokens/*.json` (DTCG), `build/css/` and `npm run tokens` as a reference for the real build. Where they should live and how to hand them over.
 
 ## Alaa
