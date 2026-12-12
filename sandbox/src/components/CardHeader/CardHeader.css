@@ -1,0 +1,33 @@
+/* CardHeader — Figma 193:458. Padding space.md (top, inline) / space.xs (bottom), gap space.sm; title row gap space.xs; title md font.bodyStrong.lg, lg font.bodyStrong.xl. Tokens only. */
+.nl-card-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--nl-space-sm);
+  padding: var(--nl-space-md) var(--nl-space-md) var(--nl-space-xs);
+  color: var(--nl-text-primary);
+  font-family: var(--nl-font-family-poppins);
+}
+
+[dir='rtl'] .nl-card-header {
+  font-family: var(--nl-font-family-ibm-plex-sans-arabic);
+}
+
+.nl-card-header__row {
+  display: flex;
+  align-items: center;
+  gap: var(--nl-space-xs);
+  align-self: stretch;
+}
+
+.nl-card-header__title {
+  flex: 1;
+  margin: 0;
+  font-size: var(--nl-font-size-16);
+  font-weight: var(--nl-font-weight-medium);
+  line-height: var(--nl-font-line-height-24);
+}
+
+.nl-card-header--lg .nl-card-header__title {
+  font-size: var(--nl-font-size-18);
+}

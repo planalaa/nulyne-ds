@@ -5,7 +5,9 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 const snapshot = new Map();
-for (const line of fs.readFileSync('docs/figma/component-sets.txt', 'utf8').split('\n')) {
+// The 88 sets, plus helper sets from other pages (FeaturedIcon, Logo …).
+const lines = ['docs/figma/component-sets.txt', 'docs/figma/helper-sets.txt'].flatMap((f) => fs.readFileSync(f, 'utf8').split('\n'));
+for (const line of lines) {
   if (!line || line.startsWith('#')) continue;
   const [, name, , variants, props] = line.split('|');
   snapshot.set(name, { variants: Number(variants), hasDir: /\bdir=\[/.test(props) });

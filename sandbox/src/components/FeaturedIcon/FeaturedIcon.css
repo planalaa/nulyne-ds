@@ -1,0 +1,24 @@
+/* FeaturedIcon — Figma 142:104 (Data display). featuredIcon.size square, radius.sm, bg.<tone>Subtle; icon featuredIcon.iconSize in icon.<tone>. Tokens only. */
+.nl-featured-icon {
+  --_bg: var(--nl-bg-info-subtle);
+  --_icon: var(--nl-icon-info);
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  inline-size: var(--nl-featured-icon-size);
+  block-size: var(--nl-featured-icon-size);
+  border-radius: var(--nl-radius-sm);
+  background-color: var(--_bg);
+}
+
+.nl-featured-icon__icon {
+  inline-size: var(--nl-featured-icon-icon-size);
+  block-size: var(--nl-featured-icon-icon-size);
+  color: var(--_icon);
+}
+
+.nl-featured-icon--warning { --_bg: var(--nl-bg-warning-subtle); --_icon: var(--nl-icon-warning); }
+.nl-featured-icon--success { --_bg: var(--nl-bg-success-subtle); --_icon: var(--nl-icon-success); }
+.nl-featured-icon--brand { --_bg: var(--nl-bg-brand-subtle); --_icon: var(--nl-icon-brand); }
+.nl-featured-icon--accent { --_bg: var(--nl-bg-accent-subtle); --_icon: var(--nl-icon-accent); }
+.nl-featured-icon--error { --_bg: var(--nl-bg-error-subtle); --_icon: var(--nl-icon-error); }

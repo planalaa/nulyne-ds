@@ -1,0 +1,73 @@
+/*
+ * TableHeaderCell — Figma 170:247. Height table.headerHeight, bg.surfaceSunken, bottom 1px border.default,
+ * padding space.md, gap space.xs; label font.title.xs text.primary. Sort icon 16 (input.iconSize)
+ * icon.subtle unsorted, icon.default sorted. checkbox: width table.checkboxColumnWidth, centred, end border.
+ * Tokens only.
+ */
+.nl-table-header-cell {
+  box-sizing: border-box;
+  block-size: var(--nl-table-header-height);
+  padding: 0 var(--nl-space-md);
+  border-block-end: var(--nl-border-width-default) solid var(--nl-border-default);
+  background-color: var(--nl-bg-surface-sunken);
+  color: var(--nl-text-primary);
+  font-family: var(--nl-font-family-poppins);
+  font-size: var(--nl-font-size-14);
+  font-weight: var(--nl-font-weight-semibold);
+  line-height: var(--nl-font-line-height-20);
+  text-align: start;
+  white-space: nowrap;
+}
+
+[dir='rtl'] .nl-table-header-cell {
+  font-family: var(--nl-font-family-ibm-plex-sans-arabic);
+}
+
+.nl-table-header-cell--end { text-align: end; }
+.nl-table-header-cell--center { text-align: center; }
+
+.nl-table-header-cell__content {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--nl-space-xs);
+}
+
+.nl-table-header-cell__sort {
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: var(--nl-radius-xs);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.nl-table-header-cell__sort:focus-visible {
+  outline: var(--sandbox-focus-gap) solid transparent;
+  box-shadow:
+    0 0 0 var(--sandbox-focus-gap) var(--nl-bg-surface),
+    0 0 0 var(--sandbox-focus-ring-outer) var(--nl-border-focus);
+}
+
+.nl-table-header-cell__icon {
+  flex: none;
+  inline-size: var(--nl-input-icon-size);
+  block-size: var(--nl-input-icon-size);
+  color: var(--nl-icon-subtle);
+}
+
+.nl-table-header-cell__icon--active {
+  color: var(--nl-icon-default);
+}
+
+.nl-table-header-cell--checkbox {
+  inline-size: var(--nl-table-checkbox-column-width);
+  padding: 0;
+  border-inline-end: var(--nl-border-width-default) solid var(--nl-border-default);
+  text-align: center;
+}
+
+.nl-table-header-cell--checkbox .nl-control {
+  justify-content: center;
+}

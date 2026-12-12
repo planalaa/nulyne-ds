@@ -1,0 +1,132 @@
+/*
+ * Disclosure — Figma 652:38. accent: bg.accentSubtle + border.accentSubtle, radius.sm, title font.title.xs
+ * text.accent, chevron icon.accent at the end. neutral: bg.surface + border.subtle, text.primary, icon.subtle.
+ * Header padding space.sm / space.md, gap space.sm. Content bg.surface, padding space.md, gap space.xs.
+ * section: radius.md, padding space.md, gap space.md; chevron 20 icon.default at the start (mirrors in RTL),
+ * title font.title.md, count Badge, action at the end; collapsed bg.surfaceSunken, expanded bg.surface +
+ * border.default + borderWidth.accent start. Tokens only.
+ */
+.nl-disclosure {
+  --_bg: var(--nl-bg-accent-subtle);
+  --_border: var(--nl-border-accent-subtle);
+  --_fg: var(--nl-text-accent);
+  --_icon: var(--nl-icon-accent);
+  border: var(--nl-border-width-default) solid var(--_border);
+  border-radius: var(--nl-radius-sm);
+  background-color: var(--_bg);
+  overflow: hidden;
+  font-family: var(--nl-font-family-poppins);
+}
+
+[dir='rtl'] .nl-disclosure {
+  font-family: var(--nl-font-family-ibm-plex-sans-arabic);
+}
+
+.nl-disclosure--neutral {
+  --_bg: var(--nl-bg-surface);
+  --_border: var(--nl-border-subtle);
+  --_fg: var(--nl-text-primary);
+  --_icon: var(--nl-icon-subtle);
+}
+
+.nl-disclosure__header {
+  display: flex;
+  align-items: center;
+  gap: var(--nl-space-sm);
+}
+
+.nl-disclosure__toggle {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--nl-space-sm);
+  margin: 0;
+  padding: var(--nl-space-sm) var(--nl-space-md);
+  border: none;
+  background: transparent;
+  color: var(--_fg);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.nl-disclosure__toggle:focus-visible {
+  outline: var(--sandbox-focus-gap) solid transparent;
+  box-shadow:
+    inset 0 0 0 var(--sandbox-focus-gap) var(--nl-border-focus),
+    inset 0 0 0 var(--sandbox-focus-ring-outer) var(--nl-bg-surface);
+}
+
+.nl-disclosure__title {
+  font-size: var(--nl-font-size-14);
+  font-weight: var(--nl-font-weight-semibold);
+  line-height: var(--nl-font-line-height-20);
+}
+
+.nl-disclosure__chevron {
+  flex: none;
+  inline-size: var(--nl-input-icon-size);
+  block-size: var(--nl-input-icon-size);
+  color: var(--_icon);
+}
+
+.nl-disclosure__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nl-space-xs);
+  padding: var(--nl-space-md);
+  background-color: var(--nl-bg-surface);
+  color: var(--nl-text-secondary);
+  font-size: var(--nl-font-size-14);
+  line-height: var(--nl-font-line-height-20);
+}
+
+.nl-disclosure__content[hidden] {
+  display: none;
+}
+
+/* section */
+.nl-disclosure--section {
+  --_fg: var(--nl-text-primary);
+  --_icon: var(--nl-icon-default);
+  display: flex;
+  flex-direction: column;
+  gap: var(--nl-space-md);
+  padding: var(--nl-space-md);
+  border: none;
+  border-radius: var(--nl-radius-md);
+  background-color: var(--nl-bg-surface-sunken);
+}
+
+.nl-disclosure--section.nl-disclosure--expanded {
+  padding-inline-start: calc(var(--nl-space-md) - var(--nl-border-width-accent));
+  padding-block: calc(var(--nl-space-md) - var(--nl-border-width-default));
+  padding-inline-end: calc(var(--nl-space-md) - var(--nl-border-width-default));
+  border: var(--nl-border-width-default) solid var(--nl-border-default);
+  border-inline-start-width: var(--nl-border-width-accent);
+  background-color: var(--nl-bg-surface);
+}
+
+.nl-disclosure--section .nl-disclosure__toggle {
+  flex: none;
+  justify-content: flex-start;
+}
+
+.nl-disclosure--section .nl-disclosure__header {
+  justify-content: space-between;
+}
+
+.nl-disclosure--section .nl-disclosure__title {
+  font-size: var(--nl-font-size-18);
+  line-height: var(--nl-font-line-height-24);
+}
+
+.nl-disclosure--section .nl-disclosure__chevron {
+  inline-size: var(--sandbox-control-icon);
+  block-size: var(--sandbox-control-icon);
+}
+
+[dir='rtl'] .nl-disclosure--section:not(.nl-disclosure--expanded) .nl-disclosure__chevron {
+  transform: scaleX(-1);
+}

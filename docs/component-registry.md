@@ -540,6 +540,220 @@ Note: Figma names it `state`; the handoff uses `status` (data state). Code follo
 | subtitle / subtitleAr, hasSubtitle | text + boolean | `subtitle`, `hasSubtitle` | | —, `true` | `font.body.xs text.secondary` (Arabic 14/20). |
 | — | — | `score`, `scoreTone`, `progress` | `string`, Badge tone, `number` | —, `'info'`, — | Handoff: score Badge subtle (tone by score), ProgressBar md. |
 
+## Batch 6 (12 Dec)
+
+Sources: Figma bindings read 12 Dec (every LTR variant of the 10 sets except SortableItem, read for 9 of 11; RTL text styles) and handoff Result parts (22 Nov), §9 Disclosure neutral (29 Nov), Disclosure section / GapCard compact (1 Dec), Table (12 Nov), Card (23 Nov, 7 Dec: `badgePosition`), SettingsLinkCard (23 Nov, 7 Dec: `hasAction=false`), SortableItem (19 Nov). Slots (`content`, `sections`, `bullets`) are `children`.
+
+### Disclosure (652:38, page Result parts) — batch 6
+| Figma property | Kind | Code prop | Type | Default | Notes |
+|---|---|---|---|---|---|
+| title / titleAr | text | `title` | `ReactNode` | — | accent / neutral `font.title.xs`; section `font.title.md`. |
+| content (slot) | slot | `children` | `ReactNode` | — | Panel `bg.surface`, padding `space.md`, gap `space.xs`. |
+| hasCount | boolean | `hasCount`, `count` | `boolean`, `ReactNode` | `false` | section: Badge subtle neutral. |
+| hasAction | boolean | `hasAction`, `action` | `boolean`, `ReactNode` | `false` | section: exposed Button secondary md on the end. |
+| tone | variant | `tone` | `'accent' \| 'neutral' \| 'section'` | `'accent'` | accent `bg.accentSubtle` + `border.accentSubtle`, `text.accent`, chevron end; neutral `bg.surface` + `border.subtle`; section: chevron at the start (right / down), collapsed `bg.surfaceSunken`, expanded `bg.surface` + `border.default` + `borderWidth.accent` start, padding `space.md`. |
+| isExpanded | variant | `isExpanded` (+ `defaultExpanded`, `onExpandedChange`) | `boolean` | `false` | Kept name (§ 23 Nov). |
+
+Accessibility: the header is a `<button aria-expanded aria-controls>`; the action sits outside that button.
+
+### GapCard (652:209, page Result parts) — batch 6
+| Figma property | Kind | Code prop | Type | Default | Notes |
+|---|---|---|---|---|---|
+| title / titleAr | text | `title` | `ReactNode` | — | default `font.title.sm`; compact `font.overline` in `text.error` / `text.success` (Arabic `font.ar.overline` 14/20). |
+| hasPriority | boolean | `priority` | `ReactNode` | — | Handoff `priority`: Badge subtle info above the title (default layout). |
+| sections (slot) | slot | `children` | `ReactNode` | — | default: section boxes (`bg.surfaceSunken`, `border.subtle`, padding `space.md`); compact: BulletItem sm list. |
+| layout | variant | `layout` | `'default' \| 'compact'` | `'default'` | default padding `space.lg`, gap `space.md`; compact padding `space.md`, gap `space.xs`. |
+| tone | variant | `tone` | `'neutral' \| 'error' \| 'success'` | `'neutral'` | Compact heading colour (§19.4 base `neutral`). |
+| — | — | `tags`, `scores` | `ReactNode` | — | Handoff: footer Badge rows (tags neutral; scores Current info / Target success / Gap error). |
+
+### RecommendationCard (652:282, page Result parts) — batch 6
+| Figma property | Kind | Code prop | Type | Default | Notes |
+|---|---|---|---|---|---|
+| title / titleAr | text | `title` | `ReactNode` | — | `font.title.xs`. |
+| hasTags | boolean | `tags` | `ReactNode[]` | — | Handoff `tags`: Badges subtle neutral joined by "-" (`text.secondary`). |
+| bullets (slot) | slot | `children` | `ReactNode` | — | BulletItem md list, gap `space.xs`. |
+
+### TableHeaderCell (170:247, page Table) — batch 6
+| Figma property | Kind | Code prop | Type | Default | Notes |
+|---|---|---|---|---|---|
+| label / labelAr | text | `children` | `ReactNode` | — | `font.title.xs`. |
+| type | variant | `type` | `'text' \| 'checkbox'` | `'text'` | checkbox: `table.checkboxColumnWidth`, centred, end border; `checked`, `onCheckedChange`, `checkboxLabel` ("Select all"). |
+| sort | variant | `sort` | `'none' \| 'unsorted' \| 'ascending' \| 'descending'` | `'none'` | Sortable headers are buttons; `aria-sort` on the `<th>`; icons `chevrons-up-down` `icon.subtle` / `arrow-up` / `arrow-down` `icon.default`, 16; `onSort`. |
+| align | variant | `align` | `'start' \| 'end' \| 'center'` | `'start'` | |
+
+A `<th scope="col">`: height `table.headerHeight`, `bg.surfaceSunken`, bottom `border.default`, padding `space.md`, gap `space.xs`.
+
+### CardHeader (193:458, page Card) — batch 6
+| Figma property | Kind | Code prop | Type | Default | Notes |
+|---|---|---|---|---|---|
+| title / titleAr | text | `title` | `ReactNode` | — | md `font.bodyStrong.lg`, lg `font.bodyStrong.xl`. |
+| hasBadge | boolean | `badge` | `ReactNode` | — | Exposed Badge. |
+| hasMenu | boolean | `hasMenu`, `menuLabel`, `onMenu` | | `false` | IconButton ghost sm `ellipsis-vertical`, name "More actions" (Arabic ours). |
+| badgePosition | variant | `badgePosition` | `'below' \| 'end'` | `'below'` | end: in the title row before the menu. |
+| size | variant | `size` | `'md' \| 'lg'` | `'md'` | Padding `space.md` top / inline, `space.xs` bottom; gap `space.sm`. |
+
+### CardMeta (193:541, page Card) — batch 6
+| Figma property | Kind | Code prop | Type | Default | Notes |
+|---|---|---|---|---|---|
+| item1–3, hasThirdItem | instances + boolean | `children` | CardMetaItems | — | Any number (Figma shows 2–3). |
+| layout | variant | `layout` | `'row' \| 'stacked'` | `'row'` | row gap `space.sm`; stacked gap `space.xs`; padding `space.xs` / `space.md`. |
+
+### CardProgress (193:558, page Card) — batch 6
+| Figma property | Kind | Code prop | Type | Default | Notes |
+|---|---|---|---|---|---|
+| label / labelAr | text | `label` | `ReactNode` | — | `font.bodyStrong.xs text.secondary` (Arabic 14/20). |
+| value / valueAr | text | `valueText` | `ReactNode` | — | `font.bodyStrong.xs text.info` at the end ("2/5 Submitted"). |
+| — | — | `value`, `tone` | `number`, ProgressBar tone | —, `'neutral'` | Bar value (handoff: `success` at 100%). |
+
+### CardActions (193:630, page Card) — batch 6
+| Figma property | Kind | Code prop | Type | Default | Notes |
+|---|---|---|---|---|---|
+| actions | variant | `children` | 1–2 Buttons | — | one: lg, fills; two: md, both fill, gap `space.md`. Padding `space.md` (one: top `space.xs`). |
+
+### SettingsLinkCard (714:2471, page Card) — batch 6
+| Figma property | Kind | Code prop | Type | Default | Notes |
+|---|---|---|---|---|---|
+| title / titleAr | text | `title` | `ReactNode` | — | `font.bodyStrong.md text.onPrimarySubtle`. |
+| description / descriptionAr, hasDescription | text + boolean | `description`, `hasDescription` | | —, `true` | `font.body.xs text.secondary` (Arabic 14/20). |
+| icon | instance swap | `icon` | `LucideIcon` | `Users` | 32 (no token) `icon.info`. |
+| hasAction | boolean | `hasAction`, `action`, `href` | `boolean`, `ReactNode`, `string` | `true` | Off: the whole card is one `<a href>` with hover `bg.hover` and focus ring (handoff 7 Dec). |
+
+`bg.unread`, `border.infoSubtle`, `radius.md`, padding and gap `space.md`.
+
+### SortableItem (235:228, page Sortable list) — batch 6
+| Figma property | Kind | Code prop | Type | Default | Notes |
+|---|---|---|---|---|---|
+| title / titleAr | text | `title` | `ReactNode` | — | nav / item `font.bodyStrong.md text.secondary` (nav selected `font.title.xs text.primary`). |
+| question / questionAr | text | `title` (row) | | | row: `font.body.sm text.primary`. |
+| description / descriptionAr, hasDescription | text + boolean | `description`, `hasDescription` | | —, `true` | nav: `font.body.xs text.secondary` (Arabic 14/20). |
+| hasBadges | boolean | `badges` | `ReactNode` | — | row: exposed Badges. |
+| hasDragHandle | boolean | `hasDragHandle` | `boolean` | `true` | `grip-vertical` 16 `icon.subtle`; a button "Reorder {title}" (Arabic ours). |
+| hasEditAction / hasDeleteAction | booleans | `onEdit`, `onDelete` (+ `hasEditAction`, `hasDeleteAction`) | | `true` | IconButton ghost sm pencil (`icon.subtle`) / trash-2 (`icon.error`). |
+| — | — | `nodeIcon` | TreeNodeIcon type | — | item variant (handoff: exposed `nodeIcon`). |
+| variant | variant | `variant` | `'nav' \| 'row' \| 'item'` | `'nav'` | nav: `bg.surfaceSunken`, padding `space.sm` / `space.md`; row: handle + card (`bg.surface`, `border.default`, padding `space.sm`); item: `bg.surfaceSunken`, padding `space.lg` / `space.sm`, gap `space.xs`. |
+| state | variant | `isSelected`, `isDragging` | `boolean` | `false` | hover is CSS (nav / item `bg.hover`, row card `border.strong`); selected nav = `bg.unread` + 3px `border.selected` start (F5, no token), item = `bg.unread` + 2px `border.info` start; dragging = `bg.surface` + `elevation/2` (no token). Row has no selected variant. |
+
+Drag-and-drop logic belongs to the list (product code); the handle is keyboard-reachable.
+
+## Batch 7 (12 Dec)
+
+Sources: Figma bindings read 12 Dec (key variants of every set; TreeItem outline / builder × levels × states sampled; RTL text styles) and handoff TreeItem (19 Nov), Sidebar (11 Nov), Activity & RACI (12 Nov), MetricCard (1 Dec, 7 Dec), BarListItem (7 Dec), Analysis parts (StatusTrend, AnalysisListItem), Alert (Extras 12 Nov, 22 Nov actions), EmptyState (Extras), FeaturedIcon (helper, built 12 Dec). Arabic text is never below 14px.
+
+### TreeItem (466:771, page Tree) — batch 7
+| Figma property | Kind | Code prop | Type | Default | Notes |
+|---|---|---|---|---|---|
+| title / titleAr | text | `title` | `ReactNode` | — | `font.body.md text.primary`. |
+| description / descriptionAr, hasDescription | text + boolean | `description`, `hasDescription` | | —, `true` | `font.body.xs text.secondary` (Arabic 14/20). |
+| hasChildren | boolean | `hasChildren` | `boolean` | `true` | Chevron 16 `icon.subtle`; the 16 toggle space stays without children. |
+| hasLeadingIcon | boolean | `icon` | TreeNodeIcon type | — | Handoff `icon={<TreeNodeIcon…/>}`. |
+| hasDragHandle | boolean | `hasDragHandle` | `boolean` | `false` | builder level 1. |
+| hasCount | boolean | `count` | `ReactNode` | — | Badge subtle info on the end. |
+| variant | variant | `variant` | `'outline' \| 'builder'` | `'outline'` | outline: chevron at the start (right / down), indent 0 / 16 / 32 / 48; builder: chevron at the end (down / up), level 1 boxed `bg.surfaceSunken` padding `space.sm`, indent 0 / 32 / 48 / 64. |
+| level | variant | `level` | `1 \| 2 \| 3 \| 4` | `1` | `aria-level`. |
+| isExpanded | variant | `isExpanded` | `boolean` | `false` | `aria-expanded` (when it has children). |
+| state | variant | `isSelected` | `boolean` | `false` | hover `bg.hover`, focus `focus/ring` (CSS); selected `bg.unread` + 2px `border.info` start. |
+
+Accessibility: `role="treeitem"` in a `role="tree"` (StructureTree, batch 9 pattern); `aria-selected`; the tree owns the arrow keys.
+
+### ActivityItem (251:33, page Activity & RACI) — batch 7
+| Figma property | Kind | Code prop | Type | Default | Notes |
+|---|---|---|---|---|---|
+| meta / metaAr | text | `meta` | `ReactNode` | — | comment `font.bodyStrong.md text.link`; update / change `font.body.md text.secondary` after the type Badge. |
+| text / textAr | text | `children` | `ReactNode` | — | `font.body.md`. |
+| changes (slot) | slot | `changes` | `ReactNode` | — | ChangeLines (type change). |
+| type | variant | `type` | `'comment' \| 'update' \| 'change'` | `'comment'` | update / change show a Badge subtle info; label `badge` (handoff `badge`). |
+| — | — | `dateTime` | `string` | — | Handoff: the date in `<time datetime>`. |
+
+An `<li>` (in an `<ol>`, newest first): `bg.surface`, `border.subtle`, `radius.md`, padding `space.sm` / `space.md`, gap `space.2xs`.
+
+### MetricCard (251:74, page Activity & RACI) — batch 7
+| Figma property | Kind | Code prop | Type | Default | Notes |
+|---|---|---|---|---|---|
+| label / labelAr | text | `label` | `ReactNode` | — | `font.bodyStrong.md text.secondary`. |
+| value / valueAr | text | `value` | `ReactNode` | — | card / outline `font.title.lg`; tinted `font.heading.md`; colour by tone. |
+| detail / detailAr, hasDetail | text + boolean | `detail`, `hasDetail` | | —, `false` | `font.body.md text.secondary`. |
+| hasHelp | boolean | `hasHelp`, `helpLabel`, `onHelp` | | `false` | `circle-question-mark` 16 button before the label (opens a Tooltip). |
+| hasProgress | boolean | `progress` | `number` | — | Handoff `hasProgress progress={52}`: ProgressBar sm under the value. |
+| tone | variant | `tone` | `'neutral' \| 'success' \| 'warning' \| 'error' \| 'info' \| 'brand' \| 'accent'` | `'neutral'` | card: value `text.<tone>` (neutral `text.primary`); tinted: `bg.<tone>Subtle`, value `text.infoStrong` / `text.brand` / `text.accent` / `text.success`. |
+| surface | variant | `surface` | `'card' \| 'tinted' \| 'outline'` | `'card'` | card: `elevation/card` (no token), padding `space.md`, gap `space.2xs`; tinted: horizontal, padding `space.md` / `space.lg`, gap `space.sm`, `radius.lg`; outline: `bg.surface` + `border.info`. |
+
+### BarListItem (251:100, page Activity & RACI) — batch 7
+| Figma property | Kind | Code prop | Type | Default | Notes |
+|---|---|---|---|---|---|
+| label / labelAr | text | `label` | `ReactNode` | — | `font.bodyStrong.md`. |
+| value / valueAr | text | `value` | `ReactNode` | — | `font.title.xs` on the end. |
+| — | — | `progress` | `number` | — | Bar value 0–100. |
+| hasPlanMarker | boolean | `plan` | `number` | — | Handoff: plan marker at that %, 3 wide (no token, F6 kind) in `chart.series.1`, 4 above and below the bar. |
+| hasMeta, caption / captionAr | boolean + text | `caption` | `ReactNode` | — | Meta row: caption `font.body.md text.secondary`. |
+| hasDelta | boolean | `delta` | `ReactNode` | — | Badge subtle in the bar tone at the end of the meta row. |
+| tone | variant | `tone` | `'neutral' \| 'success' \| 'warning' \| 'error'` | `'neutral'` | ProgressBar tone (§19.4 base `neutral`). |
+| size | variant | `size` | `'md' \| 'sm'` | `'md'` | ProgressBar md / sm. |
+
+### RaciRow (251:169, page Activity & RACI) — batch 7
+| Figma property | Kind | Code prop | Type | Default | Notes |
+|---|---|---|---|---|---|
+| variant | variant | `variant` | `'header' \| 'row' \| 'note'` | `'row'` | A `<tr>`: header `bg.surfaceSunken` with R / A / C / I `font.title.xs text.link` in `<abbr title>`; row: action `font.bodyStrong.md` + 4 RaciCells; note: one text across the 4 cells (`font.bodyStrong.md text.link`). |
+| action / actionAr, columnLabel | text | `children` | `ReactNode` | — | First cell (header: column label `font.title.xs`). |
+| — | — | `cells` | `RaciCell state[4]` | — | Row values in R, A, C, I order. |
+| note / noteAr | text | `note` | `ReactNode` | — | variant note. |
+
+Row: `border.subtle`, `radius.sm`, padding `space.sm`, cells 48 wide (handoff). Arabic abbreviation titles are our translation.
+
+### StatusTrend (1507:94, page Analysis parts) — batch 7
+| Figma property | Kind | Code prop | Type | Default | Notes |
+|---|---|---|---|---|---|
+| dots (slot) | slot | `statuses` | StatusTrendDot tone[] | — | Row of dots, gap `space.2xs`. |
+| — | — | `label` | `string` | — | Text for screen readers (the dots are decorative), e.g. "Last 3 periods: on track, delayed, on track". |
+
+### AnalysisListItem (1507:447, page Analysis parts) — batch 7
+| Figma property | Kind | Code prop | Type | Default | Notes |
+|---|---|---|---|---|---|
+| code / codeAr | text | `code` | `string` | — | `font.label.sm text.secondary`, Latin (F4 rule; Arabic starts with U+200F). |
+| title / titleAr | text | `title` | `ReactNode` | — | `font.bodyStrong.md`. |
+| hasLinks, links / linksAr | boolean + text | `links` | `ReactNode` | — | `font.label.md text.secondary`. |
+| hasSecondaryStatus, hasPerformance | booleans | `status`, `secondaryStatus`, `performance` | `ReactNode` | — | Exposed Badges (handoff `status performance`). |
+| — | — | `source` | `ReactNode` | — | CardMetaItem status (handoff `source`). |
+| state | variant | `isSelected` | `boolean` | `false` | selected `bg.unread` + 1px `border.info`. |
+| isClosing | variant | `isClosing` | `boolean` | `false` | 3px `border.warning` start (F5 kind, no token). F15 open. |
+
+Accessibility: an option in a listbox or a link row (the list decides); `aria-current` / `aria-selected` from the list.
+
+### Alert (150:120, page Alert) — batch 7
+| Figma property | Kind | Code prop | Type | Default | Notes |
+|---|---|---|---|---|---|
+| title / titleAr, hasTitle | text + boolean | `title` | `ReactNode` | — | `font.bodyStrong.md`. |
+| description / descriptionAr | text | `description` | `ReactNode` | — | `font.body.md text.primary`. |
+| hasAction | boolean | `action` | `ReactNode` | — | Button sm: info `secondary`, success `successSubtle`, warning `warningSubtle`, error `errorSubtle` (Figma; handoff 22 Nov). |
+| isDismissible | boolean | `isDismissible`, `onDismiss` | | `false` | `x` `alert.dismissSize`, name "Dismiss" / "إغلاق" (ours). |
+| tone | variant | `tone` | `'info' \| 'success' \| 'warning' \| 'error'` | `'info'` | `bg.<tone>Subtle` + 1px `border.<tone>`, icon (`info` · `circle-check` · `triangle-alert` · `circle-alert`) `alert.iconSize` `icon.<tone>`. |
+
+`role="status"` (info, success) / `role="alert"` (warning, error). Padding `space.sm` / `space.md`, gap `space.sm`, `radius.md`.
+
+### EmptyState (156:792, page Empty state) — batch 7
+| Figma property | Kind | Code prop | Type | Default | Notes |
+|---|---|---|---|---|---|
+| title / titleAr | text | `title` | `ReactNode` | — | `font.title.sm`. |
+| description / descriptionAr | text | `description` | `ReactNode` | — | `font.body.md text.secondary`. |
+| hasAction | boolean | `action` | `ReactNode` | — | Button primary md. |
+| surface | variant | `surface` | `'plain' \| 'bordered'` | `'plain'` | bordered: `bg.surface`, 2px dashed `border.subtle` (Figma 6 / 4; CSS `dashed`), `radius.md`. |
+| — | — | `icon` | `LucideIcon` | — | FeaturedIcon brand (handoff). |
+
+Padding `space.2xl` / `space.lg`, gap `space.md`, centred.
+
+### SidebarItem (107:948, page Sidebar) — batch 7
+| Figma property | Kind | Code prop | Type | Default | Notes |
+|---|---|---|---|---|---|
+| label / labelAr | text | `label` | `ReactNode` | — | `font.body.md text.inverse`; selected `font.bodyStrong.md`; one line, truncates. |
+| icon | instance swap | `icon` | `LucideIcon` | — | `sidebarItem.iconSize` `icon.inverse` (required, handoff). |
+| hasBadge | boolean | `badge` | `ReactNode` | — | Badge subtle neutral. |
+| hasChevron, chevron | boolean + swap | `isExpanded` (+ children) | `boolean` | — | Parent: chevron `sidebarItem.chevronSize`, down closed / up open, `aria-expanded`. |
+| level | variant | `level` | `1 \| 2` | `1` | 2: start padding `sidebarItem.paddingInlineStart.nested`. |
+| state | variant | `isSelected` | `boolean` | `false` | hover `bg.inverseHover`, focus `focus/ringInverse` (CSS); selected `bg.inverseSelected` + Medium + `aria-current="page"`. |
+| isCollapsed | variant | `isCollapsed` | `boolean` | `false` | Icon only (44 wide, label in a Tooltip; the name stays as `aria-label`). §19.4 name. |
+| — | — | `href` | `string` | — | A link (handoff). |
+
+36 high (`control.height.md`), `radius.md`, padding `space.sm`, gap `space.sm`; on `bg.inverse`.
+
 ## Not in Figma yet
 | Set | What the handoff asks for | Handoff section | Status |
 |---|---|---|---|

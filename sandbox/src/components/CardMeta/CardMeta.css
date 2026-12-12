@@ -1,0 +1,14 @@
+/* CardMeta — Figma 193:541. Padding space.xs / space.md; row gap space.sm (wraps), stacked gap space.xs. Tokens only. */
+.nl-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--nl-space-sm);
+  padding: var(--nl-space-xs) var(--nl-space-md);
+}
+
+.nl-card-meta--stacked {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--nl-space-xs);
+}

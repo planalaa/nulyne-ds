@@ -1,0 +1,29 @@
+/* CardProgress — Figma 193:558. Padding space.sm / space.md, gap space.xs; label font.bodyStrong.xs text.secondary, value text.info at the end (Arabic 14/20); ProgressBar md without its label. Tokens only. */
+.nl-card-progress {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nl-space-xs);
+  padding: var(--nl-space-sm) var(--nl-space-md);
+  font-family: var(--nl-font-family-poppins);
+}
+
+[dir='rtl'] .nl-card-progress {
+  font-family: var(--nl-font-family-ibm-plex-sans-arabic);
+}
+
+.nl-card-progress__row {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--nl-space-xs);
+  font-size: var(--nl-font-size-12);
+  font-weight: var(--nl-font-weight-medium);
+  line-height: var(--nl-font-line-height-16);
+}
+
+[dir='rtl'] .nl-card-progress__row {
+  font-size: var(--nl-font-size-14);
+  line-height: var(--nl-font-line-height-20);
+}
+
+.nl-card-progress__label { color: var(--nl-text-secondary); }
+.nl-card-progress__value { color: var(--nl-text-info); }

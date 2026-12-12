@@ -1,0 +1,64 @@
+/*
+ * SettingsLinkCard — Figma 714:2471. bg.unread + 1px border.infoSubtle, radius.md, padding and gap space.md;
+ * icon 32 (no token) icon.info; title font.bodyStrong.md text.onPrimarySubtle; description font.body.xs
+ * text.secondary (Arabic 14/20); text gap space.2xs. As a link: hover bg.hover, focus ring. Tokens only.
+ */
+.nl-settings-link-card {
+  display: flex;
+  align-items: center;
+  gap: var(--nl-space-md);
+  padding: calc(var(--nl-space-md) - var(--nl-border-width-default));
+  border: var(--nl-border-width-default) solid var(--nl-border-info-subtle);
+  border-radius: var(--nl-radius-md);
+  background-color: var(--nl-bg-unread);
+  color: var(--nl-text-on-primary-subtle);
+  font-family: var(--nl-font-family-poppins);
+  text-decoration: none;
+}
+
+[dir='rtl'] .nl-settings-link-card {
+  font-family: var(--nl-font-family-ibm-plex-sans-arabic);
+}
+
+.nl-settings-link-card__icon {
+  flex: none;
+  inline-size: var(--sandbox-settings-icon);
+  block-size: var(--sandbox-settings-icon);
+  color: var(--nl-icon-info);
+}
+
+.nl-settings-link-card__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--nl-space-2xs);
+  min-inline-size: 0;
+}
+
+.nl-settings-link-card__title {
+  font-size: var(--nl-font-size-14);
+  font-weight: var(--nl-font-weight-medium);
+  line-height: var(--nl-font-line-height-20);
+}
+
+.nl-settings-link-card__description {
+  color: var(--nl-text-secondary);
+  font-size: var(--nl-font-size-12);
+  line-height: var(--nl-font-line-height-16);
+}
+
+[dir='rtl'] .nl-settings-link-card__description {
+  font-size: var(--nl-font-size-14);
+  line-height: var(--nl-font-line-height-20);
+}
+
+.nl-settings-link-card--link:hover {
+  background-color: var(--nl-bg-hover);
+}
+
+.nl-settings-link-card--link:focus-visible {
+  outline: var(--sandbox-focus-gap) solid transparent;
+  box-shadow:
+    0 0 0 var(--sandbox-focus-gap) var(--nl-bg-surface),
+    0 0 0 var(--sandbox-focus-ring-outer) var(--nl-border-focus);
+}

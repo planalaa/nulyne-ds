@@ -113,6 +113,19 @@ All 10 sets: no raw fill, stroke, radius, padding, gap, text style or effect; T1
 - **OPEN (known):** F1, F33, F34 (TagInput) · F2, F8, F14 (MenuItem) · F8 (ProgressSummary).
 - **Open question added (Alaa):** digits for file sizes in Arabic.
 
+## Batch 6 notes (12 Dec)
+- **How Figma was compared:** bindings read for every LTR variant (slots walked one level), SortableItem hover / selected / dragging details and the Arabic text styles of the RTL variants; Figma screenshots next to Storybook for Disclosure and SortableItem. Variant coverage 41 / 41 (60 components).
+- **Fixed while checking:** CardHeader used `<header>` (a banner landmark outside an article, axe) — now a `<div>`.
+- **Accessibility (axe, Light + LTR and Dark + RTL):** clean after the fix. No Arabic text below 14px (scan).
+- **No token, in `no-token.css`:** `elevation/2` shadow, SettingsLinkCard icon 32, SortableItem nav selected bar 3 (F5), overline letter spacing 0.6.
+- **Arabic we wrote (flag for the content owner):** CardHeader "إجراءات أخرى", TableHeaderCell "تحديد الكل", SortableItem "إعادة ترتيب" / "تعديل" / "حذف".
+
+### Reviewer, batch 6 (12 Dec)
+All 10 sets: T1–T3 pass; no raw fills, strokes, radius, padding, gap, text or effects (slot content included); instances local. No code FAIL (samples already use Latin version digits). Findings went straight into the audit:
+- **New:** F78 extended (CardHeader RTL version "٢٫٠") · F10 extended (TableHeaderCell `align` order) · F100 (c) CardActions `actions` vs `count`.
+- **Joined existing rows:** F71, F72, F79, F82. **OPEN (known):** F5 (SortableItem bar), F12 (Disclosure tone).
+- **Open question added (Alaa):** question numbers in Arabic — count or index?
+
 ## Icons (lucide-react 1.90.0)
 1,666 Figma `icon/*` names compared with lucide-react 1.90.0 (2,505 icons, 12 Dec): **1,648 match exactly** (the kebab name is the same); 18 don't:
 - **Brand logos, not in lucide-react 1.x (16):** chromium, codepen, codesandbox, dribbble, facebook, figma, framer, github, gitlab, instagram, linkedin, slack, trello, twitch, twitter, youtube.
@@ -199,16 +212,16 @@ Not yet checked: whether any of the 18 is the default icon of a component set. E
 | 48 | Avatar | Avatar | 63:543 | 108 | AvatarStatus | 1 | 5 | committed | Built + Figma compared: matches all 54. Status in the accessible name (role=img). Arabic initials 14/20 for 3xs–sm. 1 icon |
 | 49 | ProgressSummary | Progress | 244:193 | 4 | ProgressBar, Link | 1 | 5 | committed | Built + Figma compared: matches. `elevation/card` as a no-token shadow. "Progress:" Arabic ours. Audit: F8 |
 | 50 | BreakdownItem | Result parts | 650:54 | 2 | Badge, ProgressBar | 1 | 5 | committed | Built + Figma compared: matches. Arabic subtitle sample uses "٤٤ سؤالاً" (counts Arabic-Indic; Figma "44": F91). |
-| 51 | Disclosure | Result parts | 652:38 | 12 | Badge, Button | 1 | 6 | todo | Audit: F12 4 icons |
-| 52 | GapCard | Result parts | 652:209 | 6 | Badge, BulletItem | 1 | 6 | todo |  |
-| 53 | RecommendationCard | Result parts | 652:282 | 2 | Badge, BulletItem | 1 | 6 | todo |  |
-| 54 | TableHeaderCell | Table | 170:247 | 20 | Checkbox | 1 | 6 | todo | 3 icons |
-| 55 | CardHeader | Card | 193:458 | 8 | IconButton, Badge | 1 | 6 | todo |  |
-| 56 | CardMeta | Card | 193:541 | 4 | CardMetaItem | 1 | 6 | todo |  |
-| 57 | CardProgress | Card | 193:558 | 2 | ProgressBar | 1 | 6 | todo |  |
-| 58 | CardActions | Card | 193:630 | 4 | Button | 1 | 6 | todo |  |
-| 59 | SettingsLinkCard | Card | 714:2471 | 2 | Button | 1 | 6 | todo | 1 icon |
-| 60 | SortableItem | Sortable list | 235:228 | 22 | Badge, IconButton, TreeNodeIcon | 1 | 6 | todo | Audit: F5 1 icon |
+| 51 | Disclosure | Result parts | 652:38 | 12 | Badge, Button | 1 | 6 | committed | Built + Figma compared: matches (section chevron at the start, mirrored in RTL). Header is a button with aria-expanded; the section action sits outside it. 4 icons |
+| 52 | GapCard | Result parts | 652:209 | 6 | Badge, BulletItem | 1 | 6 | committed | Built + Figma compared: matches. `GapCardSection` helper for the section boxes; compact overline letter spacing 0.6 no token. |
+| 53 | RecommendationCard | Result parts | 652:282 | 2 | Badge, BulletItem | 1 | 6 | committed | Built + Figma compared: matches. |
+| 54 | TableHeaderCell | Table | 170:247 | 20 | Checkbox | 1 | 6 | committed | Built + Figma compared: matches. `<th scope=col>` with `aria-sort`; sortable label is a button; checkbox "Select all" (Arabic ours). 3 icons |
+| 55 | CardHeader | Card | 193:458 | 8 | IconButton, Badge | 1 | 6 | committed | Built + Figma compared: matches. A `<div>` (axe: `<header>` became a banner landmark). Menu IconButton "More actions" (Arabic ours). |
+| 56 | CardMeta | Card | 193:541 | 4 | CardMetaItem | 1 | 6 | committed | Built + Figma compared: matches; any number of CardMetaItems. |
+| 57 | CardProgress | Card | 193:558 | 2 | ProgressBar | 1 | 6 | committed | Built + Figma compared: matches; bar gets `aria-valuetext` from the value text. |
+| 58 | CardActions | Card | 193:630 | 4 | Button | 1 | 6 | committed | Built + Figma compared: matches; one / two from the number of children. |
+| 59 | SettingsLinkCard | Card | 714:2471 | 2 | Button | 1 | 6 | committed | Built + Figma compared: matches; `hasAction=false` makes the card one link (handoff). Icon 32 no token. 1 icon |
+| 60 | SortableItem | Sortable list | 235:228 | 22 | Badge, IconButton, TreeNodeIcon | 1 | 6 | committed | Built + Figma compared: matches all 11. Handle is a button "Reorder …"; edit / delete IconButtons (Arabic ours). Nav selected bar 3px (F5, no token), `elevation/2` no token. 1 icon |
 | 61 | TreeItem | Tree | 466:771 | 128 | TreeNodeIcon, Badge | 1 | 7 | todo | 5 icons |
 | 62 | ActivityItem | Activity & RACI | 251:33 | 6 | Badge, ChangeLine | 1 | 7 | todo |  |
 | 63 | MetricCard | Activity & RACI | 251:74 | 20 | ProgressBar | 1 | 7 | todo | Audit: F20 1 icon |
@@ -241,7 +254,7 @@ Not yet checked: whether any of the 18 is the default icon of a component set. E
 ### Helpers outside the 88 (decided 12 Dec)
 | # | Helper | From | Needed by | Before | Status | Notes |
 |---|---|---|---|---|---|---|
-| 0a | FeaturedIcon | Data display (142:85) | EmptyState, ConfirmDialog | batch 7 | todo | Build as a helper component with the skill. |
+| 0a | FeaturedIcon | Data display (142:85), set 142:104 | EmptyState, ConfirmDialog | batch 7 | built (12 Dec) | Built with the skill: 6 tones, all bound (`featuredIcon.size`, `featuredIcon.iconSize`, `bg.<tone>Subtle`, `icon.<tone>`); aria-hidden. Storybook "Helpers"; variant check reads `docs/figma/helper-sets.txt`. Not on the Components page (it lists the 88). |
 | 0b | Logo, LogoMark | Logo page (120:2) | Sidebar | batch 9 | todo | SVG assets exported from Figma (read-only export), not redrawn. |
 
 ## Batches
@@ -252,7 +265,7 @@ Not yet checked: whether any of the 18 is the default icon of a component set. E
 | 3 | 10 | 127 | committed (12 Dec) |
 | 4 | 10 | 149 | committed (12 Dec) |
 | 5 | 10 | 312 | committed (12 Dec) |
-| 6 | 10 | 82 | todo |
+| 6 | 10 | 82 | committed (12 Dec) |
 | 7 | 10 | 222 | todo |
 | 8 | 10 | 76 | todo |
 | 9 | 8 | 194 | todo |

@@ -1,0 +1,2 @@
+# Read-only snapshot of sets outside the 88 that the components need (decided 12 Dec; plan rows 0a, 0b). Same format as component-sets.txt.
+Data display|FeaturedIcon|142:104|6|icon:I; tone=[info,warning,success,brand,accent,error]|deps:|icons:1

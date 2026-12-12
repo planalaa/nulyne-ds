@@ -1,0 +1,44 @@
+/* RecommendationCard — Figma 652:282. bg.surface + 1px border.subtle, radius.md, padding space.md, gap space.sm; tags Badges + "-" text.secondary, gap space.xs; title font.title.xs; bullets gap space.xs. Tokens only. */
+.nl-recommendation-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nl-space-sm);
+  padding: calc(var(--nl-space-md) - var(--nl-border-width-default));
+  border: var(--nl-border-width-default) solid var(--nl-border-subtle);
+  border-radius: var(--nl-radius-md);
+  background-color: var(--nl-bg-surface);
+  color: var(--nl-text-primary);
+  font-family: var(--nl-font-family-poppins);
+}
+
+[dir='rtl'] .nl-recommendation-card {
+  font-family: var(--nl-font-family-ibm-plex-sans-arabic);
+}
+
+.nl-recommendation-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--nl-space-xs);
+}
+
+.nl-recommendation-card__separator {
+  color: var(--nl-text-secondary);
+  font-size: var(--nl-font-size-12);
+  line-height: var(--nl-font-line-height-16);
+}
+
+.nl-recommendation-card__title {
+  margin: 0;
+  font-size: var(--nl-font-size-14);
+  font-weight: var(--nl-font-weight-semibold);
+  line-height: var(--nl-font-line-height-20);
+}
+
+.nl-recommendation-card__bullets {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nl-space-xs);
+  margin: 0;
+  padding: 0;
+}

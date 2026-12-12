@@ -81,6 +81,23 @@ import { RatingScale } from './RatingScale';
 import { Select } from './Select';
 import { figmaVariants as selectVariants } from './Select/Select.variants';
 import { TagInput } from './TagInput';
+import { CardActions } from './CardActions';
+import { figmaVariants as cardActionsVariants } from './CardActions/CardActions.variants';
+import { CardHeader } from './CardHeader';
+import { figmaVariants as cardHeaderVariants } from './CardHeader/CardHeader.variants';
+import { CardMeta } from './CardMeta';
+import { figmaVariants as cardMetaVariants } from './CardMeta/CardMeta.variants';
+import { CardProgress } from './CardProgress';
+import { Disclosure } from './Disclosure';
+import { figmaVariants as disclosureVariants } from './Disclosure/Disclosure.variants';
+import { GapCard, GapCardSection } from './GapCard';
+import { figmaVariants as gapCardVariants } from './GapCard/GapCard.variants';
+import { RecommendationCard } from './RecommendationCard';
+import { SettingsLinkCard } from './SettingsLinkCard';
+import { SortableItem } from './SortableItem';
+import { figmaVariants as sortableItemVariants } from './SortableItem/SortableItem.variants';
+import { TableHeaderCell } from './TableHeaderCell';
+import { figmaVariants as tableHeaderCellVariants } from './TableHeaderCell/TableHeaderCell.variants';
 import { Checkbox } from './Checkbox';
 import { figmaVariants as checkboxVariants } from './Checkbox/Checkbox.variants';
 import { IconButton } from './IconButton';
@@ -305,4 +322,81 @@ export const catalog: Record<string, () => ReactNode> = {
   Avatar: () => <VariantMatrix variants={avatarVariants} render={(p) => <Avatar {...p} name={t('Ahmed Hassan', 'أحمد حسن')} initials={t('AH', 'أح')} />} />,
   ProgressSummary: () => <VariantMatrix variants={progressSummaryVariants} render={(p) => <ProgressSummary {...p} value={50} title={t('Assessment Name', 'اسم التقييم')} description={t('Select a pillar to assess or track your progress.', 'اختر محوراً للتقييم أو تابع تقدمك.')} valueLabel={t('Complete', 'مكتمل')} action={<Link href="#components">{t('Save & Exit', 'حفظ وخروج')}</Link>} />} />,
   BreakdownItem: () => <BreakdownItem title={t('Strategic Direction', 'التوجه الاستراتيجي')} subtitle={t('44 questions', '٤٤ سؤالاً')} score="4.0" progress={80} />,
+  Disclosure: () => (
+    <VariantMatrix
+      variants={disclosureVariants}
+      render={(p) => (
+        <div style={wideWidth}>
+          <Disclosure {...p} title={t('Gap Analysis Methodology', 'منهجية تحليل الفجوات')} hasCount={p.tone === 'section'} count={20} hasAction={p.tone === 'section'} action={<Button variant="secondary" size="md">{t('Edit', 'تعديل')}</Button>}>
+            <p style={{ margin: 0 }}>{t('Gaps compare each item’s current score with its target.', 'تقارن الفجوات الدرجة الحالية لكل بند بهدفه.')}</p>
+          </Disclosure>
+        </div>
+      )}
+    />
+  ),
+  GapCard: () => (
+    <VariantMatrix
+      variants={gapCardVariants}
+      render={(p) =>
+        p.layout === 'compact' ? (
+          <div style={fieldWidth}>
+            <GapCard layout="compact" tone={p.tone} title={p.tone === 'success' ? t('Recommendation', 'توصية') : t('Gap', 'فجوة')}>
+              <ul style={{ margin: 0, padding: 0 }}><BulletItem size="sm">{t('Long licensing time', 'طول مدة الترخيص')}</BulletItem></ul>
+            </GapCard>
+          </div>
+        ) : (
+          <div style={wideWidth}>
+            <GapCard title={t('Strategy & Organization', 'الاستراتيجية والتنظيم')} priority={<Badge tone="info">{t('Medium priority', 'أولوية متوسطة')}</Badge>} scores={<><Badge tone="info">Current: 3.5</Badge><Badge tone="success">Target: 4.0</Badge><Badge tone="error">Gap: 0.5</Badge></>}>
+              <GapCardSection heading={t('Pillar Gaps Overview', 'نظرة عامة على فجوات المحور')}>
+                <ul style={{ margin: 0, padding: 0 }}><BulletItem size="sm">{t('Vision and mission', 'الرؤية والرسالة')}</BulletItem></ul>
+              </GapCardSection>
+            </GapCard>
+          </div>
+        )
+      }
+    />
+  ),
+  RecommendationCard: () => (
+    <div style={wideWidth}>
+      <RecommendationCard title={t('Organization-wide KPIs', 'مؤشرات الأداء على مستوى المؤسسة')} tags={[t('Strategic Planning', 'التخطيط الاستراتيجي'), 'Q2']}>
+        <BulletItem>{t('Define a balanced set of KPIs aligned to strategic objectives.', 'حدد مجموعة متوازنة من مؤشرات الأداء المرتبطة بالأهداف الاستراتيجية.')}</BulletItem>
+      </RecommendationCard>
+    </div>
+  ),
+  TableHeaderCell: () => (
+    <VariantMatrix
+      variants={tableHeaderCellVariants}
+      render={(p) => (
+        <table style={{ borderCollapse: 'collapse', ...fieldWidth }}>
+          <thead><tr><TableHeaderCell {...p}>{t('Name', 'الاسم')}</TableHeaderCell></tr></thead>
+        </table>
+      )}
+    />
+  ),
+  CardHeader: () => <VariantMatrix variants={cardHeaderVariants} render={(p) => <div style={wideWidth}><CardHeader {...p} hasMenu title={t('CMMI Development v2.0', 'تطوير CMMI الإصدار 2')} badge={<Badge tone="info">{t('Built-in', 'مدمج')}</Badge>} /></div>} />,
+  CardMeta: () => <VariantMatrix variants={cardMetaVariants} render={(p) => <CardMeta {...p}><CardMetaItem label={t('7 Pillars', '٧ محاور')} /><CardMetaItem label={t('150 Questions', '١٥٠ سؤالاً')} /></CardMeta>} />,
+  CardProgress: () => <div style={wideWidth}><CardProgress value={40} label={t('Progress:', 'التقدّم:')} valueText={t('2/5 Submitted', '٢/٥ مُرسلة')} /></div>,
+  CardActions: () => (
+    <VariantMatrix
+      variants={cardActionsVariants}
+      render={(p) => (
+        <div style={wideWidth}>
+          <CardActions>
+            {p.actions === 'one' ? <Button variant="secondary" size="lg">{t('View Assessment', 'عرض التقييم')}</Button> : [<Button key="a" variant="brandSubtle" size="md">{t('View Model', 'عرض النموذج')}</Button>, <Button key="b" variant="primary" size="md">{t('Start Assessment', 'بدء التقييم')}</Button>]}
+          </CardActions>
+        </div>
+      )}
+    />
+  ),
+  SettingsLinkCard: () => <SettingsLinkCard title={t('Roles and Permissions', 'الأدوار والصلاحيات')} description={t('Manage Noma users roles and permissions', 'إدارة أدوار وصلاحيات مستخدمي نما')} action={<Button variant="primary" size="md">{t('Manage Roles and Permissions', 'إدارة الأدوار والصلاحيات')}</Button>} />,
+  SortableItem: () => (
+    <VariantMatrix
+      variants={sortableItemVariants}
+      render={(p) => (
+        <div style={wideWidth}>
+          <SortableItem {...p} title={p.variant === 'row' ? t('Are policies regularly reviewed?', 'هل تتم مراجعة السياسات بانتظام؟') : t('Strategy & Governance', 'الاستراتيجية والحوكمة')} description={t('Evaluates effectiveness of governance', 'تقييم فاعلية الإدارة والحوكمة')} badges={<Badge tone="accent">{t('Yes-No', 'نعم - لا')}</Badge>} />
+        </div>
+      )}
+    />
+  ),
 };

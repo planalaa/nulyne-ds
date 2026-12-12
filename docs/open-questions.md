@@ -16,6 +16,7 @@
 - For Mohammed Bash: the token export files — `tokens/*.json` (DTCG), `build/css/` and `npm run tokens` as a reference for the real build. Where they should live and how to hand them over.
 
 ## Alaa
+- Question numbers in Arabic ("السؤال 1" / "السؤال ١"): a count (Arabic-Indic) or an index (Latin)? Figma GapCard uses "1"; the sandbox sample uses "١" (batch 6 reviewer, 12 Dec).
 - Link `variant`: name for the brand link (`brand`?).
 - `rangeField`, `selectedItem`, `goalRow` as patterns; AlertList (use or remove).
 - EntityTag project letter "PR".

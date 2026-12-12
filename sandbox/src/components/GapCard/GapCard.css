@@ -1,0 +1,101 @@
+/*
+ * GapCard — Figma 652:209. bg.surface + 1px border.subtle, radius.md. default: padding space.lg, gap space.md;
+ * header gap space.xs, title font.title.sm; sections gap space.md, each bg.surfaceSunken + border.subtle,
+ * radius.md, padding space.md, gap space.sm, heading font.body.md; footer rows of Badges, gap space.xs.
+ * compact: padding space.md, gap space.xs; heading font.overline (letter spacing 0.6, no token) text.error /
+ * text.success (Arabic font.ar.overline 14/20); sections gap space.2xs. Tokens only.
+ */
+.nl-gap-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nl-space-md);
+  padding: calc(var(--nl-space-lg) - var(--nl-border-width-default));
+  border: var(--nl-border-width-default) solid var(--nl-border-subtle);
+  border-radius: var(--nl-radius-md);
+  background-color: var(--nl-bg-surface);
+  color: var(--nl-text-primary);
+  font-family: var(--nl-font-family-poppins);
+}
+
+[dir='rtl'] .nl-gap-card {
+  font-family: var(--nl-font-family-ibm-plex-sans-arabic);
+}
+
+.nl-gap-card :is(h3, h4) {
+  margin: 0;
+}
+
+.nl-gap-card__header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--nl-space-xs);
+}
+
+.nl-gap-card__title {
+  font-size: var(--nl-font-size-16);
+  font-weight: var(--nl-font-weight-semibold);
+  line-height: var(--nl-font-line-height-24);
+}
+
+.nl-gap-card__sections {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nl-space-md);
+}
+
+.nl-gap-card__section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nl-space-sm);
+  padding: calc(var(--nl-space-md) - var(--nl-border-width-default));
+  border: var(--nl-border-width-default) solid var(--nl-border-subtle);
+  border-radius: var(--nl-radius-md);
+  background-color: var(--nl-bg-surface-sunken);
+}
+
+.nl-gap-card__section-heading {
+  font-size: var(--nl-font-size-14);
+  font-weight: var(--nl-font-weight-regular);
+  line-height: var(--nl-font-line-height-20);
+}
+
+.nl-gap-card__footer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nl-space-xs);
+}
+
+.nl-gap-card__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--nl-space-xs);
+}
+
+/* compact */
+.nl-gap-card--compact {
+  gap: var(--nl-space-xs);
+  padding: calc(var(--nl-space-md) - var(--nl-border-width-default));
+}
+
+.nl-gap-card--compact .nl-gap-card__sections {
+  gap: var(--nl-space-2xs);
+}
+
+.nl-gap-card__overline {
+  color: var(--nl-text-secondary);
+  font-size: var(--nl-font-size-12);
+  font-weight: var(--nl-font-weight-semibold);
+  line-height: var(--nl-font-line-height-16);
+  letter-spacing: var(--sandbox-overline-tracking);
+  text-transform: uppercase;
+}
+
+.nl-gap-card--error .nl-gap-card__overline { color: var(--nl-text-error); }
+.nl-gap-card--success .nl-gap-card__overline { color: var(--nl-text-success); }
+
+[dir='rtl'] .nl-gap-card__overline {
+  font-size: var(--nl-font-size-14);
+  line-height: var(--nl-font-line-height-20);
+  letter-spacing: normal;
+}

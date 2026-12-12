@@ -1,0 +1,160 @@
+/*
+ * SortableItem — Figma 235:228. Handle grip-vertical 16 (input.iconSize) icon.subtle. nav: bg.surfaceSunken,
+ * radius.md, padding space.sm / space.md, gap space.sm; title font.bodyStrong.md text.secondary, description
+ * font.body.xs text.secondary (Arabic 14/20); hover bg.hover; selected bg.unread + 3px border.selected start
+ * (F5, no token), title font.title.xs text.primary. row: handle + card (bg.surface + border.default,
+ * radius.md, padding space.sm, gap space.sm), question font.body.sm text.primary (Arabic 14), badges gap
+ * space.xs, edit (icon.subtle) / delete (icon.error) IconButton ghost sm; hover card border.strong. item:
+ * bg.surfaceSunken, padding space.lg / space.sm, gap space.xs, TreeNodeIcon, title font.bodyStrong.md
+ * text.secondary; hover bg.hover; selected bg.unread + 2px border.info start. dragging: bg.surface +
+ * elevation/2 (no token). Tokens only.
+ */
+.nl-sortable-item {
+  display: flex;
+  align-items: center;
+  gap: var(--nl-space-sm);
+  color: var(--nl-text-secondary);
+  font-family: var(--nl-font-family-poppins);
+  font-size: var(--nl-font-size-14);
+  line-height: var(--nl-font-line-height-20);
+}
+
+[dir='rtl'] .nl-sortable-item {
+  font-family: var(--nl-font-family-ibm-plex-sans-arabic);
+}
+
+.nl-sortable-item__handle {
+  display: grid;
+  flex: none;
+  place-items: center;
+  padding: 0;
+  border: none;
+  border-radius: var(--nl-radius-xs);
+  background: transparent;
+  color: var(--nl-icon-subtle);
+  cursor: grab;
+}
+
+.nl-sortable-item__handle svg {
+  inline-size: var(--nl-input-icon-size);
+  block-size: var(--nl-input-icon-size);
+}
+
+.nl-sortable-item__handle:focus-visible {
+  outline: var(--sandbox-focus-gap) solid transparent;
+  box-shadow:
+    0 0 0 var(--sandbox-focus-gap) var(--nl-bg-surface),
+    0 0 0 var(--sandbox-focus-ring-outer) var(--nl-border-focus);
+}
+
+.nl-sortable-item__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--nl-space-2xs);
+  min-inline-size: 0;
+}
+
+.nl-sortable-item__title {
+  font-weight: var(--nl-font-weight-medium);
+}
+
+.nl-sortable-item__description {
+  font-size: var(--nl-font-size-12);
+  line-height: var(--nl-font-line-height-16);
+}
+
+[dir='rtl'] .nl-sortable-item__description {
+  font-size: var(--nl-font-size-14);
+  line-height: var(--nl-font-line-height-20);
+}
+
+.nl-sortable-item__delete svg {
+  color: var(--nl-icon-error);
+}
+
+/* nav and item */
+.nl-sortable-item--nav,
+.nl-sortable-item--item {
+  border-radius: var(--nl-radius-md);
+  background-color: var(--nl-bg-surface-sunken);
+}
+
+.nl-sortable-item--nav {
+  padding: var(--nl-space-sm) var(--nl-space-md);
+}
+
+.nl-sortable-item--item {
+  gap: var(--nl-space-xs);
+  padding: var(--nl-space-lg) var(--nl-space-sm);
+}
+
+:is(.nl-sortable-item--nav, .nl-sortable-item--item):hover,
+[data-nl-state='hover'] :is(.nl-sortable-item--nav, .nl-sortable-item--item) {
+  background-color: var(--nl-bg-hover);
+}
+
+.nl-sortable-item--nav.nl-sortable-item--selected {
+  padding-inline-start: calc(var(--nl-space-md) - var(--sandbox-selected-bar));
+  border-inline-start: var(--sandbox-selected-bar) solid var(--nl-border-selected);
+  background-color: var(--nl-bg-unread);
+}
+
+.nl-sortable-item--nav.nl-sortable-item--selected .nl-sortable-item__title {
+  color: var(--nl-text-primary);
+  font-weight: var(--nl-font-weight-semibold);
+}
+
+.nl-sortable-item--item.nl-sortable-item--selected {
+  padding-inline-start: calc(var(--nl-space-sm) - var(--nl-border-width-strong));
+  border-inline-start: var(--nl-border-width-strong) solid var(--nl-border-info);
+  background-color: var(--nl-bg-unread);
+}
+
+/* row */
+.nl-sortable-item__card {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--nl-space-sm);
+  padding: calc(var(--nl-space-sm) - var(--nl-border-width-default));
+  border: var(--nl-border-width-default) solid var(--nl-border-default);
+  border-radius: var(--nl-radius-md);
+  background-color: var(--nl-bg-surface);
+}
+
+.nl-sortable-item--row:hover .nl-sortable-item__card,
+[data-nl-state='hover'] .nl-sortable-item--row .nl-sortable-item__card {
+  border-color: var(--nl-border-strong);
+}
+
+.nl-sortable-item__text:has(.nl-sortable-item__question) {
+  gap: var(--nl-space-xs);
+}
+
+.nl-sortable-item__question {
+  color: var(--nl-text-primary);
+  font-size: var(--nl-font-size-13);
+}
+
+[dir='rtl'] .nl-sortable-item__question {
+  font-size: var(--nl-font-size-14);
+}
+
+.nl-sortable-item__badges,
+.nl-sortable-item__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--nl-space-xs);
+}
+
+.nl-sortable-item__actions {
+  gap: var(--nl-space-2xs);
+}
+
+/* dragging */
+:is(.nl-sortable-item--nav, .nl-sortable-item--item).nl-sortable-item--dragging,
+.nl-sortable-item--row.nl-sortable-item--dragging .nl-sortable-item__card {
+  background-color: var(--nl-bg-surface);
+  box-shadow: var(--sandbox-elevation-2);
+}

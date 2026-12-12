@@ -1,0 +1,14 @@
+/* CardActions — Figma 193:630. one: padding space.xs (top) / space.md, one lg Button that fills; two: padding space.md, gap space.md, both fill. Tokens only. */
+.nl-card-actions {
+  display: flex;
+  gap: var(--nl-space-md);
+  padding: var(--nl-space-md);
+}
+
+.nl-card-actions--one {
+  padding-block-start: var(--nl-space-xs);
+}
+
+.nl-card-actions > * {
+  flex: 1;
+}
