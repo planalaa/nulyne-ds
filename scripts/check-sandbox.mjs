@@ -13,7 +13,11 @@ const tokens = defined('build/css/tokens.css');
 const sandboxVars = defined(path.join(SRC, NO_TOKEN));
 
 const problems = [];
-const files = fs.readdirSync(SRC).filter((f) => /\.(css|tsx?)$/.test(f) && f !== NO_TOKEN);
+// Every .css / .ts / .tsx under sandbox/src (components and stories included), except no-token.css.
+const files = fs
+  .readdirSync(SRC, { recursive: true })
+  .map(String)
+  .filter((f) => /\.(css|tsx?)$/.test(f) && path.basename(f) !== NO_TOKEN);
 
 for (const f of files) {
   const file = path.join(SRC, f);

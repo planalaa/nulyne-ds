@@ -1,0 +1,92 @@
+# Read-only snapshot of the 88 component sets on the "— Components —" pages (DS file RngKUPOsHTpz8bVBrAzQ7M), read 12 Dec 2026.
+# One line per set: page | set | node id | variants | properties | deps (sets its variants contain; @page = on another page) | icon instances
+# Properties: name=[variant values] · name:B=default (boolean) · name:T (text) · name:I (instance swap) · name:S (slot)
+# Re-read a set from Figma before building it if this file is older than the set's last change.
+Button|Button|51:980|390|label:T; hasLeadingIcon:B=true; hasTrailingIcon:B=false; isLoading:B=false; leadingIcon:I; trailingIcon:I; labelAr:T; variant=[primary,secondary,outline,neutral,ghost,link,brand,brandSubtle,successSubtle,warningSubtle,errorSubtle,error,errorOutline]; size=[md,sm,lg]; state=[default,hover,focus,pressed,disabled]; dir=[ltr,rtl]|deps:|icons:3
+Button|IconButton|51:1581|135|icon:I; variant=[primary,secondary,outline,neutral,ghost,link,brand,brandSubtle,errorSubtle]; size=[md,sm,lg]; state=[default,hover,focus,pressed,disabled]|deps:|icons:1
+ButtonGroup|ButtonGroupItem|103:291|72|label:T; labelAr:T; hasLabel:B=true; hasIcon:B=false; icon:I; position=[start,middle,end,only]; state=[default,selected,focus]; size=[sm,md,lg]; dir=[ltr,rtl]|deps:|icons:1
+ButtonGroup|ButtonGroup|103:324|2|dir=[ltr,rtl]|deps:ButtonGroupItem|icons:0
+Link|Link|69:28|12|label:T; labelAr:T; hasTrailingIcon:B=false; trailingIcon:I; hasLeadingIcon:B=false; leadingIcon:I; variant=[neutral,default]; state=[default,hover,focus]; dir=[ltr,rtl]|deps:|icons:2
+TextInput|TextInput|71:1644|108|label:T; labelAr:T; hasLabel:B=true; isRequired:B=false; placeholder:T; placeholderAr:T; value:T; valueAr:T; helperText:T; helperTextAr:T; hasHelperText:B=false; hasLeadingIcon:B=true; hasTrailingIcon:B=false; leadingIcon:I; trailingIcon:I; flag:I; hasLabelMeta:B=false; labelMeta:T; labelMetaAr:T; addonText:T; addonTextAr:T; hasAddonText:B=false; hasAddonIcon:B=true; type=[default,iconInside,phone]; size=[md,sm,lg]; state=[default,focus,filled,error,disabled,readOnly]; dir=[ltr,rtl]|deps:Flag@Iconography|icons:3
+TextInput|Textarea|207:585|10|label:T; labelAr:T; hasLabel:B=true; isRequired:B=false; placeholder:T; placeholderAr:T; value:T; valueAr:T; helperText:T; helperTextAr:T; hasHelperText:B=false; hasCounter:B=false; hasLabelMeta:B=false; labelMeta:T; labelMetaAr:T; state=[default,focus,filled,error,disabled]; dir=[ltr,rtl]|deps:|icons:0
+TextInput|NumberInput|247:1070|24|value:T; valueAr:T; size=[sm,md,lg]; state=[default,focus,disabled,readOnly]; dir=[ltr,rtl]|deps:|icons:2
+Select|Select|88:364|60|label:T; labelAr:T; hasLabel:B=true; isRequired:B=false; placeholder:T; placeholderAr:T; value:T; valueAr:T; helperText:T; helperTextAr:T; hasHelperText:B=false; hasLeadingIcon:B=false; leadingIcon:I; hasMoreChip:B=false; type=[default,multi]; size=[md,sm,lg]; state=[default,focus,filled,error,disabled]; dir=[ltr,rtl]|deps:Badge@Badge|icons:2
+Select|MenuItem|89:322|76|label:T; labelAr:T; hasDescription:B=false; description:T; descriptionAr:T; hasTrailingText:B=false; trailingText:T; hasLeadingIcon:B=true; leadingIcon:I; hasLeadingText:B=false; leadingText:T; leadingTextAr:T; hasHelpIcon:B=false; hasBadge:B=false; size=[md,sm]; type=[default,dot,error]; isCheckbox=[false,true]; state=[default,hover,selected,disabled]; dir=[ltr,rtl]|deps:Badge@Badge,Checkbox@Controls|icons:3
+Select|Menu|89:399|4|hasSearch:B=true; hasActions:B=true; hasTitle:B=false; title:T; titleAr:T; selection=[single,multi]; dir=[ltr,rtl]|deps:TextInput@TextInput,MenuItem,Button@Button|icons:0
+Controls|Checkbox|66:107|24|label:T; labelAr:T; hasLabel:B=true; checked=[false,true,indeterminate]; state=[default,hover,focus,disabled]; dir=[ltr,rtl]|deps:|icons:2
+Controls|Radio|66:164|16|label:T; labelAr:T; hasLabel:B=true; checked=[false,true]; state=[default,hover,focus,disabled]; dir=[ltr,rtl]|deps:|icons:0
+Controls|Toggle|66:229|16|label:T; labelAr:T; hasLabel:B=true; checked=[false,true]; state=[default,hover,focus,disabled]; dir=[ltr,rtl]|deps:|icons:0
+Controls|ChoiceCard|233:323|50|label:T; labelAr:T; description:T; descriptionAr:T; hasDescription:B=false; icon:I; hasBadge:B=false; hasStatus:B=false; status:T; statusAr:T; type=[radio,checkbox,button,tile]; state=[default,hover,focus,selected,disabled]; dir=[ltr,rtl]; size=[md,compact]|deps:Radio,Badge@Badge,Checkbox|icons:1
+Controls|RatingOption|735:408|8|value:T; label:T; labelAr:T; state=[default,hover,selected,focus]; dir=[ltr,rtl]|deps:|icons:0
+Controls|RatingScale|735:459|2|title:T; titleAr:T; hasSummary:B=true; summary:T; summaryAr:T; dir=[ltr,rtl]|deps:RatingOption|icons:0
+Controls|ColorSwatch|790:565|20|label:T; labelAr:T; hasLabel:B=true; level=[1,2,3,4,5]; state=[default,focus]; dir=[ltr,rtl]|deps:|icons:0
+File upload|FileUpload|154:41|6|title:T; titleAr:T; hint:T; hintAr:T; state=[default,dragOver,error]; dir=[ltr,rtl]|deps:|icons:1
+File upload|FileItem|154:98|6|fileName:T; state=[uploaded,uploading,error]; dir=[ltr,rtl]|deps:ProgressBar@Progress|icons:5
+Formula builder|FormulaBuilder|907:105|4|formula:T; previewLabel:T; previewLabelAr:T; hasPreview:B=true; hasValidation:B=true; expression:S; mode=[edit,readOnly]; dir=[ltr,rtl]|deps:Badge@Badge,Button@Button,Alert@Alert|icons:0
+Badge|Badge|58:260|52|label:T; labelAr:T; hasLeadingIcon:B=false; hasTrailingIcon:B=false; leadingIcon:I; trailingIcon:I; variant=[subtle,outline,solid,selectable]; tone=[neutral,brand,info,success,warning,error,accent]; dir=[ltr,rtl]; state=[default,hover,focus,selected,disabled]|deps:|icons:2
+Badge|Tag|237:272|8|label:T; labelAr:T; isRemovable:B=true; state=[default,hover,focus,disabled]; dir=[ltr,rtl]|deps:|icons:1
+Badge|TagInput|237:363|2|label:T; labelAr:T; dir=[ltr,rtl]|deps:TextInput@TextInput,Button@Button,Tag|icons:0
+Badge|EntityTag|941:792|32|label:T; labelAr:T; size=[sm,lg]; type=[pillar,goal,enabler,aspiration,mission,initiative,project,value]; dir=[ltr,rtl]|deps:|icons:0
+Avatar|AvatarStatus|63:38|2|status=[online,offline]|deps:|icons:0
+Avatar|Avatar|63:543|108|initials:T; initialsAr:T; hasStatus:B=false; type=[initials,icon,image]; variant=[subtle,solid]; size=[3xs,2xs,xs,sm,md,lg,xl,2xl,3xl]; dir=[ltr,rtl]|deps:AvatarStatus|icons:1
+Divider|Divider|69:32|2|orientation=[horizontal,vertical]|deps:|icons:0
+Progress|ProgressBar|135:333|208|hasLabel:B=true; size=[md,sm]; tone=[neutral,success,warning,error]; value=[0,25,50,75,100,10,20,30,40,60,70,80,90]; dir=[ltr,rtl]|deps:|icons:0
+Progress|SegmentedProgress|135:679|46|hasHeader:B=true; count=[10,5]; value=[0,10,20,30,40,50,60,70,80,90,100]; tone=[neutral,success]; dir=[ltr,rtl]|deps:|icons:0
+Progress|CircularProgress|135:917|60|hasLabel:B=true; size=[sm,lg,md]; tone=[neutral,success,warning,error]; value=[0,25,50,75,100]|deps:|icons:0
+Progress|ProgressSummary|244:193|4|title:T; titleAr:T; description:T; descriptionAr:T; value:T; valueAr:T; valueLabel:T; valueLabelAr:T; hasDescription:B=true; hasAction:B=true; layout=[question,summary]; dir=[ltr,rtl]|deps:ProgressBar,Link@Link|icons:0
+Result parts|BulletItem|650:19|20|text:T; textAr:T; number:T; numberAr:T; tone=[neutral,success,error,accent]; size=[md,sm]; dir=[ltr,rtl]; type=[bullet,numbered]|deps:|icons:0
+Result parts|BreakdownItem|650:54|2|title:T; titleAr:T; subtitle:T; subtitleAr:T; hasSubtitle:B=true; dir=[ltr,rtl]|deps:Badge@Badge,ProgressBar@Progress|icons:0
+Result parts|Disclosure|652:38|12|title:T; titleAr:T; content:S; hasCount:B=false; hasAction:B=false; tone=[accent,neutral,section]; isExpanded=[false,true]; dir=[ltr,rtl]|deps:Badge@Badge,Button@Button|icons:4
+Result parts|GapCard|652:209|6|title:T; titleAr:T; hasPriority:B=true; sections:S; layout=[default,compact]; tone=[neutral,error,success]; dir=[ltr,rtl]|deps:Badge@Badge,BulletItem|icons:0
+Result parts|RecommendationCard|652:282|2|title:T; titleAr:T; hasTags:B=true; bullets:S; dir=[ltr,rtl]|deps:Badge@Badge,BulletItem|icons:0
+Table|TableHeaderCell|170:247|20|label:T; labelAr:T; type=[text,checkbox]; sort=[none,unsorted,ascending,descending]; align=[start,end,center]; dir=[ltr,rtl]|deps:Checkbox@Controls|icons:3
+Table|TableCell|171:265|150|text:T; textAr:T; title:T; titleAr:T; subtitle:T; subtitleAr:T; score:T; scoreAr:T; scoreMax:T; scoreMaxAr:T; hasSecondaryBadge:B=false; hasDeleteAction:B=true; icon:I; suffix:T; suffixAr:T; hasSuffix:B=true; tags:S; hasCaption:B=false; caption:T; captionAr:T; hasLink:B=false; hasTitle:B=true; level:T; levelAr:T; hasBadge:B=false; type=[text,avatar,badge,actions,menu,progress,checkbox,score,twoLine,select,icon,input,entity,link,progressDetail,scoreLevel,button,trend,labeledText]; align=[start,end]; state=[default,hover,selected]; dir=[ltr,rtl]; captionTone=[secondary,error,warning]|deps:Avatar@Avatar,Badge@Badge,Link@Link,IconButton@Button,ProgressBar@Progress,Checkbox@Controls,Select@Select,TextInput@TextInput,EntityTag@Badge,Button@Button,StatusTrend@Analysis parts|icons:1
+Card|CardHeader|193:458|8|title:T; titleAr:T; hasBadge:B=true; hasMenu:B=false; badgePosition=[below,end]; size=[md,lg]; dir=[ltr,rtl]|deps:IconButton@Button,Badge@Badge|icons:0
+Card|CardText|193:467|4|text:T; textAr:T; type=[description,subtitle]; dir=[ltr,rtl]|deps:|icons:0
+Card|CardMetaItem|193:476|12|label:T; labelAr:T; icon:I; type=[icon,status]; tone=[neutral,info,success,warning,error]; dir=[ltr,rtl]|deps:|icons:1
+Card|CardMeta|193:541|4|hasThirdItem:B=false; layout=[row,stacked]; dir=[ltr,rtl]|deps:CardMetaItem|icons:0
+Card|CardProgress|193:558|2|label:T; labelAr:T; value:T; valueAr:T; dir=[ltr,rtl]|deps:ProgressBar@Progress|icons:0
+Card|CardDivider|193:561|2|variant=[solid,dashed]|deps:|icons:0
+Card|CardActions|193:630|4|actions=[one,two]; dir=[ltr,rtl]|deps:Button@Button|icons:0
+Card|Card|193:703|12|content:S; state=[default,hover,focus,disabled,selected]; dir=[ltr,rtl]; surface=[default,tinted]|deps:CardHeader,CardText|icons:0
+Card|SettingsLinkCard|714:2471|2|title:T; titleAr:T; description:T; descriptionAr:T; hasDescription:B=true; icon:I; hasAction:B=true; dir=[ltr,rtl]|deps:Button@Button|icons:1
+Card|ProjectPerformanceCard|1687:1271|6|achievementTone=[success,warning,error]; dir=[ltr,rtl]|deps:Card|icons:0
+Sortable list|SortableItem|235:228|22|title:T; titleAr:T; description:T; descriptionAr:T; hasDescription:B=true; hasBadges:B=true; hasEditAction:B=true; hasDragHandle:B=true; question:T; questionAr:T; hasDeleteAction:B=true; variant=[nav,row,item]; state=[default,hover,selected,dragging]; dir=[ltr,rtl]|deps:Badge@Badge,IconButton@Button,TreeNodeIcon@Tree|icons:1
+Tree|TreeItem|466:771|128|title:T; titleAr:T; description:T; descriptionAr:T; hasDescription:B=true; hasChildren:B=true; hasLeadingIcon:B=false; hasDragHandle:B=false; hasCount:B=false; variant=[outline,builder]; level=[1,2,3,4]; isExpanded=[false,true]; state=[default,hover,selected,focus]; dir=[ltr,rtl]|deps:TreeNodeIcon,Badge@Badge|icons:5
+Tree|TreeNodeIcon|472:243|4|type=[pillar,dimension,subDimension,question]|deps:|icons:4
+Activity & RACI|ActivityItem|251:33|6|meta:T; metaAr:T; text:T; textAr:T; changes:S; type=[comment,update,change]; dir=[ltr,rtl]|deps:Badge@Badge,ChangeLine|icons:0
+Activity & RACI|MetricCard|251:74|20|label:T; labelAr:T; value:T; valueAr:T; detail:T; detailAr:T; hasDetail:B=false; hasHelp:B=false; hasProgress:B=false; tone=[neutral,success,warning,error,info,brand,accent]; surface=[card,tinted,outline]; dir=[ltr,rtl]|deps:ProgressBar@Progress|icons:1
+Activity & RACI|FactCard|251:83|6|label:T; labelAr:T; subtitle:T; subtitleAr:T; text:T; textAr:T; tone=[neutral,warning,success]; dir=[ltr,rtl]|deps:|icons:0
+Activity & RACI|BarListItem|251:100|16|label:T; labelAr:T; value:T; valueAr:T; hasPlanMarker:B=false; hasMeta:B=false; hasDelta:B=true; caption:T; captionAr:T; tone=[neutral,success,warning,error]; size=[md,sm]; dir=[ltr,rtl]|deps:ProgressBar@Progress,Badge@Badge|icons:0
+Activity & RACI|RaciCell|251:108|3|state=[allowed,denied,none]|deps:|icons:2
+Activity & RACI|RaciRow|251:169|6|action:T; actionAr:T; note:T; noteAr:T; columnLabel:T; columnLabelAr:T; variant=[header,row,note]; dir=[ltr,rtl]|deps:RaciCell|icons:0
+Activity & RACI|ChangeLine|1622:724|4|label:T; labelAr:T; oldValue:T; oldValueAr:T; newValue:T; newValueAr:T; hasOldValue:B=true; tone=[neutral,muted]; dir=[ltr,rtl]|deps:|icons:0
+Analysis parts|PeriodChip|1507:75|12|label:T; labelAr:T; date:T; dateAr:T; hasDraft:B=false; hasCount:B=false; count:T; countAr:T; status=[published,due,missing,notRequired,notEnded,outside]; dir=[ltr,rtl]|deps:|icons:0
+Analysis parts|StatusTrendDot|1507:83|7|tone=[success,warning,error,accent,neutral,info,empty]|deps:|icons:0
+Analysis parts|StatusTrend|1507:94|2|dots:S; dir=[ltr,rtl]|deps:StatusTrendDot|icons:0
+Analysis parts|MatrixCell|1507:203|38|label:T; labelAr:T; caption:T; captionAr:T; tone=[success,warning,error,accent,neutral,info,empty]; state=[default,faded,selected]; dir=[ltr,rtl]|deps:|icons:0
+Analysis parts|AnalysisListItem|1507:447|8|code:T; codeAr:T; title:T; titleAr:T; hasLinks:B=false; links:T; linksAr:T; hasSecondaryStatus:B=true; hasPerformance:B=true; state=[default,selected]; isClosing=[false,true]; dir=[ltr,rtl]|deps:Badge@Badge,CardMetaItem@Card|icons:0
+Alert|Alert|150:120|8|title:T; titleAr:T; hasTitle:B=false; description:T; descriptionAr:T; hasAction:B=false; isDismissible:B=false; tone=[info,success,warning,error]; dir=[ltr,rtl]|deps:Button@Button|icons:5
+Alert|Toast|1502:776|6|message:T; messageAr:T; hasAction:B=false; action:T; actionAr:T; hasDismiss:B=false; tone=[neutral,progress,error]; dir=[ltr,rtl]|deps:|icons:3
+Empty state|EmptyState|156:792|4|title:T; titleAr:T; description:T; descriptionAr:T; hasAction:B=true; surface=[plain,bordered]; dir=[ltr,rtl]|deps:FeaturedIcon@Data display,Button@Button|icons:0
+Sidebar|SidebarItem|107:948|24|label:T; labelAr:T; icon:I; hasBadge:B=false; hasChevron:B=false; chevron:I; level=[1,2]; state=[default,hover,selected,focus]; isCollapsed=[false,true]; dir=[ltr,rtl]|deps:Badge@Badge|icons:2
+Sidebar|Sidebar|108:214|12|hasConfiguration:B=true; product=[insights,strategy,strategyWorkspace]; isCollapsed=[false,true]; dir=[ltr,rtl]|deps:Logo@Logo,SidebarItem,LogoMark@Logo,Avatar@Avatar|icons:6
+Top bar|CountBadge|213:7|2|count:T; type=[count,dot]|deps:|icons:0
+Top bar|TopBar|213:67|2|title:T; titleAr:T; subtitle:T; subtitleAr:T; hasSubtitle:B=true; userName:T; userNameAr:T; userRole:T; userRoleAr:T; hasUnread:B=true; hasThemeToggle:B=true; hasLanguageSwitch:B=true; dir=[ltr,rtl]|deps:IconButton@Button,CountBadge,Avatar@Avatar|icons:0
+Top bar|NotificationItem|219:375|20|title:T; titleAr:T; message:T; messageAr:T; time:T; timeAr:T; icon:I; state=[unread,read]; tone=[info,accent,success,warning,error]; dir=[ltr,rtl]|deps:|icons:1
+Top bar|NotificationPanel|220:357|4|list:S; title:T; titleAr:T; content=[list,empty]; dir=[ltr,rtl]|deps:NotificationItem,EmptyState@Empty state|icons:0
+Page header & footer|PageHeader|239:55|4|title:T; titleAr:T; description:T; descriptionAr:T; hasDescription:B=true; hasViewToggle:B=true; hasPrimaryAction:B=true; hasSecondaryAction:B=false; hasBadge:B=false; hasBackLink:B=true; hasBreadcrumb:B=false; hasTertiaryAction:B=false; hasMeta:B=false; hasStatusRow:B=false; hasAlert:B=false; meta:S; statusRow:S; hasControl:B=false; type=[default,detail]; dir=[ltr,rtl]|deps:Badge@Badge,Select@Select,ButtonGroupItem@ButtonGroup,Button@Button,Breadcrumb@Breadcrumb,Link@Link,Alert@Alert|icons:0
+Page header & footer|FormFooter|239:122|4|hasCancelAction:B=true; hasSecondaryAction:B=true; hasMessage:B=false; message:T; messageAr:T; hasMeta:B=false; meta:S; hasPrimaryAction:B=true; layout=[bar,inline]; dir=[ltr,rtl]|deps:Badge@Badge,Button@Button|icons:0
+Breadcrumb|BreadcrumbItem|98:91|10|label:T; labelAr:T; type=[link,current,ellipsis]; state=[default,hover,focus]; dir=[ltr,rtl]|deps:|icons:0
+Breadcrumb|Breadcrumb|98:110|2|dir=[ltr,rtl]|deps:BreadcrumbItem|icons:0
+Tabs|Tab|94:94|12|label:T; labelAr:T; hasLeadingIcon:B=false; leadingIcon:I; hasCount:B=false; count:T; countAr:T; variant=[segmented,underline]; state=[default,selected,focus]; dir=[ltr,rtl]|deps:|icons:1
+Tabs|Tabs|94:133|28|count=[4,5,6,7,8,3,2]; variant=[segmented,underline]; dir=[ltr,rtl]|deps:Tab|icons:0
+Pagination|PaginationItem|147:63|30|label:T; labelAr:T; position=[start,middle,end]; state=[default,hover,selected,focus,disabled]; dir=[ltr,rtl]|deps:|icons:0
+Pagination|Pagination|147:94|2|dir=[ltr,rtl]|deps:PaginationItem|icons:0
+Stepper|StepItem|152:31|12|label:T; labelAr:T; number:T; numberAr:T; description:T; descriptionAr:T; hasDescription:B=true; layout=[stacked,inline]; state=[complete,current,upcoming]; dir=[ltr,rtl]|deps:|icons:1
+Stepper|Stepper|152:68|10|steps:S; orientation=[horizontal,vertical]; count=[3,4,5,6]; dir=[ltr,rtl]|deps:StepItem|icons:0
+Modal|Modal|199:326|8|body:S; title:T; titleAr:T; hasFooter:B=true; hasSecondaryAction:B=true; hasIcon:B=false; hasOverline:B=false; overline:T; overlineAr:T; hasBadge:B=false; size=[sm,md,lg,xl]; dir=[ltr,rtl]|deps:EntityTag@Badge,Badge@Badge,IconButton@Button,TextInput@TextInput,Textarea@TextInput,Button@Button|icons:0
+Modal|ConfirmDialog|199:433|8|title:T; titleAr:T; message:T; messageAr:T; tone=[success,warning,neutral,error]; dir=[ltr,rtl]|deps:FeaturedIcon@Data display,Button@Button|icons:0
+Modal|Drawer|199:510|2|body:S; title:T; titleAr:T; dir=[ltr,rtl]|deps:IconButton@Button,TextInput@TextInput,Button@Button|icons:0
+Tooltip|Tooltip|1091:37|8|text:T; textAr:T; title:T; titleAr:T; hasTitle:B=false; hasList:B=false; hasText:B=true; list:S; list:S; list:S; list:S; list:S; list:S; list:S; list:S; placement=[top,bottom,start,end]; dir=[ltr,rtl]|deps:TooltipListItem|icons:0
+Tooltip|TooltipListItem|1686:1327|12|label:T; labelAr:T; tone=[severe,critical,major,moderate,low,neutral]; dir=[ltr,rtl]|deps:|icons:0

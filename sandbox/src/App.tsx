@@ -1,5 +1,6 @@
-import { useLayoutEffect, useMemo, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import buttonCss from './button.css?raw';
+import { ComponentsPage } from './ComponentsPage';
 import { chain, light, noToken, px, semanticNames, type Theme } from './tokens';
 
 type Dir = 'ltr' | 'rtl';
@@ -45,10 +46,20 @@ function computed(name: string) {
   return getComputedStyle(document.documentElement).getPropertyValue(`--${name}`).trim();
 }
 
+type Route = 'tokens' | 'components';
+const routeFromHash = (): Route => (location.hash === '#components' ? 'components' : 'tokens');
+
 export function App() {
   const [theme, setTheme] = useState<Theme>('light');
   const [dir, setDir] = useState<Dir>('ltr');
+  const [route, setRoute] = useState<Route>(routeFromHash);
   const [, setRenderKey] = useState(0);
+
+  useEffect(() => {
+    const onHash = () => setRoute(routeFromHash());
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
+  }, []);
 
   useLayoutEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -56,6 +67,42 @@ export function App() {
     setRenderKey((k) => k + 1); // re-read computed values after the switch
   }, [theme, dir]);
 
+  return (
+    <main className="page">
+      <header className="page-header">
+        <div className="toolbar">
+          <nav className="toggle-group" aria-label="Sandbox pages">
+            <a className="toggle" href="#tokens" aria-current={route === 'tokens' ? 'page' : undefined}>
+              Tokens
+            </a>
+            <a className="toggle" href="#components" aria-current={route === 'components' ? 'page' : undefined}>
+              Components
+            </a>
+          </nav>
+          <div className="toolbar" role="toolbar" aria-label="Preview settings">
+            <div className="toggle-group" role="group" aria-label="Theme">
+              {(['light', 'dark'] as const).map((t) => (
+                <button key={t} type="button" className="toggle" aria-pressed={theme === t} onClick={() => setTheme(t)}>
+                  {t === 'light' ? 'Light' : 'Dark'}
+                </button>
+              ))}
+            </div>
+            <div className="toggle-group" role="group" aria-label="Direction">
+              {(['ltr', 'rtl'] as const).map((d) => (
+                <button key={d} type="button" className="toggle" aria-pressed={dir === d} onClick={() => setDir(d)}>
+                  {d.toUpperCase()}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      </header>
+      {route === 'components' ? <ComponentsPage /> : <TokensPage theme={theme} dir={dir} />}
+    </main>
+  );
+}
+
+function TokensPage({ theme, dir }: { theme: Theme; dir: Dir }) {
   const fontSizes = useMemo(
     () => [...light.keys()].filter((n) => /^nl-font-size-\d+$/.test(n)).sort((a, b) => px(light.get(a)!.value) - px(light.get(b)!.value)),
     [],
@@ -68,29 +115,11 @@ export function App() {
   const radii = semanticNames.filter((n) => n.startsWith('nl-radius-'));
 
   return (
-    <main className="page">
-      <header className="page-header">
-        <h1 className="page-title">Tokens</h1>
-        <p className="lead">
-          A preview of the generated CSS (build/css/tokens.css and tokens.dark.css). Not product code: front-end builds the real components.
-        </p>
-        <div className="toolbar" role="toolbar" aria-label="Preview settings">
-          <div className="toggle-group" role="group" aria-label="Theme">
-            {(['light', 'dark'] as const).map((t) => (
-              <button key={t} type="button" className="toggle" aria-pressed={theme === t} onClick={() => setTheme(t)}>
-                {t === 'light' ? 'Light' : 'Dark'}
-              </button>
-            ))}
-          </div>
-          <div className="toggle-group" role="group" aria-label="Direction">
-            {(['ltr', 'rtl'] as const).map((d) => (
-              <button key={d} type="button" className="toggle" aria-pressed={dir === d} onClick={() => setDir(d)}>
-                {d.toUpperCase()}
-              </button>
-            ))}
-          </div>
-        </div>
-      </header>
+    <>
+      <h1 className="page-title">Tokens</h1>
+      <p className="lead">
+        A preview of the generated CSS (build/css/tokens.css and tokens.dark.css). Not product code: front-end builds the real components.
+      </p>
 
       <section className="section" aria-labelledby="colours">
         <h2 id="colours" className="section-title">Semantic colours</h2>
@@ -230,7 +259,7 @@ export function App() {
           ))}
         </ul>
       </section>
-    </main>
+    </>
   );
 }
 

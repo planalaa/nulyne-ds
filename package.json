@@ -10,18 +10,26 @@
     "tokens": "node build-tokens.mjs && node scripts/check-tokens.mjs",
     "tokens:export": "node scripts/figma-to-dtcg.mjs",
     "dev": "npm run tokens && vite --config sandbox/vite.config.ts",
-    "sandbox:check": "npm run tokens && tsc -p sandbox/tsconfig.json && node scripts/check-sandbox.mjs"
+    "storybook": "npm run tokens && storybook dev -c sandbox/.storybook -p 6006 --no-open",
+    "sandbox:check": "npm run tokens && tsc -p sandbox/tsconfig.json && node scripts/check-sandbox.mjs",
+    "build": "npm run sandbox:check && vite build --config sandbox/vite.config.ts"
   },
   "devDependencies": {
     "@fontsource/ibm-plex-sans-arabic": "5.3.1",
     "@fontsource/poppins": "5.3.1",
+    "@storybook/addon-a11y": "11.0.5",
+    "@storybook/react-vite": "11.0.5",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
+    "@typescript/native": "npm:typescript@7.0.2",
     "@vitejs/plugin-react": "6.3.1",
+    "lucide-react": "1.90.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
+    "storybook": "11.0.5",
+    "storybook-addon-pseudo-states": "11.0.5",
     "style-dictionary": "4.4.0",
-    "typescript": "7.0.2",
+    "typescript": "npm:@typescript/typescript6@6.0.2",
     "vite": "8.4.2"
   }
 }

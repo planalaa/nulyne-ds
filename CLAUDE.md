@@ -38,7 +38,8 @@ This folder is for the **NuLyne Design System V1.0**. Here we read its Figma fil
 - `docs/open-questions.md` — what waits on Mustafa, front-end or product
 - `docs/sources.md` — documents that live in the claude.ai Project, not here
 - `tokens/` — DTCG export of the Figma variables (`primitives.json`, `semantic.light.json`, `semantic.dark.json`, `components.json`). `build/css/` is generated from `tokens/` by `npm run tokens`; never edit it by hand.
-- `sandbox/` — a preview (Vite + React), not product code: it only uses token names from `build/css/` (raw values only in `sandbox/src/no-token.css`). Product components belong to front-end (Next.js). `npm run dev` runs it; `npm run sandbox:check` checks it.
+- `sandbox/` — a preview (Vite + React), not product code: it only uses token names from `build/css/` (raw values only in `sandbox/src/no-token.css`). Product components belong to front-end (Next.js). `npm run dev` runs it, `npm run storybook` runs Storybook, `npm run build` checks and builds it (fails on any raw colour or size).
+- `docs/component-build-plan.md` — step 08: the 88 component sets in code, in batches. Read it first in every session that builds components; update it after every component. Props: `docs/component-registry.md`. How: skill `build-react-component`.
 
 ## Approvals
 - Mustafa (design manager) approves the DS. Ahmed and Hani (front-end) co-own token architecture, naming, JSON and the pipeline. Mohammed Bash sets up the token build. Alaa owns the export from Figma.

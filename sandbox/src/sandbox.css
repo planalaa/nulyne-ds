@@ -1,23 +1,5 @@
 /* Page layout for the tokens preview. Only var(--nl-…) and the --sandbox-… values in no-token.css. */
 
-[data-theme='dark'] {
-  color-scheme: dark;
-}
-
-body {
-  margin: 0;
-  background-color: var(--nl-bg-page);
-  color: var(--nl-text-primary);
-  font-family: var(--nl-font-family-poppins);
-  font-size: var(--nl-font-size-14);
-  line-height: var(--nl-font-line-height-20);
-}
-
-[dir='rtl'] body,
-[lang='ar'] {
-  font-family: var(--nl-font-family-ibm-plex-sans-arabic);
-}
-
 .page {
   display: flex;
   flex-direction: column;
@@ -63,6 +45,8 @@ body {
 }
 
 .toggle {
+  display: inline-flex;
+  align-items: center;
   block-size: var(--nl-control-height-sm);
   padding-inline: var(--nl-space-sm);
   border: var(--nl-border-width-default) solid var(--nl-border-default);
@@ -70,6 +54,7 @@ body {
   background-color: var(--nl-bg-surface);
   color: var(--nl-text-primary);
   font: inherit;
+  text-decoration: none;
   cursor: pointer;
 }
 
@@ -77,7 +62,8 @@ body {
   background-color: var(--nl-bg-hover);
 }
 
-.toggle[aria-pressed='true'] {
+.toggle[aria-pressed='true'],
+.toggle[aria-current='page'] {
   border-color: var(--nl-border-selected);
   background-color: var(--nl-bg-selected);
 }

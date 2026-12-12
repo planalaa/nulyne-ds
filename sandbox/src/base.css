@@ -1,0 +1,18 @@
+/* Page base for the sandbox app and Storybook. Only var(--nl-…). */
+[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background-color: var(--nl-bg-page);
+  color: var(--nl-text-primary);
+  font-family: var(--nl-font-family-poppins);
+  font-size: var(--nl-font-size-14);
+  line-height: var(--nl-font-line-height-20);
+}
+
+[dir='rtl'] body,
+[lang='ar'] {
+  font-family: var(--nl-font-family-ibm-plex-sans-arabic);
+}
