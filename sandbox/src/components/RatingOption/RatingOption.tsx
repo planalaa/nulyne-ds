@@ -36,6 +36,8 @@ export function RatingOption({ value, label, className, onClick, type = 'button'
           {value}
         </span>
       </span>
+      {/* The space keeps the accessible name readable ("5 Excellent", keyboard test 12 Dec); flex ignores it. */}
+      {label != null && ' '}
       {label != null && <span className="nl-rating-option__label">{label}</span>}
     </button>
   );

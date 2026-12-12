@@ -16,7 +16,6 @@
 - For Mohammed Bash: the token export files — `tokens/*.json` (DTCG), `build/css/` and `npm run tokens` as a reference for the real build. Where they should live and how to hand them over.
 
 ## Alaa
-- File sizes in Arabic ("428 KB" / "٤٢٨ ك.ب"): Latin or Arabic-Indic? The digit rule doesn't cover them (batch 5 reviewer, 12 Dec). Sandbox samples use Latin for now.
 - Link `variant`: name for the brand link (`brand`?).
 - `rangeField`, `selectedItem`, `goalRow` as patterns; AlertList (use or remove).
 - EntityTag project letter "PR".

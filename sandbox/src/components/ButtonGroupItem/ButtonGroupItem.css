@@ -85,3 +85,9 @@
     0 0 0 var(--sandbox-focus-gap) var(--nl-bg-surface),
     0 0 0 var(--sandbox-focus-ring-outer) var(--nl-border-focus);
 }
+
+/* A focused selected item keeps its fill, so its label stays readable (keyboard test, 12 Dec). */
+.nl-button-group-item--selected:focus-visible,
+.nl-button-group-item--selected[data-nl-state='focus'] {
+  background-color: var(--nl-bg-brand);
+}

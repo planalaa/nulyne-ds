@@ -21,7 +21,7 @@
 ## RTL
 - Every pattern and template exists in LTR and RTL. Order: options on the Playground → Alaa approves → LTR → RTL.
 - Directional icons mirror (108 icons are flagged "Mirrors in RTL"). Logos don't mirror.
-- Digits (our rule; question #23 open): counts, dates, durations → Arabic-Indic. Scores, percentages, money, versions, codes → Latin. Code-led labels start with U+200F. "·" → "،". Quarters "ر٣ ٢٠٢٦".
+- Digits (our rule; question #23 open): counts, dates, durations → Arabic-Indic. Scores, percentages, money, file sizes, versions, codes → Latin (file sizes added 12 Dec, e.g. "428 KB"). Code-led labels start with U+200F. "·" → "،". Quarters "ر٣ ٢٠٢٦".
 - Latin-only text (scores, codes, code letters like EntityTag and RACI) keeps the English text style in RTL. Everything else in an RTL variant uses `font/ar/*`.
 - Arabic copy is our translation unless the reference has an AR frame; flag it for the content owner.
 

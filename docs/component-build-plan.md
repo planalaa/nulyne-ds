@@ -61,7 +61,7 @@ All 10 Figma sets: no unbound fill, stroke, radius, padding, gap, text style or 
 
 ## Batch 3 notes (12 Dec)
 - **How Figma was compared:** bindings read for every LTR variant (CircularProgress values 0 / 50 per size and tone, plus ring geometry), hidden layers and RTL variants; Figma screenshots next to Storybook for PeriodChip, CircularProgress, ChangeLine and BulletItem. Variant coverage 98 / 98 (30 components); Components page 30 of 88, 763 cells, no console errors.
-- **Arabic text is never below 14px** (handoff §3; decided again 12 Dec): every Arabic text in code is at least 14/20 in RTL — Tag, Textarea helper, RatingOption, PeriodChip (label, date, count), CardMetaItem, CardText, BulletItem `sm`. Figma's small `font/ar/*` styles are below 14 (F72, group a). Scan of all 30 built components in RTL: none below 14.
+- **Arabic text is never below 14px** (handoff §3; decided again 12 Dec): every Arabic text in code is at least 14/20 in RTL — Tag, Textarea helper, RatingOption, PeriodChip (label, date, count), CardMetaItem, CardText, BulletItem `sm`. Figma's small `font/ar/*` styles are below 14 (F72, group b since 12 Dec). Scan of all 30 built components in RTL: none below 14.
 - **Accessibility (axe, Light + LTR and Dark + RTL):** token contrast only, for Mustafa: CardText subtitle `cardText.subtitle` (`text.subtle`) on `bg.page` 4.12:1 (Light) · PeriodChip `outside` `text.disabled` 2:1 (Light; F80). CardText subtitle added to Mustafa #2. Dark + RTL clean.
 - **Shared:** `VisuallyHidden` helper (RaciCell, ChangeLine).
 - **No token, written once in `no-token.css`:** BulletItem dot 6, CardMetaItem icon 18, TreeNodeIcon 16, RaciCell 48 × 24 and icon 16, PeriodChip width 96, draft dot 8, count inset 3; visually hidden box 1px (technique). CircularProgress ring thickness is SVG geometry in the TSX.
@@ -102,6 +102,9 @@ All 10 sets: every RTL text uses `font/ar/*`; booleans are `has…`; default val
 - **Keyboard:** ButtonGroup and RatingScale radiogroups (arrow keys, reversed in RTL, roving tabindex); Select select-only combobox (↑ ↓ Enter Space Esc). Checked by hand in RTL for Select.
 - **No token, in `no-token.css`:** `elevation/card` shadow, ChoiceCard tile icon 20.
 - **Arabic we wrote (flag for the content owner):** FileItem action names, TagInput "إضافة", ProgressSummary "التقدم:", Avatar status words.
+
+### Keyboard test, ButtonGroup and RatingScale (12 Dec)
+Real key presses in LTR (Light) and RTL (Light and Dark): Tab lands on the selected item (roving tabindex), arrows move selection and focus and wrap, reversed in RTL; focus ring visible; `role="radio"` + `aria-checked` in a named radiogroup; RatingScale summary updates (`aria-live`). Two FAILs found and fixed: a focused selected ButtonGroupItem lost its `bg.brand` fill (white label on white); RatingOption's name ran together ("5Excellent", now "5 Excellent").
 
 ### Reviewer, batch 5 (12 Dec)
 All 10 sets: no raw fill, stroke, radius, padding, gap, text style or effect; T1–T3 pass; instances local. No code FAIL (code follows the handoff where Figma differs). Findings went straight into the audit:
