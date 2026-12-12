@@ -39,7 +39,7 @@ Sources: Figma bindings read 12 Dec (size md / LTR per set, all variants and sta
 | leadingIcon | instance swap | `leadingIcon` | `LucideIcon` | — | Figma default `icon/plus`; code has no default icon. |
 | hasTrailingIcon | boolean | `hasTrailingIcon` | `boolean` | `false` | |
 | trailingIcon | instance swap | `trailingIcon` | `LucideIcon` | — | |
-| isLoading | boolean | `isLoading` | `boolean` | `false` | Shows `loader-circle` (Figma layer `loadingIcon`) before the label in place of the leading icon; `aria-busy`, clicks ignored. |
+| isLoading | boolean | `isLoading` | `boolean` | `false` | Decided 12 Dec (keep as built): `loader-circle` replaces the leading icon, the label stays, the button is disabled for clicks (`aria-disabled`) and `aria-busy`. |
 | dir | variant | — | — | — | Page `dir`. |
 
 Accessibility: native `<button type="button">`. Focus ring = `focus/ring` (2px `bg.surface` gap + 2px `border.focus`). Icons are `aria-hidden`. Loading: `aria-busy="true"`. `errorOutline` disabled keeps the red look at 50% and stays focusable with `aria-disabled` (handoff §7, 24 Nov).
@@ -76,14 +76,14 @@ Accessibility: in a choice group (`ButtonGroup value`) the item is `role="radio"
 | hasLeadingIcon / leadingIcon | boolean + swap | `hasLeadingIcon`, `leadingIcon` | `boolean`, `LucideIcon` | `false`, — | `link.iconSize` (16). |
 | hasTrailingIcon / trailingIcon | boolean + swap | `hasTrailingIcon`, `trailingIcon` | `boolean`, `LucideIcon` | `false`, — | |
 
-Accessibility: native `<a href>`. Inherits the surrounding font size (handoff). Hover underline (handoff) — Figma shows colour only (open difference).
+Accessibility: native `<a href>`. Inherits the surrounding font size (handoff). Hover underline (handoff §5, kept 12 Dec); Figma fix F39 adds it to Figma.
 
 ### TextInput (71:1644, page TextInput) — batch 1
 | Figma property | Kind | Code prop | Type | Default | Notes |
 |---|---|---|---|---|---|
 | label / labelAr, hasLabel | text + boolean | `label`, `hasLabel` | `string`, `boolean` | —, `true` | `font.label.lg`. `hasLabel=false` keeps an accessible name via `aria-label`. |
 | isRequired | boolean | `isRequired` | `boolean` | `false` | "*" in `text.error` + `aria-required`. |
-| labelMeta / labelMetaAr, hasLabelMeta | text + boolean | `labelMeta`, `hasLabelMeta` | `string`, `boolean` | —, `false` | After the label (handoff §15). |
+| labelMeta / labelMetaAr, hasLabelMeta | text + boolean | `labelMeta`, `hasLabelMeta` | `string`, `boolean` | —, `false` | After the label (handoff §15): `font.label.lg` in `text.secondary` (Figma StrategyAnalysis `editAnalysis`, read 12 Dec). |
 | placeholder / placeholderAr | text | `placeholder` | `string` | — | |
 | value / valueAr | text | `value` | `string` | — | Native controlled value (with `onChange`) or `defaultValue`. |
 | helperText / helperTextAr, hasHelperText | text + boolean | `helperText`, `hasHelperText` | `string`, `boolean` | —, `false` | Linked with `aria-describedby`. |
@@ -116,7 +116,7 @@ Accessibility: `<label for>`; helper and error linked by `aria-describedby`; req
 | size | variant | `size` | `'sm' \| 'md' \| 'lg'` | `'sm'` | Figma order and Figma default (`sm`). |
 | state | variant | — and `disabled`, `readOnly` | `boolean` | `false` | focus is CSS. `readOnly`: value only, `bg.surfaceSunken`, `border.subtle`. |
 
-Accessibility: `<input type="number" inputMode="numeric">` (spinbutton) with − / + `<button aria-label="Decrease|Increase">`; − disabled at `min`, + at `max`; arrow keys step natively. Values stay Western digits in RTL.
+Accessibility: `<input type="number" inputMode="numeric">` (spinbutton) with − / + `<button aria-label>`: "Decrease" / "Increase", in RTL "تقليل" / "زيادة" (our translation, flag for the content owner); − disabled at `min`, + at `max`; arrow keys step natively. Western digits in RTL (handoff §7/§8, decided 12 Dec; Figma fix F40).
 
 ### Checkbox (66:107, page Controls) — batch 1
 | Figma property | Kind | Code prop | Type | Default | Notes |
@@ -152,4 +152,4 @@ Accessibility: role, name, keyboard, ARIA (from the handoff §…)
 | Link | `external` (opens in a new tab, `external-link` icon) | §5 Link | Not built; use `hasTrailingIcon` + `trailingIcon` and native `target`. |
 | IconButton | `isLoading` (swap the icon to `loader-circle`) | §5 IconButton | Not built (no Figma property). |
 | TextInput | HTML input type (`email`, `password`, `search`…) — the Figma `type` prop (default / iconInside / phone) has the same name | §7 SignIn, Settings | Open for Ahmed and Hani: name for the HTML type. The sandbox renders `text` (`tel` for phone). |
-| NumberInput | Arabic `aria-label`s for − / + ("Decrease" / "Increase" are English) | §5 NumberInput | Open: how to localise built-in labels. |
+| NumberInput | Arabic `aria-label`s for − / + | §5 NumberInput | Done 12 Dec: "تقليل" / "زيادة" when the field is RTL (our translation, flag for the content owner). |

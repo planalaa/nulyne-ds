@@ -29,10 +29,11 @@
 }
 
 .nl-field__meta {
+  /* font.label.lg in text.secondary (Figma StrategyAnalysis editAnalysis, read 12 Dec) */
   color: var(--nl-text-secondary);
   font-family: var(--nl-font-family-poppins);
   font-size: var(--nl-font-size-14);
-  font-weight: var(--nl-font-weight-regular);
+  font-weight: var(--nl-font-weight-medium);
   line-height: var(--nl-font-line-height-20);
 }
 

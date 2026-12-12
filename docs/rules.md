@@ -9,7 +9,7 @@
 ## Components
 - Think atomic: components → patterns (fixed compositions) → templates.
 - Variants only for mutually exclusive choices; booleans, text and instance swap for content and options. Default variant first (top-left).
-- Every component set has a description. Every component page has one "· docs" container: Overview and rules → Changes from the reference → Anatomy → Properties (Figma ↔ code) → Do / Don't (with why) → Preview (Light / Dark / RTL).
+- Every component set has a description. Every component set has one "· docs" container (a page with several sets has one per set): Overview and rules → Changes from the reference → Anatomy → Properties (Figma ↔ code) → Do / Don't (with why) → Preview (Light / Dark / RTL).
 - Variant matrices: split when they grow too large; use INSTANCE_SWAP for icons.
 - Large on purpose, don't split: Button (390), IconButton (135), ProgressBar (208), TableCell (150). The `dir` variant doubles them.
 - Containers hug their content (WCAG 1.4.12), no fixed heights for text.
