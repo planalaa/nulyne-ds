@@ -1,0 +1,53 @@
+/*
+ * ConfirmDialog — Figma 199:433. 448 wide (no token), bg.surface, radius.lg, padding space.lg, gap space.md,
+ * centred; FeaturedIcon; title font.title.lg; message font.body.sm text.secondary (Arabic 14); actions: Cancel
+ * neutral + confirm, both fill, gap space.lg, padding-top space.xs. No shadow. Tokens only.
+ */
+.nl-confirm-dialog {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--nl-space-md);
+  box-sizing: border-box;
+  inline-size: min(var(--sandbox-confirm-width), 100%);
+  padding: var(--nl-space-lg);
+  border-radius: var(--nl-radius-lg);
+  background-color: var(--nl-bg-surface);
+  color: var(--nl-text-primary);
+  font-family: var(--nl-font-family-poppins);
+  text-align: center;
+  outline: none;
+}
+
+[dir='rtl'] .nl-confirm-dialog {
+  font-family: var(--nl-font-family-ibm-plex-sans-arabic);
+}
+
+.nl-confirm-dialog__title {
+  margin: 0;
+  font-size: var(--nl-font-size-20);
+  font-weight: var(--nl-font-weight-semibold);
+  line-height: var(--nl-font-line-height-28);
+}
+
+.nl-confirm-dialog__message {
+  margin: 0;
+  color: var(--nl-text-secondary);
+  font-size: var(--nl-font-size-13);
+  line-height: var(--nl-font-line-height-20);
+}
+
+[dir='rtl'] .nl-confirm-dialog__message {
+  font-size: var(--nl-font-size-14);
+}
+
+.nl-confirm-dialog__actions {
+  display: flex;
+  gap: var(--nl-space-lg);
+  align-self: stretch;
+  padding-block-start: var(--nl-space-xs);
+}
+
+.nl-confirm-dialog__actions > * {
+  flex: 1;
+}

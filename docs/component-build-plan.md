@@ -139,6 +139,16 @@ All 10 sets + FeaturedIcon: T2, T3, C2 and Rule 6 pass; slots walked (no raw val
 - **Joined existing rows:** F71, F72, F79, F82. **OPEN (known):** F5, F6, F15, F20, F26, F27.
 - **Low, not counted:** AnalysisListItem selected is 2px taller than the others (border counted in layout); BarListItem RTL caption has a space before "،".
 
+## Batch 8 notes (12 Dec)
+- **Digits rule:** question numbers added (Arabic-Indic in a phrase, Latin as a code; handoff §7); open question closed.
+- **How Figma was compared:** bindings and inner parts of every set (overlays: header / body / footer, ConfirmDialog actions, Drawer header / footer, Tooltip content, Menu sections); Storybook views of Tooltip and Stepper in RTL. Variant coverage 38 / 38 (80 components + FeaturedIcon); Components page 80 of 88, 1177 cells, no console errors.
+- **Keyboard test (handoff §5), real key presses, LTR and RTL:** Modal, Drawer, ConfirmDialog, Tooltip, Menu, Tabs — all pass after two fixes: (1) a backdrop click on Modal / Drawer sent focus to the body instead of the trigger; (2) a backdrop click on ConfirmDialog moved focus out of the dialog. Both fixed with `preventDefault` on the backdrop's mousedown. Tooltip timing measured in the page (hidden at 250 ms, shown at 350 ms).
+- **Shared:** `useDialog` hook (focus in, trap, Esc, return to the trigger), `Overlay.css` backdrop (`bg.backdrop`). Button now takes a React 19 `ref`.
+- **Accessibility (axe):** Dark + RTL clean; Light only the known underline Tab label (F41). No Arabic text below 14px.
+- **No token, in `no-token.css`:** Modal widths 560 / 784 / 960 / 1440, ConfirmDialog 448, Drawer 440, Menu 320 and list max height 320, Tooltip beak 6 and delay 300 ms, Stepper line 2, dialog margin.
+- **Reviewer (Figma side):** new F102 (Tooltip `list` slots attached to nothing, a), F103 (Menu item restyled by overrides, b), F104 (Tabs test labels, b); F71, F72 (FormFooter, ConfirmDialog, Menu), F78 (FormFooter "·"), F79, F82 extended. OPEN: F8, F10, F16, F17, F26, F41. Nothing to fix in code.
+- **Arabic we wrote (flag for the content owner):** "إغلاق", Pagination "السابق" / "التالي" / "الصفحة" / "التنقل بين الصفحات", Breadcrumb "مسار التنقل" / "مستويات أخرى".
+
 ## Icons (lucide-react 1.90.0)
 1,666 Figma `icon/*` names compared with lucide-react 1.90.0 (2,505 icons, 12 Dec): **1,648 match exactly** (the kebab name is the same); 18 don't:
 - **Brand logos, not in lucide-react 1.x (16):** chromium, codepen, codesandbox, dribbble, facebook, figma, framer, github, gitlab, instagram, linkedin, slack, trello, twitch, twitter, youtube.
@@ -245,16 +255,16 @@ Not yet checked: whether any of the 18 is the default icon of a component set. E
 | 68 | Alert | Alert | 150:120 | 8 | Button | 1 | 7 | committed | Built + Figma compared: matches; action variant per tone as Figma; role status / alert. "إغلاق" ours. 5 icons |
 | 69 | EmptyState | Empty state | 156:792 | 4 | Button (FeaturedIcon@Data display) | 1 | 7 | committed | Built + Figma compared: matches; uses the FeaturedIcon helper (brand). Bordered dash stays CSS `dashed`. Audit: F20 |
 | 70 | SidebarItem | Sidebar | 107:948 | 24 | Badge | 1 | 7 | committed | Built + Figma compared: matches all 12 (LTR + RTL). A link with aria-current; collapsed keeps the label as aria-label. 2 icons |
-| 71 | FormFooter | Page header & footer | 239:122 | 4 | Badge, Button | 1 | 8 | todo |  |
-| 72 | Breadcrumb | Breadcrumb | 98:110 | 2 | BreadcrumbItem | 1 | 8 | todo |  |
-| 73 | Tabs | Tabs | 94:133 | 28 | Tab | 1 | 8 | todo | Audit: F10 |
-| 74 | Pagination | Pagination | 147:94 | 2 | PaginationItem | 1 | 8 | todo |  |
-| 75 | Stepper | Stepper | 152:68 | 10 | StepItem | 1 | 8 | todo |  |
-| 76 | Modal | Modal | 199:326 | 8 | EntityTag, Badge, IconButton, TextInput, Textarea, Button | 1 | 8 | todo |  |
-| 77 | ConfirmDialog | Modal | 199:433 | 8 | Button (FeaturedIcon@Data display) | 1 | 8 | todo | Needs the FeaturedIcon helper (row 0a, before batch 7). Audit: F8 |
-| 78 | Drawer | Modal | 199:510 | 2 | IconButton, TextInput, Button | 1 | 8 | todo |  |
-| 79 | Tooltip | Tooltip | 1091:37 | 8 | TooltipListItem | 1 | 8 | todo | Audit: F16, F17 |
-| 80 | Menu | Select | 89:399 | 4 | TextInput, MenuItem, Button | 2 | 8 | todo |  |
+| 71 | FormFooter | Page header & footer | 239:122 | 4 | Badge, Button | 1 | 8 | committed | Built + Figma compared: matches; three exposed Buttons lg, message / meta, bar sticky. |
+| 72 | Breadcrumb | Breadcrumb | 98:110 | 2 | BreadcrumbItem | 1 | 8 | committed | Built + Figma compared: matches. `<nav><ol>`, "›" aria-hidden; more than 4 levels → "…" opens a Menu of the hidden levels. |
+| 73 | Tabs | Tabs | 94:133 | 28 | Tab | 1 | 8 | committed | Built + Figma compared: matches. Keyboard tested LTR + RTL: roving tabindex, ← → reversed in RTL, Home / End, wraps. Audit: F10 |
+| 74 | Pagination | Pagination | 147:94 | 2 | PaginationItem | 1 | 8 | committed | Built + Figma compared: matches. `<nav>`, aria-current page, Previous / Next disabled at the ends, 1 … p−1 p p+1 … last; Arabic-Indic page numbers in RTL (counts). |
+| 75 | Stepper | Stepper | 152:68 | 10 | StepItem | 1 | 8 | committed | Built + Figma compared: matches (connectors 2px no token, mirrored in RTL). |
+| 76 | Modal | Modal | 199:326 | 8 | EntityTag, Badge, IconButton, TextInput, Textarea, Button | 1 | 8 | committed | Built + Figma compared: matches. Keyboard tested LTR + RTL: focus to the first field, trapped, Esc / ✕ / backdrop close, focus back to the trigger (backdrop FAIL fixed). Widths no token. |
+| 77 | ConfirmDialog | Modal | 199:433 | 8 | Button (FeaturedIcon@Data display) | 1 | 8 | committed | Built + Figma compared: matches. Keyboard tested: alertdialog, focus on Cancel (error / warning), trapped, Esc closes, backdrop doesn't (backdrop focus FAIL fixed). Uses FeaturedIcon. Audit: F8 |
+| 78 | Drawer | Modal | 199:510 | 2 | IconButton, TextInput, Button | 1 | 8 | committed | Built + Figma compared: matches. Keyboard tested LTR + RTL: from the inline end (left in RTL), focus in / trapped / Esc / backdrop / back to the trigger. |
+| 79 | Tooltip | Tooltip | 1091:37 | 8 | TooltipListItem | 1 | 8 | committed | Built + Figma compared: matches; placements mirror in RTL. Tested: hover opens at ~300 ms (hidden at 250, shown at 350), focus opens at once, Esc and leave close, aria-describedby. No flip yet (product code). Audit: F16, F17 |
+| 80 | Menu | Select | 89:399 | 4 | TextInput, MenuItem, Button | 2 | 8 | committed | Built + Figma compared: matches. Keyboard tested LTR + RTL: focus to the selected item, ↑ ↓ wrap, Home / End, Enter chooses and returns focus, Esc closes, type-ahead. Audit: F2, F8, F14 |
 | 81 | FormulaBuilder | Formula builder | 907:105 | 4 | Badge, Button, Alert | 2 | 9 | todo | Audit: F3 |
 | 82 | TableCell | Table | 171:265 | 150 | Avatar, Badge, Link, IconButton, ProgressBar, Checkbox, Select, TextInput, EntityTag, Button, StatusTrend | 2 | 9 | todo | 1 icon |
 | 83 | Card | Card | 193:703 | 12 | CardHeader, CardText | 2 | 9 | todo | Audit: F20 |
@@ -280,6 +290,6 @@ Not yet checked: whether any of the 18 is the default icon of a component set. E
 | 5 | 10 | 312 | committed (12 Dec) |
 | 6 | 10 | 82 | committed (12 Dec) |
 | 7 | 10 | 222 | committed (12 Dec) |
-| 8 | 10 | 76 | todo |
+| 8 | 10 | 76 | committed (12 Dec) |
 | 9 | 8 | 194 | todo |
 | **Total** | **88** | **2353** | |

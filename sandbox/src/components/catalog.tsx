@@ -117,6 +117,23 @@ import { figmaVariants as sidebarItemVariants } from './SidebarItem/SidebarItem.
 import { TreeItem } from './TreeItem';
 import { figmaVariants as treeItemVariants } from './TreeItem/TreeItem.variants';
 import { StatusTrend } from './StatusTrend';
+import { ConfirmDialog } from './ConfirmDialog';
+import { figmaVariants as confirmDialogVariants } from './ConfirmDialog/ConfirmDialog.variants';
+import { FormFooter } from './FormFooter';
+import { figmaVariants as formFooterVariants } from './FormFooter/FormFooter.variants';
+import { Modal } from './Modal';
+import { figmaVariants as modalVariants } from './Modal/Modal.variants';
+import { Menu } from './Menu';
+import { figmaVariants as menuVariants } from './Menu/Menu.variants';
+import { Stepper } from './Stepper';
+import { figmaVariants as stepperVariants } from './Stepper/Stepper.variants';
+import { Tabs } from './Tabs';
+import { figmaVariants as tabsVariants } from './Tabs/Tabs.variants';
+import { Tooltip } from './Tooltip';
+import { figmaVariants as tooltipVariants } from './Tooltip/Tooltip.variants';
+import { Breadcrumb } from './Breadcrumb';
+import { Drawer } from './Drawer';
+import { Pagination } from './Pagination';
 import { Checkbox } from './Checkbox';
 import { figmaVariants as checkboxVariants } from './Checkbox/Checkbox.variants';
 import { IconButton } from './IconButton';
@@ -468,4 +485,23 @@ export const catalog: Record<string, () => ReactNode> = {
       )}
     />
   ),
+  FormFooter: () => <VariantMatrix variants={formFooterVariants} render={(p) => <FormFooter {...p} cancelAction={<Button variant="ghost" size="lg">{t('Cancel', 'إلغاء')}</Button>} secondaryAction={<Button variant="secondary" size="lg">{t('Save Draft', 'حفظ كمسودة')}</Button>} primaryAction={<Button size="lg">{t('Publish', 'نشر')}</Button>} />} />,
+  Breadcrumb: () => <Breadcrumb items={[{ label: t('Strategies', 'الاستراتيجيات'), href: '#components' }, { label: t('Programs', 'البرامج'), href: '#components' }, { label: t('Corporate Strategy 2026–2030', 'الاستراتيجية المؤسسية 2026–2030') }]} />,
+  Tabs: () => (
+    <VariantMatrix
+      variants={tabsVariants}
+      render={(p) => (
+        <Tabs value="t0" variant={p.variant} aria-label={t('Preview', 'معاينة')}>
+          {[t('Overview', 'نظرة عامة'), t('Pillars', 'المحاور'), t('Gaps', 'الفجوات'), t('People', 'الأفراد'), t('Results', 'النتائج'), t('History', 'السجل'), t('Files', 'الملفات'), t('Settings', 'الإعدادات')].slice(0, p.count).map((l, i) => <Tab key={i} value={`t${i}`} label={l} />)}
+        </Tabs>
+      )}
+    />
+  ),
+  Pagination: () => <Pagination page={5} pageCount={12} />,
+  Stepper: () => <VariantMatrix variants={stepperVariants} render={(p) => <div style={wideWidth}><Stepper aria-label={t('Steps', 'الخطوات')} orientation={p.orientation} activeStep={1} steps={[t('Configuration', 'الإعداد'), t('Questions', 'الأسئلة'), t('Participants', 'المشاركون'), t('Schedule', 'الجدولة'), t('Review', 'المراجعة'), t('Publish', 'النشر')].slice(0, p.count).map((label) => ({ label }))} /></div>} />,
+  Modal: () => <VariantMatrix variants={modalVariants} render={(p) => <div style={{ maxInlineSize: '100%' }}><Modal {...p} inline open onClose={() => {}} title={t('Add Dimension', 'إضافة بُعد')} secondaryAction={<Button variant="ghost">{t('Cancel', 'إلغاء')}</Button>} primaryAction={<Button>{t('Save', 'حفظ')}</Button>}><TextInput label={t('Name', 'الاسم')} /></Modal></div>} />,
+  ConfirmDialog: () => <VariantMatrix variants={confirmDialogVariants} render={(p) => <ConfirmDialog {...p} inline open title={t('Delete User', 'حذف المستخدم')} message={t('Are you sure you want to delete this user?', 'هل أنت متأكد من حذف هذا المستخدم؟')} cancelLabel={t('Cancel', 'إلغاء')} confirmLabel={t('Delete User', 'حذف المستخدم')} onCancel={() => {}} onConfirm={() => {}} />} />,
+  Drawer: () => <Drawer inline open onClose={() => {}} title={t('Edit Recommendation', 'تعديل التوصية')} secondaryAction={<Button variant="neutral">{t('Cancel', 'إلغاء')}</Button>} primaryAction={<Button>{t('Save', 'حفظ')}</Button>}><Textarea label={t('Recommendation', 'التوصية')} /></Drawer>,
+  Tooltip: () => <VariantMatrix variants={tooltipVariants} render={(p) => <div style={{ padding: 'var(--nl-space-3xl)' }}><Tooltip {...p} open content={t('Delete unavailable: this element already has an edit.', 'لا يمكن الحذف: يوجد تعديل على هذا العنصر.')}><button type="button" aria-label={t('Why?', 'لماذا؟')}>?</button></Tooltip></div>} />,
+  Menu: () => <VariantMatrix variants={menuVariants} render={(p) => <Menu {...p} aria-label={t('Preview', 'معاينة')} title={t('Select pillar', 'اختر المحور')} searchable searchPlaceholder={t('Search...', 'بحث...')} selectAllLabel={t('Select all', 'تحديد الكل')} clearLabel={t('Clear', 'مسح')} items={[{ value: 'a', label: t('Leadership & Vision', 'القيادة والرؤية'), hasLeadingIcon: false }, { value: 'b', label: t('Strategy & Planning', 'الاستراتيجية والتخطيط'), hasLeadingIcon: false }]} value={p.selection === 'multi' ? ['a'] : 'a'} />} />,
 };

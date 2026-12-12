@@ -1,0 +1,17 @@
+/* Tabs — Figma 94:133. segmented: track bg.surfaceSunken, radius.sm, padding space.2xs / space.xs. underline: gap space.2xs, bottom 1px border.subtle. Tokens only. */
+.nl-tabs {
+  display: inline-flex;
+  align-items: stretch;
+}
+
+.nl-tabs--segmented {
+  padding: var(--nl-space-2xs) var(--nl-space-xs);
+  border-radius: var(--nl-radius-sm);
+  background-color: var(--nl-bg-surface-sunken);
+}
+
+.nl-tabs--underline {
+  display: flex;
+  gap: var(--nl-space-2xs);
+  border-block-end: var(--nl-border-width-default) solid var(--nl-border-subtle);
+}

@@ -1,0 +1,40 @@
+/*
+ * Stepper — Figma 152:68. horizontal: stacked StepItems with connectors that fill, gap space.sm; connector line 2
+ * (no token) centred on stepper.indicatorSize, bg.primary when done, border.default otherwise. vertical: inline
+ * StepItems, gap space.md. Tokens only.
+ */
+.nl-stepper {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nl-stepper--horizontal {
+  align-items: flex-start;
+  gap: var(--nl-space-sm);
+}
+
+.nl-stepper--vertical {
+  flex-direction: column;
+  gap: var(--nl-space-md);
+}
+
+.nl-stepper__connector {
+  flex: 1;
+  align-self: flex-start;
+  display: flex;
+  align-items: center;
+  block-size: var(--nl-stepper-indicator-size);
+}
+
+.nl-stepper__connector::before {
+  content: '';
+  flex: 1;
+  block-size: var(--sandbox-stepper-line);
+  background-color: var(--nl-border-default);
+}
+
+.nl-stepper__connector--done::before {
+  background-color: var(--nl-bg-primary);
+}

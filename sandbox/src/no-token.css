@@ -48,5 +48,17 @@
   --sandbox-plan-marker-width: 3px; /* no token: BarListItem plan marker 3 wide (unbound in Figma, F6 kind) */
   --sandbox-plan-marker-overhang: 4px; /* no token: BarListItem plan marker reaches 4 above and below the bar (unbound) */
   --sandbox-sidebar-item-collapsed: 44px; /* no token: SidebarItem collapsed width 44 (handoff, unbound) */
+  --sandbox-modal-sm: 560px; /* no token: Modal sm width 560 (handoff, unbound) */
+  --sandbox-modal-md: 784px; /* no token: Modal md width 784 */
+  --sandbox-modal-lg: 960px; /* no token: Modal lg width 960 */
+  --sandbox-modal-xl: 1440px; /* no token: Modal xl width 1440 */
+  --sandbox-confirm-width: 448px; /* no token: ConfirmDialog width 448 */
+  --sandbox-drawer-width: 440px; /* no token: Drawer width 440 */
+  --sandbox-dialog-margin: 32px; /* no token: dialog distance from the viewport edges (sandbox layout) */
+  --sandbox-tooltip-beak: 6px; /* no token: Tooltip beak 12 × 6 */
+  --sandbox-tooltip-delay: 300ms; /* no token: Tooltip hover delay ~300 ms (handoff) */
+  --sandbox-stepper-line: 2px; /* no token: Stepper connector line 2 (unbound in Figma) */
+  --sandbox-menu-width: 320px; /* no token: Menu width 320 (Figma fixed) */
+  --sandbox-menu-max-height: 320px; /* no token: Menu list max height ~320 (handoff) */
   --sandbox-font-mono: ui-monospace, SFMono-Regular, Menlo, monospace; /* no token: code font for the CSS and token chains */
 }

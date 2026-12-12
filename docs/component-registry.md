@@ -754,6 +754,100 @@ Padding `space.2xl` / `space.lg`, gap `space.md`, centred.
 
 36 high (`control.height.md`), `radius.md`, padding `space.sm`, gap `space.sm`; on `bg.inverse`.
 
+## Batch 8 (12 Dec)
+
+Sources: Figma bindings read 12 Dec (every variant's structure; inner parts of the overlays) and handoff §5 Tabs, Breadcrumb, Pagination, Stepper (Extras, 23 / 26 Nov), Modal · ConfirmDialog · Drawer (12 Nov, 29 / 30 Nov), Menu (11 / 22 / 29 Nov), FormFooter (19 / 23 Nov), Tooltip (29 Nov). Overlay behaviour (focus in, trap, return, Esc, backdrop) is tested by keyboard in LTR and RTL.
+
+### FormFooter (239:122, page Page header & footer) — batch 8
+| Figma property | Kind | Code prop | Type | Default | Notes |
+|---|---|---|---|---|---|
+| hasCancelAction / hasSecondaryAction / hasPrimaryAction | booleans | `cancelAction`, `secondaryAction`, `primaryAction` | `ReactNode` | — | Exposed Buttons lg (handoff 19 Nov), gap `space.md`, on the end. |
+| hasMessage, message / messageAr | boolean + text | `message` | `ReactNode` | — | `font.body.md`, fills the start. |
+| hasMeta, meta (slot) | boolean + slot | `meta` | `ReactNode` | — | Start, gap `space.xl`. |
+| layout | variant | `layout` | `'bar' \| 'inline'` | `'bar'` | bar: `bg.page`, top `border.subtle`, padding `space.md` / `topBar.paddingInlineEnd`, sticky bottom; inline: no padding, background or border. |
+
+### Breadcrumb (98:110, page Breadcrumb) — batch 8
+| Figma property | Kind | Code prop | Type | Default | Notes |
+|---|---|---|---|---|---|
+| (dir only) | — | `items`, `maxItems` | `{ label, href? }[]`, `number` | —, `4` | Handoff: `<nav aria-label="Breadcrumb"><ol>`; separator "›" `text.secondary` `aria-hidden`, gap `space.xs` (U+203A mirrors in RTL); last item current; more than `maxItems`: first + "…" (Menu of the hidden levels) + last two. |
+
+### Tabs (94:133, page Tabs) — batch 8
+| Figma property | Kind | Code prop | Type | Default | Notes |
+|---|---|---|---|---|---|
+| count | variant | — | — | — | The tabs you pass (handoff 15 Nov). |
+| variant | variant | `variant` | `'segmented' \| 'underline'` | `'segmented'` | segmented track `bg.surfaceSunken`, `radius.sm`, padding `space.2xs` / `space.xs`; underline: gap `space.2xs`, bottom `border.subtle`. |
+| — | — | `value`, `onChange`, `aria-label`, `children` | | | Handoff. `role="tablist"`, roving tabindex, ← → (reversed in RTL), Home / End. Panels belong to the page (`role="tabpanel"`). |
+
+### Pagination (147:94, page Pagination) — batch 8
+| Figma property | Kind | Code prop | Type | Default | Notes |
+|---|---|---|---|---|---|
+| (dir only) | — | `page`, `pageCount`, `onPageChange` | `number` | — | Handoff: `<nav aria-label="Pagination">`, Previous · pages · Next (PaginationItems), `aria-current="page"`; more than 7 pages: 1 … p−1 p p+1 … last; the ellipsis isn't clickable; Previous / Next disabled at the ends. Page numbers are counts (Arabic-Indic in Arabic via `Intl`). |
+
+### Stepper (152:68, page Stepper) — batch 8
+| Figma property | Kind | Code prop | Type | Default | Notes |
+|---|---|---|---|---|---|
+| steps (slot) | slot | `steps` | `{ label, description? }[]` | — | Handoff `steps`; StepItems built from it. |
+| orientation | variant | `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | horizontal: stacked StepItems with 2px connectors (no token) `bg.primary` (done) / `border.default`, centred on `stepper.indicatorSize`, gap `space.sm`; vertical: inline StepItems, gap `space.md`. |
+| count | variant | — | — | — | The steps you pass. |
+| — | — | `activeStep` | `number` | `0` | Handoff; earlier steps complete, later upcoming. |
+
+An `<ol>` with `aria-label`; the current step has `aria-current="step"`.
+
+### Modal (199:326, page Modal) — batch 8
+| Figma property | Kind | Code prop | Type | Default | Notes |
+|---|---|---|---|---|---|
+| title / titleAr | text | `title` | `ReactNode` | — | `font.title.lg`; `aria-labelledby`. |
+| hasOverline, overline | boolean + text | `overline` | `ReactNode` | — | `font.overline text.secondary` above the title. |
+| hasIcon | boolean | `icon` | `ReactNode` | — | Exposed EntityTag lg before the title. |
+| hasBadge | boolean | `badge` | `ReactNode` | — | Exposed Badge before the close button. |
+| body (slot) | slot | `children` | `ReactNode` | — | Padding `space.xl`, gap `space.md`, top `border.subtle`. |
+| hasFooter, hasSecondaryAction | booleans | `footer` / `secondaryAction`, `primaryAction` | `ReactNode` | — | Footer: top `border.subtle`, padding `space.md` / `space.xl`, actions on the end, gap `space.md` (Cancel ghost + primary md). `footer={null}` for split modals. |
+| size | variant | `size` | `'sm' \| 'md' \| 'lg' \| 'xl'` | `'sm'` | 560 / 784 / 960 / 1440 (no tokens; F71 kind). |
+| — | — | `open`, `onClose`, `initialFocus` | `boolean`, `() => void`, ref | | Handoff behaviour: `role="dialog"`, `aria-modal`; focus to the first field on open, trapped, back to the trigger; Esc, ✕ and backdrop close. Centred in the viewport. |
+
+`bg.surface`, `radius.lg`, `elevation/card`; header padding `space.lg` / `space.xl` / `space.md`, gap `space.sm`; close IconButton ghost sm "Close" / "إغلاق" (ours). Backdrop `bg.backdrop`.
+
+### ConfirmDialog (199:433, page Modal) — batch 8
+| Figma property | Kind | Code prop | Type | Default | Notes |
+|---|---|---|---|---|---|
+| title / titleAr | text | `title` | `ReactNode` | — | `font.title.lg`. |
+| message / messageAr | text | `message` | `ReactNode` | — | `font.body.sm text.secondary` (Arabic 14); `aria-describedby`. |
+| tone | variant | `tone` | `'success' \| 'warning' \| 'neutral' \| 'error'` | `'neutral'` | FeaturedIcon in the tone (neutral → brand); confirm Button `error` for error (§19.4), else `primary`. |
+| — | — | `confirmLabel`, `cancelLabel`, `onConfirm`, `onCancel`, `open`, `icon` | | | Cancel `neutral` md + confirm, both fill, gap `space.lg`. |
+
+448 (no token), padding `space.lg`, gap `space.md`, centred, `radius.lg`, no shadow. `role="alertdialog"`; focus on Cancel for error / warning (destructive), else on confirm; Esc closes; backdrop does not.
+
+### Drawer (199:510, page Modal) — batch 8
+| Figma property | Kind | Code prop | Type | Default | Notes |
+|---|---|---|---|---|---|
+| title / titleAr | text | `title` | `ReactNode` | — | `font.title.lg`. |
+| body (slot) | slot | `children` | `ReactNode` | — | Padding `space.md`, gap `space.md`. |
+| — | — | `secondaryAction`, `primaryAction`, `open`, `onClose` | | | Footer: two full-width Buttons md (neutral + primary), padding `space.md`, gap `space.xs`. |
+
+440 wide (no token), full height, from the inline end (left in RTL), `border.subtle` on the inner edge, `elevation/2`. Header padding `space.sm` / `space.md`, bottom border, close IconButton. Behaviour as Modal.
+
+### Tooltip (1091:37, page Tooltip) — batch 8
+| Figma property | Kind | Code prop | Type | Default | Notes |
+|---|---|---|---|---|---|
+| text / textAr, hasText | text + boolean | `content` | `ReactNode` | — | `font.body.md text.inverse`. Text only (handoff). |
+| title / titleAr, hasTitle | text + boolean | `title` | `ReactNode` | — | `font.title.xs`. F17 decides whether these stay booleans. |
+| hasList, list (8 slots) | boolean + slots | `list` | `ReactNode` | — | TooltipListItems (F16). |
+| placement | variant | `placement` | `'top' \| 'bottom' \| 'start' \| 'end'` | `'top'` | start / end follow `dir`. Beak 12 × 6 (no token) on the side facing the trigger. |
+| — | — | `children` | `ReactElement` | — | The trigger (must be focusable); gets `aria-describedby`. |
+
+`bg.inverse`, `radius.md`, padding `space.sm` / `space.md`, gap `space.2xs`, max width `tooltip.maxWidth`. Opens on hover after 300 ms (no token) and on focus; closes on leave, blur and Esc. `role="tooltip"`.
+
+### Menu (89:399, page Select) — batch 8
+| Figma property | Kind | Code prop | Type | Default | Notes |
+|---|---|---|---|---|---|
+| hasTitle, title / titleAr | boolean + text | `title` | `ReactNode` | — | `font.bodyStrong.xs text.secondary`, padding `space.sm` / `space.md`, bottom `border.subtle`. |
+| hasSearch | boolean | `searchable`, `searchPlaceholder` | `boolean`, `string` | `false` | TextInput lg in a padded header (`space.sm`). |
+| hasActions | boolean | `selectAllLabel`, `clearLabel` | `string` | — | multi only: Button secondary sm "Select all" + neutral sm "Clear", both fill, padding `space.xs`. |
+| selection | variant | `selection` | `'single' \| 'multi'` | `'single'` | multi: MenuItems with checkboxes (`menuitemcheckbox`). |
+| — | — | `items`, `value`, `onSelect`, `aria-label` | | | Items `{ value, label, … MenuItem props }`. |
+
+`bg.surface`, `border.subtle`, `radius.md`, `elevation/1`; list padding `space.2xs`; rows full width (MenuItem sm). `role="menu"`: ↑ ↓ (wrap), Home / End, Enter / Space select, Esc closes, type-ahead on the first letters.
+
 ## Not in Figma yet
 | Set | What the handoff asks for | Handoff section | Status |
 |---|---|---|---|

@@ -1,0 +1,59 @@
+/*
+ * Menu — Figma 89:399. 320 wide (no token), bg.surface, 1px border.subtle, radius.md, elevation/1 (no token).
+ * Title row font.bodyStrong.xs text.secondary, padding space.sm / space.md; search header padding space.sm;
+ * actions (multi) padding space.xs, gap space.xs, buttons fill; each section has a bottom border.subtle. List
+ * padding space.2xs, max height ~320 (no token), rows full width without radius. Tokens only.
+ */
+.nl-menu {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  inline-size: var(--sandbox-menu-width);
+  border: var(--nl-border-width-default) solid var(--nl-border-subtle);
+  border-radius: var(--nl-radius-md);
+  background-color: var(--nl-bg-surface);
+  box-shadow: var(--sandbox-elevation-1);
+  overflow: hidden;
+}
+
+.nl-menu__title {
+  padding: var(--nl-space-sm) var(--nl-space-md);
+  border-block-end: var(--nl-border-width-default) solid var(--nl-border-subtle);
+  color: var(--nl-text-secondary);
+  font-family: var(--nl-font-family-poppins);
+  font-size: var(--nl-font-size-12);
+  font-weight: var(--nl-font-weight-medium);
+  line-height: var(--nl-font-line-height-16);
+}
+
+[dir='rtl'] .nl-menu__title {
+  font-family: var(--nl-font-family-ibm-plex-sans-arabic);
+  font-size: var(--nl-font-size-14);
+  line-height: var(--nl-font-line-height-20);
+}
+
+.nl-menu__header {
+  padding: var(--nl-space-sm);
+  border-block-end: var(--nl-border-width-default) solid var(--nl-border-subtle);
+}
+
+.nl-menu__actions {
+  display: flex;
+  gap: var(--nl-space-xs);
+  padding: var(--nl-space-xs);
+  border-block-end: var(--nl-border-width-default) solid var(--nl-border-subtle);
+}
+
+.nl-menu__actions > * { flex: 1; }
+
+.nl-menu__list {
+  display: flex;
+  flex-direction: column;
+  max-block-size: var(--sandbox-menu-max-height);
+  padding-block: var(--nl-space-2xs);
+  overflow-y: auto;
+}
+
+.nl-menu__list > .nl-menu-item {
+  border-radius: 0;
+}

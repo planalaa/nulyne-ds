@@ -1,0 +1,67 @@
+/*
+ * Drawer — Figma 199:510. 440 wide (no token), full height, at the inline end; bg.surface, border.subtle on the
+ * inner edge, elevation/2 (no token). Header padding space.sm / space.md, bottom border.subtle, title
+ * font.title.lg. Body padding space.md, gap space.md. Footer padding space.md, gap space.xs, buttons fill.
+ * Tokens only.
+ */
+.nl-overlay--drawer {
+  place-items: stretch end;
+  padding: 0;
+}
+
+.nl-drawer {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  inline-size: min(var(--sandbox-drawer-width), 100%);
+  block-size: 100%;
+  border-inline-start: var(--nl-border-width-default) solid var(--nl-border-subtle);
+  background-color: var(--nl-bg-surface);
+  box-shadow: var(--sandbox-elevation-2);
+  color: var(--nl-text-primary);
+  font-family: var(--nl-font-family-poppins);
+  outline: none;
+}
+
+.nl-drawer--inline {
+  block-size: auto;
+}
+
+[dir='rtl'] .nl-drawer {
+  font-family: var(--nl-font-family-ibm-plex-sans-arabic);
+}
+
+.nl-drawer__header {
+  display: flex;
+  align-items: center;
+  gap: var(--nl-space-sm);
+  padding: var(--nl-space-sm) var(--nl-space-md);
+  border-block-end: var(--nl-border-width-default) solid var(--nl-border-subtle);
+}
+
+.nl-drawer__title {
+  flex: 1;
+  margin: 0;
+  font-size: var(--nl-font-size-20);
+  font-weight: var(--nl-font-weight-semibold);
+  line-height: var(--nl-font-line-height-28);
+}
+
+.nl-drawer__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--nl-space-md);
+  padding: var(--nl-space-md);
+  overflow: auto;
+}
+
+.nl-drawer__footer {
+  display: flex;
+  gap: var(--nl-space-xs);
+  padding: var(--nl-space-md);
+}
+
+.nl-drawer__footer > * {
+  flex: 1;
+}

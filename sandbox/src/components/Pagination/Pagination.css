@@ -1,0 +1,9 @@
+/* Pagination — Figma 147:94. A row of PaginationItems with shared borders; outer corners from :first-child / :last-child. Tokens only. */
+.nl-pagination {
+  display: inline-flex;
+}
+
+.nl-pagination__ellipsis:disabled {
+  color: var(--nl-text-secondary);
+  cursor: default;
+}

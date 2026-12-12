@@ -1,0 +1,44 @@
+/*
+ * FormFooter — Figma 239:122. Actions at the end, gap space.md; message font.body.md fills; meta gap space.xl;
+ * row gap space.lg. bar: bg.page, top 1px border.subtle, padding space.md / topBar.paddingInlineEnd, sticky
+ * bottom. inline: no padding, background or border. Tokens only.
+ */
+.nl-form-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--nl-space-lg);
+  color: var(--nl-text-primary);
+  font-family: var(--nl-font-family-poppins);
+  font-size: var(--nl-font-size-14);
+  line-height: var(--nl-font-line-height-20);
+}
+
+[dir='rtl'] .nl-form-footer {
+  font-family: var(--nl-font-family-ibm-plex-sans-arabic);
+}
+
+.nl-form-footer--bar {
+  position: sticky;
+  inset-block-end: 0;
+  padding: var(--nl-space-md) var(--nl-top-bar-padding-inline-end);
+  border-block-start: var(--nl-border-width-default) solid var(--nl-border-subtle);
+  background-color: var(--nl-bg-page);
+}
+
+.nl-form-footer__meta {
+  display: flex;
+  align-items: center;
+  gap: var(--nl-space-xl);
+}
+
+.nl-form-footer__message {
+  flex: 1;
+  margin: 0;
+}
+
+.nl-form-footer__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--nl-space-md);
+}

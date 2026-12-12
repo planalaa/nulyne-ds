@@ -1,0 +1,29 @@
+/* Breadcrumb — Figma 98:110. Row of BreadcrumbItems, gap space.xs; separator "›" font.body.md text.secondary. Tokens only. */
+.nl-breadcrumb__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--nl-space-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nl-breadcrumb__separator {
+  color: var(--nl-text-secondary);
+  font-family: var(--nl-font-family-poppins);
+  font-size: var(--nl-font-size-14);
+  line-height: var(--nl-font-line-height-20);
+}
+
+.nl-breadcrumb__more {
+  position: relative;
+  display: inline-flex;
+}
+
+.nl-breadcrumb__menu {
+  position: absolute;
+  z-index: 20;
+  inset-block-start: calc(100% + var(--nl-space-2xs));
+  inset-inline-start: 0;
+}

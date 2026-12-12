@@ -1,5 +1,5 @@
 import { LoaderCircle, type LucideIcon } from 'lucide-react';
-import type { ButtonHTMLAttributes, MouseEvent, ReactNode } from 'react';
+import type { ButtonHTMLAttributes, MouseEvent, ReactNode, Ref } from 'react';
 import { cx } from '../shared/cx';
 import type { ButtonVariantProps } from './Button.variants';
 import './Button.css';
@@ -8,6 +8,8 @@ export type ButtonVariant = ButtonVariantProps['variant'];
 export type ButtonSize = ButtonVariantProps['size'];
 
 export interface ButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'disabled'> {
+  /** React 19 ref, passed to the <button> (dialogs focus their buttons). */
+  ref?: Ref<HTMLButtonElement>;
   /** Figma `variant`. */
   variant?: ButtonVariant;
   /** Figma `size`: 32 / 36 / 40 (control.height.*). */

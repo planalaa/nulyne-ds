@@ -1,0 +1,109 @@
+/*
+ * Tooltip — Figma 1091:37. bg.inverse, radius.md, padding space.sm / space.md, gap space.2xs, max width
+ * tooltip.maxWidth; title font.title.xs, text font.body.md text.inverse; list of TooltipListItems, gap space.2xs.
+ * Beak 12 × 6 (no token) on the side facing the trigger; start / end follow dir. Tokens only.
+ */
+.nl-tooltip-anchor {
+  position: relative;
+  display: inline-flex;
+}
+
+.nl-tooltip {
+  position: absolute;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  gap: var(--nl-space-2xs);
+  box-sizing: border-box;
+  inline-size: max-content;
+  max-inline-size: var(--nl-tooltip-max-width);
+  padding: var(--nl-space-sm) var(--nl-space-md);
+  border-radius: var(--nl-radius-md);
+  background-color: var(--nl-bg-inverse);
+  color: var(--nl-text-inverse);
+  font-family: var(--nl-font-family-poppins);
+  font-size: var(--nl-font-size-14);
+  font-weight: var(--nl-font-weight-regular);
+  line-height: var(--nl-font-line-height-20);
+  text-align: start;
+  white-space: normal;
+}
+
+.nl-tooltip[hidden] { display: none; }
+
+[dir='rtl'] .nl-tooltip {
+  font-family: var(--nl-font-family-ibm-plex-sans-arabic);
+}
+
+.nl-tooltip__title { font-weight: var(--nl-font-weight-semibold); }
+
+.nl-tooltip__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nl-space-2xs);
+  margin: 0;
+  padding: 0;
+}
+
+/* beak: a 6-wide border triangle */
+.nl-tooltip::after {
+  content: '';
+  position: absolute;
+  border: var(--sandbox-tooltip-beak) solid transparent;
+}
+
+.nl-tooltip--top {
+  inset-block-end: calc(100% + var(--sandbox-tooltip-beak));
+  inset-inline-start: 50%;
+  translate: -50% 0;
+}
+
+.nl-tooltip--top::after {
+  inset-block-start: 100%;
+  inset-inline-start: calc(50% - var(--sandbox-tooltip-beak));
+  border-block-start-color: var(--nl-bg-inverse);
+  border-block-end-width: 0;
+}
+
+.nl-tooltip--bottom {
+  inset-block-start: calc(100% + var(--sandbox-tooltip-beak));
+  inset-inline-start: 50%;
+  translate: -50% 0;
+}
+
+.nl-tooltip--bottom::after {
+  inset-block-end: 100%;
+  inset-inline-start: calc(50% - var(--sandbox-tooltip-beak));
+  border-block-end-color: var(--nl-bg-inverse);
+  border-block-start-width: 0;
+}
+
+[dir='rtl'] :is(.nl-tooltip--top, .nl-tooltip--bottom) {
+  translate: 50% 0;
+}
+
+.nl-tooltip--start,
+.nl-tooltip--end {
+  inset-block-start: 50%;
+  translate: 0 -50%;
+}
+
+.nl-tooltip--start { inset-inline-end: calc(100% + var(--sandbox-tooltip-beak)); }
+.nl-tooltip--end { inset-inline-start: calc(100% + var(--sandbox-tooltip-beak)); }
+
+.nl-tooltip--start::after,
+.nl-tooltip--end::after {
+  inset-block-start: calc(50% - var(--sandbox-tooltip-beak));
+}
+
+.nl-tooltip--start::after {
+  inset-inline-start: 100%;
+  border-inline-start-color: var(--nl-bg-inverse);
+  border-inline-end-width: 0;
+}
+
+.nl-tooltip--end::after {
+  inset-inline-end: 100%;
+  border-inline-end-color: var(--nl-bg-inverse);
+  border-inline-start-width: 0;
+}
