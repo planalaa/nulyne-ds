@@ -1,0 +1,78 @@
+/*
+ * SidebarItem — Figma 107:948. control.height.md, radius.md, padding space.sm, gap space.sm; icon
+ * sidebarItem.iconSize icon.inverse; label font.body.md text.inverse, one line. hover bg.inverseHover; selected
+ * bg.inverseSelected + Medium; focus focus/ringInverse (2px bg.inverse gap + 2px border.focusInverse). level 2:
+ * start padding sidebarItem.paddingInlineStart.nested. Collapsed: 44 wide (no token), icon centred. Chevron
+ * sidebarItem.chevronSize. Sits on bg.inverse. Tokens only.
+ */
+.nl-sidebar-item {
+  display: flex;
+  align-items: center;
+  gap: var(--nl-space-sm);
+  box-sizing: border-box;
+  block-size: var(--nl-control-height-md);
+  padding-inline: var(--nl-space-sm);
+  border-radius: var(--nl-radius-md);
+  color: var(--nl-text-inverse);
+  font-family: var(--nl-font-family-poppins);
+  font-size: var(--nl-font-size-14);
+  font-weight: var(--nl-font-weight-regular);
+  line-height: var(--nl-font-line-height-20);
+  text-decoration: none;
+  outline: none;
+}
+
+[dir='rtl'] .nl-sidebar-item {
+  font-family: var(--nl-font-family-ibm-plex-sans-arabic);
+}
+
+.nl-sidebar-item--level-2 {
+  padding-inline-start: var(--nl-sidebar-item-padding-inline-start-nested);
+}
+
+.nl-sidebar-item__icon {
+  flex: none;
+  inline-size: var(--nl-sidebar-item-icon-size);
+  block-size: var(--nl-sidebar-item-icon-size);
+  color: var(--nl-icon-inverse);
+}
+
+.nl-sidebar-item__label {
+  flex: 1;
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nl-sidebar-item__chevron {
+  flex: none;
+  inline-size: var(--nl-sidebar-item-chevron-size);
+  block-size: var(--nl-sidebar-item-chevron-size);
+  color: var(--nl-icon-inverse);
+}
+
+.nl-sidebar-item--collapsed {
+  justify-content: center;
+  inline-size: var(--sandbox-sidebar-item-collapsed);
+  padding-inline: 0;
+}
+
+.nl-sidebar-item:hover,
+[data-nl-state='hover'] .nl-sidebar-item {
+  background-color: var(--nl-bg-inverse-hover);
+}
+
+.nl-sidebar-item--selected,
+.nl-sidebar-item--selected:hover {
+  background-color: var(--nl-bg-inverse-selected);
+  font-weight: var(--nl-font-weight-medium);
+}
+
+.nl-sidebar-item:focus-visible,
+[data-nl-state='focus'] .nl-sidebar-item {
+  background-color: var(--nl-bg-inverse-selected);
+  box-shadow:
+    0 0 0 var(--sandbox-focus-gap) var(--nl-bg-inverse),
+    0 0 0 var(--sandbox-focus-ring-outer) var(--nl-border-focus-inverse);
+}

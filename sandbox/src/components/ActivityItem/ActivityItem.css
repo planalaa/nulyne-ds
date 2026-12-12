@@ -1,0 +1,48 @@
+/*
+ * ActivityItem — Figma 251:33. bg.surface + 1px border.subtle, radius.md, padding space.sm / space.md, gap
+ * space.2xs. comment meta font.bodyStrong.md text.link; update / change: Badge subtle info + meta font.body.md
+ * text.secondary, gap space.xs. Text font.body.md text.primary; changes gap space.2xs. Tokens only.
+ */
+.nl-activity-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nl-space-2xs);
+  padding: calc(var(--nl-space-sm) - var(--nl-border-width-default)) calc(var(--nl-space-md) - var(--nl-border-width-default));
+  border: var(--nl-border-width-default) solid var(--nl-border-subtle);
+  border-radius: var(--nl-radius-md);
+  background-color: var(--nl-bg-surface);
+  color: var(--nl-text-primary);
+  font-family: var(--nl-font-family-poppins);
+  font-size: var(--nl-font-size-14);
+  line-height: var(--nl-font-line-height-20);
+  list-style: none;
+}
+
+[dir='rtl'] .nl-activity-item {
+  font-family: var(--nl-font-family-ibm-plex-sans-arabic);
+}
+
+.nl-activity-item p {
+  margin: 0;
+}
+
+.nl-activity-item__meta {
+  color: var(--nl-text-secondary);
+}
+
+.nl-activity-item--comment .nl-activity-item__meta {
+  color: var(--nl-text-link);
+  font-weight: var(--nl-font-weight-medium);
+}
+
+.nl-activity-item__meta-row {
+  display: flex;
+  align-items: center;
+  gap: var(--nl-space-xs);
+}
+
+.nl-activity-item__changes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nl-space-2xs);
+}

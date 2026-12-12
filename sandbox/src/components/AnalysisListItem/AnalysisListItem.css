@@ -1,0 +1,74 @@
+/*
+ * AnalysisListItem — Figma 1507:447. bg.surface, radius.sm, padding space.sm, gap space.2xs. Top row: code
+ * font.label.sm text.secondary (Latin) + Badges (gap space.2xs) at the end. Title font.bodyStrong.md; links
+ * font.label.md text.secondary; source CardMetaItem. selected bg.unread + 1px border.info; isClosing 3px
+ * border.warning on the start side (no token, F5 kind). Tokens only.
+ */
+.nl-analysis-list-item {
+  --_pad: var(--nl-space-sm);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--nl-space-2xs);
+  padding: var(--_pad);
+  border-radius: var(--nl-radius-sm);
+  background-color: var(--nl-bg-surface);
+  color: var(--nl-text-primary);
+  font-family: var(--nl-font-family-poppins);
+  font-size: var(--nl-font-size-14);
+  line-height: var(--nl-font-line-height-20);
+}
+
+[dir='rtl'] .nl-analysis-list-item {
+  font-family: var(--nl-font-family-ibm-plex-sans-arabic);
+}
+
+.nl-analysis-list-item__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--nl-space-xs);
+  align-self: stretch;
+}
+
+.nl-analysis-list-item__code {
+  color: var(--nl-text-secondary);
+  font-family: var(--nl-font-family-poppins);
+  font-size: var(--nl-font-size-11);
+  font-weight: var(--nl-font-weight-medium);
+  line-height: var(--nl-font-line-height-16);
+}
+
+.nl-analysis-list-item__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--nl-space-2xs);
+}
+
+.nl-analysis-list-item__title { font-weight: var(--nl-font-weight-medium); }
+
+.nl-analysis-list-item__links {
+  color: var(--nl-text-secondary);
+  font-family: var(--nl-font-family-poppins);
+  font-size: var(--nl-font-size-12);
+  font-weight: var(--nl-font-weight-medium);
+  line-height: var(--nl-font-line-height-16);
+}
+
+.nl-analysis-list-item--selected {
+  padding: calc(var(--_pad) - var(--nl-border-width-default));
+  border: var(--nl-border-width-default) solid var(--nl-border-info);
+  background-color: var(--nl-bg-unread);
+}
+
+.nl-analysis-list-item--closing {
+  padding-inline-start: calc(var(--_pad) - var(--sandbox-selected-bar));
+  border-inline-start: var(--sandbox-selected-bar) solid var(--nl-border-warning);
+}
+
+.nl-analysis-list-item--selected.nl-analysis-list-item--closing {
+  border: none;
+  border-inline-start: var(--sandbox-selected-bar) solid var(--nl-border-warning);
+  padding: var(--_pad);
+  padding-inline-start: calc(var(--_pad) - var(--sandbox-selected-bar));
+}

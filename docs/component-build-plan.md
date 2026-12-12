@@ -126,6 +126,19 @@ All 10 sets: T1–T3 pass; no raw fills, strokes, radius, padding, gap, text or 
 - **Joined existing rows:** F71, F72, F79, F82. **OPEN (known):** F5 (SortableItem bar), F12 (Disclosure tone).
 - **Open question added (Alaa):** question numbers in Arabic — count or index?
 
+## Batch 7 notes (12 Dec)
+- **FeaturedIcon helper** built first (row 0a): EmptyState uses it; ConfirmDialog (batch 8) will.
+- **How Figma was compared:** bindings read for key variants of every set (TreeItem sampled over variant × level × state), RTL text styles; Figma screenshots next to Storybook for MetricCard and SidebarItem (LTR + RTL). Variant coverage 111 / 111 (70 components + FeaturedIcon); Components page 70 of 88, 1142 cells, no console errors.
+- **Accessibility (axe, Light + LTR and Dark + RTL):** for Mustafa: MetricCard tinted label `text.secondary` on `bg.infoSubtle` 4.23:1 and on `bg.brandSubtle` 3.75:1 (Light). SidebarItem preview wrappers were `<nav>` (duplicate landmarks, preview only) — now `div`. No Arabic text below 14px (scan).
+- **No token, in `no-token.css`:** BarListItem plan marker 3 wide and 4 overhang, SidebarItem collapsed width 44; AnalysisListItem closing bar reuses the 3px bar value.
+- **Arabic we wrote (flag for the content owner):** RACI abbreviation titles, Alert "إغلاق", StatusTrend sample label.
+
+### Reviewer, batch 7 (12 Dec)
+All 10 sets + FeaturedIcon: T2, T3, C2 and Rule 6 pass; slots walked (no raw values). No code FAIL. Findings went straight into the audit:
+- **New / extended:** F78 (ActivityItem RTL "·"; code sample now "،") · F95 (BarListItem value digits, if money) · F12 (`tone` brand / accent in MetricCard, FeaturedIcon) · F101 (c) RaciRow `variant` → `type` (Low).
+- **Joined existing rows:** F71, F72, F79, F82. **OPEN (known):** F5, F6, F15, F20, F26, F27.
+- **Low, not counted:** AnalysisListItem selected is 2px taller than the others (border counted in layout); BarListItem RTL caption has a space before "،".
+
 ## Icons (lucide-react 1.90.0)
 1,666 Figma `icon/*` names compared with lucide-react 1.90.0 (2,505 icons, 12 Dec): **1,648 match exactly** (the kebab name is the same); 18 don't:
 - **Brand logos, not in lucide-react 1.x (16):** chromium, codepen, codesandbox, dribbble, facebook, figma, framer, github, gitlab, instagram, linkedin, slack, trello, twitch, twitter, youtube.
@@ -222,16 +235,16 @@ Not yet checked: whether any of the 18 is the default icon of a component set. E
 | 58 | CardActions | Card | 193:630 | 4 | Button | 1 | 6 | committed | Built + Figma compared: matches; one / two from the number of children. |
 | 59 | SettingsLinkCard | Card | 714:2471 | 2 | Button | 1 | 6 | committed | Built + Figma compared: matches; `hasAction=false` makes the card one link (handoff). Icon 32 no token. 1 icon |
 | 60 | SortableItem | Sortable list | 235:228 | 22 | Badge, IconButton, TreeNodeIcon | 1 | 6 | committed | Built + Figma compared: matches all 11. Handle is a button "Reorder …"; edit / delete IconButtons (Arabic ours). Nav selected bar 3px (F5, no token), `elevation/2` no token. 1 icon |
-| 61 | TreeItem | Tree | 466:771 | 128 | TreeNodeIcon, Badge | 1 | 7 | todo | 5 icons |
-| 62 | ActivityItem | Activity & RACI | 251:33 | 6 | Badge, ChangeLine | 1 | 7 | todo |  |
-| 63 | MetricCard | Activity & RACI | 251:74 | 20 | ProgressBar | 1 | 7 | todo | Audit: F20 1 icon |
-| 64 | BarListItem | Activity & RACI | 251:100 | 16 | ProgressBar, Badge | 1 | 7 | todo | Audit: F6 |
-| 65 | RaciRow | Activity & RACI | 251:169 | 6 | RaciCell | 1 | 7 | todo |  |
-| 66 | StatusTrend | Analysis parts | 1507:94 | 2 | StatusTrendDot | 1 | 7 | todo |  |
-| 67 | AnalysisListItem | Analysis parts | 1507:447 | 8 | Badge, CardMetaItem | 1 | 7 | todo | Audit: F5, F15 |
-| 68 | Alert | Alert | 150:120 | 8 | Button | 1 | 7 | todo | 5 icons |
-| 69 | EmptyState | Empty state | 156:792 | 4 | Button (FeaturedIcon@Data display) | 1 | 7 | todo | Needs the FeaturedIcon helper (row 0a, before batch 7). Audit: F20 |
-| 70 | SidebarItem | Sidebar | 107:948 | 24 | Badge | 1 | 7 | todo | 2 icons |
+| 61 | TreeItem | Tree | 466:771 | 128 | TreeNodeIcon, Badge | 1 | 7 | committed | Built + Figma compared: matches (outline / builder, 4 levels, chevron mirrored in RTL). `role=treeitem` with aria-level / -expanded / -selected; the tree (StructureTree pattern) owns the keys. Audit: F21, F25 5 icons |
+| 62 | ActivityItem | Activity & RACI | 251:33 | 6 | Badge, ChangeLine | 1 | 7 | committed | Built + Figma compared: matches. An `<li>`, meta in `<time>` when dated; changes slot = ChangeLines. |
+| 63 | MetricCard | Activity & RACI | 251:74 | 20 | ProgressBar | 1 | 7 | committed | Built + Figma compared: matches all 10. `elevation/card` no token. Tinted label 4.23:1 / 3.75:1 (axe). 1 icon |
+| 64 | BarListItem | Activity & RACI | 251:100 | 16 | ProgressBar, Badge | 1 | 7 | committed | Built + Figma compared: matches. Plan marker from `plan` % (3 wide, no token). Audit: F6 |
+| 65 | RaciRow | Activity & RACI | 251:169 | 6 | RaciCell | 1 | 7 | committed | Built + Figma compared: matches. A `<tr>`: header letters in `<abbr>` (Arabic titles ours), RaciCells, note across 4 cells. |
+| 66 | StatusTrend | Analysis parts | 1507:94 | 2 | StatusTrendDot | 1 | 7 | committed | Built + Figma compared: matches. `role=img` with a text label; dots decorative. |
+| 67 | AnalysisListItem | Analysis parts | 1507:447 | 8 | Badge, CardMetaItem | 1 | 7 | committed | Built + Figma compared: matches. Code Latin (`dir=ltr`); closing bar 3px (no token). Audit: F5, F15 |
+| 68 | Alert | Alert | 150:120 | 8 | Button | 1 | 7 | committed | Built + Figma compared: matches; action variant per tone as Figma; role status / alert. "إغلاق" ours. 5 icons |
+| 69 | EmptyState | Empty state | 156:792 | 4 | Button (FeaturedIcon@Data display) | 1 | 7 | committed | Built + Figma compared: matches; uses the FeaturedIcon helper (brand). Bordered dash stays CSS `dashed`. Audit: F20 |
+| 70 | SidebarItem | Sidebar | 107:948 | 24 | Badge | 1 | 7 | committed | Built + Figma compared: matches all 12 (LTR + RTL). A link with aria-current; collapsed keeps the label as aria-label. 2 icons |
 | 71 | FormFooter | Page header & footer | 239:122 | 4 | Badge, Button | 1 | 8 | todo |  |
 | 72 | Breadcrumb | Breadcrumb | 98:110 | 2 | BreadcrumbItem | 1 | 8 | todo |  |
 | 73 | Tabs | Tabs | 94:133 | 28 | Tab | 1 | 8 | todo | Audit: F10 |
@@ -266,7 +279,7 @@ Not yet checked: whether any of the 18 is the default icon of a component set. E
 | 4 | 10 | 149 | committed (12 Dec) |
 | 5 | 10 | 312 | committed (12 Dec) |
 | 6 | 10 | 82 | committed (12 Dec) |
-| 7 | 10 | 222 | todo |
+| 7 | 10 | 222 | committed (12 Dec) |
 | 8 | 10 | 76 | todo |
 | 9 | 8 | 194 | todo |
 | **Total** | **88** | **2353** | |

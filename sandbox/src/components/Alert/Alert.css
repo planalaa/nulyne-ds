@@ -1,0 +1,71 @@
+/*
+ * Alert — Figma 150:120. bg.<tone>Subtle + 1px border.<tone>, radius.md, padding space.sm / space.md, gap
+ * space.sm; icon alert.iconSize icon.<tone>; title font.bodyStrong.md, description font.body.md text.primary,
+ * gap space.2xs; dismiss x alert.dismissSize icon.default. Tokens only.
+ */
+.nl-alert {
+  --_bg: var(--nl-bg-info-subtle);
+  --_border: var(--nl-border-info);
+  --_icon: var(--nl-icon-info);
+  display: flex;
+  align-items: center;
+  gap: var(--nl-space-sm);
+  padding: calc(var(--nl-space-sm) - var(--nl-border-width-default)) calc(var(--nl-space-md) - var(--nl-border-width-default));
+  border: var(--nl-border-width-default) solid var(--_border);
+  border-radius: var(--nl-radius-md);
+  background-color: var(--_bg);
+  color: var(--nl-text-primary);
+  font-family: var(--nl-font-family-poppins);
+  font-size: var(--nl-font-size-14);
+  line-height: var(--nl-font-line-height-20);
+}
+
+[dir='rtl'] .nl-alert {
+  font-family: var(--nl-font-family-ibm-plex-sans-arabic);
+}
+
+.nl-alert--success { --_bg: var(--nl-bg-success-subtle); --_border: var(--nl-border-success); --_icon: var(--nl-icon-success); }
+.nl-alert--warning { --_bg: var(--nl-bg-warning-subtle); --_border: var(--nl-border-warning); --_icon: var(--nl-icon-warning); }
+.nl-alert--error { --_bg: var(--nl-bg-error-subtle); --_border: var(--nl-border-error); --_icon: var(--nl-icon-error); }
+
+.nl-alert__icon {
+  flex: none;
+  inline-size: var(--nl-alert-icon-size);
+  block-size: var(--nl-alert-icon-size);
+  color: var(--_icon);
+}
+
+.nl-alert__content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--nl-space-2xs);
+  min-inline-size: 0;
+}
+
+.nl-alert__content p { margin: 0; }
+.nl-alert__title { font-weight: var(--nl-font-weight-medium); }
+
+.nl-alert__dismiss {
+  display: grid;
+  flex: none;
+  place-items: center;
+  padding: 0;
+  border: none;
+  border-radius: var(--nl-radius-xs);
+  background: transparent;
+  color: var(--nl-icon-default);
+  cursor: pointer;
+}
+
+.nl-alert__dismiss svg {
+  inline-size: var(--nl-alert-dismiss-size);
+  block-size: var(--nl-alert-dismiss-size);
+}
+
+.nl-alert__dismiss:focus-visible {
+  outline: var(--sandbox-focus-gap) solid transparent;
+  box-shadow:
+    0 0 0 var(--sandbox-focus-gap) var(--nl-bg-surface),
+    0 0 0 var(--sandbox-focus-ring-outer) var(--nl-border-focus);
+}

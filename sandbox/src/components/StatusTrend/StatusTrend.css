@@ -1,0 +1,6 @@
+/* StatusTrend — Figma 1507:94. A row of StatusTrendDots, gap space.2xs. Tokens only. */
+.nl-status-trend {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--nl-space-2xs);
+}

@@ -1,0 +1,60 @@
+/*
+ * RaciRow — Figma 251:169. A row of the RACI table: bg.surface + 1px border.subtle, radius.sm, padding space.sm
+ * (header bg.surfaceSunken). Action font.bodyStrong.md (header font.title.xs); letters font.title.xs text.link,
+ * Latin; cells 48 wide (no token); note font.bodyStrong.md text.link across the cells. The table uses
+ * border-collapse: separate with a row gap. Tokens only.
+ */
+.nl-raci-row > * {
+  padding-block: calc(var(--nl-space-sm) - var(--nl-border-width-default));
+  border-block: var(--nl-border-width-default) solid var(--nl-border-subtle);
+  background-color: var(--nl-bg-surface);
+  color: var(--nl-text-primary);
+  font-family: var(--nl-font-family-poppins);
+  font-size: var(--nl-font-size-14);
+  font-weight: var(--nl-font-weight-medium);
+  line-height: var(--nl-font-line-height-20);
+  text-align: start;
+}
+
+[dir='rtl'] .nl-raci-row > * {
+  font-family: var(--nl-font-family-ibm-plex-sans-arabic);
+}
+
+.nl-raci-row > :first-child {
+  padding-inline-start: calc(var(--nl-space-sm) - var(--nl-border-width-default));
+  border-inline-start: var(--nl-border-width-default) solid var(--nl-border-subtle);
+  border-start-start-radius: var(--nl-radius-sm);
+  border-end-start-radius: var(--nl-radius-sm);
+}
+
+.nl-raci-row > :last-child {
+  padding-inline-end: calc(var(--nl-space-sm) - var(--nl-border-width-default));
+  border-inline-end: var(--nl-border-width-default) solid var(--nl-border-subtle);
+  border-start-end-radius: var(--nl-radius-sm);
+  border-end-end-radius: var(--nl-radius-sm);
+}
+
+.nl-raci-row--header > * {
+  background-color: var(--nl-bg-surface-sunken);
+  font-weight: var(--nl-font-weight-semibold);
+}
+
+.nl-raci-row__cell {
+  inline-size: var(--sandbox-raci-cell-width);
+  padding-inline: 0;
+  text-align: center;
+}
+
+.nl-raci-row__letter {
+  color: var(--nl-text-link);
+  text-align: center;
+}
+
+.nl-raci-row__letter abbr {
+  font-family: var(--nl-font-family-poppins);
+  text-decoration: none;
+}
+
+.nl-raci-row__note {
+  color: var(--nl-text-link);
+}

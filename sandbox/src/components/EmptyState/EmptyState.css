@@ -1,0 +1,46 @@
+/*
+ * EmptyState — Figma 156:792. Centred column, padding space.2xl / space.lg, gap space.md; FeaturedIcon brand;
+ * title font.title.sm, description font.body.md text.secondary, gap space.xs. bordered: bg.surface, 2px dashed
+ * border.subtle (Figma 6 / 4; CSS dashed), radius.md. Tokens only.
+ */
+.nl-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--nl-space-md);
+  padding: var(--nl-space-2xl) var(--nl-space-lg);
+  color: var(--nl-text-primary);
+  font-family: var(--nl-font-family-poppins);
+  text-align: center;
+}
+
+[dir='rtl'] .nl-empty-state {
+  font-family: var(--nl-font-family-ibm-plex-sans-arabic);
+}
+
+.nl-empty-state--bordered {
+  padding: calc(var(--nl-space-2xl) - var(--nl-border-width-strong)) calc(var(--nl-space-lg) - var(--nl-border-width-strong));
+  border: var(--nl-border-width-strong) dashed var(--nl-border-subtle);
+  border-radius: var(--nl-radius-md);
+  background-color: var(--nl-bg-surface);
+}
+
+.nl-empty-state__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nl-space-xs);
+}
+
+.nl-empty-state__text p { margin: 0; }
+
+.nl-empty-state__title {
+  font-size: var(--nl-font-size-16);
+  font-weight: var(--nl-font-weight-semibold);
+  line-height: var(--nl-font-line-height-24);
+}
+
+.nl-empty-state__description {
+  color: var(--nl-text-secondary);
+  font-size: var(--nl-font-size-14);
+  line-height: var(--nl-font-line-height-20);
+}

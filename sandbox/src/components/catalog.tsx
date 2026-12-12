@@ -98,6 +98,25 @@ import { SortableItem } from './SortableItem';
 import { figmaVariants as sortableItemVariants } from './SortableItem/SortableItem.variants';
 import { TableHeaderCell } from './TableHeaderCell';
 import { figmaVariants as tableHeaderCellVariants } from './TableHeaderCell/TableHeaderCell.variants';
+import { ActivityItem } from './ActivityItem';
+import { figmaVariants as activityItemVariants } from './ActivityItem/ActivityItem.variants';
+import { Alert } from './Alert';
+import { figmaVariants as alertVariants } from './Alert/Alert.variants';
+import { AnalysisListItem } from './AnalysisListItem';
+import { figmaVariants as analysisListItemVariants } from './AnalysisListItem/AnalysisListItem.variants';
+import { BarListItem } from './BarListItem';
+import { figmaVariants as barListItemVariants } from './BarListItem/BarListItem.variants';
+import { EmptyState } from './EmptyState';
+import { figmaVariants as emptyStateVariants } from './EmptyState/EmptyState.variants';
+import { MetricCard } from './MetricCard';
+import { figmaVariants as metricCardVariants } from './MetricCard/MetricCard.variants';
+import { RaciRow } from './RaciRow';
+import { figmaVariants as raciRowVariants } from './RaciRow/RaciRow.variants';
+import { SidebarItem } from './SidebarItem';
+import { figmaVariants as sidebarItemVariants } from './SidebarItem/SidebarItem.variants';
+import { TreeItem } from './TreeItem';
+import { figmaVariants as treeItemVariants } from './TreeItem/TreeItem.variants';
+import { StatusTrend } from './StatusTrend';
 import { Checkbox } from './Checkbox';
 import { figmaVariants as checkboxVariants } from './Checkbox/Checkbox.variants';
 import { IconButton } from './IconButton';
@@ -395,6 +414,56 @@ export const catalog: Record<string, () => ReactNode> = {
       render={(p) => (
         <div style={wideWidth}>
           <SortableItem {...p} title={p.variant === 'row' ? t('Are policies regularly reviewed?', 'هل تتم مراجعة السياسات بانتظام؟') : t('Strategy & Governance', 'الاستراتيجية والحوكمة')} description={t('Evaluates effectiveness of governance', 'تقييم فاعلية الإدارة والحوكمة')} badges={<Badge tone="accent">{t('Yes-No', 'نعم - لا')}</Badge>} />
+        </div>
+      )}
+    />
+  ),
+  TreeItem: () => <VariantMatrix variants={treeItemVariants} render={(p) => <div role="tree" aria-label={t('Preview', 'معاينة')} style={wideWidth}><TreeItem {...p} icon="pillar" title={t('Strategy & Governance', 'الاستراتيجية والحوكمة')} description={t('Evaluates the effectiveness of governance', 'يقيّم فعالية الإدارة والحوكمة')} /></div>} />,
+  ActivityItem: () => (
+    <VariantMatrix
+      variants={activityItemVariants}
+      render={(p) => (
+        <ol style={{ margin: 0, padding: 0, ...wideWidth }}>
+          <ActivityItem {...p} meta={t('Jun 12 · Head of Department', '١٢ يونيو، رئيس القسم')} badge={t('Update', 'تحديث')} changes={<ChangeLine label={t('Project Status:', 'حالة المشروع:')} oldValue={t('On Track', 'على المسار')} newValue={t('At Risk', 'معرّض للخطر')} />}>
+            {t('Please prioritize the vendor contract.', 'يرجى إعطاء الأولوية لعقد المورّد.')}
+          </ActivityItem>
+        </ol>
+      )}
+    />
+  ),
+  MetricCard: () => <VariantMatrix variants={metricCardVariants} render={(p) => <div style={wideWidth}><MetricCard {...p} label={t('Project status', 'حالة المشروع')} value={t('At risk', 'معرّض للخطر')} /></div>} />,
+  BarListItem: () => <VariantMatrix variants={barListItemVariants} render={(p) => <div style={wideWidth}><BarListItem {...p} progress={75} label={t('Digital Innovation', 'الابتكار الرقمي')} value="14.8M" /></div>} />,
+  RaciRow: () => (
+    <VariantMatrix
+      variants={raciRowVariants}
+      render={(p) => (
+        <table style={{ borderCollapse: 'separate', ...wideWidth }}>
+          <tbody>
+            <RaciRow {...p} note={t('System auto-logged', 'يُسجَّل تلقائياً')}>{p.variant === 'header' ? t('Action', 'الإجراء') : t('Edit KPI parameters', 'تعديل معايير المؤشر')}</RaciRow>
+          </tbody>
+        </table>
+      )}
+    />
+  ),
+  StatusTrend: () => <StatusTrend statuses={['success', 'warning', 'success']} label={t('Last 3 periods: on track, delayed, on track', 'آخر ٣ فترات: على المسار، متأخر، على المسار')} />,
+  AnalysisListItem: () => (
+    <VariantMatrix
+      variants={analysisListItemVariants}
+      render={(p) => (
+        <div style={wideWidth}>
+          <AnalysisListItem {...p} code="P-01" title={t('Digital service portal', 'بوابة الخدمات الرقمية')} status={<Badge tone="error">{t('Delayed', 'متأخر')}</Badge>} performance={<Badge variant="outline" tone="error">68%</Badge>} source={<CardMetaItem type="status" tone={p.isClosing ? 'warning' : 'success'} label={t('AI-edited', 'معدّل بالذكاء الاصطناعي')} />} />
+        </div>
+      )}
+    />
+  ),
+  Alert: () => <VariantMatrix variants={alertVariants} render={(p) => <div style={wideWidth}><Alert {...p} title={t('Alert title', 'عنوان التنبيه')} description={t('Read-only preview.', 'معاينة للقراءة فقط.')} isDismissible /></div>} />,
+  EmptyState: () => <VariantMatrix variants={emptyStateVariants} render={(p) => <div style={wideWidth}><EmptyState {...p} title={t('No assessments yet', 'لا توجد تقييمات بعد')} description={t('Create your first assessment to get started.', 'أنشئ أول تقييم لبدء العمل.')} action={<Button variant="primary" size="md" leadingIcon={Plus}>{t('Create assessment', 'إنشاء تقييم')}</Button>} /></div>} />,
+  SidebarItem: () => (
+    <VariantMatrix
+      variants={sidebarItemVariants}
+      render={(p) => (
+        <div style={{ ...fieldWidth, padding: 'var(--nl-space-sm)', backgroundColor: 'var(--nl-bg-inverse)', borderRadius: 'var(--nl-radius-md)' }}>
+          <SidebarItem {...p} label={t('Dashboard', 'لوحة التحكم')} />
         </div>
       )}
     />

@@ -1,0 +1,48 @@
+/*
+ * BarListItem — Figma 251:100. Gap space.xs. Label font.bodyStrong.md + value font.title.xs at the end (gap
+ * space.md); ProgressBar md / sm in the tone; plan marker 3 wide (no token) chart.series.1, 4 above and below the
+ * bar (no token); meta row: caption font.body.md text.secondary + delta Badge, space-between, gap space.sm.
+ * Tokens only.
+ */
+.nl-bar-list-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nl-space-xs);
+  color: var(--nl-text-primary);
+  font-family: var(--nl-font-family-poppins);
+  font-size: var(--nl-font-size-14);
+  line-height: var(--nl-font-line-height-20);
+}
+
+[dir='rtl'] .nl-bar-list-item {
+  font-family: var(--nl-font-family-ibm-plex-sans-arabic);
+}
+
+.nl-bar-list-item__label-row {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--nl-space-md);
+}
+
+.nl-bar-list-item__label { font-weight: var(--nl-font-weight-medium); }
+.nl-bar-list-item__value { font-weight: var(--nl-font-weight-semibold); }
+
+.nl-bar-list-item__track {
+  position: relative;
+}
+
+.nl-bar-list-item__plan {
+  position: absolute;
+  inset-block: calc(-1 * var(--sandbox-plan-marker-overhang));
+  inline-size: var(--sandbox-plan-marker-width);
+  background-color: var(--nl-chart-series-1);
+}
+
+.nl-bar-list-item__meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--nl-space-sm);
+}
+
+.nl-bar-list-item__caption { color: var(--nl-text-secondary); }

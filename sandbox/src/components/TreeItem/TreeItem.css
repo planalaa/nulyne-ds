@@ -1,0 +1,100 @@
+/*
+ * TreeItem — Figma 466:771. Padding space.xs / space.sm, gap space.xs, radius.md. Indent outline 0 / 16 / 32 / 48
+ * (space.none / md / xl / 2xl), builder 0 / 32 / 48 / 64 (space.none / xl / 2xl / 3xl). Toggle 16 (input.iconSize)
+ * with chevron icon.subtle, kept without children. Title font.body.md text.primary; description font.body.xs
+ * text.secondary (Arabic 14/20); text gap space.3xs. hover bg.hover; selected bg.unread + 2px border.info start;
+ * focus ring. builder level 1: bg.surfaceSunken, padding space.sm. Tokens only.
+ */
+.nl-tree-item {
+  --_indent: var(--nl-space-none);
+  display: flex;
+  align-items: center;
+  gap: var(--nl-space-xs);
+  padding: var(--nl-space-xs) var(--nl-space-sm);
+  border-radius: var(--nl-radius-md);
+  color: var(--nl-text-primary);
+  font-family: var(--nl-font-family-poppins);
+  font-size: var(--nl-font-size-14);
+  line-height: var(--nl-font-line-height-20);
+  cursor: pointer;
+  outline: none;
+}
+
+[dir='rtl'] .nl-tree-item {
+  font-family: var(--nl-font-family-ibm-plex-sans-arabic);
+}
+
+.nl-tree-item--outline.nl-tree-item--level-2 { --_indent: var(--nl-space-md); }
+.nl-tree-item--outline.nl-tree-item--level-3 { --_indent: var(--nl-space-xl); }
+.nl-tree-item--outline.nl-tree-item--level-4 { --_indent: var(--nl-space-2xl); }
+.nl-tree-item--builder.nl-tree-item--level-2 { --_indent: var(--nl-space-xl); }
+.nl-tree-item--builder.nl-tree-item--level-3 { --_indent: var(--nl-space-2xl); }
+.nl-tree-item--builder.nl-tree-item--level-4 { --_indent: var(--nl-space-3xl); }
+
+.nl-tree-item__indent {
+  flex: none;
+  inline-size: var(--_indent);
+  margin-inline-end: calc(-1 * var(--nl-space-xs));
+}
+
+.nl-tree-item__toggle {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: var(--nl-input-icon-size);
+  block-size: var(--nl-input-icon-size);
+}
+
+.nl-tree-item__chevron,
+.nl-tree-item__handle {
+  inline-size: var(--nl-input-icon-size);
+  block-size: var(--nl-input-icon-size);
+  color: var(--nl-icon-subtle);
+}
+
+[dir='rtl'] .nl-tree-item--outline:not([aria-expanded='true']) .nl-tree-item__chevron {
+  transform: scaleX(-1);
+}
+
+.nl-tree-item__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--nl-space-3xs);
+  min-inline-size: 0;
+}
+
+.nl-tree-item__description {
+  color: var(--nl-text-secondary);
+  font-size: var(--nl-font-size-12);
+  line-height: var(--nl-font-line-height-16);
+}
+
+[dir='rtl'] .nl-tree-item__description {
+  font-size: var(--nl-font-size-14);
+  line-height: var(--nl-font-line-height-20);
+}
+
+.nl-tree-item--builder.nl-tree-item--level-1 {
+  padding: var(--nl-space-sm);
+  background-color: var(--nl-bg-surface-sunken);
+}
+
+.nl-tree-item:hover,
+[data-nl-state='hover'] .nl-tree-item {
+  background-color: var(--nl-bg-hover);
+}
+
+.nl-tree-item--selected,
+.nl-tree-item--selected:hover {
+  padding-inline-start: calc(var(--nl-space-sm) - var(--nl-border-width-strong));
+  border-inline-start: var(--nl-border-width-strong) solid var(--nl-border-info);
+  background-color: var(--nl-bg-unread);
+}
+
+.nl-tree-item:focus-visible,
+[data-nl-state='focus'] .nl-tree-item {
+  box-shadow:
+    0 0 0 var(--sandbox-focus-gap) var(--nl-bg-surface),
+    0 0 0 var(--sandbox-focus-ring-outer) var(--nl-border-focus);
+}
