@@ -1,0 +1,49 @@
+/*
+ * EntityTag — Figma 941:792. sm: 16 letter box (no token), radius.xs, letter font.label.xs text.inverse,
+ * code font.bodyStrong.2xs text.primary, gap space.2xsPlus. lg: 32 letter box (no token), radius.md, letter
+ * font.label.md. Colour entityTag.{type}. Codes and letters stay Latin in RTL. Tokens only.
+ */
+.nl-entity-tag {
+  --_color: var(--nl-entity-tag-pillar);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--nl-space-2xs-plus);
+  vertical-align: middle;
+}
+
+.nl-entity-tag__letter {
+  display: grid;
+  place-items: center;
+  inline-size: var(--sandbox-entity-letter-sm);
+  block-size: var(--sandbox-entity-letter-sm);
+  border-radius: var(--nl-radius-xs);
+  background-color: var(--_color);
+  color: var(--nl-text-inverse);
+  font-family: var(--nl-font-family-poppins);
+  font-size: var(--nl-font-size-10);
+  font-weight: var(--nl-font-weight-medium);
+  line-height: var(--nl-font-line-height-16);
+}
+
+.nl-entity-tag__label {
+  color: var(--nl-text-primary);
+  font-family: var(--nl-font-family-poppins);
+  font-size: var(--nl-font-size-11);
+  font-weight: var(--nl-font-weight-medium);
+  line-height: var(--nl-font-line-height-16);
+}
+
+.nl-entity-tag--lg .nl-entity-tag__letter {
+  inline-size: var(--sandbox-entity-letter-lg);
+  block-size: var(--sandbox-entity-letter-lg);
+  border-radius: var(--nl-radius-md);
+  font-size: var(--nl-font-size-12);
+}
+
+.nl-entity-tag--goal { --_color: var(--nl-entity-tag-goal); }
+.nl-entity-tag--enabler { --_color: var(--nl-entity-tag-enabler); }
+.nl-entity-tag--aspiration { --_color: var(--nl-entity-tag-aspiration); }
+.nl-entity-tag--mission { --_color: var(--nl-entity-tag-mission); }
+.nl-entity-tag--initiative { --_color: var(--nl-entity-tag-initiative); }
+.nl-entity-tag--project { --_color: var(--nl-entity-tag-project); }
+.nl-entity-tag--value { --_color: var(--nl-entity-tag-value); }

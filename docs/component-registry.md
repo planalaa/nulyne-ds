@@ -146,10 +146,108 @@ Accessibility: `<input type="number" inputMode="numeric">` (spinbutton) with −
 Accessibility: role, name, keyboard, ARIA (from the handoff §…)
 ```
 
+## Batch 2 (12 Dec)
+
+Sources: Figma bindings read 12 Dec (LTR, every variant; ProgressBar values 0/50/100 per tone and size; SegmentedProgress all) and handoff §5 Badge, Avatar, Divider, Progress, Extras (FileUpload); §7 Tag/TagInput (12 Nov review), TakeAssessment (RatingScale), Builders (ColorSwatch), EntityTag (25 Nov), Badge selectable (25 Nov); §11 EntityTag size; §19.4 (`tone` base `neutral`). Native attributes pass through.
+
+### RatingOption (735:408, page Controls) — batch 2
+| Figma property | Kind | Code prop | Type | Default | Notes |
+|---|---|---|---|---|---|
+| value | text | `value` | `string \| number` | — | Shown in the tile (`font.title.md`); identifies the option. Scores stay Latin. |
+| label / labelAr | text | `label` | `ReactNode` | — | Under the tile (`font.body.sm`). |
+| state | variant | — | — | — | `selected` comes from RatingScale (`value`, batch 5) through context; hover / focus are CSS. |
+
+Accessibility: `role="radio"` + `aria-checked` inside RatingScale's `role="radiogroup"` (handoff §7); arrow keys belong to RatingScale. Tile 48 has no token.
+
+### ColorSwatch (790:565, page Controls) — batch 2
+| Figma property | Kind | Code prop | Type | Default | Notes |
+|---|---|---|---|---|---|
+| label / labelAr, hasLabel | text + boolean | `label`, `hasLabel` | `ReactNode`, `boolean` | —, `true` | `font.label.lg`. |
+| level | variant | `level` | `1 \| 2 \| 3 \| 4 \| 5` | `1` | Fill `chart.level.N` (the token key, so Dark works). |
+| state | variant | — | — | — | focus is CSS (2px `border.focus` + focus ring). |
+
+Accessibility: a `<button>` (it opens the level palette) with `aria-label` "{label}: Level N" (handoff §7). Square 40 has no token.
+
+### FileUpload (154:41, page File upload) — batch 2
+| Figma property | Kind | Code prop | Type | Default | Notes |
+|---|---|---|---|---|---|
+| title / titleAr | text | `title` | `ReactNode` | — | `font.bodyStrong.md`. |
+| hint / hintAr | text | `hint` | `ReactNode` | — | `font.body.xs`, `text.secondary`. |
+| state | variant | — and `error` | `string` | — | `dragOver` is the live drag state (fixed copy "Drop to upload", handoff); `error` = the message, shown in place of the hint. |
+
+Accessibility: a real `<input type="file">` covers the zone, so it works by keyboard and click; native `accept`, `multiple`, `onChange` pass through. Focus ring on the zone (Figma has no focus variant). Dash 6/4 at 2px: CSS `dashed` can't set the dash length (difference noted).
+
+### Badge (58:260, page Badge) — batch 2
+| Figma property | Kind | Code prop | Type | Default | Notes |
+|---|---|---|---|---|---|
+| label / labelAr | text | `children` | `ReactNode` | — | `font.body.xs`; Arabic `font.ar.body.md` in the same 24px. |
+| variant | variant | `variant` | `'subtle' \| 'outline' \| 'solid' \| 'selectable'` | `'subtle'` | `selectable` renders a `<button>` (handoff §7 `as="button"`). |
+| tone | variant | `tone` | `'neutral' \| 'brand' \| 'info' \| 'success' \| 'warning' \| 'error' \| 'accent'` | `'neutral'` | `selectable` is neutral only. |
+| state | variant | — and native `aria-pressed`, `disabled` | — | — | `selectable` only: hover / focus are CSS, selected = `aria-pressed="true"`, disabled = native (handoff §7). Other variants: default only. |
+| hasLeadingIcon / leadingIcon | boolean + swap | `hasLeadingIcon`, `leadingIcon` | `boolean`, `LucideIcon` | `false`, — | `badge.iconSize` (12). Selected chips pass `check` (handoff). |
+| hasTrailingIcon / trailingIcon | boolean + swap | `hasTrailingIcon`, `trailingIcon` | `boolean`, `LucideIcon` | `false`, — | |
+
+Accessibility: plain Badges are text (not interactive). Selectable chips: `aria-pressed` per chip in a `role="group"` (multi) or `role="radio"` in a `radiogroup` (single).
+
+### Tag (237:272, page Badge) — batch 2
+| Figma property | Kind | Code prop | Type | Default | Notes |
+|---|---|---|---|---|---|
+| label / labelAr | text | `children` | `ReactNode` | — | `font.body.xs`, `text.info`. |
+| isRemovable | boolean | `isRemovable` | `boolean` | `true` | Shows the 16 remove button (12 ✕). |
+| state | variant | — and `disabled` | `boolean` | `false` | hover / focus are on the remove button (CSS). |
+| — | — | `onRemove` | `() => void` | — | Handoff §5 Tag: the remove `<button aria-label="Remove …">`. |
+
+Accessibility: remove button `aria-label` "Remove {label}" / "إزالة {label}" (our translation).
+
+### EntityTag (941:792, page Badge) — batch 2
+| Figma property | Kind | Code prop | Type | Default | Notes |
+|---|---|---|---|---|---|
+| label / labelAr | text | `label` | `string` | — | The code (P3, G3, EN1), `font.bodyStrong.2xs`; stays Latin in RTL. Not shown at `lg`. |
+| type | variant | `type` | `'pillar' \| 'goal' \| 'enabler' \| 'aspiration' \| 'mission' \| 'initiative' \| 'project' \| 'value'` | `'pillar'` | Letter P · G · E · A · M · I · PR · V; colour `entityTag.{type}` (F25 naming open). |
+| size | variant | `size` | `'sm' \| 'lg'` | `'sm'` | `lg` = 32 letter box only, `radius.md`, `font.label.md` (handoff §11). |
+
+Accessibility: the letter is decorative; the tag's accessible name is "{type name} {label}" ("Pillar P3"; Arabic type names are our translation). Letter boxes 16 / 32 have no token.
+
+### AvatarStatus (63:38, page Avatar) — batch 2
+| Figma property | Kind | Code prop | Type | Default | Notes |
+|---|---|---|---|---|---|
+| status | variant | `status` | `'online' \| 'offline'` | `'online'` | online `bg.success`, offline `icon.subtle`, ring `bg.surface` at `borderWidth.strong`. Size `avatar.statusSize.*` (set by Avatar, batch 5; alone: `sm` = 10). |
+
+Accessibility: `role="img"` with `aria-label` "Online" / "Offline" ("متصل" / "غير متصل", our translation); Avatar (batch 5) can hide it when it states the status in text.
+
+### Divider (69:32, page Divider) — batch 2
+| Figma property | Kind | Code prop | Type | Default | Notes |
+|---|---|---|---|---|---|
+| orientation | variant | `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | 1px `borderWidth.default`, `border.subtle`. |
+
+Accessibility: `<hr>` (horizontal) or `role="separator" aria-orientation="vertical"`.
+
+### ProgressBar (135:333, page Progress) — batch 2
+| Figma property | Kind | Code prop | Type | Default | Notes |
+|---|---|---|---|---|---|
+| hasLabel | boolean | `hasLabel` | `boolean` | `true` | Value text `font.body.md` on the end side (handoff: always show the value). |
+| size | variant | `size` | `'md' \| 'sm'` | `'md'` | Track `progressBar.height.md` 12 / `sm` 6. |
+| tone | variant | `tone` | `'neutral' \| 'success' \| 'warning' \| 'error'` | `'neutral'` | §19.4 `default` → `neutral`. |
+| value | variant | `value` | `number` (0–100) | `0` | Figma has steps; code takes any value (handoff §7). |
+
+Accessibility: `role="progressbar"` with `aria-valuenow` / `aria-valuemin` / `aria-valuemax`; name via native `aria-label`. RTL fills from the right.
+
+### SegmentedProgress (135:679, page Progress) — batch 2
+| Figma property | Kind | Code prop | Type | Default | Notes |
+|---|---|---|---|---|---|
+| hasHeader | boolean | `hasHeader` | `boolean` | `true` | "Progress:" (`text.secondary`) + value (`text.link`), `font.bodyStrong.xs`. The title is fixed copy in Figma ("التقدم:" in RTL, our translation). |
+| count | variant | `count` | `10 \| 5` | `10` | 10: segments touch in one pill, `segmentedProgress.height` (10). 5: separate pills, gap `space.2xs`, height 6 (no token). |
+| value | variant | `value` | `number` (0–100) | `0` | Rounded to the step (10 or 20). |
+| tone | variant | `tone` | `'neutral' \| 'success'` | `'neutral'` | Figma has `success` for `count=5` only. |
+
+Accessibility: `role="progressbar"` with the value; segments are decorative.
+
 ## Not in Figma yet
 | Set | What the handoff asks for | Handoff section | Status |
 |---|---|---|---|
 | Link | `external` (opens in a new tab, `external-link` icon) | §5 Link | Not built; use `hasTrailingIcon` + `trailingIcon` and native `target`. |
 | IconButton | `isLoading` (swap the icon to `loader-circle`) | §5 IconButton | Not built (no Figma property). |
 | TextInput | HTML input type (`email`, `password`, `search`…) — the Figma `type` prop (default / iconInside / phone) has the same name | §7 SignIn, Settings | Open for Ahmed and Hani: name for the HTML type. The sandbox renders `text` (`tel` for phone). |
+| FileUpload | `label`, `maxFiles`, `maxSize` | Extras (12 Nov) | Not built (no Figma property); native `accept` and `multiple` pass through. |
+| SegmentedProgress | `label` ("Progress") | §5 Progress | Not built: Figma's title is fixed copy. |
 | NumberInput | Arabic `aria-label`s for − / + | §5 NumberInput | Done 12 Dec: "تقليل" / "زيادة" when the field is RTL (our translation, flag for the content owner). |

@@ -1,0 +1,73 @@
+/*
+ * Tag — Figma 237:272. Badge subtle info look: bg.infoSubtle, font.body.xs text.info, radius.sm, height 24;
+ * padding start space.xs / end space.2xs, gap space.2xs. Remove button 16 (no token), icon 12 (badge.iconSize),
+ * hover bg.primarySubtleHover, focus ring. Disabled bg.disabled. Tokens only.
+ */
+.nl-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--nl-space-2xs);
+  box-sizing: border-box;
+  block-size: var(--nl-badge-height);
+  padding-inline-start: var(--nl-space-xs);
+  padding-inline-end: var(--nl-space-2xs);
+  border-radius: var(--nl-radius-sm);
+  background-color: var(--nl-bg-info-subtle);
+  color: var(--nl-text-info);
+  font-family: var(--nl-font-family-poppins);
+  font-size: var(--nl-font-size-12);
+  font-weight: var(--nl-font-weight-regular);
+  line-height: var(--nl-font-line-height-16);
+  white-space: nowrap;
+}
+
+.nl-tag:not(:has(.nl-tag__remove)) {
+  padding-inline-end: var(--nl-space-xs);
+}
+
+[dir='rtl'] .nl-tag {
+  font-family: var(--nl-font-family-ibm-plex-sans-arabic);
+  font-size: var(--nl-font-size-14);
+  line-height: var(--nl-font-line-height-20);
+}
+
+.nl-tag__remove {
+  display: grid;
+  place-items: center;
+  inline-size: var(--sandbox-tag-remove);
+  block-size: var(--sandbox-tag-remove);
+  padding: 0;
+  border: none;
+  border-radius: var(--nl-radius-xs);
+  background: transparent;
+  color: var(--nl-icon-info);
+  cursor: pointer;
+}
+
+.nl-tag__icon {
+  inline-size: var(--nl-badge-icon-size);
+  block-size: var(--nl-badge-icon-size);
+}
+
+.nl-tag__remove:not(:disabled):hover,
+[data-nl-state='hover'] .nl-tag:not(.nl-tag--disabled) .nl-tag__remove {
+  background-color: var(--nl-bg-primary-subtle-hover);
+}
+
+.nl-tag__remove:focus-visible,
+[data-nl-state='focus'] .nl-tag .nl-tag__remove {
+  outline: var(--sandbox-focus-gap) solid transparent;
+  box-shadow:
+    0 0 0 var(--sandbox-focus-gap) var(--nl-bg-surface),
+    0 0 0 var(--sandbox-focus-ring-outer) var(--nl-border-focus);
+}
+
+.nl-tag--disabled {
+  background-color: var(--nl-bg-disabled);
+  color: var(--nl-text-disabled);
+}
+
+.nl-tag--disabled .nl-tag__remove {
+  color: var(--nl-icon-disabled);
+  cursor: not-allowed;
+}

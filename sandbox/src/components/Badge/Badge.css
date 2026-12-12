@@ -1,0 +1,101 @@
+/*
+ * Badge — Figma 58:260. Fixed height badge.height (24) in every language, padding space.xs, gap space.2xs,
+ * radius.sm, font.body.xs (Arabic font.ar.body.md in the same 24px). Colours per variant × tone from the
+ * Figma bindings (12 Dec). Selectable chip: hover / focus / selected (aria-pressed) / disabled. Tokens only.
+ */
+.nl-badge {
+  --_bg: transparent;
+  --_fg: var(--nl-text-primary);
+  --_border: transparent;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--nl-space-2xs);
+  box-sizing: border-box;
+  block-size: var(--nl-badge-height);
+  padding-block: var(--nl-space-none);
+  padding-inline: calc(var(--nl-space-xs) - var(--nl-border-width-default));
+  border: var(--nl-border-width-default) solid var(--_border);
+  border-radius: var(--nl-radius-sm);
+  background-color: var(--_bg);
+  color: var(--_fg);
+  font-family: var(--nl-font-family-poppins);
+  font-size: var(--nl-font-size-12);
+  font-weight: var(--nl-font-weight-regular);
+  line-height: var(--nl-font-line-height-16);
+  white-space: nowrap;
+}
+
+[dir='rtl'] .nl-badge {
+  font-family: var(--nl-font-family-ibm-plex-sans-arabic);
+  font-size: var(--nl-font-size-14);
+  line-height: var(--nl-font-line-height-20);
+}
+
+.nl-badge__icon {
+  flex: none;
+  inline-size: var(--nl-badge-icon-size);
+  block-size: var(--nl-badge-icon-size);
+}
+
+/* subtle = bg.{tone}Subtle + text.{tone} */
+.nl-badge--subtle.nl-badge--neutral { --_bg: var(--nl-bg-neutral-subtle); --_fg: var(--nl-text-primary); }
+.nl-badge--subtle.nl-badge--brand { --_bg: var(--nl-bg-brand-subtle); --_fg: var(--nl-text-brand); }
+.nl-badge--subtle.nl-badge--info { --_bg: var(--nl-bg-info-subtle); --_fg: var(--nl-text-info); }
+.nl-badge--subtle.nl-badge--success { --_bg: var(--nl-bg-success-subtle); --_fg: var(--nl-text-success); }
+.nl-badge--subtle.nl-badge--warning { --_bg: var(--nl-bg-warning-subtle); --_fg: var(--nl-text-warning); }
+.nl-badge--subtle.nl-badge--error { --_bg: var(--nl-bg-error-subtle); --_fg: var(--nl-text-error); }
+.nl-badge--subtle.nl-badge--accent { --_bg: var(--nl-bg-accent-subtle); --_fg: var(--nl-text-accent); }
+
+/* outline = bg.surface + border.{tone} + text.{tone} */
+.nl-badge--outline { --_bg: var(--nl-bg-surface); }
+.nl-badge--outline.nl-badge--neutral { --_border: var(--nl-border-default); --_fg: var(--nl-text-primary); }
+.nl-badge--outline.nl-badge--brand { --_border: var(--nl-border-brand); --_fg: var(--nl-text-brand); }
+.nl-badge--outline.nl-badge--info { --_border: var(--nl-border-info); --_fg: var(--nl-text-info); }
+.nl-badge--outline.nl-badge--success { --_border: var(--nl-border-success); --_fg: var(--nl-text-success); }
+.nl-badge--outline.nl-badge--warning { --_border: var(--nl-border-warning); --_fg: var(--nl-text-warning); }
+.nl-badge--outline.nl-badge--error { --_border: var(--nl-border-error); --_fg: var(--nl-text-error); }
+.nl-badge--outline.nl-badge--accent { --_border: var(--nl-border-accent); --_fg: var(--nl-text-accent); }
+
+/* solid = bg.{tone} + text.onPrimary (warning text.onWarning, accent bg.accentStrong) */
+.nl-badge--solid { --_fg: var(--nl-text-on-primary); }
+.nl-badge--solid.nl-badge--neutral { --_bg: var(--nl-bg-neutral); }
+.nl-badge--solid.nl-badge--brand { --_bg: var(--nl-bg-brand); }
+.nl-badge--solid.nl-badge--info { --_bg: var(--nl-bg-info); }
+.nl-badge--solid.nl-badge--success { --_bg: var(--nl-bg-success); }
+.nl-badge--solid.nl-badge--warning { --_bg: var(--nl-bg-warning); --_fg: var(--nl-text-on-warning); }
+.nl-badge--solid.nl-badge--error { --_bg: var(--nl-bg-error); }
+.nl-badge--solid.nl-badge--accent { --_bg: var(--nl-bg-accent-strong); }
+
+/* selectable chip (neutral) */
+.nl-badge--selectable {
+  --_bg: var(--nl-bg-surface);
+  --_border: var(--nl-border-default);
+  cursor: pointer;
+}
+
+.nl-badge--selectable:not(:disabled):hover,
+[data-nl-state='hover'] .nl-badge--selectable:not(:disabled) {
+  --_bg: var(--nl-bg-hover);
+}
+
+.nl-badge--selectable:focus-visible,
+[data-nl-state='focus'] .nl-badge--selectable {
+  --_border: var(--nl-border-focus);
+  outline: var(--sandbox-focus-gap) solid transparent;
+  box-shadow:
+    0 0 0 var(--sandbox-focus-gap) var(--nl-bg-surface),
+    0 0 0 var(--sandbox-focus-ring-outer) var(--nl-border-focus);
+}
+
+.nl-badge--selectable[aria-pressed='true'] {
+  --_bg: var(--nl-bg-info);
+  --_border: transparent;
+  --_fg: var(--nl-text-on-primary);
+}
+
+.nl-badge--selectable:disabled {
+  --_bg: var(--nl-bg-disabled);
+  --_border: var(--nl-border-disabled);
+  --_fg: var(--nl-text-disabled);
+  cursor: not-allowed;
+}

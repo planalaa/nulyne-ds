@@ -1,0 +1,48 @@
+/*
+ * ColorSwatch — Figma 790:565. Label font.label.lg + 40 square (no token), radius.md, fill chart.level.N, gap
+ * space.xs; focus 2px border.focus (borderWidth.strong) + focus ring. Tokens only.
+ */
+.nl-color-swatch {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--nl-space-xs);
+}
+
+.nl-color-swatch__label {
+  color: var(--nl-text-primary);
+  font-family: var(--nl-font-family-poppins);
+  font-size: var(--nl-font-size-14);
+  font-weight: var(--nl-font-weight-medium);
+  line-height: var(--nl-font-line-height-20);
+}
+
+[dir='rtl'] .nl-color-swatch__label {
+  font-family: var(--nl-font-family-ibm-plex-sans-arabic);
+}
+
+.nl-color-swatch__swatch {
+  --_fill: var(--nl-chart-level-1);
+  box-sizing: border-box;
+  inline-size: var(--sandbox-color-swatch);
+  block-size: var(--sandbox-color-swatch);
+  padding: 0;
+  border: var(--nl-border-width-strong) solid transparent;
+  border-radius: var(--nl-radius-md);
+  background-color: var(--_fill);
+  cursor: pointer;
+}
+
+.nl-color-swatch__swatch--level-2 { --_fill: var(--nl-chart-level-2); }
+.nl-color-swatch__swatch--level-3 { --_fill: var(--nl-chart-level-3); }
+.nl-color-swatch__swatch--level-4 { --_fill: var(--nl-chart-level-4); }
+.nl-color-swatch__swatch--level-5 { --_fill: var(--nl-chart-level-5); }
+
+.nl-color-swatch__swatch:focus-visible,
+[data-nl-state='focus'] .nl-color-swatch .nl-color-swatch__swatch {
+  border-color: var(--nl-border-focus);
+  outline: var(--sandbox-focus-gap) solid transparent;
+  box-shadow:
+    0 0 0 var(--sandbox-focus-gap) var(--nl-bg-surface),
+    0 0 0 var(--sandbox-focus-ring-outer) var(--nl-border-focus);
+}

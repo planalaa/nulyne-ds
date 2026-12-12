@@ -1,0 +1,17 @@
+/* Divider — Figma 69:32. 1px borderWidth.default in border.subtle (handoff §5). Tokens only. */
+.nl-divider {
+  flex: none;
+  margin: 0;
+  border: none;
+  background-color: var(--nl-border-subtle);
+}
+
+.nl-divider--horizontal {
+  align-self: stretch;
+  block-size: var(--nl-border-width-default);
+}
+
+.nl-divider--vertical {
+  align-self: stretch;
+  inline-size: var(--nl-border-width-default);
+}

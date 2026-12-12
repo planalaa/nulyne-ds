@@ -1,0 +1,42 @@
+/*
+ * ProgressBar — Figma 135:333. Track bg.progressTrack, height progressBar.height.md / sm, radius.full; fill by
+ * tone (bg.progress, bg.progressSuccess / Warning / Error); value text font.body.md on the end side, gap
+ * space.xs. Fills from the start (the right in RTL). Percentages stay Latin. Tokens only.
+ */
+.nl-progress-bar {
+  --_fill: var(--nl-bg-progress);
+  --_height: var(--nl-progress-bar-height-md);
+  display: flex;
+  align-items: center;
+  gap: var(--nl-space-xs);
+  min-inline-size: 0;
+}
+
+.nl-progress-bar--sm { --_height: var(--nl-progress-bar-height-sm); }
+.nl-progress-bar--success { --_fill: var(--nl-bg-progress-success); }
+.nl-progress-bar--warning { --_fill: var(--nl-bg-progress-warning); }
+.nl-progress-bar--error { --_fill: var(--nl-bg-progress-error); }
+
+.nl-progress-bar__track {
+  display: flex;
+  flex: 1;
+  block-size: var(--_height);
+  border-radius: var(--nl-radius-full);
+  background-color: var(--nl-bg-progress-track);
+  overflow: hidden;
+}
+
+.nl-progress-bar__fill {
+  display: block;
+  border-radius: var(--nl-radius-full);
+  background-color: var(--_fill);
+}
+
+.nl-progress-bar__label {
+  flex: none;
+  color: var(--nl-text-primary);
+  font-family: var(--nl-font-family-poppins);
+  font-size: var(--nl-font-size-14);
+  font-weight: var(--nl-font-weight-regular);
+  line-height: var(--nl-font-line-height-20);
+}

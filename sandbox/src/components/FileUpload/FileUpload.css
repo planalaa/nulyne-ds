@@ -1,0 +1,114 @@
+/*
+ * FileUpload — Figma 154:41. Dashed 2px (borderWidth.strong) border.subtle, radius.sm, padding space.2xl /
+ * space.lg, gap space.sm; icon fileUpload.iconSize icon.subtle; title font.bodyStrong.md, hint font.body.xs
+ * text.secondary. dragOver: bg.infoSubtle + border.info + icon.info; error: border.error + hint text.error.
+ * Figma's dash is 6/4; CSS `dashed` can't set it (noted). Tokens only.
+ */
+.nl-file-upload {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--nl-space-sm);
+  box-sizing: border-box;
+  padding: calc(var(--nl-space-2xl) - var(--nl-border-width-strong)) calc(var(--nl-space-lg) - var(--nl-border-width-strong));
+  border: var(--nl-border-width-strong) dashed var(--nl-border-subtle);
+  border-radius: var(--nl-radius-sm);
+  text-align: center;
+}
+
+.nl-file-upload__icon {
+  inline-size: var(--nl-file-upload-icon-size);
+  block-size: var(--nl-file-upload-icon-size);
+  color: var(--nl-icon-subtle);
+}
+
+.nl-file-upload__text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--nl-space-2xs);
+}
+
+.nl-file-upload__titles {
+  display: contents;
+}
+
+.nl-file-upload__title {
+  color: var(--nl-text-primary);
+  font-family: var(--nl-font-family-poppins);
+  font-size: var(--nl-font-size-14);
+  font-weight: var(--nl-font-weight-medium);
+  line-height: var(--nl-font-line-height-20);
+}
+
+.nl-file-upload__hint {
+  color: var(--nl-text-secondary);
+  font-family: var(--nl-font-family-poppins);
+  font-size: var(--nl-font-size-12);
+  font-weight: var(--nl-font-weight-regular);
+  line-height: var(--nl-font-line-height-16);
+}
+
+[dir='rtl'] :is(.nl-file-upload__title, .nl-file-upload__hint) {
+  font-family: var(--nl-font-family-ibm-plex-sans-arabic);
+}
+
+[dir='rtl'] .nl-file-upload__hint {
+  font-size: var(--nl-font-size-14);
+  line-height: var(--nl-font-line-height-20);
+}
+
+.nl-file-upload__input {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.nl-file-upload__title--drop {
+  display: none;
+}
+
+.nl-file-upload:focus-within {
+  outline: var(--sandbox-focus-gap) solid transparent;
+  box-shadow:
+    0 0 0 var(--sandbox-focus-gap) var(--nl-bg-surface),
+    0 0 0 var(--sandbox-focus-ring-outer) var(--nl-border-focus);
+}
+
+/* dragOver (live, or forced in previews) */
+.nl-file-upload--drag-over,
+[data-nl-state='dragOver'] .nl-file-upload {
+  border-color: var(--nl-border-info);
+  background-color: var(--nl-bg-info-subtle);
+}
+
+:is(.nl-file-upload--drag-over, [data-nl-state='dragOver'] .nl-file-upload) .nl-file-upload__icon {
+  color: var(--nl-icon-info);
+}
+
+:is(.nl-file-upload--drag-over, [data-nl-state='dragOver'] .nl-file-upload) .nl-file-upload__title--idle {
+  display: none;
+}
+
+:is(.nl-file-upload--drag-over, [data-nl-state='dragOver'] .nl-file-upload) .nl-file-upload__title--drop {
+  display: inline;
+}
+
+/* error */
+.nl-file-upload--error {
+  border-color: var(--nl-border-error);
+}
+
+.nl-file-upload--error .nl-file-upload__icon {
+  color: var(--nl-icon-error);
+}
+
+.nl-file-upload__hint--error {
+  color: var(--nl-text-error);
+}

@@ -5,7 +5,10 @@
 export type InteractionState = 'hover' | 'focus' | 'pressed';
 
 /** One Figma variant (without dir), as code: its props, plus a forced CSS state if it is one. */
-export type FigmaVariant<P> = { name: string; props: P; state?: InteractionState };
+/** A forced state in previews: an interaction state, or a live state such as FileUpload's dragOver. */
+export type PreviewState = InteractionState | 'dragOver';
+
+export type FigmaVariant<P> = { name: string; props: P; state?: PreviewState };
 
 /** Every combination of the given axes, in axis order (first axis varies slowest). */
 export function cross<T extends Record<string, readonly unknown[]>>(axes: T): Array<{ [K in keyof T]: T[K][number] }> {

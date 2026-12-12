@@ -1,0 +1,15 @@
+/* AvatarStatus — Figma 63:38. online bg.success, offline icon.subtle; ring bg.surface at borderWidth.strong (inside). Tokens only. */
+.nl-avatar-status {
+  --_size: var(--nl-avatar-status-size-sm);
+  display: inline-block;
+  box-sizing: border-box;
+  inline-size: var(--_size);
+  block-size: var(--_size);
+  border: var(--nl-border-width-strong) solid var(--nl-bg-surface);
+  border-radius: var(--nl-radius-full);
+  background-color: var(--nl-bg-success);
+}
+
+.nl-avatar-status--offline {
+  background-color: var(--nl-icon-subtle);
+}

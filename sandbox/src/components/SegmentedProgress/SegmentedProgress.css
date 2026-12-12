@@ -1,0 +1,61 @@
+/*
+ * SegmentedProgress — Figma 135:679. Header: "Progress:" font.bodyStrong.xs text.secondary + value text.link,
+ * space-between; gap space.sm. count 10: segments touch inside one pill (segmentedProgress.height, radius.full).
+ * count 5: separate pills, gap space.2xs, height 6 (no token). Fill bg.progress / bg.progressSuccess. Tokens only.
+ */
+.nl-segmented-progress {
+  --_fill: var(--nl-bg-progress);
+  display: flex;
+  flex-direction: column;
+  gap: var(--nl-space-sm);
+  min-inline-size: 0;
+}
+
+.nl-segmented-progress--success { --_fill: var(--nl-bg-progress-success); }
+
+.nl-segmented-progress__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--nl-font-family-poppins);
+  font-size: var(--nl-font-size-12);
+  font-weight: var(--nl-font-weight-medium);
+  line-height: var(--nl-font-line-height-16);
+}
+
+[dir='rtl'] .nl-segmented-progress__title {
+  font-family: var(--nl-font-family-ibm-plex-sans-arabic);
+  font-size: var(--nl-font-size-14);
+  line-height: var(--nl-font-line-height-20);
+}
+
+.nl-segmented-progress__title { color: var(--nl-text-secondary); }
+.nl-segmented-progress__value { color: var(--nl-text-link); }
+
+.nl-segmented-progress__segments {
+  display: flex;
+}
+
+.nl-segmented-progress__segment {
+  flex: 1;
+  background-color: var(--nl-bg-progress-track);
+}
+
+.nl-segmented-progress__segment--filled {
+  background-color: var(--_fill);
+}
+
+.nl-segmented-progress--count-10 .nl-segmented-progress__segments {
+  block-size: var(--nl-segmented-progress-height);
+  border-radius: var(--nl-radius-full);
+  overflow: hidden;
+}
+
+.nl-segmented-progress--count-5 .nl-segmented-progress__segments {
+  gap: var(--nl-space-2xs);
+}
+
+.nl-segmented-progress--count-5 .nl-segmented-progress__segment {
+  block-size: var(--sandbox-segment-height-5);
+  border-radius: var(--nl-radius-full);
+}

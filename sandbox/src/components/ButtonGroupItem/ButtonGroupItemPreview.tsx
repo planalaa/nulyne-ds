@@ -1,12 +1,12 @@
 import { ButtonGroupContext, ButtonGroupItem } from './ButtonGroupItem';
 import type { ButtonGroupItemVariantProps } from './ButtonGroupItem.variants';
-import type { InteractionState } from '../shared/variants';
+import type { PreviewState } from '../shared/variants';
 
 /**
  * Preview only: shows one item in a position (start, middle, end, only) by placing it in a small
  * group with neighbours, as ButtonGroup will (batch 5). The item under test is labelled; neighbours are plain.
  */
-export function ButtonGroupItemPreview({ position, isSelected, size, label, neighbour, state }: ButtonGroupItemVariantProps & { label: string; neighbour: string; state?: InteractionState }) {
+export function ButtonGroupItemPreview({ position, isSelected, size, label, neighbour, state }: ButtonGroupItemVariantProps & { label: string; neighbour: string; state?: PreviewState }) {
   const item = (
     <ButtonGroupItem key="item" value="item" data-nl-state={state}>
       {label}

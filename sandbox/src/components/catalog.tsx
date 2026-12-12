@@ -1,4 +1,24 @@
 import { ArrowRight, EllipsisVertical, Plus, Search } from 'lucide-react';
+import { AvatarStatus } from './AvatarStatus';
+import { figmaVariants as avatarStatusVariants } from './AvatarStatus/AvatarStatus.variants';
+import { Badge } from './Badge';
+import { figmaVariants as badgeVariants } from './Badge/Badge.variants';
+import { ColorSwatch } from './ColorSwatch';
+import { figmaVariants as colorSwatchVariants } from './ColorSwatch/ColorSwatch.variants';
+import { Divider } from './Divider';
+import { figmaVariants as dividerVariants } from './Divider/Divider.variants';
+import { EntityTag } from './EntityTag';
+import { figmaVariants as entityTagVariants } from './EntityTag/EntityTag.variants';
+import { FileUpload } from './FileUpload';
+import { figmaVariants as fileUploadVariants } from './FileUpload/FileUpload.variants';
+import { ProgressBar } from './ProgressBar';
+import { figmaVariants as progressBarVariants } from './ProgressBar/ProgressBar.variants';
+import { RatingOption, RatingScaleContext } from './RatingOption';
+import { figmaVariants as ratingOptionVariants } from './RatingOption/RatingOption.variants';
+import { SegmentedProgress } from './SegmentedProgress';
+import { figmaVariants as segmentedProgressVariants } from './SegmentedProgress/SegmentedProgress.variants';
+import { Tag } from './Tag';
+import { figmaVariants as tagVariants } from './Tag/Tag.variants';
 import type { ReactNode } from 'react';
 import { Button } from './Button';
 import { figmaVariants as buttonVariants } from './Button/Button.variants';
@@ -25,6 +45,8 @@ import { figmaVariants as toggleVariants } from './Toggle/Toggle.variants';
 /** Sample text: English, or Arabic when the page is RTL (Arabic samples are our own). */
 const t = (en: string, ar: string) => (document.documentElement.dir === 'rtl' ? ar : en);
 const fieldWidth = { inlineSize: 'var(--nl-filter-bar-filter-width)' };
+const wideWidth = { inlineSize: 'var(--nl-filter-bar-search-max-width)' };
+const entityCodes = { pillar: 'P3', goal: 'G3', enabler: 'EN1', aspiration: 'A1', mission: 'M1', initiative: 'I2', project: 'PR4', value: 'V2' } as const;
 
 /**
  * Built components shown on the sandbox Components page, keyed by Figma set name.
@@ -70,4 +92,56 @@ export const catalog: Record<string, () => ReactNode> = {
   Checkbox: () => <VariantMatrix variants={checkboxVariants} render={(p) => <Checkbox {...p} label={t('Label', 'التسمية')} />} />,
   Radio: () => <VariantMatrix variants={radioVariants} render={(p) => <Radio {...p} label={t('Label', 'التسمية')} />} />,
   Toggle: () => <VariantMatrix variants={toggleVariants} render={(p) => <Toggle {...p} label={t('Label', 'التسمية')} />} />,
+  RatingOption: () => (
+    <VariantMatrix
+      variants={ratingOptionVariants}
+      render={(p) => (
+        <div role="radiogroup" aria-label={t('Rating', 'التقييم')}>
+          <RatingScaleContext.Provider value={{ value: p.isSelected ? 5 : undefined }}>
+            <RatingOption value={5} label={t('Excellent', 'ممتاز')} />
+          </RatingScaleContext.Provider>
+        </div>
+      )}
+    />
+  ),
+  ColorSwatch: () => <VariantMatrix variants={colorSwatchVariants} render={(p) => <ColorSwatch {...p} label={t('Color', 'اللون')} />} />,
+  FileUpload: () => (
+    <VariantMatrix
+      variants={fileUploadVariants}
+      render={(p) => (
+        <div style={wideWidth}>
+          <FileUpload title={t('Drop files here to upload', 'اسحب الملفات وأفلتها هنا للرفع')} hint={t('PDF, PNG, JPG, DOCX — up to 10 files', 'PDF أو PNG أو JPG أو DOCX — حتى ١٠ ملفات')} error={p.hasError ? t('This file type is not supported. Use PDF, PNG, JPG or DOCX.', 'هذا النوع من الملفات غير مدعوم. استخدم PDF أو PNG أو JPG أو DOCX.') : undefined} />
+        </div>
+      )}
+    />
+  ),
+  Badge: () => (
+    <VariantMatrix
+      variants={badgeVariants}
+      render={({ variant, tone, isSelected, disabled }) =>
+        variant === 'selectable' ? (
+          <Badge variant="selectable" aria-pressed={isSelected} disabled={disabled}>
+            {t('Badge', 'شارة')}
+          </Badge>
+        ) : (
+          <Badge variant={variant} tone={tone}>{t('Badge', 'شارة')}</Badge>
+        )
+      }
+    />
+  ),
+  Tag: () => <VariantMatrix variants={tagVariants} render={(p) => <Tag {...p}>{t('Digital', 'رقمي')}</Tag>} />,
+  EntityTag: () => <VariantMatrix variants={entityTagVariants} render={(p) => <EntityTag {...p} label={entityCodes[p.type]} />} />,
+  AvatarStatus: () => <VariantMatrix variants={avatarStatusVariants} render={(p) => <AvatarStatus {...p} />} />,
+  Divider: () => (
+    <VariantMatrix
+      variants={dividerVariants}
+      render={(p) => (
+        <div style={{ ...fieldWidth, display: 'flex', flexDirection: p.orientation === 'vertical' ? 'row' : 'column', justifyContent: 'center', blockSize: 'var(--nl-space-2xl)' }}>
+          <Divider {...p} />
+        </div>
+      )}
+    />
+  ),
+  ProgressBar: () => <VariantMatrix variants={progressBarVariants} render={(p) => <div style={fieldWidth}><ProgressBar {...p} aria-label={t('Progress', 'التقدم')} /></div>} />,
+  SegmentedProgress: () => <VariantMatrix variants={segmentedProgressVariants} render={(p) => <div style={fieldWidth}><SegmentedProgress {...p} aria-label={t('Progress', 'التقدم')} /></div>} />,
 };

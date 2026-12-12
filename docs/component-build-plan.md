@@ -35,6 +35,29 @@ All 10 Figma sets: no raw value, no primitive binding, no broken variable, RTL t
 - **FAIL (new, Figma only — in the audit as F42–F51, group (a)):** N-1 IconButton description has literal `&amp;…` codes · N-2 IconButton description says "same variants as Button" (it has 9 of 13) · N-3 ButtonGroupItem `&amp;quot;` · N-4 Link `&amp;…` and `&quot;` · N-5 TextInput description escaped three times · N-6 Textarea, N-7 NumberInput, N-8 Checkbox, N-9 Radio, N-10 Toggle literal `&lt;` `&gt;` `&quot;` · N-11 closed: `rules.md` now says one docs container per component set (12 Dec).
 - **Skipped:** B-4 / F31 (closed in docs).
 
+## Batch 2 notes (12 Dec)
+- **How Figma was compared:** bindings read for every LTR variant of all 10 sets (ProgressBar values 0/50/100 per tone and size), one Figma screenshot per set next to the Storybook matrix (Light/Dark, LTR/RTL). Variant coverage 194 / 194 (`check-variants`: 20 components). Components page: 20 of 88, 665 cells, no console errors.
+- **Fixed while checking:** forced-state selectors now match through preview wrappers (FileUpload dragOver, RatingOption hover/focus); FileUpload's file input had no name (axe `label`) — now labelled by the title and described by the hint.
+- **Accessibility (axe, Light + LTR and Dark + RTL):** token contrast only, for Mustafa: `text.link` on `bg.page` 4.32:1 (SegmentedProgress value, same as F41) · `text.inverse` on `entityTag.project` 4.37:1 (EntityTag PR letter, Light and Dark) · `text.secondary` on `bg.infoSubtle` 4.23:1 (FileUpload dragOver hint, Light). Disabled Tag text is exempt (inactive component).
+- **No token, written once in `no-token.css`:** RatingOption tile 48, ColorSwatch 40, Tag remove 16, EntityTag letter 16 / 32, SegmentedProgress `count=5` height 6. The `size/*` primitives exist (48, 40, 16, 32, 6) but components can't use primitives (rule 1); all six are unbound in Figma.
+- **Shared:** `useIsRtl` hook for built-in text (labels, fixed copy) — NumberInput now uses it too. `PreviewState` adds `dragOver` to the preview hook.
+- **Arabic we wrote (flag for the content owner):** Tag "إزالة {label}", AvatarStatus "متصل" / "غير متصل", EntityTag type names, ColorSwatch "المستوى N". FileUpload's dragOver "أفلت الملفات للرفع" and SegmentedProgress "التقدم:" are Figma's own text.
+
+### Reviewer, batch 2 (12 Dec)
+All 10 Figma sets: no unbound fill, stroke, radius, padding, gap, text style or effect; no primitive binding; instances local; every bound token has WEB `var(--nl-…)` and a description. No code FAIL.
+- **OPEN (known):** T1-2 / F27 ColorSwatch `chart/level/N` · T1-5 / F25 EntityTag `entityTag/*` · F35 `bg/progressTrack` description (ProgressBar, SegmentedProgress) · C3-6 / F9 Divider default not top-left · C3-7 / F10 ProgressBar `value` order and SegmentedProgress `count` order · C3-11 / F21 EntityTag entity kinds.
+- **FAIL (new, Figma only — not in the audit yet):**
+  - N-12 SegmentedProgress: all 24 `count=5` variants store a black fallback in 72 segment paints (bound to `bg/progressTrack` / `bg/progress`), so Figma renders them black (e.g. 1739:238). High.
+  - N-13 ProgressBar RTL labels (104) and N-14 SegmentedProgress RTL values (22) use Arabic-Indic digits (٤٠٪); `rules.md` says percentages use Latin digits (question #23 still open). Code uses Latin. High.
+  - N-15 FileUpload RTL `hint` (154:16) starts with "PDF" without U+200F. Medium.
+  - N-16 SegmentedProgress value text binds `text/link` but isn't a link (rule 3). Code follows Figma. Medium.
+  - N-17 AvatarStatus `offline` fill binds `icon/subtle` (icon tokens are for strokes). Code follows Figma. Medium.
+  - N-18 Badge: `variant=selectable` is a behaviour, and `state` exists only for it (52, not a full matrix); `dir` before `state`. Medium.
+  - N-19 to N-25 descriptions with escape codes: Badge and EntityTag escaped several times; FileUpload, Tag, Divider, ProgressBar, SegmentedProgress literal `&quot;` (Divider also `&lt;` `&gt;`). High.
+  - N-26 No docs container of their own: RatingOption, ColorSwatch (Controls), EntityTag (Badge page). Medium.
+- **Skipped (closed in docs):** C1-R4 RatingOption RTL score style, C1-R5 EntityTag RTL letter styles (F4); N-11 docs containers per page.
+- **Checked as fine:** Tag RTL sample "وسم ١" is a count (Arabic-Indic allowed).
+
 ## Icons (lucide-react 1.90.0)
 1,666 Figma `icon/*` names compared with lucide-react 1.90.0 (2,505 icons, 12 Dec): **1,648 match exactly** (the kebab name is the same); 18 don't:
 - **Brand logos, not in lucide-react 1.x (16):** chromium, codepen, codesandbox, dribbble, facebook, figma, framer, github, gitlab, instagram, linkedin, slack, trello, twitch, twitter, youtube.
@@ -81,16 +104,16 @@ Not yet checked: whether any of the 18 is the default icon of a component set. E
 | 8 | Checkbox | Controls | 66:107 | 24 | — | 0 | 1 | committed | Built + Figma compared: all checked × state match, LTR and RTL. 2 icons |
 | 9 | Radio | Controls | 66:164 | 16 | — | 0 | 1 | committed | Built + Figma compared: all checked × state match, LTR and RTL. |
 | 10 | Toggle | Controls | 66:229 | 16 | — | 0 | 1 | committed | Built + Figma compared: knob on the end when on, left in RTL — matches Figma RTL. |
-| 11 | RatingOption | Controls | 735:408 | 8 | — | 0 | 2 | todo |  |
-| 12 | ColorSwatch | Controls | 790:565 | 20 | — | 0 | 2 | todo |  |
-| 13 | FileUpload | File upload | 154:41 | 6 | — | 0 | 2 | todo | 1 icon |
-| 14 | Badge | Badge | 58:260 | 52 | — | 0 | 2 | todo | 2 icons |
-| 15 | Tag | Badge | 237:272 | 8 | — | 0 | 2 | todo | Audit: F32 1 icon |
-| 16 | EntityTag | Badge | 941:792 | 32 | — | 0 | 2 | todo | Audit: F21, F25 |
-| 17 | AvatarStatus | Avatar | 63:38 | 2 | — | 0 | 2 | todo |  |
-| 18 | Divider | Divider | 69:32 | 2 | — | 0 | 2 | todo | Audit: F9 |
-| 19 | ProgressBar | Progress | 135:333 | 208 | — | 0 | 2 | todo | Audit: F10 |
-| 20 | SegmentedProgress | Progress | 135:679 | 46 | — | 0 | 2 | todo | Audit: F10 |
+| 11 | RatingOption | Controls | 735:408 | 8 | — | 0 | 2 | committed | Built + Figma compared: matches (tile hidden on bg.page by default, as Figma). `selected` comes from RatingScale's context (batch 5); role radio. Tile 48 no token. |
+| 12 | ColorSwatch | Controls | 790:565 | 20 | — | 0 | 2 | committed | Built + Figma compared: matches. Fill `chart.level.N`; `<button>` with "{label}: Level N". Square 40 no token. |
+| 13 | FileUpload | File upload | 154:41 | 6 | — | 0 | 2 | committed | Built + Figma compared: matches; preview copy word for word from Figma. Real file input over the zone (labelled by the title, described by the hint); focus ring added (Figma has no focus variant). Dash 6/4 not possible in CSS `dashed`. 1 icon |
+| 14 | Badge | Badge | 58:260 | 52 | — | 0 | 2 | committed | Built + Figma compared: matches. `selectable` is a `<button>` with `aria-pressed`. Matrix shows no check on selected (as Figma); handoff's `check` icon is a story. 2 icons |
+| 15 | Tag | Badge | 237:272 | 8 | — | 0 | 2 | committed | Built + Figma compared: matches. Remove button "Remove {label}" / "إزالة {label}" (our translation). Remove 16 no token. Audit: F32 1 icon |
+| 16 | EntityTag | Badge | 941:792 | 32 | — | 0 | 2 | committed | Built + Figma compared: matches (code after the letter, mirrored in RTL; codes stay Latin). `role=img`, name "{type} {code}"; Arabic type names our translation. Letter boxes 16/32 no token. Audit: F21, F25 |
+| 17 | AvatarStatus | Avatar | 63:38 | 2 | — | 0 | 2 | committed | Built + Figma compared: matches. Size `avatar.statusSize.sm` alone; Avatar (batch 5) sets the rest. "Online"/"Offline" (Arabic ours). |
+| 18 | Divider | Divider | 69:32 | 2 | — | 0 | 2 | committed | Built + Figma compared: matches. `<hr>` / `role=separator`. Audit: F9 |
+| 19 | ProgressBar | Progress | 135:333 | 208 | — | 0 | 2 | committed | Built + Figma compared: matches; fills from the start (right in RTL). Value Latin digits (Figma RTL shows ٥٠٪, open #23). Audit: F10 |
+| 20 | SegmentedProgress | Progress | 135:679 | 46 | — | 0 | 2 | committed | Built + Figma compared: matches the bindings. Figma's own render of `count=5` shows black segments (stale fallback colour, reviewer). Title "Progress:" / "التقدم:" fixed copy (matches Figma). count=5 height 6 no token. Audit: F10 |
 | 21 | CircularProgress | Progress | 135:917 | 60 | — | 0 | 3 | todo | Audit: F10 |
 | 22 | BulletItem | Result parts | 650:19 | 20 | — | 0 | 3 | todo |  |
 | 23 | CardText | Card | 193:467 | 4 | — | 0 | 3 | todo | Audit: F25 |
@@ -170,7 +193,7 @@ Not yet checked: whether any of the 18 is the default icon of a component set. E
 | Batch | Sets | Variants | Status |
 |---|---|---|---|
 | 1 | 10 | 807 | committed (12 Dec) |
-| 2 | 10 | 384 | todo |
+| 2 | 10 | 384 | committed (12 Dec) |
 | 3 | 10 | 127 | todo |
 | 4 | 10 | 149 | todo |
 | 5 | 10 | 312 | todo |

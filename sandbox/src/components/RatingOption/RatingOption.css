@@ -1,0 +1,75 @@
+/*
+ * RatingOption — Figma 735:408. Tile 48 (no token), radius.md, bg.surfaceSunken; hover bg.hover; selected
+ * bg.accentSubtle + border.accent + value text.accent; focus border.focus + focus ring. Value font.title.md
+ * text.secondary (scores stay Latin); label font.body.sm text.primary; gap space.sm. Tokens only.
+ */
+.nl-rating-option {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--nl-space-sm);
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--nl-text-primary);
+  cursor: pointer;
+}
+
+.nl-rating-option__tile {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  inline-size: var(--sandbox-rating-tile);
+  block-size: var(--sandbox-rating-tile);
+  border: var(--nl-border-width-default) solid transparent;
+  border-radius: var(--nl-radius-md);
+  background-color: var(--nl-bg-surface-sunken);
+}
+
+.nl-rating-option__value {
+  color: var(--nl-text-secondary);
+  font-family: var(--nl-font-family-poppins);
+  font-size: var(--nl-font-size-18);
+  font-weight: var(--nl-font-weight-semibold);
+  line-height: var(--nl-font-line-height-24);
+}
+
+.nl-rating-option__label {
+  font-family: var(--nl-font-family-poppins);
+  font-size: var(--nl-font-size-13);
+  font-weight: var(--nl-font-weight-regular);
+  line-height: var(--nl-font-line-height-20);
+}
+
+[dir='rtl'] .nl-rating-option__label {
+  font-family: var(--nl-font-family-ibm-plex-sans-arabic);
+}
+
+.nl-rating-option:hover .nl-rating-option__tile,
+[data-nl-state='hover'] .nl-rating-option .nl-rating-option__tile {
+  background-color: var(--nl-bg-hover);
+}
+
+.nl-rating-option--selected .nl-rating-option__tile,
+.nl-rating-option--selected:hover .nl-rating-option__tile {
+  border-color: var(--nl-border-accent);
+  background-color: var(--nl-bg-accent-subtle);
+}
+
+.nl-rating-option--selected .nl-rating-option__value {
+  color: var(--nl-text-accent);
+}
+
+.nl-rating-option:focus-visible,
+[data-nl-state='focus'] .nl-rating-option {
+  outline: none;
+}
+
+.nl-rating-option:focus-visible .nl-rating-option__tile,
+[data-nl-state='focus'] .nl-rating-option .nl-rating-option__tile {
+  border-color: var(--nl-border-focus);
+  outline: var(--sandbox-focus-gap) solid transparent;
+  box-shadow:
+    0 0 0 var(--sandbox-focus-gap) var(--nl-bg-surface),
+    0 0 0 var(--sandbox-focus-ring-outer) var(--nl-border-focus);
+}
