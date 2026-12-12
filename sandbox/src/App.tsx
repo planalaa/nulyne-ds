@@ -229,7 +229,7 @@ function TokensPage({ theme, dir }: { theme: Theme; dir: Dir }) {
         <p className="note">Hover, press, or Tab to it for the focus ring. Matches Button 51:980 in Figma.</p>
         <div className="button-demo">
           <div className="button-stage">
-            <button type="button" className="nl-button" lang={dir === 'rtl' ? 'ar' : 'en'}>
+            <button type="button" className="nl-token-button" lang={dir === 'rtl' ? 'ar' : 'en'}>
               {dir === 'rtl' ? 'حفظ' : 'Save'}
             </button>
             <pre className="code mono">{buttonCss.trim()}</pre>

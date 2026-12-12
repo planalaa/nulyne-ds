@@ -1,0 +1,36 @@
+/* Checkbox — Figma 66:107. Box checkbox.size, radius.sm; mark checkbox.iconSize (check / minus). Tokens only. */
+.nl-checkbox__box {
+  inline-size: var(--nl-checkbox-size);
+  block-size: var(--nl-checkbox-size);
+  border: var(--nl-border-width-default) solid var(--nl-border-strong);
+  border-radius: var(--nl-radius-sm);
+  background-color: var(--nl-bg-surface);
+}
+
+.nl-checkbox__mark {
+  inline-size: var(--nl-checkbox-icon-size);
+  block-size: var(--nl-checkbox-icon-size);
+  color: var(--nl-icon-on-primary);
+  pointer-events: none;
+}
+
+.nl-checkbox--checked .nl-checkbox__box {
+  border-color: var(--nl-border-accent);
+  background-color: var(--nl-bg-accent);
+}
+
+.nl-checkbox:not(.nl-control--disabled):hover .nl-checkbox__box,
+[data-nl-state='hover'] > .nl-checkbox:not(.nl-control--disabled) .nl-checkbox__box {
+  background-color: var(--nl-bg-hover);
+}
+
+.nl-checkbox--checked:not(.nl-control--disabled):hover .nl-checkbox__box,
+[data-nl-state='hover'] > .nl-checkbox--checked:not(.nl-control--disabled) .nl-checkbox__box {
+  border-color: var(--nl-bg-accent-hover);
+  background-color: var(--nl-bg-accent-hover);
+}
+
+.nl-control--disabled .nl-checkbox__box {
+  border-color: var(--nl-border-disabled);
+  background-color: var(--nl-bg-disabled);
+}

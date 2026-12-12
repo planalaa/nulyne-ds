@@ -1,5 +1,5 @@
 /* Button, primary, md — as Button 51:980 in Figma. Label style font/body/md (font/ar/body/md in RTL). */
-.nl-button {
+.nl-token-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -19,15 +19,15 @@
   cursor: pointer;
 }
 
-.nl-button:hover {
+.nl-token-button:hover {
   background-color: var(--nl-bg-primary-hover);
 }
 
-.nl-button:active {
+.nl-token-button:active {
   background-color: var(--nl-bg-primary-pressed);
 }
 
-.nl-button:focus-visible {
+.nl-token-button:focus-visible {
   /* A transparent outline keeps a visible ring in forced-colours mode. */
   outline: var(--sandbox-focus-gap) solid transparent;
   box-shadow:
@@ -35,6 +35,6 @@
     0 0 0 var(--sandbox-focus-ring-outer) var(--nl-border-focus);
 }
 
-[dir='rtl'] .nl-button {
+[dir='rtl'] .nl-token-button {
   font-family: var(--nl-font-family-ibm-plex-sans-arabic);
 }

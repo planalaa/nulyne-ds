@@ -11,7 +11,7 @@
     "tokens:export": "node scripts/figma-to-dtcg.mjs",
     "dev": "npm run tokens && vite --config sandbox/vite.config.ts",
     "storybook": "npm run tokens && storybook dev -c sandbox/.storybook -p 6006 --no-open",
-    "sandbox:check": "npm run tokens && tsc -p sandbox/tsconfig.json && node scripts/check-sandbox.mjs",
+    "sandbox:check": "npm run tokens && tsc -p sandbox/tsconfig.json && node scripts/check-sandbox.mjs && node scripts/check-variants.mjs",
     "build": "npm run sandbox:check && vite build --config sandbox/vite.config.ts"
   },
   "devDependencies": {

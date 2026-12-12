@@ -1,0 +1,37 @@
+/* Radio — Figma 66:164. Circle radio.size, radius.full; dot radio.dotSize in icon.onPrimary. Tokens only. */
+.nl-radio__circle {
+  inline-size: var(--nl-radio-size);
+  block-size: var(--nl-radio-size);
+  border: var(--nl-border-width-default) solid var(--nl-border-strong);
+  border-radius: var(--nl-radius-full);
+  background-color: var(--nl-bg-surface);
+}
+
+.nl-radio__dot {
+  inline-size: var(--nl-radio-dot-size);
+  block-size: var(--nl-radio-dot-size);
+  border-radius: var(--nl-radius-full);
+  background-color: var(--nl-icon-on-primary);
+  pointer-events: none;
+}
+
+.nl-radio--checked .nl-radio__circle {
+  border-color: var(--nl-border-accent);
+  background-color: var(--nl-bg-accent);
+}
+
+.nl-radio:not(.nl-control--disabled):hover .nl-radio__circle,
+[data-nl-state='hover'] > .nl-radio:not(.nl-control--disabled) .nl-radio__circle {
+  background-color: var(--nl-bg-hover);
+}
+
+.nl-radio--checked:not(.nl-control--disabled):hover .nl-radio__circle,
+[data-nl-state='hover'] > .nl-radio--checked:not(.nl-control--disabled) .nl-radio__circle {
+  border-color: var(--nl-bg-accent-hover);
+  background-color: var(--nl-bg-accent-hover);
+}
+
+.nl-control--disabled .nl-radio__circle {
+  border-color: var(--nl-border-disabled);
+  background-color: var(--nl-bg-disabled);
+}

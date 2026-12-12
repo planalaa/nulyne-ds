@@ -1,0 +1,36 @@
+/* IconButton — Figma 51:1581. Colours come from Button.css; this file makes it square. Tokens only. */
+.nl-icon-button {
+  --_icon-size: var(--nl-icon-button-icon-size-md);
+  inline-size: var(--nl-control-height-md);
+  padding-inline: var(--nl-space-none);
+}
+
+.nl-icon-button.nl-button--sm {
+  --_icon-size: var(--nl-icon-button-icon-size-sm);
+  inline-size: var(--nl-control-height-sm);
+}
+
+.nl-icon-button.nl-button--lg {
+  --_icon-size: var(--nl-icon-button-icon-size-lg);
+  inline-size: var(--nl-control-height-lg);
+}
+
+/* IconButton secondary binds the icon to icon.link (Button binds it to text.onPrimarySubtle). */
+.nl-icon-button.nl-button--secondary {
+  --_icon: var(--nl-icon-link);
+}
+
+/* errorSubtle on IconButton is the delete style (handoff §5 Table): errorSubtle fill, icon.error. */
+.nl-icon-button.nl-button--errorSubtle {
+  --_bg: var(--nl-bg-error-subtle);
+  --_bg-hover: var(--nl-bg-error-subtle-hover);
+  --_icon: var(--nl-icon-error);
+}
+
+.nl-icon-button.nl-button--disabled {
+  --_icon: var(--nl-icon-disabled);
+}
+
+.nl-icon-button.nl-button--disabled.nl-button--errorSubtle {
+  --_bg: var(--nl-bg-disabled);
+}

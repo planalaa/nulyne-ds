@@ -17,11 +17,23 @@ Source of truth for building the 88 component sets on the "— Components —" p
 4. Commit the batch, update this file, then stop and report (built, differences found, open items) and wait for "continue".
 
 ## Blockers and open points
-- **Handoff file:** `docs/source/frontend-handoff.md` is not in this folder yet. The registry and the accessibility notes need it. Batch 1 does not start without it.
+- **Handoff file:** `docs/source/frontend-handoff.md` (the claude.ai Project version, ending with §19.4). Newer sections win.
 - **Sets outside the 88 that some sets contain (decided 12 Dec):**
   - **Flag** (Iconography) — TextInput `type=phone` shows a placeholder where the flag goes; no Flag component yet.
   - **FeaturedIcon** (Data display) — built as a helper component before batch 7 (EmptyState), also used by ConfirmDialog (batch 8). Row 0a below.
   - **Logo, LogoMark** (Logo page) — SVG assets exported from Figma before batch 9 (Sidebar). Row 0b below.
+
+## Batch 1 notes (12 Dec)
+- **How Figma was compared:** bindings read for every variant and state (size md / LTR per set, plus sizes), one Figma screenshot per set next to the Storybook matrix (Light/Dark, LTR/RTL), and DOM measurements (heights, padding, gaps). Every Figma variant without `dir` exists in code (`scripts/check-variants.mjs`: 471 / 471).
+- **Accessibility:** axe on every matrix, Light + LTR and Dark + RTL: only colour contrast on `text.link` (outline Button, Link default) on `bg.page` / `bg.selected` — a token question for Mustafa, not a code bug. Dark + RTL clean.
+- **Typography:** components use the `font/*` primitives (size, line height, weight) because text styles are not tokens yet (audit N1, typography proposal in `docs/tokens.md`).
+- **Preview hook:** `data-nl-state="hover|focus|pressed"` forces a CSS state in previews (matrix, Components page). Not part of the component API.
+
+### Reviewer, batch 1 (12 Dec)
+All 10 Figma sets: no raw value, no primitive binding, no broken variable, RTL text all `font/ar/*`, instances all local. Code FAIL found through it and fixed: ButtonGroupItem and NumberInput default `size` is `sm` in Figma (code had `md`).
+- **OPEN (known):** T1-4 / F26 padding token forms (Button, ButtonGroupItem, TextInput) · C3-1 / F11 Link `default` · C3-5 / F9 NumberInput default variant not top-left · B-1 / F28 Button description · B-3 / F30 Button icon strokes on `text/*` tokens.
+- **FAIL (new, Figma only — not added to the audit yet):** N-1 IconButton description has literal `&amp;…` codes · N-2 IconButton description says "same variants as Button" (it has 9 of 13) · N-3 ButtonGroupItem `&amp;quot;` · N-4 Link `&amp;…` and `&quot;` · N-5 TextInput description escaped three times · N-6 Textarea, N-7 NumberInput, N-8 Checkbox, N-9 Radio, N-10 Toggle literal `&lt;` `&gt;` `&quot;` · N-11 TextInput page has 3 docs containers and Controls 2 (rule: one per page — needs a decision).
+- **Skipped:** B-4 / F31 (closed in docs).
 
 ## Icons (lucide-react 1.90.0)
 1,666 Figma `icon/*` names compared with lucide-react 1.90.0 (2,505 icons, 12 Dec): **1,648 match exactly** (the kebab name is the same); 18 don't:
@@ -59,16 +71,16 @@ Not yet checked: whether any of the 18 is the default icon of a component set. E
 ## Sets
 | # | Set | Page | Node | Variants | Depends on | Depth | Batch | Status | Notes |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | Button | Button | 51:980 | 390 | — | 0 | 1 | todo | Audit: F28, F29, F30 3 icons |
-| 2 | IconButton | Button | 51:1581 | 135 | — | 0 | 1 | todo | 1 icon |
-| 3 | ButtonGroupItem | ButtonGroup | 103:291 | 72 | — | 0 | 1 | todo | 1 icon |
-| 4 | Link | Link | 69:28 | 12 | — | 0 | 1 | todo | Audit: F11 2 icons |
-| 5 | TextInput | TextInput | 71:1644 | 108 | — (Flag@Iconography) | 0 | 1 | todo | type=phone: placeholder where the Flag goes (decided 12 Dec, no Flag component). 3 icons |
-| 6 | Textarea | TextInput | 207:585 | 10 | — | 0 | 1 | todo |  |
-| 7 | NumberInput | TextInput | 247:1070 | 24 | — | 0 | 1 | todo | Audit: F9 2 icons |
-| 8 | Checkbox | Controls | 66:107 | 24 | — | 0 | 1 | todo | 2 icons |
-| 9 | Radio | Controls | 66:164 | 16 | — | 0 | 1 | todo |  |
-| 10 | Toggle | Controls | 66:229 | 16 | — | 0 | 1 | todo |  |
+| 1 | Button | Button | 51:980 | 390 | — | 0 | 1 | committed | Built + Figma compared (12 Dec): 13 variants × 5 states, 3 sizes, colours/heights/padding match the bindings. Open: isLoading shows loader-circle in place of the leading icon (Figma has a separate loadingIcon layer; confirm); a11y outline label text.link 4.32:1 on bg.page and ~3.7:1 on hover bg.selected (Mustafa); secondary icon bound to text token (F30). Focus fill bg.surface on outline/ghost/link as Figma. Audit: F28, F29, F30 |
+| 2 | IconButton | Button | 51:1581 | 135 | — | 0 | 1 | committed | Built + Figma compared: same colours as Button except secondary icon icon.link and errorSubtle = bg.errorSubtle + icon.error (as Figma). Not in Figma: isLoading (handoff). 1 icon |
+| 3 | ButtonGroupItem | ButtonGroup | 103:291 | 72 | — | 0 | 1 | committed | Built + Figma compared: position from :first-child/:last-child, selected from ButtonGroup context (batch 5). Open: Figma items are a fixed 80 wide, code hugs the label (decide with ButtonGroup, batch 5); padding ignores the 1px border (±1px). 1 icon |
+| 4 | Link | Link | 69:28 | 12 | — | 0 | 1 | committed | Built + Figma compared. Open: hover underline (handoff) vs colour only (Figma); a11y default link text.link 4.32:1 on bg.page (Mustafa). Not in Figma: external (handoff). Audit: F11. 2 icons |
+| 5 | TextInput | TextInput | 71:1644 | 108 | — (Flag@Iconography) | 0 | 1 | committed | Built + Figma compared: heights 32/36/40, add-on 32 + 1px border, text 16 after the add-on, 8/8 for iconInside — match. type=phone: flag placeholder (decided 12 Dec). Open: labelMeta style assumed body.md text.secondary (hidden in all Figma variants); HTML input type vs Figma `type` name (Ahmed and Hani). 3 icons |
+| 6 | Textarea | TextInput | 207:585 | 10 | — | 0 | 1 | committed | Built + Figma compared: min height 80, label gap 8 — match. Native vertical resize handle (handoff). Open: counter shows 'n/max' only; localised counter text not in Figma |
+| 7 | NumberInput | TextInput | 247:1070 | 24 | — | 0 | 1 | committed | Built + Figma compared: container, steppers and states match. Open: Figma RTL shows Arabic-Indic digits (١), a native number input shows Western digits (digits rule, question #23); − / + aria-labels English only. Steppers out of the tab order (spinbutton keys). Audit: F9. 2 icons |
+| 8 | Checkbox | Controls | 66:107 | 24 | — | 0 | 1 | committed | Built + Figma compared: all checked × state match, LTR and RTL. 2 icons |
+| 9 | Radio | Controls | 66:164 | 16 | — | 0 | 1 | committed | Built + Figma compared: all checked × state match, LTR and RTL. |
+| 10 | Toggle | Controls | 66:229 | 16 | — | 0 | 1 | committed | Built + Figma compared: knob on the end when on, left in RTL — matches Figma RTL. |
 | 11 | RatingOption | Controls | 735:408 | 8 | — | 0 | 2 | todo |  |
 | 12 | ColorSwatch | Controls | 790:565 | 20 | — | 0 | 2 | todo |  |
 | 13 | FileUpload | File upload | 154:41 | 6 | — | 0 | 2 | todo | 1 icon |
@@ -157,7 +169,7 @@ Not yet checked: whether any of the 18 is the default icon of a component set. E
 ## Batches
 | Batch | Sets | Variants | Status |
 |---|---|---|---|
-| 1 | 10 | 807 | todo |
+| 1 | 10 | 807 | committed (12 Dec) |
 | 2 | 10 | 384 | todo |
 | 3 | 10 | 127 | todo |
 | 4 | 10 | 149 | todo |

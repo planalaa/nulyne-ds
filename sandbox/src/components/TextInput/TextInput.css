@@ -1,0 +1,127 @@
+/*
+ * TextInput — Figma 71:1644. Field border border.input (handoff §7, pending Mustafa), focus border.focus +
+ * focus/ringInput halo, error border.error, disabled bg.fieldDisabled, readOnly bg.surfaceSunken (§12).
+ * Tokens only; [data-nl-state] forces focus in previews.
+ */
+.nl-text-input__field {
+  display: flex;
+  align-items: center;
+  gap: var(--nl-space-xs);
+  box-sizing: border-box;
+  block-size: var(--nl-control-height-md);
+  padding-inline-end: calc(var(--nl-input-padding-inline-end) - var(--nl-border-width-default));
+  border: var(--nl-border-width-default) solid var(--nl-border-input);
+  border-radius: var(--nl-radius-sm);
+  background-color: var(--nl-bg-surface);
+  overflow: hidden;
+}
+
+.nl-text-input--sm .nl-text-input__field {
+  block-size: var(--nl-control-height-sm);
+}
+
+.nl-text-input--lg .nl-text-input__field {
+  block-size: var(--nl-control-height-lg);
+}
+
+.nl-text-input--iconInside .nl-text-input__field {
+  padding-inline-start: calc(var(--nl-input-padding-inline-start) - var(--nl-border-width-default));
+}
+
+/* Add-on box (type default) and country code (type phone) */
+.nl-text-input__addon {
+  display: flex;
+  align-self: stretch;
+  align-items: center;
+  gap: var(--nl-space-2xs);
+  padding-inline: var(--nl-space-xs);
+  border-inline-end: var(--nl-border-width-default) solid var(--nl-border-input);
+  background-color: var(--nl-bg-surface-sunken);
+  color: var(--nl-text-secondary);
+}
+
+.nl-text-input__addon + .nl-text-input__input {
+  padding-inline-start: var(--nl-input-padding-inline-start);
+}
+
+.nl-text-input:not(.nl-text-input--iconInside) .nl-text-input__field:not(:has(.nl-text-input__addon)) {
+  padding-inline-start: calc(var(--nl-input-padding-inline-start) - var(--nl-border-width-default));
+}
+
+.nl-text-input__flag {
+  inline-size: var(--nl-input-icon-size);
+  block-size: var(--nl-input-icon-size);
+  border-radius: var(--nl-radius-xs);
+  background-color: var(--nl-bg-neutral-subtle);
+}
+
+.nl-text-input__icon {
+  flex: none;
+  inline-size: var(--nl-input-icon-size);
+  block-size: var(--nl-input-icon-size);
+  color: var(--nl-icon-subtle);
+}
+
+.nl-text-input__addon-text,
+.nl-text-input__input {
+  font-family: var(--nl-font-family-poppins);
+  font-size: var(--nl-font-size-14);
+  font-weight: var(--nl-font-weight-regular);
+  line-height: var(--nl-font-line-height-20);
+}
+
+.nl-text-input__input {
+  flex: 1;
+  min-inline-size: 0;
+  align-self: stretch;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--nl-text-primary);
+  outline: none;
+}
+
+.nl-text-input__input::placeholder {
+  color: var(--nl-text-placeholder);
+  opacity: 1;
+}
+
+[dir='rtl'] :is(.nl-text-input__addon-text, .nl-text-input__input) {
+  font-family: var(--nl-font-family-ibm-plex-sans-arabic);
+}
+
+/* Focus (whole field) */
+.nl-text-input__field:focus-within,
+[data-nl-state='focus'] .nl-text-input__field {
+  border-color: var(--nl-border-focus);
+  box-shadow: 0 0 0 var(--sandbox-focus-halo) var(--nl-border-focus-halo);
+}
+
+/* Error */
+.nl-text-input--error .nl-text-input__field {
+  border-color: var(--nl-border-error);
+}
+
+/* Disabled */
+.nl-text-input--disabled .nl-text-input__field {
+  border-color: var(--nl-border-disabled);
+  background-color: var(--nl-bg-field-disabled);
+}
+
+.nl-text-input--disabled .nl-text-input__addon {
+  border-inline-end-color: var(--nl-border-disabled);
+}
+
+.nl-text-input--disabled :is(.nl-text-input__input, .nl-text-input__input::placeholder, .nl-text-input__addon-text) {
+  color: var(--nl-text-disabled);
+}
+
+.nl-text-input--disabled .nl-text-input__icon {
+  color: var(--nl-icon-disabled);
+}
+
+/* Read-only (§12): value the system sets; focusable, not disabled */
+.nl-text-input--readonly .nl-text-input__field {
+  background-color: var(--nl-bg-surface-sunken);
+}

@@ -1,0 +1,236 @@
+/*
+ * Button — Figma 51:980. Colours per variant and state from the Figma bindings (read 12 Dec).
+ * Local --_* properties hold the variant's colours; states swap them. Tokens only.
+ * [data-nl-state] forces a state in previews (VariantMatrix); it is not part of the API.
+ */
+.nl-button {
+  --_bg: transparent;
+  --_bg-hover: var(--_bg);
+  --_bg-pressed: var(--_bg-hover);
+  --_bg-focus: var(--_bg);
+  --_fg: var(--nl-text-primary);
+  --_fg-hover: var(--_fg);
+  --_icon: var(--_fg);
+  --_border: transparent;
+  --_pad-start: var(--nl-button-padding-inline-start-md);
+  --_pad-end: var(--nl-button-padding-inline-end-md);
+  --_icon-size: var(--nl-button-icon-size-md);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--nl-space-2xs);
+  box-sizing: border-box;
+  block-size: var(--nl-control-height-md);
+  /* The border is inside the Figma frame (stroke inside), so it comes out of the padding. */
+  padding-block: var(--nl-space-none);
+  padding-inline-start: calc(var(--_pad-start) - var(--nl-border-width-default));
+  padding-inline-end: calc(var(--_pad-end) - var(--nl-border-width-default));
+  border: var(--nl-border-width-default) solid var(--_border);
+  border-radius: var(--nl-radius-sm);
+  background-color: var(--_bg);
+  color: var(--_fg);
+  font-family: var(--nl-font-family-poppins);
+  font-size: var(--nl-font-size-14);
+  font-weight: var(--nl-font-weight-regular);
+  line-height: var(--nl-font-line-height-20);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.nl-button__icon {
+  flex: none;
+  inline-size: var(--_icon-size);
+  block-size: var(--_icon-size);
+  color: var(--_icon);
+}
+
+/* Sizes (font.body.xs / md / lg; Arabic min 14) */
+.nl-button--sm {
+  --_pad-start: var(--nl-button-padding-inline-start-sm);
+  --_pad-end: var(--nl-button-padding-inline-end-sm);
+  --_icon-size: var(--nl-button-icon-size-sm);
+  block-size: var(--nl-control-height-sm);
+  font-size: var(--nl-font-size-12);
+  line-height: var(--nl-font-line-height-16);
+}
+
+.nl-button--lg {
+  --_pad-start: var(--nl-button-padding-inline-start-lg);
+  --_pad-end: var(--nl-button-padding-inline-end-lg);
+  --_icon-size: var(--nl-button-icon-size-lg);
+  block-size: var(--nl-control-height-lg);
+  font-size: var(--nl-font-size-16);
+  line-height: var(--nl-font-line-height-24);
+}
+
+[dir='rtl'] .nl-button {
+  font-family: var(--nl-font-family-ibm-plex-sans-arabic);
+}
+
+[dir='rtl'] .nl-button--sm {
+  font-size: var(--nl-font-size-14);
+  line-height: var(--nl-font-line-height-20);
+}
+
+/* Variants */
+.nl-button--primary {
+  --_bg: var(--nl-bg-primary);
+  --_bg-hover: var(--nl-bg-primary-hover);
+  --_bg-pressed: var(--nl-bg-primary-pressed);
+  --_fg: var(--nl-text-on-primary);
+  --_icon: var(--nl-icon-on-primary);
+}
+
+.nl-button--secondary {
+  --_bg: var(--nl-bg-primary-subtle);
+  --_bg-hover: var(--nl-bg-primary-subtle-hover);
+  --_fg: var(--nl-text-on-primary-subtle);
+  --_icon: var(--nl-text-on-primary-subtle); /* Figma binds the icon stroke to a text token (audit F30) */
+}
+
+.nl-button--outline {
+  --_bg-hover: var(--nl-bg-selected);
+  --_bg-pressed: var(--nl-bg-primary-subtle);
+  --_bg-focus: var(--nl-bg-surface);
+  --_fg: var(--nl-text-link);
+  --_icon: var(--nl-icon-link);
+  --_border: var(--nl-border-selected);
+}
+
+.nl-button--neutral {
+  --_bg: var(--nl-bg-surface);
+  --_bg-hover: var(--nl-bg-hover);
+  --_bg-pressed: var(--nl-bg-surface-sunken);
+  --_fg: var(--nl-text-primary);
+  --_icon: var(--nl-icon-default);
+  --_border: var(--nl-border-default);
+}
+
+.nl-button--ghost {
+  --_bg-hover: var(--nl-bg-hover);
+  --_bg-pressed: var(--nl-bg-surface-sunken);
+  --_bg-focus: var(--nl-bg-surface);
+  --_fg: var(--nl-text-primary);
+  --_icon: var(--nl-icon-default);
+}
+
+.nl-button--link {
+  --_bg-focus: var(--nl-bg-surface);
+  --_fg: var(--nl-text-link);
+  --_fg-hover: var(--nl-text-link-hover);
+  --_icon: var(--nl-icon-link);
+}
+
+.nl-button--brand {
+  --_bg: var(--nl-bg-brand);
+  --_bg-hover: var(--nl-bg-brand-hover);
+  --_fg: var(--nl-text-on-primary);
+  --_icon: var(--nl-icon-on-primary);
+}
+
+.nl-button--brandSubtle {
+  --_bg: var(--nl-bg-brand-subtle);
+  --_bg-hover: var(--nl-bg-brand-subtle-hover);
+  --_fg: var(--nl-text-brand);
+  --_icon: var(--nl-icon-brand);
+}
+
+.nl-button--successSubtle {
+  --_bg: var(--nl-bg-success-action);
+  --_bg-hover: var(--nl-bg-success-action-hover);
+  --_fg: var(--nl-text-on-success-action);
+  --_icon: var(--nl-text-on-success-action);
+}
+
+.nl-button--warningSubtle {
+  --_bg: var(--nl-bg-warning-action);
+  --_bg-hover: var(--nl-bg-warning-action-hover);
+  --_fg: var(--nl-text-on-warning-action);
+  --_icon: var(--nl-text-on-warning-action);
+}
+
+.nl-button--errorSubtle {
+  --_bg: var(--nl-bg-error-action);
+  --_bg-hover: var(--nl-bg-error-action-hover);
+  --_fg: var(--nl-text-on-error-action);
+  --_icon: var(--nl-text-on-error-action);
+}
+
+.nl-button--error {
+  --_bg: var(--nl-bg-error);
+  --_bg-hover: var(--nl-bg-error-hover);
+  --_bg-pressed: var(--nl-bg-error-pressed);
+  --_fg: var(--nl-text-on-primary);
+  --_icon: var(--nl-icon-on-primary);
+}
+
+.nl-button--errorOutline {
+  --_bg: var(--nl-bg-surface);
+  --_bg-hover: var(--nl-bg-error-subtle);
+  --_bg-pressed: var(--nl-bg-surface-sunken);
+  --_fg: var(--nl-text-error);
+  --_icon: var(--nl-icon-error);
+  --_border: var(--nl-border-error);
+}
+
+/* States: hover, pressed (:active), focus-visible */
+.nl-button:not(.nl-button--disabled):hover,
+[data-nl-state='hover'] > .nl-button:not(.nl-button--disabled) {
+  background-color: var(--_bg-hover);
+  color: var(--_fg-hover);
+}
+
+.nl-button:not(.nl-button--disabled):active,
+[data-nl-state='pressed'] > .nl-button:not(.nl-button--disabled) {
+  background-color: var(--_bg-pressed);
+  color: var(--_fg-hover);
+}
+
+.nl-button:focus-visible,
+[data-nl-state='focus'] > .nl-button {
+  outline: var(--sandbox-focus-gap) solid transparent; /* visible in forced-colours mode */
+  background-color: var(--_bg-focus);
+  box-shadow:
+    0 0 0 var(--sandbox-focus-gap) var(--nl-bg-surface),
+    0 0 0 var(--sandbox-focus-ring-outer) var(--nl-border-focus);
+}
+
+/* Disabled */
+.nl-button--disabled {
+  --_fg: var(--nl-text-disabled);
+  --_icon: var(--nl-icon-disabled);
+  cursor: not-allowed;
+}
+
+.nl-button--disabled:is(.nl-button--primary, .nl-button--secondary, .nl-button--brand, .nl-button--brandSubtle, .nl-button--successSubtle, .nl-button--warningSubtle, .nl-button--errorSubtle, .nl-button--error) {
+  --_bg: var(--nl-bg-disabled);
+}
+
+.nl-button--disabled:is(.nl-button--outline, .nl-button--neutral) {
+  --_border: var(--nl-border-disabled);
+}
+
+/* errorOutline: the red look at 50% (handoff 26 Nov) */
+.nl-button--disabled.nl-button--errorOutline {
+  --_fg: var(--nl-text-error);
+  --_icon: var(--nl-icon-error);
+  opacity: var(--sandbox-disabled-opacity);
+}
+
+/* Loading */
+.nl-button__spinner {
+  animation: nl-button-spin var(--sandbox-spin-duration) linear infinite;
+}
+
+@keyframes nl-button-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nl-button__spinner {
+    animation: none;
+  }
+}

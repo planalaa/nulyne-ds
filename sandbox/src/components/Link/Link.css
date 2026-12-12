@@ -1,0 +1,43 @@
+/*
+ * Link — Figma 69:28. Inherits the surrounding font (handoff §5). Hover underline from the handoff;
+ * Figma's hover only changes the colour (open difference, see the plan). Tokens only.
+ */
+.nl-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--nl-space-2xs);
+  border-radius: var(--nl-radius-xs);
+  color: var(--nl-text-link);
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.nl-link--neutral {
+  color: var(--nl-text-primary);
+}
+
+.nl-link__icon {
+  flex: none;
+  inline-size: var(--nl-link-icon-size);
+  block-size: var(--nl-link-icon-size);
+}
+
+.nl-link:hover,
+[data-nl-state='hover'] > .nl-link {
+  text-decoration: underline;
+}
+
+.nl-link--default:hover,
+[data-nl-state='hover'] > .nl-link--default {
+  color: var(--nl-text-link-hover);
+}
+
+.nl-link:focus-visible,
+[data-nl-state='focus'] > .nl-link {
+  outline: var(--sandbox-focus-gap) solid transparent;
+  background-color: var(--nl-bg-surface);
+  box-shadow:
+    0 0 0 var(--sandbox-focus-gap) var(--nl-bg-surface),
+    0 0 0 var(--sandbox-focus-ring-outer) var(--nl-border-focus);
+}

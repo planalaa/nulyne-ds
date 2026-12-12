@@ -1,0 +1,50 @@
+/*
+ * Shared parts of Checkbox, Radio and Toggle (Figma 66:107, 66:164, 66:229): the label is part of the
+ * click target; the native input sits over the visual box, transparent, so it keeps focus and keyboard.
+ * Gap space.xs, label font.body.md. Tokens only.
+ */
+.nl-control {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--nl-space-xs);
+  color: var(--nl-text-primary);
+  font-family: var(--nl-font-family-poppins);
+  font-size: var(--nl-font-size-14);
+  font-weight: var(--nl-font-weight-regular);
+  line-height: var(--nl-font-line-height-20);
+  cursor: pointer;
+}
+
+[dir='rtl'] .nl-control {
+  font-family: var(--nl-font-family-ibm-plex-sans-arabic);
+}
+
+.nl-control__visual {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  box-sizing: border-box;
+}
+
+.nl-control__input {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.nl-control--disabled {
+  color: var(--nl-text-disabled);
+  cursor: not-allowed;
+}
+
+.nl-control:has(.nl-control__input:focus-visible) .nl-control__visual,
+[data-nl-state='focus'] > .nl-control .nl-control__visual {
+  box-shadow:
+    0 0 0 var(--sandbox-focus-gap) var(--nl-bg-surface),
+    0 0 0 var(--sandbox-focus-ring-outer) var(--nl-border-focus);
+}

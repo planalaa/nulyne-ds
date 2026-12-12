@@ -1,0 +1,29 @@
+/* Preview grid for VariantMatrix. Tokens only. */
+.nl-matrix {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--nl-space-md) var(--nl-space-lg);
+  align-items: flex-start;
+}
+
+.nl-matrix__cell {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nl-space-xs);
+  margin: 0;
+}
+
+.nl-matrix__stage {
+  display: flex;
+  align-items: center;
+  min-block-size: var(--nl-control-height-lg);
+}
+
+.nl-matrix__label {
+  direction: ltr;
+  unicode-bidi: isolate;
+  color: var(--nl-text-secondary);
+  font-family: var(--sandbox-font-mono);
+  font-size: var(--nl-font-size-11);
+  line-height: var(--nl-font-line-height-16);
+}

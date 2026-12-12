@@ -1,0 +1,67 @@
+/*
+ * Shared field parts (TextInput, Textarea; later Select): label row, required mark, label meta,
+ * helper / error message. From the Figma bindings (12 Dec): root gap space.xs, label row gap space.2xs,
+ * label font.label.lg (handoff §7, 22 Nov), helper font.body.xs (14 in Arabic). Tokens only.
+ */
+.nl-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nl-space-xs);
+  min-inline-size: 0;
+}
+
+.nl-field__label-row {
+  display: flex;
+  align-items: baseline;
+  gap: var(--nl-space-2xs);
+}
+
+.nl-field__label {
+  color: var(--nl-text-primary);
+  font-family: var(--nl-font-family-poppins);
+  font-size: var(--nl-font-size-14);
+  font-weight: var(--nl-font-weight-medium);
+  line-height: var(--nl-font-line-height-20);
+}
+
+.nl-field__required {
+  color: var(--nl-text-error);
+}
+
+.nl-field__meta {
+  color: var(--nl-text-secondary);
+  font-family: var(--nl-font-family-poppins);
+  font-size: var(--nl-font-size-14);
+  font-weight: var(--nl-font-weight-regular);
+  line-height: var(--nl-font-line-height-20);
+}
+
+.nl-field__message {
+  margin: 0;
+  color: var(--nl-text-secondary);
+  font-family: var(--nl-font-family-poppins);
+  font-size: var(--nl-font-size-12);
+  font-weight: var(--nl-font-weight-regular);
+  line-height: var(--nl-font-line-height-16);
+}
+
+.nl-field__message--error {
+  color: var(--nl-text-error);
+}
+
+.nl-field--disabled .nl-field__label {
+  color: var(--nl-text-disabled);
+}
+
+.nl-field--readonly .nl-field__label {
+  color: var(--nl-text-secondary);
+}
+
+[dir='rtl'] :is(.nl-field__label, .nl-field__meta, .nl-field__message) {
+  font-family: var(--nl-font-family-ibm-plex-sans-arabic);
+}
+
+[dir='rtl'] .nl-field__message {
+  font-size: var(--nl-font-size-14);
+  line-height: var(--nl-font-line-height-20);
+}

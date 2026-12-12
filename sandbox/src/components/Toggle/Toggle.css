@@ -1,0 +1,36 @@
+/*
+ * Toggle — Figma 66:229. Track toggle.width × toggle.height, padding space.3xs; knob toggle.knobSize.
+ * Off bg.toggleOff, on bg.accent (knob at the end: the left in RTL). No hover change when off (Figma). Tokens only.
+ */
+.nl-toggle__track {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  inline-size: var(--nl-toggle-width);
+  block-size: var(--nl-toggle-height);
+  padding-inline: var(--nl-space-3xs);
+  border-radius: var(--nl-radius-full);
+  background-color: var(--nl-bg-toggle-off);
+}
+
+.nl-toggle__knob {
+  inline-size: var(--nl-toggle-knob-size);
+  block-size: var(--nl-toggle-knob-size);
+  border-radius: var(--nl-radius-full);
+  background-color: var(--nl-bg-toggle-knob);
+  pointer-events: none;
+}
+
+.nl-toggle--checked .nl-toggle__track {
+  justify-content: flex-end;
+  background-color: var(--nl-bg-accent);
+}
+
+.nl-toggle--checked:not(.nl-control--disabled):hover .nl-toggle__track,
+[data-nl-state='hover'] > .nl-toggle--checked:not(.nl-control--disabled) .nl-toggle__track {
+  background-color: var(--nl-bg-accent-hover);
+}
+
+.nl-control--disabled .nl-toggle__track {
+  background-color: var(--nl-bg-disabled);
+}

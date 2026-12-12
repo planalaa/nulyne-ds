@@ -27,11 +27,13 @@ for (const f of files) {
   // Names used: var(--x) anywhere, and 'nl-…' string literals in TS/TSX (class names excepted).
   const used = [
     ...[...text.matchAll(/var\(--([\w-]+)\)/g)].map((m) => m[1]),
-    ...(f.endsWith('.css') ? [] : [...text.matchAll(/(className=)?['"`](nl-[a-z0-9-]+[a-z0-9])['"`]/g)].filter((m) => !m[1]).map((m) => m[2])),
+    // 'nl-…' string literals are token names only on the sandbox pages (App, tokens); in components they are class names.
+    ...(f.endsWith('.css') || f.startsWith('components') ? [] : [...text.matchAll(/(className=)?['"`](nl-[a-z0-9-]+[a-z0-9])['"`]/g)].filter((m) => !m[1]).map((m) => m[2])),
   ];
   for (const n of new Set(used)) {
     if (n.startsWith('nl-') && !tokens.has(n)) problems.push(`${file}: --${n} is not in build/css/tokens.css`);
     else if (n.startsWith('sandbox-') && !sandboxVars.has(n)) problems.push(`${file}: --${n} is not in ${NO_TOKEN}`);
+    else if (n.startsWith('_')) continue; // component-local custom property (--_bg …); its value is scanned like any other line
     else if (!n.startsWith('nl-') && !n.startsWith('sandbox-')) problems.push(`${file}: --${n} is neither a token nor a no-token value`);
   }
 

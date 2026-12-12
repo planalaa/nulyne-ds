@@ -1,0 +1,68 @@
+/*
+ * Textarea — Figma 207:585. Same states and tokens as TextInput; padding space.sm, min height
+ * textarea.minHeight (80), grows with the text, resizes vertically only (handoff §5). Tokens only.
+ */
+.nl-textarea__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nl-space-xs);
+  box-sizing: border-box;
+  min-block-size: var(--nl-textarea-min-height);
+  padding: calc(var(--nl-space-sm) - var(--nl-border-width-default));
+  border: var(--nl-border-width-default) solid var(--nl-border-input);
+  border-radius: var(--nl-radius-sm);
+  background-color: var(--nl-bg-surface);
+}
+
+.nl-textarea__input {
+  flex: 1;
+  min-block-size: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--nl-text-primary);
+  font-family: var(--nl-font-family-poppins);
+  font-size: var(--nl-font-size-14);
+  font-weight: var(--nl-font-weight-regular);
+  line-height: var(--nl-font-line-height-20);
+  resize: vertical;
+  field-sizing: content;
+  outline: none;
+}
+
+.nl-textarea__input::placeholder {
+  color: var(--nl-text-placeholder);
+  opacity: 1;
+}
+
+.nl-textarea__counter {
+  align-self: flex-end;
+  color: var(--nl-text-secondary);
+  font-family: var(--nl-font-family-poppins);
+  font-size: var(--nl-font-size-12);
+  line-height: var(--nl-font-line-height-16);
+}
+
+[dir='rtl'] :is(.nl-textarea__input, .nl-textarea__counter) {
+  font-family: var(--nl-font-family-ibm-plex-sans-arabic);
+}
+
+.nl-textarea__field:focus-within,
+[data-nl-state='focus'] .nl-textarea__field {
+  border-color: var(--nl-border-focus);
+  box-shadow: 0 0 0 var(--sandbox-focus-halo) var(--nl-border-focus-halo);
+}
+
+.nl-textarea--error .nl-textarea__field {
+  border-color: var(--nl-border-error);
+}
+
+.nl-textarea--disabled .nl-textarea__field {
+  border-color: var(--nl-border-disabled);
+  background-color: var(--nl-bg-field-disabled);
+}
+
+.nl-textarea--disabled :is(.nl-textarea__input, .nl-textarea__input::placeholder) {
+  color: var(--nl-text-disabled);
+}

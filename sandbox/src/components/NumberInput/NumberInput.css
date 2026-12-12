@@ -1,0 +1,103 @@
+/*
+ * NumberInput — Figma 247:1070 (Strategy shape, our tokens; handoff §5). Pill container, round steppers
+ * numberInput.stepSize.*, decrease bg.surfaceSunken / icon.subtle, increase bg.primarySubtle / icon.link.
+ * Tokens only (value min width: no token, see no-token.css).
+ */
+.nl-number-input {
+  --_step: var(--nl-number-input-step-size-md);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--nl-space-xs);
+  box-sizing: border-box;
+  block-size: var(--nl-control-height-md);
+  padding-inline: calc(var(--nl-space-2xs) - var(--nl-border-width-default));
+  border: var(--nl-border-width-default) solid var(--nl-border-input);
+  border-radius: var(--nl-radius-full);
+  background-color: var(--nl-bg-surface);
+}
+
+.nl-number-input--sm {
+  --_step: var(--nl-number-input-step-size-sm);
+  block-size: var(--nl-control-height-sm);
+}
+
+.nl-number-input--lg {
+  --_step: var(--nl-number-input-step-size-lg);
+  block-size: var(--nl-control-height-lg);
+}
+
+.nl-number-input__step {
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: var(--_step);
+  block-size: var(--_step);
+  padding: 0;
+  border: none;
+  border-radius: var(--nl-radius-full);
+  cursor: pointer;
+}
+
+.nl-number-input__step--decrease {
+  background-color: var(--nl-bg-surface-sunken);
+  color: var(--nl-icon-subtle);
+}
+
+.nl-number-input__step--increase {
+  background-color: var(--nl-bg-primary-subtle);
+  color: var(--nl-icon-link);
+}
+
+.nl-number-input__step:disabled {
+  background-color: var(--nl-bg-disabled);
+  color: var(--nl-icon-disabled);
+  cursor: not-allowed;
+}
+
+.nl-number-input__icon {
+  inline-size: var(--nl-input-icon-size);
+  block-size: var(--nl-input-icon-size);
+}
+
+.nl-number-input__value {
+  inline-size: var(--sandbox-number-input-value-min);
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--nl-text-primary);
+  font-family: var(--nl-font-family-poppins);
+  font-size: var(--nl-font-size-14);
+  font-weight: var(--nl-font-weight-regular);
+  line-height: var(--nl-font-line-height-20);
+  text-align: center;
+  appearance: textfield;
+  outline: none;
+}
+
+.nl-number-input__value::-webkit-inner-spin-button,
+.nl-number-input__value::-webkit-outer-spin-button {
+  appearance: none;
+  margin: 0;
+}
+
+.nl-number-input:focus-within,
+[data-nl-state='focus'] > .nl-number-input {
+  border-color: var(--nl-border-focus);
+  box-shadow: 0 0 0 var(--sandbox-focus-halo) var(--nl-border-focus-halo);
+}
+
+.nl-number-input--disabled {
+  border-color: var(--nl-border-disabled);
+  background-color: var(--nl-bg-field-disabled);
+}
+
+.nl-number-input--disabled .nl-number-input__value {
+  color: var(--nl-text-disabled);
+}
+
+.nl-number-input--readonly {
+  padding-inline: calc(var(--nl-space-md) - var(--nl-border-width-default));
+  border-color: var(--nl-border-subtle);
+  background-color: var(--nl-bg-surface-sunken);
+}
