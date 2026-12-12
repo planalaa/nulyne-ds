@@ -1,0 +1,37 @@
+/* TagInput — Figma 237:363. Label font.label.lg; row TextInput md + Button secondary md, gap space.xs; Tags wrap below, gap space.xs; column gap space.xs. Tokens only. */
+.nl-tag-input {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nl-space-xs);
+}
+
+.nl-tag-input__label {
+  color: var(--nl-text-primary);
+  font-family: var(--nl-font-family-poppins);
+  font-size: var(--nl-font-size-14);
+  font-weight: var(--nl-font-weight-medium);
+  line-height: var(--nl-font-line-height-20);
+}
+
+[dir='rtl'] .nl-tag-input__label {
+  font-family: var(--nl-font-family-ibm-plex-sans-arabic);
+}
+
+.nl-tag-input__row {
+  display: flex;
+  align-items: center;
+  gap: var(--nl-space-xs);
+}
+
+.nl-tag-input__field {
+  flex: 1;
+}
+
+.nl-tag-input__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--nl-space-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

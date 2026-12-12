@@ -1,0 +1,5 @@
+/* ButtonGroup — Figma 103:324. A row of ButtonGroupItems; borders collapse and outer corners round in the items (:first-child / :last-child). Tokens only. */
+.nl-button-group {
+  display: inline-flex;
+  align-items: stretch;
+}

@@ -1,0 +1,91 @@
+/*
+ * FileItem — Figma 154:98. bg.surface + 1px border.subtle (error border.error), radius.md, padding space.sm /
+ * space.md, gap space.sm. Icon fileItem.iconSize icon.subtle (error circle-alert icon.error); name font.body.md
+ * text.primary; meta font.body.xs text.secondary (error text.error; Arabic 14/20); content gap space.2xs;
+ * uploading adds ProgressBar md. Action fileItem.actionSize icon.subtle. Tokens only.
+ */
+.nl-file-item {
+  display: flex;
+  align-items: center;
+  gap: var(--nl-space-sm);
+  padding: calc(var(--nl-space-sm) - var(--nl-border-width-default)) calc(var(--nl-space-md) - var(--nl-border-width-default));
+  border: var(--nl-border-width-default) solid var(--nl-border-subtle);
+  border-radius: var(--nl-radius-md);
+  background-color: var(--nl-bg-surface);
+  color: var(--nl-text-primary);
+  font-family: var(--nl-font-family-poppins);
+  font-size: var(--nl-font-size-14);
+  line-height: var(--nl-font-line-height-20);
+}
+
+[dir='rtl'] .nl-file-item {
+  font-family: var(--nl-font-family-ibm-plex-sans-arabic);
+}
+
+.nl-file-item--error {
+  border-color: var(--nl-border-error);
+}
+
+.nl-file-item__icon {
+  flex: none;
+  inline-size: var(--nl-file-item-icon-size);
+  block-size: var(--nl-file-item-icon-size);
+  color: var(--nl-icon-subtle);
+}
+
+.nl-file-item--error .nl-file-item__icon {
+  color: var(--nl-icon-error);
+}
+
+.nl-file-item__content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--nl-space-2xs);
+  min-inline-size: 0;
+}
+
+.nl-file-item__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nl-file-item__meta {
+  color: var(--nl-text-secondary);
+  font-size: var(--nl-font-size-12);
+  line-height: var(--nl-font-line-height-16);
+}
+
+[dir='rtl'] .nl-file-item__meta {
+  font-size: var(--nl-font-size-14);
+  line-height: var(--nl-font-line-height-20);
+}
+
+.nl-file-item--error .nl-file-item__meta {
+  color: var(--nl-text-error);
+}
+
+.nl-file-item__action {
+  display: grid;
+  flex: none;
+  place-items: center;
+  padding: 0;
+  border: none;
+  border-radius: var(--nl-radius-xs);
+  background: transparent;
+  color: var(--nl-icon-subtle);
+  cursor: pointer;
+}
+
+.nl-file-item__action svg {
+  inline-size: var(--nl-file-item-action-size);
+  block-size: var(--nl-file-item-action-size);
+}
+
+.nl-file-item__action:focus-visible {
+  outline: var(--sandbox-focus-gap) solid transparent;
+  box-shadow:
+    0 0 0 var(--sandbox-focus-gap) var(--nl-bg-surface),
+    0 0 0 var(--sandbox-focus-ring-outer) var(--nl-border-focus);
+}

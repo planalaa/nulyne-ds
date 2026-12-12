@@ -1,0 +1,204 @@
+/*
+ * ChoiceCard — Figma 233:323. radius.sm, 1px border. radio / checkbox (md): padding space.md, gap space.md,
+ * bg.surface + border.default; hover bg.hover; focus border.focus + focus ring; selected bg.accentSubtle +
+ * border.accent; disabled bg.fieldDisabled + border.disabled, text disabled. Label font.body.md, description
+ * font.body.xs text.secondary (Arabic 14/20). compact: padding space.xs / space.sm, gap space.sm, label
+ * font.bodyStrong.sm, inline description font.body.sm, status font.bodyStrong.xs text.warning at the end.
+ * button: centred, padding space.xsPlus / space.md, border.input; selected bg.primary + text.onPrimary.
+ * tile: icon (20, no token) over label font.body.sm, padding space.sm / space.md, gap space.2xsPlus,
+ * border.input, text.secondary; selected bg.infoSubtle + border.info, text.infoStrong, icon.info. Tokens only.
+ */
+.nl-choice-card {
+  display: flex;
+  align-items: center;
+  gap: var(--nl-space-md);
+  box-sizing: border-box;
+  margin: 0;
+  padding: calc(var(--nl-space-md) - var(--nl-border-width-default));
+  border: var(--nl-border-width-default) solid var(--nl-border-default);
+  border-radius: var(--nl-radius-sm);
+  background-color: var(--nl-bg-surface);
+  color: var(--nl-text-primary);
+  font-family: var(--nl-font-family-poppins);
+  font-size: var(--nl-font-size-14);
+  font-weight: var(--nl-font-weight-regular);
+  line-height: var(--nl-font-line-height-20);
+  text-align: start;
+  cursor: pointer;
+}
+
+[dir='rtl'] .nl-choice-card {
+  font-family: var(--nl-font-family-ibm-plex-sans-arabic);
+}
+
+.nl-choice-card__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--nl-space-2xs);
+  min-inline-size: 0;
+}
+
+.nl-choice-card__description {
+  color: var(--nl-text-secondary);
+  font-size: var(--nl-font-size-12);
+  line-height: var(--nl-font-line-height-16);
+}
+
+[dir='rtl'] .nl-choice-card__description {
+  font-size: var(--nl-font-size-14);
+  line-height: var(--nl-font-line-height-20);
+}
+
+/* The card shows the focus, not the small control. */
+.nl-choice-card .nl-control:has(.nl-control__input:focus-visible) .nl-control__visual,
+[data-nl-state='focus'] .nl-choice-card .nl-control__visual {
+  box-shadow: none;
+}
+
+.nl-choice-card:not(.nl-choice-card--disabled):hover,
+[data-nl-state='hover'] .nl-choice-card:not(.nl-choice-card--disabled) {
+  background-color: var(--nl-bg-hover);
+}
+
+.nl-choice-card:has(:focus-visible),
+.nl-choice-card--button:focus-visible,
+[data-nl-state='focus'] .nl-choice-card {
+  border-color: var(--nl-border-focus);
+  outline: var(--sandbox-focus-gap) solid transparent;
+  background-color: var(--nl-bg-surface);
+  box-shadow:
+    0 0 0 var(--sandbox-focus-gap) var(--nl-bg-surface),
+    0 0 0 var(--sandbox-focus-ring-outer) var(--nl-border-focus);
+}
+
+.nl-choice-card--selected,
+.nl-choice-card--selected:not(.nl-choice-card--disabled):hover {
+  border-color: var(--nl-border-accent);
+  background-color: var(--nl-bg-accent-subtle);
+}
+
+.nl-choice-card--disabled {
+  border-color: var(--nl-border-disabled);
+  background-color: var(--nl-bg-field-disabled);
+  color: var(--nl-text-disabled);
+  cursor: not-allowed;
+}
+
+.nl-choice-card--disabled .nl-choice-card__description {
+  color: var(--nl-text-disabled);
+}
+
+/* compact */
+.nl-choice-card--compact {
+  gap: var(--nl-space-sm);
+  padding: calc(var(--nl-space-xs) - var(--nl-border-width-default)) calc(var(--nl-space-sm) - var(--nl-border-width-default));
+}
+
+.nl-choice-card--compact .nl-choice-card__text {
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.nl-choice-card--compact .nl-choice-card__label {
+  font-size: var(--nl-font-size-13);
+  font-weight: var(--nl-font-weight-medium);
+}
+
+.nl-choice-card--compact .nl-choice-card__description {
+  font-size: var(--nl-font-size-13);
+  line-height: var(--nl-font-line-height-20);
+}
+
+[dir='rtl'] .nl-choice-card--compact :is(.nl-choice-card__label, .nl-choice-card__description) {
+  font-size: var(--nl-font-size-14);
+}
+
+.nl-choice-card__status {
+  flex: none;
+  color: var(--nl-text-warning);
+  font-size: var(--nl-font-size-12);
+  font-weight: var(--nl-font-weight-medium);
+  line-height: var(--nl-font-line-height-16);
+}
+
+[dir='rtl'] .nl-choice-card__status {
+  font-size: var(--nl-font-size-14);
+  line-height: var(--nl-font-line-height-20);
+}
+
+/* button */
+.nl-choice-card--button {
+  inline-size: 100%;
+  justify-content: center;
+  padding: calc(var(--nl-space-xs-plus) - var(--nl-border-width-default)) calc(var(--nl-space-md) - var(--nl-border-width-default));
+  border-color: var(--nl-border-input);
+  text-align: center;
+}
+
+.nl-choice-card--button .nl-choice-card__text {
+  align-items: center;
+}
+
+.nl-choice-card--button.nl-choice-card--selected,
+.nl-choice-card--button.nl-choice-card--selected:not(.nl-choice-card--disabled):hover {
+  border-color: var(--nl-bg-primary);
+  background-color: var(--nl-bg-primary);
+  color: var(--nl-text-on-primary);
+}
+
+.nl-choice-card--button.nl-choice-card--selected .nl-choice-card__description {
+  color: var(--nl-text-on-primary);
+}
+
+/* tile */
+.nl-choice-card--tile {
+  position: relative;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--nl-space-2xs-plus);
+  padding: calc(var(--nl-space-sm) - var(--nl-border-width-default)) calc(var(--nl-space-md) - var(--nl-border-width-default));
+  border-color: var(--nl-border-input);
+  color: var(--nl-text-secondary);
+  font-size: var(--nl-font-size-13);
+  text-align: center;
+}
+
+[dir='rtl'] .nl-choice-card--tile {
+  font-size: var(--nl-font-size-14);
+}
+
+.nl-choice-card--tile .nl-choice-card__text {
+  flex: none;
+  align-items: center;
+}
+
+.nl-choice-card__input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.nl-choice-card__icon {
+  inline-size: var(--sandbox-control-icon);
+  block-size: var(--sandbox-control-icon);
+  color: var(--nl-icon-subtle);
+}
+
+.nl-choice-card--tile.nl-choice-card--selected,
+.nl-choice-card--tile.nl-choice-card--selected:not(.nl-choice-card--disabled):hover {
+  border-color: var(--nl-border-info);
+  background-color: var(--nl-bg-info-subtle);
+  color: var(--nl-text-info-strong);
+}
+
+.nl-choice-card--tile.nl-choice-card--selected .nl-choice-card__icon {
+  color: var(--nl-icon-info);
+}
+
+.nl-choice-card--tile.nl-choice-card--disabled .nl-choice-card__icon {
+  color: var(--nl-icon-disabled);
+}

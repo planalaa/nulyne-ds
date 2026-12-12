@@ -1,0 +1,49 @@
+/*
+ * BreakdownItem — Figma 650:54. bg.surface + 1px border.subtle, radius.md, padding space.sm, gap space.sm.
+ * Title font.bodyStrong.lg; subtitle font.body.xs text.secondary (Arabic 14/20); score Badge subtle at the end;
+ * ProgressBar md without its label. Tokens only.
+ */
+.nl-breakdown-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nl-space-sm);
+  padding: calc(var(--nl-space-sm) - var(--nl-border-width-default));
+  border: var(--nl-border-width-default) solid var(--nl-border-subtle);
+  border-radius: var(--nl-radius-md);
+  background-color: var(--nl-bg-surface);
+  color: var(--nl-text-primary);
+  font-family: var(--nl-font-family-poppins);
+}
+
+[dir='rtl'] .nl-breakdown-item {
+  font-family: var(--nl-font-family-ibm-plex-sans-arabic);
+}
+
+.nl-breakdown-item__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--nl-space-sm);
+}
+
+.nl-breakdown-item__title-block {
+  display: flex;
+  flex-direction: column;
+}
+
+.nl-breakdown-item__title {
+  font-size: var(--nl-font-size-16);
+  font-weight: var(--nl-font-weight-medium);
+  line-height: var(--nl-font-line-height-24);
+}
+
+.nl-breakdown-item__subtitle {
+  color: var(--nl-text-secondary);
+  font-size: var(--nl-font-size-12);
+  line-height: var(--nl-font-line-height-16);
+}
+
+[dir='rtl'] .nl-breakdown-item__subtitle {
+  font-size: var(--nl-font-size-14);
+  line-height: var(--nl-font-line-height-20);
+}

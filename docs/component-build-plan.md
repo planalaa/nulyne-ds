@@ -94,6 +94,22 @@ All 10 sets: every RTL text uses `font/ar/*`; booleans are `has…`; default val
 - **OPEN (known):** T1-5 / F25 `notificationItem/unreadDot` · T1-2 / F27 `chart/level/*` · C3-10 / F21 status scales · C3-13 / F12 Toast `tone=progress` · C3-14 / F13 NotificationItem `state` · F39.
 - **Skipped:** C1-4 CountBadge ring; N1.
 
+## Batch 5 notes (12 Dec)
+- **How Figma was compared:** bindings read for ButtonGroup, Select (md, all states), MenuItem and ChoiceCard key states, Avatar (all initials sizes + md of every type), FileItem, ProgressSummary, BreakdownItem, RatingScale, TagInput; Figma screenshots next to Storybook for ChoiceCard and MenuItem. Variant coverage 156 / 156 (50 components); Components page 50 of 88, 994 cells, no console errors.
+- **ButtonGroupItem width (deferred from batch 1):** decided from the handoff (ButtonGroup items use Button padding): code hugs the label; Figma's fixed 80 is a Figma fix (F88).
+- **Fixed while checking:** MenuItem error hover is `bg.errorSubtle` (code had the grey hover); ChoiceCard `button` fills its container; Select reopens on the selected option.
+- **Accessibility (axe, Light + LTR and Dark + RTL):** for Mustafa: ChoiceCard tile selected `text.infoStrong` on `bg.infoSubtle` 3.32:1 (Light). Dark + RTL clean. No Arabic text below 14px (scan).
+- **Keyboard:** ButtonGroup and RatingScale radiogroups (arrow keys, reversed in RTL, roving tabindex); Select select-only combobox (↑ ↓ Enter Space Esc). Checked by hand in RTL for Select.
+- **No token, in `no-token.css`:** `elevation/card` shadow, ChoiceCard tile icon 20.
+- **Arabic we wrote (flag for the content owner):** FileItem action names, TagInput "إضافة", ProgressSummary "التقدم:", Avatar status words.
+
+### Reviewer, batch 5 (12 Dec)
+All 10 sets: no raw fill, stroke, radius, padding, gap, text style or effect; T1–T3 pass; instances local. No code FAIL (code follows the handoff where Figma differs). Findings went straight into the audit:
+- **New:** F90 (a) ChoiceCard tile collapse · F93 (a) MenuItem description misses `error` · F88 (b) ButtonGroup fixed 80 · F94 (b) ButtonGroup `radius/xs` vs handoff `radius.sm` · F91 (b) BreakdownItem count digits · F95 (b) score / percentage digits (RatingScale, FileItem, ProgressSummary) · F96 (b) tile contrast 3.32:1 · F97 (b) Avatar default `3xs` vs `md` · F89 (c) FileItem `state` vs `status` · F98 (c) ChoiceCard `size=compact`.
+- **Joined existing rows:** F71, F72, F79, F82.
+- **OPEN (known):** F1, F33, F34 (TagInput) · F2, F8, F14 (MenuItem) · F8 (ProgressSummary).
+- **Open question added (Alaa):** digits for file sizes in Arabic.
+
 ## Icons (lucide-react 1.90.0)
 1,666 Figma `icon/*` names compared with lucide-react 1.90.0 (2,505 icons, 12 Dec): **1,648 match exactly** (the kebab name is the same); 18 don't:
 - **Brand logos, not in lucide-react 1.x (16):** chromium, codepen, codesandbox, dribbble, facebook, figma, framer, github, gitlab, instagram, linkedin, slack, trello, twitch, twitter, youtube.
@@ -170,16 +186,16 @@ Not yet checked: whether any of the 18 is the default icon of a component set. E
 | 38 | PaginationItem | Pagination | 147:63 | 30 | — | 0 | 4 | committed | Built + Figma compared: matches; position from `:first-child` / `:last-child`, `radius.md` (handoff says sm; Figma wins). |
 | 39 | StepItem | Stepper | 152:31 | 12 | — | 0 | 4 | committed | Built + Figma compared: matches. `aria-current=step`; hidden "(completed)" (Arabic ours). Description Arabic 14/20. 1 icon |
 | 40 | TooltipListItem | Tooltip | 1686:1327 | 12 | — | 0 | 4 | committed | Built + Figma compared: matches. Dot 6 no token. |
-| 41 | ButtonGroup | ButtonGroup | 103:324 | 2 | ButtonGroupItem | 1 | 5 | todo |  |
-| 42 | Select | Select | 88:364 | 60 | Badge | 1 | 5 | todo | 2 icons |
-| 43 | MenuItem | Select | 89:322 | 76 | Badge, Checkbox | 1 | 5 | todo | Audit: F2, F8, F14 3 icons |
-| 44 | ChoiceCard | Controls | 233:323 | 50 | Radio, Badge, Checkbox | 1 | 5 | todo | 1 icon |
-| 45 | RatingScale | Controls | 735:459 | 2 | RatingOption | 1 | 5 | todo |  |
-| 46 | FileItem | File upload | 154:98 | 6 | ProgressBar | 1 | 5 | todo | 5 icons |
-| 47 | TagInput | Badge | 237:363 | 2 | TextInput, Button, Tag | 1 | 5 | todo | Audit: F1, F33, F34 |
-| 48 | Avatar | Avatar | 63:543 | 108 | AvatarStatus | 1 | 5 | todo | 1 icon |
-| 49 | ProgressSummary | Progress | 244:193 | 4 | ProgressBar, Link | 1 | 5 | todo | Audit: F8 |
-| 50 | BreakdownItem | Result parts | 650:54 | 2 | Badge, ProgressBar | 1 | 5 | todo |  |
+| 41 | ButtonGroup | ButtonGroup | 103:324 | 2 | ButtonGroupItem | 1 | 5 | committed | Built + Figma compared: single choice = radiogroup with arrow keys (reversed in RTL), roving tabindex added to ButtonGroupItem. Items hug the label (handoff: Button padding; decided 12 Dec from the handoff); Figma items are fixed 80 with radius/xs corners (F88). |
+| 42 | Select | Select | 88:364 | 60 | Badge | 1 | 5 | committed | Built + Figma compared: field matches TextInput; focus = open. Listbox of MenuItem sm with ↑ ↓ Enter Esc; multi shows first value as a chip + "+n". Full Menu (search, actions) comes in batch 8. 2 icons |
+| 43 | MenuItem | Select | 89:322 | 76 | Badge, Checkbox | 1 | 5 | committed | Built + Figma compared: matches (error hover bg.errorSubtle, fixed during the check). `role` from the parent; disabled = aria-disabled with an enabled help button. Arabic sm 14/20. Audit: F2, F8, F14 3 icons |
+| 44 | ChoiceCard | Controls | 233:323 | 50 | Radio, Badge, Checkbox | 1 | 5 | committed | Built + Figma compared: matches except the tile, which Figma collapses to 54 wide (F90); code sizes the tile to its content. Tile selected label 3.32:1 (axe). 1 icon |
+| 45 | RatingScale | Controls | 735:459 | 2 | RatingOption | 1 | 5 | committed | Built + Figma compared: matches. Radiogroup with arrow keys (reversed in RTL), summary aria-live. |
+| 46 | FileItem | File upload | 154:98 | 6 | ProgressBar | 1 | 5 | committed | Built + Figma compared: matches. `status` as the handoff (Figma `state`, F89); action button named "Remove file: name" etc. (Arabic ours). 5 icons |
+| 47 | TagInput | Badge | 237:363 | 2 | TextInput, Button, Tag | 1 | 5 | committed | Built + Figma compared: matches (TextInput + Button secondary + Tags). Enter adds. Audit: F1, F33, F34 |
+| 48 | Avatar | Avatar | 63:543 | 108 | AvatarStatus | 1 | 5 | committed | Built + Figma compared: matches all 54. Status in the accessible name (role=img). Arabic initials 14/20 for 3xs–sm. 1 icon |
+| 49 | ProgressSummary | Progress | 244:193 | 4 | ProgressBar, Link | 1 | 5 | committed | Built + Figma compared: matches. `elevation/card` as a no-token shadow. "Progress:" Arabic ours. Audit: F8 |
+| 50 | BreakdownItem | Result parts | 650:54 | 2 | Badge, ProgressBar | 1 | 5 | committed | Built + Figma compared: matches. Arabic subtitle sample uses "٤٤ سؤالاً" (counts Arabic-Indic; Figma "44": F91). |
 | 51 | Disclosure | Result parts | 652:38 | 12 | Badge, Button | 1 | 6 | todo | Audit: F12 4 icons |
 | 52 | GapCard | Result parts | 652:209 | 6 | Badge, BulletItem | 1 | 6 | todo |  |
 | 53 | RecommendationCard | Result parts | 652:282 | 2 | Badge, BulletItem | 1 | 6 | todo |  |
@@ -232,7 +248,7 @@ Not yet checked: whether any of the 18 is the default icon of a component set. E
 | 2 | 10 | 384 | committed (12 Dec) |
 | 3 | 10 | 127 | committed (12 Dec) |
 | 4 | 10 | 149 | committed (12 Dec) |
-| 5 | 10 | 312 | todo |
+| 5 | 10 | 312 | committed (12 Dec) |
 | 6 | 10 | 82 | todo |
 | 7 | 10 | 222 | todo |
 | 8 | 10 | 76 | todo |

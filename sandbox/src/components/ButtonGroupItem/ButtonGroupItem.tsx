@@ -9,6 +9,8 @@ export interface ButtonGroupContextValue {
   value?: string;
   onChange?: (value: string) => void;
   size?: ButtonGroupItemVariantProps['size'];
+  /** True when one item matches `value` (set by ButtonGroup). */
+  hasSelection?: boolean;
 }
 export const ButtonGroupContext = createContext<ButtonGroupContextValue | null>(null);
 
@@ -38,6 +40,8 @@ export function ButtonGroupItem({ value, children, hasLabel = true, hasIcon = fa
       className={cx('nl-button-group-item', `nl-button-group-item--${finalSize}`, isSelected && 'nl-button-group-item--selected', className)}
       role={isChoice ? 'radio' : undefined}
       aria-checked={isChoice ? isSelected : undefined}
+      // Roving tabindex in a radiogroup: only the selected item is in the tab order (ButtonGroup moves it with the arrow keys).
+      tabIndex={isChoice && !isSelected && group?.hasSelection ? -1 : undefined}
       onClick={(e) => {
         if (isChoice && value !== undefined) group?.onChange?.(value);
         onClick?.(e);

@@ -1,0 +1,52 @@
+/*
+ * RatingScale — Figma 735:459. bg.surface + 1px border.subtle, radius.md, padding space.md, gap space.md. Title
+ * font.label.lg; options spread with space-between; summary bar bg.unread, radius.sm, padding space.sm, centred
+ * font.bodyStrong.xs text.onPrimarySubtle (Arabic 14/20). Tokens only.
+ */
+.nl-rating-scale {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nl-space-md);
+  padding: calc(var(--nl-space-md) - var(--nl-border-width-default));
+  border: var(--nl-border-width-default) solid var(--nl-border-subtle);
+  border-radius: var(--nl-radius-md);
+  background-color: var(--nl-bg-surface);
+  color: var(--nl-text-primary);
+  font-family: var(--nl-font-family-poppins);
+}
+
+[dir='rtl'] .nl-rating-scale {
+  font-family: var(--nl-font-family-ibm-plex-sans-arabic);
+}
+
+.nl-rating-scale p {
+  margin: 0;
+}
+
+.nl-rating-scale__title {
+  font-size: var(--nl-font-size-14);
+  font-weight: var(--nl-font-weight-medium);
+  line-height: var(--nl-font-line-height-20);
+}
+
+.nl-rating-scale__choices {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.nl-rating-scale__summary {
+  padding-block: var(--nl-space-sm);
+  border-radius: var(--nl-radius-sm);
+  background-color: var(--nl-bg-unread);
+  color: var(--nl-text-on-primary-subtle);
+  font-size: var(--nl-font-size-12);
+  font-weight: var(--nl-font-weight-medium);
+  line-height: var(--nl-font-line-height-16);
+  text-align: center;
+}
+
+[dir='rtl'] .nl-rating-scale__summary {
+  font-size: var(--nl-font-size-14);
+  line-height: var(--nl-font-line-height-20);
+}

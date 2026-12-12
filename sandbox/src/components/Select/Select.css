@@ -1,0 +1,109 @@
+/*
+ * Select — Figma 88:364. Field as TextInput: control.height.sm / md / lg, padding input.padding.*, gap space.xs,
+ * border.input, radius.sm, bg.surface; chevron-down input.iconSize icon.default. Focus = open: border.focus +
+ * focus/ringInput halo. Error border.error; disabled bg.fieldDisabled + border.disabled, text and icon disabled.
+ * Multi: placeholder + Badge subtle info chips. Popup: bg.surface, border.subtle, radius.md, elevation/1
+ * (no token), padding space.xs (Menu, handoff). Tokens only.
+ */
+.nl-select__anchor {
+  position: relative;
+}
+
+.nl-select__field {
+  display: flex;
+  align-items: center;
+  gap: var(--nl-space-xs);
+  box-sizing: border-box;
+  inline-size: 100%;
+  block-size: var(--nl-control-height-md);
+  margin: 0;
+  padding-inline: calc(var(--nl-input-padding-inline-start) - var(--nl-border-width-default)) calc(var(--nl-input-padding-inline-end) - var(--nl-border-width-default));
+  border: var(--nl-border-width-default) solid var(--nl-border-input);
+  border-radius: var(--nl-radius-sm);
+  background-color: var(--nl-bg-surface);
+  color: var(--nl-text-primary);
+  font-family: var(--nl-font-family-poppins);
+  font-size: var(--nl-font-size-14);
+  font-weight: var(--nl-font-weight-regular);
+  line-height: var(--nl-font-line-height-20);
+  text-align: start;
+  cursor: pointer;
+}
+
+.nl-select--sm .nl-select__field { block-size: var(--nl-control-height-sm); }
+.nl-select--lg .nl-select__field { block-size: var(--nl-control-height-lg); }
+
+[dir='rtl'] .nl-select__field {
+  font-family: var(--nl-font-family-ibm-plex-sans-arabic);
+}
+
+.nl-select__content {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--nl-space-xs);
+  min-inline-size: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.nl-select__placeholder {
+  color: var(--nl-text-placeholder);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nl-select__value {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nl-select__icon {
+  flex: none;
+  inline-size: var(--nl-input-icon-size);
+  block-size: var(--nl-input-icon-size);
+  color: var(--nl-icon-default);
+}
+
+/* focus = open */
+.nl-select__field:focus-visible,
+.nl-select--open .nl-select__field,
+[data-nl-state='focus'] .nl-select__field {
+  border-color: var(--nl-border-focus);
+  outline: var(--sandbox-focus-gap) solid transparent;
+  box-shadow: 0 0 0 var(--sandbox-focus-halo) var(--nl-border-focus-halo);
+}
+
+.nl-select--error .nl-select__field {
+  border-color: var(--nl-border-error);
+}
+
+.nl-select--disabled .nl-select__field {
+  border-color: var(--nl-border-disabled);
+  background-color: var(--nl-bg-field-disabled);
+  color: var(--nl-text-disabled);
+  cursor: not-allowed;
+}
+
+.nl-select--disabled :is(.nl-select__placeholder, .nl-select__icon) {
+  color: var(--nl-text-disabled);
+}
+
+.nl-select--disabled .nl-select__chevron {
+  color: var(--nl-icon-disabled);
+}
+
+/* popup */
+.nl-select__list {
+  position: absolute;
+  z-index: 10;
+  inset-inline: 0;
+  inset-block-start: calc(100% + var(--nl-space-2xs));
+  display: flex;
+  flex-direction: column;
+  padding: var(--nl-space-xs);
+  border: var(--nl-border-width-default) solid var(--nl-border-subtle);
+  border-radius: var(--nl-radius-md);
+  background-color: var(--nl-bg-surface);
+  box-shadow: var(--sandbox-elevation-1);
+}

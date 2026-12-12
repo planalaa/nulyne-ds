@@ -64,6 +64,23 @@ import { PaginationItemPreview } from './PaginationItem/PaginationItemPreview';
 import { figmaVariants as paginationItemVariants } from './PaginationItem/PaginationItem.variants';
 import { Tab, TabsContext } from './Tab';
 import { figmaVariants as tabVariants } from './Tab/Tab.variants';
+import { Avatar } from './Avatar';
+import { figmaVariants as avatarVariants } from './Avatar/Avatar.variants';
+import { BreakdownItem } from './BreakdownItem';
+import { ButtonGroup } from './ButtonGroup';
+import { ButtonGroupItem } from './ButtonGroupItem';
+import { ChoiceCard } from './ChoiceCard';
+import { figmaVariants as choiceCardVariants } from './ChoiceCard/ChoiceCard.variants';
+import { FileItem } from './FileItem';
+import { figmaVariants as fileItemVariants } from './FileItem/FileItem.variants';
+import { MenuItem } from './MenuItem';
+import { figmaVariants as menuItemVariants } from './MenuItem/MenuItem.variants';
+import { ProgressSummary } from './ProgressSummary';
+import { figmaVariants as progressSummaryVariants } from './ProgressSummary/ProgressSummary.variants';
+import { RatingScale } from './RatingScale';
+import { Select } from './Select';
+import { figmaVariants as selectVariants } from './Select/Select.variants';
+import { TagInput } from './TagInput';
 import { Checkbox } from './Checkbox';
 import { figmaVariants as checkboxVariants } from './Checkbox/Checkbox.variants';
 import { IconButton } from './IconButton';
@@ -250,4 +267,42 @@ export const catalog: Record<string, () => ReactNode> = {
       )}
     />
   ),
+  ButtonGroup: () => (
+    <ButtonGroup value="weekly" size="md" aria-label={t('Period', 'الفترة')}>
+      <ButtonGroupItem value="weekly">{t('Weekly', 'أسبوعي')}</ButtonGroupItem>
+      <ButtonGroupItem value="monthly">{t('Monthly', 'شهري')}</ButtonGroupItem>
+      <ButtonGroupItem value="quarterly">{t('Quarterly', 'ربع سنوي')}</ButtonGroupItem>
+    </ButtonGroup>
+  ),
+  Select: () => {
+    const options = [
+      { value: 'a', label: t('Plan A', 'الخطة أ') },
+      { value: 'b', label: t('Plan B', 'الخطة ب') },
+    ];
+    return (
+      <VariantMatrix
+        variants={selectVariants}
+        render={({ isFilled, hasError, ...p }) => (
+          <div style={fieldWidth}>
+            <Select {...p} label={t('Member of', 'عضو في')} placeholder={t('Select an option', 'اختر خياراً')} options={options} value={isFilled ? (p.type === 'multi' ? ['a'] : 'a') : undefined} error={hasError ? t('Error message', 'رسالة خطأ') : undefined} />
+          </div>
+        )}
+      />
+    );
+  },
+  MenuItem: () => <VariantMatrix variants={menuItemVariants} render={(p) => <div role="listbox" aria-label={t('Preview', 'معاينة')} style={wideWidth}><MenuItem {...p} label={t('Plan A', 'الخطة أ')} /></div>} />,
+  ChoiceCard: () => <VariantMatrix variants={choiceCardVariants} render={(p) => <div style={p.type === 'tile' ? undefined : wideWidth}><ChoiceCard {...p} name="catalog" label={t('Annually', 'سنوياً')} /></div>} />,
+  RatingScale: () => (
+    <RatingScale
+      title={t('Your Rating', 'تقييمك')}
+      value={5}
+      options={[1, 2, 3, 4, 5].map((v) => ({ value: v, label: [t('Poor', 'ضعيف'), t('Fair', 'مقبول'), t('Good', 'جيد'), t('Very Good', 'جيد جداً'), t('Excellent', 'ممتاز')][v - 1] }))}
+      summary={t('Selected: 5/5 – Excellent', 'المحدد: 5/5 – ممتاز')}
+    />
+  ),
+  FileItem: () => <VariantMatrix variants={fileItemVariants} render={(p) => <div style={wideWidth}><FileItem {...p} fileName="evidence-policy-2026.pdf" progress={60} meta={p.status === 'uploaded' ? '428 KB' : p.status === 'uploading' ? t('Uploading… 60%', 'جارٍ الرفع… 60%') : t('Upload failed. Try again.', 'فشل الرفع. حاول مرة أخرى.')} /></div>} />,
+  TagInput: () => <div style={wideWidth}><TagInput label={t('Tags', 'الوسوم')} placeholder={t('Add tag', 'إضافة وسم')} value={['Governance', 'Risk', 'ISO 27001']} /></div>,
+  Avatar: () => <VariantMatrix variants={avatarVariants} render={(p) => <Avatar {...p} name={t('Ahmed Hassan', 'أحمد حسن')} initials={t('AH', 'أح')} />} />,
+  ProgressSummary: () => <VariantMatrix variants={progressSummaryVariants} render={(p) => <ProgressSummary {...p} value={50} title={t('Assessment Name', 'اسم التقييم')} description={t('Select a pillar to assess or track your progress.', 'اختر محوراً للتقييم أو تابع تقدمك.')} valueLabel={t('Complete', 'مكتمل')} action={<Link href="#components">{t('Save & Exit', 'حفظ وخروج')}</Link>} />} />,
+  BreakdownItem: () => <BreakdownItem title={t('Strategic Direction', 'التوجه الاستراتيجي')} subtitle={t('44 questions', '٤٤ سؤالاً')} score="4.0" progress={80} />,
 };

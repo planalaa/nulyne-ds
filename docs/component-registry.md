@@ -433,6 +433,113 @@ Accessibility: an `<li>` in Stepper's `<ol>`; current has `aria-current="step"`;
 
 Accessibility: an `<li>` in the Tooltip's list. Dot decorative.
 
+## Batch 5 (12 Dec)
+
+Sources: Figma bindings read 12 Dec (ButtonGroup; Select md all states; MenuItem sm / md key states; ChoiceCard key states; Avatar all initials sizes + md of each type; FileItem, ProgressSummary, BreakdownItem, RatingScale, TagInput) and handoff §5 ButtonGroup, Select / Menu / MenuItem (11 Nov, 22–23 Nov, 29 Nov), Avatar (11 Nov), Extras (FileItem), Progress, take-assessment parts (23 Nov), Result parts (BreakdownItem), §7 TagInput (22 Nov), ChoiceCard compact (7 Dec), §19.4. Arabic text is never below 14px.
+
+### ButtonGroup (103:324, page ButtonGroup) — batch 5
+| Figma property | Kind | Code prop | Type | Default | Notes |
+|---|---|---|---|---|---|
+| — (dir only) | — | `value`, `onChange`, `size`, `children` | `string`, `(v) => void`, `'sm' \| 'md' \| 'lg'`, items | —, —, `'sm'` | Handoff: single choice → `role="radiogroup"` with `value`; actions → `role="group"` (no `value`). Items hug their label (handoff: Button padding); Figma items are a fixed 80 (F88). Arrow keys move the choice in a radiogroup (reversed in RTL). |
+
+### Select (88:364, page Select) — batch 5
+| Figma property | Kind | Code prop | Type | Default | Notes |
+|---|---|---|---|---|---|
+| label / labelAr, hasLabel, isRequired | text + booleans | `label`, `hasLabel`, `isRequired` | | —, `true`, `false` | As TextInput (`font.label.lg`). |
+| placeholder / placeholderAr | text | `placeholder` | `string` | — | `text.placeholder`. |
+| value / valueAr | text | `value` | `string \| string[]` | — | Option value(s); `options` (handoff) give the labels. |
+| helperText / helperTextAr, hasHelperText | text + boolean | `helperText`, `hasHelperText` | | —, `false` | As TextInput. |
+| hasLeadingIcon / leadingIcon | boolean + swap | `hasLeadingIcon`, `leadingIcon` | `boolean`, `LucideIcon` | `false`, — | `input.iconSize`. |
+| hasMoreChip | boolean | — | — | — | Derived: multi shows the first value as a chip and "+n" when more are selected (handoff 23 Nov). |
+| type | variant | `type` | `'default' \| 'multi'` | `'default'` | multi: placeholder stays (the filter name) + read-only Badge subtle info chips; items show checkboxes. |
+| size | variant | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | 32 / 36 / 40, text 14/20. |
+| state | variant | — and `error`, `disabled` | | | focus = open (CSS + `aria-expanded`); filled from `value`. |
+| — | — | `options`, `onChange` | `{ value, label, description?, icon?, disabled? }[]`, `(v) => void` | | Handoff. |
+
+Accessibility: button with `role="combobox"`, `aria-haspopup="listbox"`, `aria-expanded`, `aria-controls`; popup `role="listbox"` of MenuItems (`role="option"`, `aria-selected`); ↑ ↓ Enter Esc. The full Menu container (search, actions) is batch 8; the sandbox popup is a plain list.
+
+### MenuItem (89:322, page Select) — batch 5
+| Figma property | Kind | Code prop | Type | Default | Notes |
+|---|---|---|---|---|---|
+| label / labelAr | text | `label` | `ReactNode` | — | sm `font.bodyStrong.xs` (Arabic 14/20), md `font.bodyStrong.lg`. |
+| description / descriptionAr, hasDescription | text + boolean | `description`, `hasDescription` | | —, `false` | `font.body.xs text.secondary` (Arabic 14/20). |
+| trailingText, hasTrailingText | text + boolean | `trailingText`, `hasTrailingText` | | —, `false` | Shortcut / count, `text.secondary`. |
+| leadingIcon, hasLeadingIcon | swap + boolean | `leadingIcon`, `hasLeadingIcon` | `LucideIcon`, `boolean` | —, `true` | `menuItem.iconSize.*`, `icon.subtle`. |
+| leadingText / leadingTextAr, hasLeadingText | text + boolean | `leadingText`, `hasLeadingText` | | —, `false` | "EN" (language menu). |
+| hasHelpIcon | boolean | `hasHelpIcon`, `helpLabel`, `onHelp` | | `false` | `circle-question-mark` button at the end (handoff 29 Nov); stays enabled on a disabled item. |
+| hasBadge | boolean | `hasBadge`, `badge` | `boolean`, `ReactNode` | `false` | Exposed Badge (handoff 7 Dec). |
+| size | variant | `size` | `'md' \| 'sm'` | `'md'` | sm min 32 (`menuItem.minHeight.sm`), gap `space.sm`; md min 40, gap `space.xs`. |
+| type | variant | `type` | `'default' \| 'dot' \| 'error'` | `'default'` | dot: 8 `menuItem.dotSize` `icon.info` in place of the icon; error: `text.error` / `icon.error` (Figma value; handoff "destructive" renamed by §19.4). |
+| isCheckbox | variant | `isCheckbox` | `boolean` | `false` | Checkbox at the start (multi-select). C4-1 / F14 open. |
+| state | variant | — and `isSelected`, `disabled` | `boolean` | `false` | hover `bg.surfaceSunken` (CSS); selected `bg.unread` + 2px `border.info` start + `text.onPrimarySubtle`, icon `icon.link`, check at the end (checkbox items: checked box only); disabled `text.disabled` with `aria-disabled` (stays focusable, handoff 29 Nov). |
+
+Accessibility: `role="option"` in a listbox (Select) or `role="menuitem"` / `menuitemcheckbox` in a Menu — set by the parent through `role`.
+
+### ChoiceCard (233:323, page Controls) — batch 5
+| Figma property | Kind | Code prop | Type | Default | Notes |
+|---|---|---|---|---|---|
+| label / labelAr | text | `label` | `ReactNode` | — | `font.body.md` (compact `font.bodyStrong.sm`; tile `font.body.sm`). |
+| description / descriptionAr, hasDescription | text + boolean | `description`, `hasDescription` | | —, `false` | `font.body.xs text.secondary` (compact inline `font.body.sm`). |
+| icon | instance swap | `icon` | `LucideIcon` | `Layers` | `type="tile"` only, 20, `icon.subtle` / selected `icon.info`. |
+| hasBadge | boolean | `hasBadge`, `badge` | `boolean`, `ReactNode` | `false` | Exposed Badge (radio / checkbox, handoff). |
+| hasStatus, status / statusAr | boolean + text | `hasStatus`, `status` | | `false`, — | compact only, end side, `font.bodyStrong.xs text.warning`. |
+| type | variant | `type` | `'radio' \| 'checkbox' \| 'button' \| 'tile'` | `'radio'` | radio / checkbox: control + text, padding `space.md`, gap `space.md`; button: centred label, selected `bg.primary` + `text.onPrimary`; tile: icon over label, selected `bg.infoSubtle` + `border.info` + `text.infoStrong`. |
+| state | variant | — and `checked`, `disabled` | `boolean` | `false` | hover `bg.hover`; focus `border.focus` + ring (CSS); selected (radio / checkbox) `bg.accentSubtle` + `border.accent`; disabled `bg.fieldDisabled` + `border.disabled`. |
+| size | variant | `size` | `'md' \| 'compact'` | `'md'` | compact (radio only): padding `space.xs` / `space.sm`, gap `space.sm`, inline description + badge, status at the end. |
+
+Accessibility: a `<label>` around a real radio / checkbox input (radio, checkbox, tile); `type="button"` is a toggle `<button aria-pressed>`. `checked` follows §19.1 (form control).
+
+### RatingScale (735:459, page Controls) — batch 5
+| Figma property | Kind | Code prop | Type | Default | Notes |
+|---|---|---|---|---|---|
+| title / titleAr | text | `title` | `ReactNode` | — | `font.label.lg`; names the radiogroup. |
+| hasSummary, summary / summaryAr | boolean + text | `hasSummary`, `summary` | | `true`, — | Bar `bg.unread`, `font.bodyStrong.xs text.onPrimarySubtle` (Arabic 14/20), `radius.sm`, padding `space.sm`. |
+| — | — | `value`, `onChange`, `options` | `number \| string`, `(v) => void`, `{ value, label }[]` | | Handoff. |
+
+Box `bg.surface` + `border.subtle`, `radius.md`, padding `space.md`, gap `space.md`; options spread (space-between). Accessibility: `role="radiogroup"` `aria-labelledby` the title; arrow keys move the selection (roving tabindex, reversed in RTL).
+
+### FileItem (154:98, page File upload) — batch 5
+| Figma property | Kind | Code prop | Type | Default | Notes |
+|---|---|---|---|---|---|
+| fileName | text | `fileName` | `string` | — | `font.body.md`; stays as written (LTR isolate). |
+| state | variant | `status` | `'uploaded' \| 'uploading' \| 'error'` | `'uploaded'` | Handoff `file.status`. uploaded: `file-text` + size meta + `trash-2`; uploading: meta "Uploading… n%" + ProgressBar md + `x`; error: `border.error`, `circle-alert` `icon.error`, meta `text.error` + `refresh-cw`. Icon `fileItem.iconSize`, action `fileItem.actionSize`. |
+| — | — | `meta`, `progress`, `onAction` | `ReactNode`, `number`, `() => void` | | Meta text and progress are content (Figma hard-codes them). Action names: "Remove file" / "Cancel upload" / "Retry upload" (Arabic ours). |
+
+Note: Figma names it `state`; the handoff uses `status` (data state). Code follows the handoff (F89).
+
+### TagInput (237:363, page Badge) — batch 5
+| Figma property | Kind | Code prop | Type | Default | Notes |
+|---|---|---|---|---|---|
+| label / labelAr | text | `label` | `ReactNode` | — | `font.label.lg`. |
+| — | — | `value`, `onChange`, `placeholder`, `addLabel` | `string[]`, `(tags) => void`, `string`, `string` | | Handoff: TextInput md (no label) + Button secondary md "Add" (Enter adds) + Tags wrapping below, gap `space.xs`. F34 (states) open. |
+
+### Avatar (63:543, page Avatar) — batch 5
+| Figma property | Kind | Code prop | Type | Default | Notes |
+|---|---|---|---|---|---|
+| initials / initialsAr | text | `initials` | `string` | from `name` | label.xs (3xs, 2xs) · label.md (xs, sm) · label.lg (md, lg) · title.sm (xl) · title.lg (2xl) · heading.lg (3xl). Arabic min 14. |
+| hasStatus | boolean | `status` | `'online' \| 'offline'` | — | Handoff `status`; AvatarStatus at the bottom end, `avatar.statusSize.*`. |
+| type | variant | `type` | `'initials' \| 'icon' \| 'image'` | `'initials'` | image: `src`, placeholder `bg.neutralSubtle` + `user` `icon.subtle`. |
+| variant | variant | `variant` | `'subtle' \| 'solid'` | `'subtle'` | subtle `bg.infoSubtle` + `text.info`; solid `bg.info` + `text.onPrimary` (image ignores it). |
+| size | variant | `size` | `'3xs' … '3xl'` | `'md'` | `avatar.size.*` 20–96, icon `avatar.iconSize.*`. |
+| — | — | `name`, `src` | `string` | | Handoff: always pass `name` (alt / aria-label). |
+
+### ProgressSummary (244:193, page Progress) — batch 5
+| Figma property | Kind | Code prop | Type | Default | Notes |
+|---|---|---|---|---|---|
+| title / titleAr | text | `title` | `ReactNode` | — | `font.title.lg`. |
+| description / descriptionAr, hasDescription | text + boolean | `description`, `hasDescription` | | —, `true` | `font.body.md text.secondary`. |
+| value / valueAr | text | `value` | `number` | — | Percent (Latin); drives the ProgressBar. |
+| valueLabel / valueLabelAr | text | `valueLabel` | `ReactNode` | — | summary only, `font.body.xs text.secondary` (Arabic 14/20). |
+| hasAction | boolean | `hasAction`, `action` | `boolean`, `ReactNode` | `true`, — | Exposed Link (handoff `action={<Link…>}`). |
+| layout | variant | `layout` | `'question' \| 'summary'` | `'question'` | question: "Progress:" + value line; summary: big value `font.heading.sm text.link` at the end. Card `bg.surface`, `elevation/card` (no token), padding `space.lg`. |
+
+### BreakdownItem (650:54, page Result parts) — batch 5
+| Figma property | Kind | Code prop | Type | Default | Notes |
+|---|---|---|---|---|---|
+| title / titleAr | text | `title` | `ReactNode` | — | `font.bodyStrong.lg`. |
+| subtitle / subtitleAr, hasSubtitle | text + boolean | `subtitle`, `hasSubtitle` | | —, `true` | `font.body.xs text.secondary` (Arabic 14/20). |
+| — | — | `score`, `scoreTone`, `progress` | `string`, Badge tone, `number` | —, `'info'`, — | Handoff: score Badge subtle (tone by score), ProgressBar md. |
+
 ## Not in Figma yet
 | Set | What the handoff asks for | Handoff section | Status |
 |---|---|---|---|

@@ -1,0 +1,187 @@
+/*
+ * MenuItem — Figma 89:322. Padding space.xs / space.sm. sm: min menuItem.minHeight.sm, gap space.sm,
+ * radius.sm, font.bodyStrong.xs (Arabic 14/20), icon menuItem.iconSize.sm. md: min menuItem.minHeight.md, gap
+ * space.xs, radius.md, font.bodyStrong.lg, icon menuItem.iconSize.md. Leading icon icon.subtle; dot
+ * menuItem.dotSize icon.info. Description font.body.xs text.secondary; trailing text text.secondary. hover
+ * bg.surfaceSunken; selected bg.unread + 2px border.info on the start side, label text.onPrimarySubtle, icons
+ * icon.link, check at the end; error text.error / icon.error, hover bg.errorSubtle; disabled text.disabled / icon.disabled. Tokens only.
+ */
+.nl-menu-item {
+  --_icon: var(--nl-menu-item-icon-size-md);
+  --_icon-color: var(--nl-icon-subtle);
+  display: flex;
+  align-items: center;
+  gap: var(--nl-space-xs);
+  box-sizing: border-box;
+  min-block-size: var(--nl-menu-item-min-height-md);
+  padding: var(--nl-space-xs) var(--nl-space-sm);
+  border-radius: var(--nl-radius-md);
+  color: var(--nl-text-primary);
+  font-family: var(--nl-font-family-poppins);
+  font-size: var(--nl-font-size-16);
+  font-weight: var(--nl-font-weight-medium);
+  line-height: var(--nl-font-line-height-24);
+  cursor: pointer;
+  outline: none;
+}
+
+.nl-menu-item--sm {
+  --_icon: var(--nl-menu-item-icon-size-sm);
+  gap: var(--nl-space-sm);
+  min-block-size: var(--nl-menu-item-min-height-sm);
+  border-radius: var(--nl-radius-sm);
+  font-size: var(--nl-font-size-12);
+  line-height: var(--nl-font-line-height-16);
+}
+
+[dir='rtl'] .nl-menu-item {
+  font-family: var(--nl-font-family-ibm-plex-sans-arabic);
+}
+
+/* RTL: Arabic text is never below 14px (handoff §3, MenuItem sm "Arabic 14"). */
+[dir='rtl'] .nl-menu-item--sm {
+  font-size: var(--nl-font-size-14);
+  line-height: var(--nl-font-line-height-20);
+}
+
+.nl-menu-item__icon {
+  flex: none;
+  inline-size: var(--_icon);
+  block-size: var(--_icon);
+  color: var(--_icon-color);
+}
+
+.nl-menu-item__dot {
+  flex: none;
+  inline-size: var(--nl-menu-item-dot-size);
+  block-size: var(--nl-menu-item-dot-size);
+  border-radius: var(--nl-radius-full);
+  background-color: var(--nl-icon-info);
+}
+
+.nl-menu-item__leading-text {
+  flex: none;
+  color: var(--nl-text-secondary);
+}
+
+.nl-menu-item__content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+
+.nl-menu-item__description,
+.nl-menu-item__trailing-text {
+  color: var(--nl-text-secondary);
+  font-size: var(--nl-font-size-12);
+  font-weight: var(--nl-font-weight-regular);
+  line-height: var(--nl-font-line-height-16);
+}
+
+.nl-menu-item--md .nl-menu-item__trailing-text {
+  font-size: var(--nl-font-size-14);
+  line-height: var(--nl-font-line-height-20);
+}
+
+[dir='rtl'] :is(.nl-menu-item__description, .nl-menu-item__trailing-text) {
+  font-size: var(--nl-font-size-14);
+  line-height: var(--nl-font-line-height-20);
+}
+
+/* checkbox (multi-select): the Checkbox look (checkbox.size, border.strong, radius.sm; checked bg.accent), decorative —
+   the item carries aria-selected / aria-checked */
+.nl-menu-item__checkbox {
+  display: grid;
+  flex: none;
+  place-items: center;
+  box-sizing: border-box;
+  inline-size: var(--nl-checkbox-size);
+  block-size: var(--nl-checkbox-size);
+  border: var(--nl-border-width-default) solid var(--nl-border-strong);
+  border-radius: var(--nl-radius-sm);
+  background-color: var(--nl-bg-surface);
+}
+
+.nl-menu-item__checkbox--checked {
+  border-color: var(--nl-border-accent);
+  background-color: var(--nl-bg-accent);
+  color: var(--nl-icon-on-primary);
+}
+
+.nl-menu-item--disabled .nl-menu-item__checkbox {
+  border-color: var(--nl-border-disabled);
+  background-color: var(--nl-bg-disabled);
+}
+
+.nl-menu-item__checkbox-mark {
+  inline-size: var(--nl-checkbox-icon-size);
+  block-size: var(--nl-checkbox-icon-size);
+}
+
+/* states */
+.nl-menu-item:not(.nl-menu-item--disabled):hover,
+.nl-menu-item:focus-visible,
+.nl-menu-item.nl-menu-item--active,
+[data-nl-state='hover'] .nl-menu-item:not(.nl-menu-item--disabled) {
+  background-color: var(--nl-bg-surface-sunken);
+}
+
+.nl-menu-item--selected:not(.nl-menu-item--checkbox) {
+  --_icon-color: var(--nl-icon-link);
+  padding-inline-start: calc(var(--nl-space-sm) - var(--nl-border-width-strong));
+  border-inline-start: var(--nl-border-width-strong) solid var(--nl-border-info);
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+  background-color: var(--nl-bg-unread);
+  color: var(--nl-text-on-primary-subtle);
+}
+
+.nl-menu-item--selected:not(.nl-menu-item--checkbox) .nl-menu-item__leading-text {
+  color: var(--nl-text-on-primary-subtle);
+}
+
+.nl-menu-item--error {
+  --_icon-color: var(--nl-icon-error);
+  color: var(--nl-text-error);
+}
+
+.nl-menu-item--error:not(.nl-menu-item--disabled):hover,
+.nl-menu-item--error:focus-visible,
+.nl-menu-item--error.nl-menu-item--active,
+[data-nl-state='hover'] .nl-menu-item--error:not(.nl-menu-item--disabled) {
+  background-color: var(--nl-bg-error-subtle);
+}
+
+.nl-menu-item--disabled {
+  --_icon-color: var(--nl-icon-disabled);
+  color: var(--nl-text-disabled);
+  cursor: not-allowed;
+}
+
+.nl-menu-item--disabled :is(.nl-menu-item__description, .nl-menu-item__trailing-text, .nl-menu-item__leading-text) {
+  color: var(--nl-text-disabled);
+}
+
+.nl-menu-item__help {
+  display: grid;
+  flex: none;
+  place-items: center;
+  padding: 0;
+  border: none;
+  border-radius: var(--nl-radius-full);
+  background: transparent;
+  cursor: pointer;
+}
+
+/* The help icon stays icon.subtle on a disabled item (it stays interactive). */
+.nl-menu-item__help .nl-menu-item__icon {
+  color: var(--nl-icon-subtle);
+}
+
+.nl-menu-item__help:focus-visible {
+  outline: var(--sandbox-focus-gap) solid transparent;
+  box-shadow:
+    0 0 0 var(--sandbox-focus-gap) var(--nl-bg-surface),
+    0 0 0 var(--sandbox-focus-ring-outer) var(--nl-border-focus);
+}

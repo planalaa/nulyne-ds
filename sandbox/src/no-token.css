@@ -39,5 +39,7 @@
   --sandbox-notification-icon-circle: 32px; /* no token: NotificationItem icon circle 32 (unbound in Figma) */
   --sandbox-notification-icon: 16px; /* no token: NotificationItem icon 16 (unbound in Figma) */
   --sandbox-tooltip-dot: 6px; /* no token: TooltipListItem dot 6 (unbound in Figma) */
+  --sandbox-elevation-card: 0 6px 16px rgb(0 0 0 / 5%); /* no token: elevation/card effect style (shadow tokens only proposed) */
+  --sandbox-control-icon: 20px; /* no token: ChoiceCard tile icon 20 (unbound in Figma) */
   --sandbox-font-mono: ui-monospace, SFMono-Regular, Menlo, monospace; /* no token: code font for the CSS and token chains */
 }
