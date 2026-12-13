@@ -6,18 +6,18 @@ import { pathToFileURL } from 'node:url';
 
 const snapshot = new Map();
 // The 88 sets, plus helper sets from other pages (FeaturedIcon, Logo …).
-const lines = ['docs/figma/component-sets.txt', 'docs/figma/data-display-sets.txt'].flatMap((f) => fs.readFileSync(f, 'utf8').split('\n'));
+const lines = ['docs/figma/component-sets.txt', 'docs/figma/data-display-sets.txt', 'docs/figma/pattern-sets.txt'].flatMap((f) => fs.readFileSync(f, 'utf8').split('\n'));
 for (const line of lines) {
   if (!line || line.startsWith('#')) continue;
   const [, name, , variants, props] = line.split('|');
   snapshot.set(name, { variants: Number(variants), hasDir: /\bdir=\[/.test(props) });
 }
 
-const dir = 'sandbox/src/components';
-const files = fs.readdirSync(dir, { recursive: true }).map(String).filter((f) => f.endsWith('.variants.ts'));
+// Components and patterns (step 09) both keep a <Name>.variants.ts next to their component.
+const files = ['sandbox/src/components', 'sandbox/src/patterns'].filter((d) => fs.existsSync(d)).flatMap((d) => fs.readdirSync(d, { recursive: true }).map(String).filter((f) => f.endsWith('.variants.ts')).map((f) => path.join(d, f)));
 let failed = 0;
 for (const f of files) {
-  const mod = await import(pathToFileURL(path.resolve(dir, f)).href);
+  const mod = await import(pathToFileURL(path.resolve(f)).href);
   const set = snapshot.get(mod.figmaSet);
   if (!set) { console.log(`FAIL  ${f}: figmaSet "${mod.figmaSet}" is not in the Figma snapshot`); failed++; continue; }
   const expected = set.hasDir ? set.variants / 2 : set.variants;

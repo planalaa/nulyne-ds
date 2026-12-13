@@ -1,0 +1,41 @@
+/*
+ * DetailItem — Figma 876:52. stacked: gap space.2xs, label font.body.xs text.secondary, value font.bodyStrong.md text.primary.
+ * inline: row gap space.lg, padding-block space.sm, label detailItem.labelWidth font.body.md text.secondary, value font.body.md
+ * text.primary, bottom border.subtle line (the Divider, as a border). score: font.heading.sm + "/ 5" font.body.sm text.secondary + level Badge (gap space.xs, Latin).
+ * highlight: bg.infoSubtle, 1px border.info, radius.md, padding-inline space.sm, value font.bodyStrong.md, note font.bodyStrong.sm
+ * text.link at the end. Tokens only.
+ */
+.nl-detail-item { display: flex; flex-direction: column; gap: var(--nl-space-2xs); min-inline-size: 0; font-family: var(--nl-font-family-poppins); }
+[dir='rtl'] .nl-detail-item { font-family: var(--nl-font-family-ibm-plex-sans-arabic); }
+
+.nl-detail-item__label,
+.nl-detail-item__value,
+.nl-detail-item__note { margin: 0; }
+
+.nl-detail-item__label { color: var(--nl-text-secondary); font-size: var(--nl-font-size-12); line-height: var(--nl-font-line-height-16); }
+.nl-detail-item__value { color: var(--nl-text-primary); font-size: var(--nl-font-size-14); font-weight: var(--nl-font-weight-medium); line-height: var(--nl-font-line-height-20); }
+
+.nl-detail-item--inline { flex-direction: row; align-items: center; gap: var(--nl-space-lg); padding-block: var(--nl-space-sm); }
+.nl-detail-item--inline .nl-detail-item__label { flex-shrink: 0; inline-size: var(--nl-detail-item-label-width); font-size: var(--nl-font-size-14); line-height: var(--nl-font-line-height-20); }
+.nl-detail-item--inline .nl-detail-item__value { font-weight: var(--nl-font-weight-regular); }
+
+.nl-detail-item--highlight {
+  border: var(--nl-border-width-default) solid var(--nl-border-info);
+  border-radius: var(--nl-radius-md);
+  background-color: var(--nl-bg-info-subtle);
+}
+
+.nl-detail-item--highlight { padding-inline: var(--nl-space-sm); }
+.nl-detail-item--divided { border-block-end: var(--nl-border-width-default) solid var(--nl-border-subtle); }
+.nl-detail-item--highlight .nl-detail-item__value { flex: 1; font-weight: var(--nl-font-weight-medium); }
+.nl-detail-item__note { color: var(--nl-text-link); font-size: var(--nl-font-size-13); font-weight: var(--nl-font-weight-medium); line-height: var(--nl-font-line-height-20); }
+
+.nl-detail-item__score-row,
+.nl-detail-item__text-badge { display: flex; flex-wrap: wrap; align-items: center; gap: var(--nl-space-xs); }
+.nl-detail-item__score-row { align-items: baseline; font-family: var(--nl-font-family-poppins); }
+.nl-detail-item__score { font-size: var(--nl-font-size-24); font-weight: var(--nl-font-weight-semibold); line-height: var(--nl-font-line-height-32); }
+.nl-detail-item__score-max { color: var(--nl-text-secondary); font-size: var(--nl-font-size-13); font-weight: var(--nl-font-weight-regular); }
+
+/* RTL: Arabic text is never below 14px (handoff §3). */
+[dir='rtl'] .nl-detail-item__label,
+[dir='rtl'] .nl-detail-item__note { font-size: var(--nl-font-size-14); line-height: var(--nl-font-line-height-20); }

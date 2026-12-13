@@ -1,0 +1,61 @@
+# Read-only snapshot of the 59 component sets on the "— Patterns —" pages outside Data display (DS file RngKUPOsHTpz8bVBrAzQ7M), read 13 Dec 2026 (cx-team connector). Step 09.
+# Same format as component-sets.txt. Long property lists were cut at about 200 characters in this read: re-read a set's full properties before building it.
+AppShell|AppShell|370:253|2|content:S; dir=[ltr,rtl]|deps:Sidebar,Logo,SidebarItem,Badge,TopBar,IconButton,CountBadge,Avatar,PageHeader,ButtonGroupItem,Button,Panel
+SplitLayout|SplitLayout|449:1153|6|start:S; end:S; split=[listDetail,equal,mainAside]; dir=[ltr,rtl]|deps:Panel
+AuthLayout|AuthHero|719:19|4|visual:S; headline:T; headlineAr:T; description:T; descriptionAr:T; hasDescription:B; tone=[brand,secondary]; dir=[ltr,rtl]|deps:
+AuthLayout|AuthLayout|719:52|2|form:S; dir=[ltr,rtl]|deps:AuthHero,Logo
+Panel|Panel|367:20|4|actions:S; content:S; title:T; titleAr:T; description:T; descriptionAr:T; hasHeader:B; hasDescription:B; hasActions:B; hasNumber:B; density=[compact,comfortable]; dir=[ltr,rtl]|deps:Badge
+DataPanel|DataPanel|399:2764|4|content=[table,empty]; dir=[ltr,rtl]|deps:Panel,FilterBar,TextInput,Select,TableHeaderCell,Checkbox,TableCell,Avatar,Badge,IconButton,Pagination,PaginationItem,EmptyState,FeaturedIcon,Button
+CardGrid|CardGrid|399:2027|4|hasPagination:B; cards:S; columns=[2,3]; dir=[ltr,rtl]|deps:Card,CardHeader,Badge,CardText,CardMeta,CardMetaItem,CardDivider,CardProgress,ProgressBar,CardActions,Button,Pagination,PaginationItem
+LibraryCard|LibraryCard|818:6363|8|kind=[pillar,model,scoreScale,levelScale]; dir=[ltr,rtl]|deps:Card,CardHeader,IconButton,Badge,CardText,CardActions,Button,CardMeta,CardMetaItem,LevelItem
+DetailSection|DetailItem|876:52|22|label:T; labelAr:T; value:T; valueAr:T; hasDivider:B; score:T; scoreAr:T; scoreMax:T; scoreMaxAr:T; hasLevel:B; note:T; noteAr:T; hasNote:B; layout=[stacked,inline]; valueType=[text,badge,link,score,rating,textBadge]; dir=[ltr,rtl]; surface=[default,highlight]|deps:Badge,Link,Divider,RatingDisplay
+DetailSection|DetailSection|877:466|6|columns=[1,2,3]; dir=[ltr,rtl]|deps:Panel,DetailItem
+GroupedList|GroupedListGroup|943:41|4|title:T; titleAr:T; hasCount:B; items:S; isExpanded=[true,false]; dir=[ltr,rtl]|deps:Badge,QuestionItem
+GroupedList|QuestionItem|978:123|2|number:T; text:T; textAr:T; hasBadge:B; hasEditAction:B; hasDeleteAction:B; dir=[ltr,rtl]|deps:Badge,IconButton
+GroupedList|GroupedList|978:267|2|groups:S; dir=[ltr,rtl]|deps:GroupedListGroup,Badge,QuestionItem,Divider
+FeedbackNote|FeedbackNote|1158:35|2|title:T; titleAr:T; message:T; messageAr:T; meta:T; metaAr:T; responseTitle:T; responseTitleAr:T; responseText:T; responseTextAr:T; hasStatus:B; hasResponse:B; hasMeta:B; dir=[ltr,rtl]|deps:Badge
+TipCard|TipCard|1265:418|2|title:T; titleAr:T; description:T; descriptionAr:T; icon:I; dir=[ltr,rtl]|deps:
+ListCard|ListCard|1386:1102|16|items:S; title:T; titleAr:T; hasTitle:B; tone=[neutral,success,error,accent]; surface=[card,tinted]; dir=[ltr,rtl]|deps:BulletItem
+KpiCard|KpiCard|1623:52136|4|overline:T; overlineAr:T; title:T; titleAr:T; meta:T; metaAr:T; value:T; valueAr:T; valueLabel:T; valueLabelAr:T; hasOverline:B; body:S; isExpanded=[false,true]; dir=[ltr,rtl]|deps:
+SummaryPanel|SummaryPanel|1690:243|6|footer:S; title:T; titleAr:T; description:T; descriptionAr:T; value:T; valueAr:T; hasDescription:B; hasBadge:B; visual=[segmented,status,progress]; dir=[ltr,rtl]|deps:Badge,SegmentedProgress,CardMeta,CardMetaItem,StatusBar,StatusBarSegment,StatusLegendItem,ProgressBar
+FilterBar|FilterBar|369:44|4|filters:S; hasSearch:B; hasReset:B; layout=[inline,labelled]; dir=[ltr,rtl]|deps:TextInput,Select,IconButton
+StatRow|StatRow|398:2002|8|count=[3,4,5,6]; dir=[ltr,rtl]|deps:StatCard,FeaturedIcon
+ResultSummary|ResultSummary|641:45|2|title:T; titleAr:T; description:T; descriptionAr:T; hasStatus:B; hasDescription:B; hasMeta:B; dir=[ltr,rtl]|deps:Badge,CardMetaItem
+StrategySummary|StrategySummary|1353:128|2|pillarChips:S; title:T; … (cut); dir=[ltr,rtl]|deps:Badge
+VisionRoof|VisionRoof|1739:1973|2|overline:T; overlineAr:T; vision:T; visionAr:T; period:T; periodAr:T; counts:T; countsAr:T; hasOverline:B; hasMeta:B; dir=[ltr,rtl]|deps:
+StrategyHouse|GoalCell|1741:7|2|text:T; textAr:T; dir=[ltr,rtl]|deps:
+StrategyHouse|GoalColumn|1741:32|2|goals:S; dir=[ltr,rtl]|deps:GoalCell
+StrategyHouse|LevelLabel|1741:46|2|label:T; labelAr:T; dir=[ltr,rtl]|deps:FeaturedIcon
+StrategyHouse|StrategyHouse|1756:703|2|dir=[ltr,rtl]|deps:LevelLabel,FeaturedIcon,VisionRoof,GoalColumn,GoalCell
+RoadmapChart|RoadmapGroup|1354:7|2|label:T; labelAr:T; dir=[ltr,rtl]|deps:
+RoadmapChart|RoadmapChart|1354:328|4|rows:S; title:T; … period1–6 (+Ar) (cut); dir=[ltr,rtl]|deps:RoadmapGroup
+ProgressTree|ProgressTreeItem|1355:209|10|children:S; title:T; titleAr:T; meta:T; metaAr:T; description:T; descriptionAr:T; value:T; valueAr:T; hasDescription:B; hasCodes:B; hasMeta:B; hasStatus:B; level=[goal,initiative,project]; isExpanded=[false,true]; dir=[ltr,rtl]|deps:Badge,ProgressBar
+ActivityFeed|TimelineItem|1356:29|2|time:T; timeAr:T; title:T; titleAr:T; description:T; descriptionAr:T; actor:T; actorAr:T; hasLineBefore:B; hasLineAfter:B; hasDescription:B; dir=[ltr,rtl]|deps:
+ActivityFeed|DayGroup|1356:52|2|day:T; dayAr:T; date:T; dateAr:T; hasDay:B; dir=[ltr,rtl]|deps:Badge
+AlertList|AlertItem|1441:1903|6|title:T; titleAr:T; description:T; descriptionAr:T; hasDescription:B; hasDivider:B; tone=[error,warning,info]; dir=[ltr,rtl]|deps:
+AIInsightsPanel|AIInsightsPanel|1443:35|4|insights:S; recommendations:S; title:T; … (cut); dir=[ltr,rtl]|deps:Button,FeaturedIcon,Divider
+CoverageGrid|CoverageGrid|1512:421|2|rows:S; dir=[ltr,rtl]|deps:Select,Button,PeriodChip
+AnalysisDetail|AnalysisDetail|1513:383|4|meta:S; source:S; gapsList:S; recommendationsList:S; … (cut); dir=[ltr,rtl]|deps:Badge,Divider,BulletItem,Button
+AnalysisCard|AnalysisCard|1514:489|2|gapsList:S; recommendationsList:S; relatedProjects:S; title:T; titleAr:T; counts:T; countsAr:T; summary:T; summaryAr:T; hasRelated:B; dir=[ltr,rtl]|deps:Badge,Button,BulletItem,TableHeaderCell,TableCell
+EditionTimeline|EditionTimelineEntry|1516:135|4|content:S; … type=[published,…] (cut); dir=[ltr,rtl]|deps:Button,Badge
+EditionTimeline|EditionTimeline|1516:390|2|entries:S; dir=[ltr,rtl]|deps:Badge,EditionTimelineEntry,Button,AnalysisCard,BulletItem,TableHeaderCell,TableCell
+GanttChart|GanttChart|1517:237|4|lanes:S; layout=[editions,roadmap]; dir=[ltr,rtl]|deps:Badge,GanttRow
+GanttChart|GanttRow|1691:786|40|title:T; … barStyle=[default,labelled]; rowType=[initiative,project]; status=[success,warning,error,completed]; isExpanded=[true,…] (cut); dir=[ltr,rtl]|deps:
+GanttChart|LaneHeader|1754:595|2|title:T; titleAr:T; meta:T; metaAr:T; hasMeta:B; hasLink:B; dir=[ltr,rtl]|deps:FeaturedIcon
+FilterPanel|FilterGroup|1520:23|2|fields:S; title:T; titleAr:T; summary:T; summaryAr:T; icon:I; dir=[ltr,rtl]|deps:
+FilterPanel|FilterPanel|1520:678|4|groups:S; chips:S; isExpanded=[true,false]; dir=[ltr,rtl]|deps:TextInput,Button,FilterGroup,ButtonGroupItem,Select,Toggle,Tag
+StructureTree|StructureTree|469:337|4|items:S; hasActions:B; hasCount:B; hasAddAction:B; title:T; titleAr:T; content=[filled,empty]; dir=[ltr,rtl]|deps:Badge,Button,TreeItem,TreeNodeIcon,EmptyState,FeaturedIcon
+QuestionFields|QuestionFields|475:117|2|hasHelpText:B; hasEvidence:B; evidenceLabel:T; evidenceLabelAr:T; dir=[ltr,rtl]|deps:Textarea,Select,Checkbox,Toggle
+NodeEditor|NodeEditor|476:481|4|fields:S; childItems:S; title:T; … (cut); dir=[ltr,rtl]|deps:IconButton,TextInput,Textarea,Button,SortableItem,TreeNodeIcon
+ScalePreview|LevelItem|528:38|10|label:T; labelAr:T; level=[1,2,3,4,5]; dir=[ltr,rtl]|deps:
+ScalePreview|ScalePreview|528:83|4|levels:S; title:T; titleAr:T; typeLine:T; typeLineAr:T; rangeLine:T; rangeLineAr:T; type=[score,level]; dir=[ltr,rtl]|deps:LevelItem
+LibraryPicker|LibraryItem|580:282|16|title:T; … layout=[default,compact]; state=[default,…] (cut); dir=[ltr,rtl]|deps:Checkbox,Badge,Link,IconButton,Avatar
+LibraryPicker|LibraryPicker|581:820|8|state=[results,noResults,grouped,checklist]; dir=[ltr,rtl]|deps:Modal,IconButton,TextInput,LibraryItem,Checkbox,Badge,Link,Button,Select,EntityTag
+ModalForm|ModalForm|523:2068|34|form=[item,question,createPillar,changePassword,createList,createContact,…] (cut); dir=[ltr,rtl]|deps:Modal,IconButton,TextInput,Textarea,Button,QuestionFields,Select,Checkbox,Toggle,ChoiceCard,Alert,Link,Radio,ColorSwatch,LevelItem,Card,CardHeader,Badge,CardText,CardMetaItem,TipCard,SettingsLinkCard,ProgressBar,StepItem,ToggleSection,NumberInput,TableField,TableHeaderCell,TableCell
+ChangeElementDialog|ChangeElementDialog|1138:38968|68|element=[aspiration,mission,value,pillar,goal,enabler,initiative,project]; mode=[add,edit,revise,published]; form=[default,manualScore,ownerFields]; dir=[ltr,rtl]|deps:Modal,IconButton,Textarea,Button,ActivityItem,TextInput,FormSection,Panel,Badge,Select,TableField,TableHeaderCell,TableCell,Checkbox,Alert,EntityTag,Avatar,ToggleSection,Toggle,Tabs,Tab
+FormPage|FormSection|638:253|4|columns=[1,2]; dir=[ltr,rtl]|deps:Panel,TextInput,Button,Textarea
+FormPage|FormPage|639:436|2|hasFooter:B; sections:S; dir=[ltr,rtl]|deps:PageHeader,FormSection,Panel,Textarea,TextInput,FormFooter,Button
+TableField|TableField|888:44|4|title:T; titleAr:T; hasCount:B; hasAddAction:B; table:S; state=[filled,empty]; dir=[ltr,rtl]|deps:Badge,Button,TableHeaderCell,TableCell,TextInput,IconButton
+ToggleSection|ToggleSection|888:287|6|title:T; titleAr:T; description:T; descriptionAr:T; hasDescription:B; content:S; hasStatus:B; hasAction:B; checked=[true,false]; state=[default,disabled]; dir=[ltr,rtl]|deps:Toggle,Badge,Button,TableField,TableHeaderCell,TableCell,TextInput,IconButton
+ValueEntryRow|ValueEntryRow|1623:52028|4|label:T; labelAr:T; hint:T; hintAr:T; value:T; valueAr:T; previous:T; previousAr:T; hasHint:B; hasPrevious:B; mode=[edit,readOnly]; dir=[ltr,rtl]|deps:TextInput
+Composer|Composer|1623:52085|2|label:T; labelAr:T; note:T; noteAr:T; hasLabel:B; hasNote:B; dir=[ltr,rtl]|deps:TextInput,Button

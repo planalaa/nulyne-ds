@@ -5,7 +5,9 @@ description: Build one NuLyne component set from the Figma DS file as a React co
 
 # Build one NuLyne component
 
-You build **one** component set. Follow the steps in order; don't skip one. Read `CLAUDE.md` first if you haven't this session. Never change Figma.
+You build **one** component set (or one pattern set: same steps, folder `sandbox/src/patterns/<Name>/`, snapshot `docs/figma/pattern-sets.txt`, catalog `sandbox/src/patterns/catalog.tsx`). Follow the steps in order; don't skip one. Read `CLAUDE.md` first if you haven't this session. Never change Figma.
+
+**Figma tools:** only the cx-team connector's tools (`mcp__e08415c7-3916-42b7-a912-5912f2d8ce4d__*`: `create_session`, `use_figma`, `get_screenshot`, `get_metadata`, `get_variable_defs`), read-only scripts only (decided 13 Dec; the old `figma` connector is being removed).
 
 ## 0. Before you start
 - Open `docs/component-build-plan.md`. The set must be `todo`, and every set in its "Depends on" column must be `built` or later. If not, stop and say which one is missing.

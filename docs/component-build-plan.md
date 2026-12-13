@@ -213,6 +213,75 @@ The "Data display" page (142:85) sits under "— Patterns —" in Figma: 22 sets
 - **Reviewer (Figma side):** new F115–F123; F68, F71, F72, F79, F82, F95 extended. Code changes from it: Latin numbers keep Poppins in RTL (StatCard, StatusLegendItem, RadarLabel); ScoreCard level codes stay "L 4".
 - **Arabic we wrote (flag for the content owner):** StatCard trend labels, HeatmapCell names, RatingDisplay "من", MaturityStateCard target sample.
 
+## Step 09 · Patterns (13 Dec)
+59 sets, 394 variants on the "— Patterns —" pages outside Data display. Snapshot: `docs/figma/pattern-sets.txt`. Code: `sandbox/src/patterns/`, Storybook "Patterns/…", sandbox page `#patterns`. How they fit together: `docs/patterns.md`. Decisions (13 Dec): D1 A (ModalForm / ChangeElementDialog as configs), D2 A (own folder), D3 A (AlertItem built, AlertList question stays open), D4 A (reviewer and skill on the cx-team connector only). AppShell moved into P1.
+
+| # | Set | Page | Node | Variants | Batch | Status | Notes |
+|---|---|---|---|---|---|---|---|
+| 1 | AppShell | AppShell | 370:253 | 2 | P1 | committed | Built: skip link first, Sidebar + TopBar + `main#main` (only main scrolls). Checked in Storybook LTR. |
+| 2 | SplitLayout | SplitLayout | 449:1153 | 6 | P1 | committed | Built: 12-column grid spans 4/8, 6/6, 7/5. Stacking below desktop left to product code (media queries need raw widths). |
+| 3 | AuthHero | AuthLayout | 719:19 | 4 | P1 | committed | Built: brand / secondary; decorative glow and grid lines as no-token raw values (handoff: decorative). |
+| 4 | AuthLayout | AuthLayout | 719:52 | 2 | P1 | committed | Built: logo, form in `<main>`, hero on the end. |
+| 5 | Panel | Panel | 367:20 | 4 | P1 | committed | Built: `<section>` named by its `<h2>`; compact / comfortable; number Badge. |
+| 6 | DetailItem | DetailSection | 876:52 | 22 | P1 | committed | Built: dt / dd directly in a div (valid `<dl>` child; axe fix: was nested one level too deep); inline divider as a border. Score Latin. |
+| 7 | DetailSection | DetailSection | 877:466 | 6 | P1 | committed | Built: Panel comfortable + `<dl>` grid 1 / 2 / 3. |
+| 8 | FeedbackNote | FeedbackNote | 1158:35 | 2 | P1 | committed | Built: an article; title h3, response h4. |
+| 9 | TipCard | TipCard | 1265:418 | 2 | P1 | committed | Built: `role="note"`. |
+| 10 | ListCard | ListCard | 1386:1102 | 16 | P1 | committed | Built: h3 + ul of BulletItems; 4 tones × card / tinted. |
+| 11 | KpiCard | KpiCard | 1623:52136 | 4 | P1 | committed | Built: the header is a disclosure button (aria-expanded / aria-controls). |
+| 12 | QuestionItem | GroupedList | 978:123 | 2 | P2 | todo |  |
+| 13 | GroupedListGroup | GroupedList | 943:41 | 4 | P2 | todo |  |
+| 14 | GroupedList | GroupedList | 978:267 | 2 | P2 | todo |  |
+| 15 | FilterBar | FilterBar | 369:44 | 4 | P2 | todo |  |
+| 16 | DataPanel | DataPanel | 399:2764 | 4 | P2 | todo |  |
+| 17 | CardGrid | CardGrid | 399:2027 | 4 | P2 | todo |  |
+| 18 | LevelItem | ScalePreview | 528:38 | 10 | P2 | todo |  |
+| 19 | LibraryCard | LibraryCard | 818:6363 | 8 | P2 | todo |  |
+| 20 | SummaryPanel | SummaryPanel | 1690:243 | 6 | P2 | todo |  |
+| 21 | StatRow | StatRow | 398:2002 | 8 | P2 | todo |  |
+| 22 | ResultSummary | ResultSummary | 641:45 | 2 | P3 | todo |  |
+| 23 | StrategySummary | StrategySummary | 1353:128 | 2 | P3 | todo |  |
+| 24 | VisionRoof | VisionRoof | 1739:1973 | 2 | P3 | todo |  |
+| 25 | GoalCell | StrategyHouse | 1741:7 | 2 | P3 | todo |  |
+| 26 | GoalColumn | StrategyHouse | 1741:32 | 2 | P3 | todo |  |
+| 27 | LevelLabel | StrategyHouse | 1741:46 | 2 | P3 | todo |  |
+| 28 | StrategyHouse | StrategyHouse | 1756:703 | 2 | P3 | todo |  |
+| 29 | RoadmapGroup | RoadmapChart | 1354:7 | 2 | P3 | todo |  |
+| 30 | RoadmapChart | RoadmapChart | 1354:328 | 4 | P3 | todo |  |
+| 31 | ProgressTreeItem | ProgressTree | 1355:209 | 10 | P3 | todo |  |
+| 32 | TimelineItem | ActivityFeed | 1356:29 | 2 | P4 | todo |  |
+| 33 | DayGroup | ActivityFeed | 1356:52 | 2 | P4 | todo |  |
+| 34 | AlertItem | AlertList | 1441:1903 | 6 | P4 | todo |  |
+| 35 | AIInsightsPanel | AIInsightsPanel | 1443:35 | 4 | P4 | todo |  |
+| 36 | CoverageGrid | CoverageGrid | 1512:421 | 2 | P4 | todo |  |
+| 37 | AnalysisDetail | AnalysisDetail | 1513:383 | 4 | P4 | todo |  |
+| 38 | AnalysisCard | AnalysisCard | 1514:489 | 2 | P4 | todo |  |
+| 39 | EditionTimelineEntry | EditionTimeline | 1516:135 | 4 | P4 | todo |  |
+| 40 | EditionTimeline | EditionTimeline | 1516:390 | 2 | P4 | todo |  |
+| 41 | FilterGroup | FilterPanel | 1520:23 | 2 | P4 | todo |  |
+| 42 | FilterPanel | FilterPanel | 1520:678 | 4 | P4 | todo |  |
+| 43 | GanttRow | GanttChart | 1691:786 | 40 | P5 | todo |  |
+| 44 | LaneHeader | GanttChart | 1754:595 | 2 | P5 | todo |  |
+| 45 | GanttChart | GanttChart | 1517:237 | 4 | P5 | todo |  |
+| 46 | StructureTree | StructureTree | 469:337 | 4 | P5 | todo |  |
+| 47 | QuestionFields | QuestionFields | 475:117 | 2 | P5 | todo |  |
+| 48 | NodeEditor | NodeEditor | 476:481 | 4 | P5 | todo |  |
+| 49 | ScalePreview | ScalePreview | 528:83 | 4 | P5 | todo |  |
+| 50 | LibraryItem | LibraryPicker | 580:282 | 16 | P5 | todo |  |
+| 51 | LibraryPicker | LibraryPicker | 581:820 | 8 | P5 | todo |  |
+| 52 | FormSection | FormPage | 638:253 | 4 | P6 | todo |  |
+| 53 | FormPage | FormPage | 639:436 | 2 | P6 | todo |  |
+| 54 | TableField | TableField | 888:44 | 4 | P6 | todo |  |
+| 55 | ToggleSection | ToggleSection | 888:287 | 6 | P6 | todo |  |
+| 56 | ValueEntryRow | ValueEntryRow | 1623:52028 | 4 | P6 | todo |  |
+| 57 | Composer | Composer | 1623:52085 | 2 | P6 | todo |  |
+| 58 | ModalForm | ModalForm | 523:2068 | 34 | P6 | todo |  |
+| 59 | ChangeElementDialog | ChangeElementDialog | 1138:38968 | 68 | P6 | todo |  |
+
+### P1 notes (13 Dec)
+- **Figma review:** run by me through the cx-team connector (the reviewer agent can't see that connector until a new session loads its new tool list). No raw values, no primitives, all instances local. Rule 5: every set has LTR + RTL, a docs container with a "Code:" line (the front-end handoff) and a Changelog entry; AuthHero and DetailItem share their page's docs container (F79). F72, F78, F79, F82, F119 extended.
+- **axe:** fixed DetailItem's `dl` structure. Left: token contrast (F41, F68 extended); duplicate landmarks only on matrix stories.
+
 ## Icons (lucide-react 1.90.0)
 1,666 Figma `icon/*` names compared with lucide-react 1.90.0 (2,505 icons, 12 Dec): **1,648 match exactly** (the kebab name is the same); 18 don't:
 - **Brand logos, not in lucide-react 1.x (16):** chromium, codepen, codesandbox, dribbble, facebook, figma, framer, github, gitlab, instagram, linkedin, slack, trello, twitch, twitter, youtube.

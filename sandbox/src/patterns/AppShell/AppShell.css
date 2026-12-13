@@ -1,0 +1,52 @@
+/*
+ * AppShell — Figma 370:253. bg.page; Sidebar on the start (full height); column with the TopBar (sticky) and main (only main
+ * scrolls), padding appShell.contentPadding, blocks gap space.lg. Skip link: hidden until focused, then top-start over the
+ * sidebar (bg.surface, focus ring). Tokens only.
+ */
+.nl-app-shell {
+  position: relative;
+  display: flex;
+  block-size: 100%;
+  min-block-size: 0;
+  background-color: var(--nl-bg-page);
+}
+
+.nl-app-shell__sidebar { display: flex; flex-shrink: 0; }
+.nl-app-shell__column { display: flex; flex: 1; flex-direction: column; min-inline-size: 0; min-block-size: 0; }
+.nl-app-shell__column > header { position: sticky; inset-block-start: 0; z-index: 1; }
+
+.nl-app-shell__main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--nl-space-lg);
+  min-block-size: 0;
+  overflow-y: auto;
+  padding: var(--nl-app-shell-content-padding);
+  outline: none;
+}
+
+.nl-app-shell__skip {
+  position: absolute;
+  inset-block-start: var(--nl-space-sm);
+  inset-inline-start: var(--nl-space-sm);
+  z-index: 2;
+  padding: var(--nl-space-sm) var(--nl-space-md);
+  border-radius: var(--nl-radius-sm);
+  background-color: var(--nl-bg-surface);
+  color: var(--nl-text-primary);
+  font-family: var(--nl-font-family-poppins);
+  font-size: var(--nl-font-size-14);
+  font-weight: var(--nl-font-weight-medium);
+  line-height: var(--nl-font-line-height-20);
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+[dir='rtl'] .nl-app-shell__skip { font-family: var(--nl-font-family-ibm-plex-sans-arabic); }
+
+.nl-app-shell__skip:focus {
+  transform: none;
+  outline: var(--sandbox-focus-gap) solid transparent;
+  box-shadow: 0 0 0 var(--sandbox-focus-gap) var(--nl-bg-surface), 0 0 0 var(--sandbox-focus-ring-outer) var(--nl-border-focus);
+}

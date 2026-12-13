@@ -1,0 +1,22 @@
+/* TipCard — Figma 1265:418. bg.surface, 1px border.subtle, radius.md, padding space.md, gap space.xs; icon 16 + title font.label.md text.primary; description font.body.xs text.secondary. Tokens only. */
+.nl-tip-card {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--nl-space-xs);
+  padding: var(--nl-space-md);
+  border: var(--nl-border-width-default) solid var(--nl-border-subtle);
+  border-radius: var(--nl-radius-md);
+  background-color: var(--nl-bg-surface);
+  font-family: var(--nl-font-family-poppins);
+}
+
+[dir='rtl'] .nl-tip-card { font-family: var(--nl-font-family-ibm-plex-sans-arabic); }
+
+.nl-tip-card__header { display: flex; align-items: center; gap: var(--nl-space-xs); color: var(--nl-text-primary); }
+.nl-tip-card__icon { inline-size: var(--nl-input-icon-size); block-size: var(--nl-input-icon-size); }
+.nl-tip-card__title { font-size: var(--nl-font-size-12); font-weight: var(--nl-font-weight-medium); line-height: var(--nl-font-line-height-16); }
+.nl-tip-card__description { margin: 0; color: var(--nl-text-secondary); font-size: var(--nl-font-size-12); line-height: var(--nl-font-line-height-16); }
+
+[dir='rtl'] .nl-tip-card__title,
+[dir='rtl'] .nl-tip-card__description { font-size: var(--nl-font-size-14); line-height: var(--nl-font-line-height-20); }

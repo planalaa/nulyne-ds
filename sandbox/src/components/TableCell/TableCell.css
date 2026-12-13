@@ -132,7 +132,7 @@
 .nl-table-cell__icon {
   inline-size: var(--nl-sidebar-item-icon-size);
   block-size: var(--nl-sidebar-item-icon-size);
-  color: var(--nl-icon-success);
+  color: var(--nl-icon-info);
 }
 
 /* RTL: Arabic text is never below 14px (handoff §3); the overline is not uppercased or tracked. */

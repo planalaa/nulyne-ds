@@ -1,0 +1,45 @@
+/*
+ * AuthHero — Figma 719:19. radius.lg, padding space.3xl / space.2xl, gap space.lg, centred. brand: bg.brand + text.inverse;
+ * secondary: bg.primary + text.onPrimary. Headline font.heading.md, description font.body.md. Decorative glow and grid lines
+ * are raw colours copied from Insights (no-token values). Tokens only otherwise.
+ */
+.nl-auth-hero {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--nl-space-lg);
+  overflow: hidden;
+  padding: var(--nl-space-3xl) var(--nl-space-2xl);
+  border-radius: var(--nl-radius-lg);
+  background-color: var(--nl-bg-brand);
+  color: var(--nl-text-inverse);
+  font-family: var(--nl-font-family-poppins);
+  text-align: center;
+}
+
+[dir='rtl'] .nl-auth-hero { font-family: var(--nl-font-family-ibm-plex-sans-arabic); }
+
+.nl-auth-hero--secondary { background-color: var(--nl-bg-primary); color: var(--nl-text-on-primary); }
+
+.nl-auth-hero__decor {
+  position: absolute;
+  inset: 0;
+  background: var(--sandbox-auth-hero-glow), var(--sandbox-auth-hero-grid);
+  pointer-events: none;
+}
+
+.nl-auth-hero__headline,
+.nl-auth-hero__description,
+.nl-auth-hero__visual { position: relative; margin: 0; }
+
+.nl-auth-hero__headline {
+  font-size: var(--nl-font-size-30);
+  font-weight: var(--nl-font-weight-semibold);
+  line-height: var(--nl-font-line-height-40);
+}
+
+[dir='rtl'] .nl-auth-hero__headline { line-height: var(--nl-font-line-height-44); }
+
+.nl-auth-hero__description { font-size: var(--nl-font-size-14); line-height: var(--nl-font-line-height-20); }

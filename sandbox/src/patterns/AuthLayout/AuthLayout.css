@@ -1,0 +1,26 @@
+/*
+ * AuthLayout — Figma 719:52. bg.page, padding space.lg (top and end); form column centred, top authLayout.formOffsetTop, content
+ * 420 wide (no token); hero on the end, radius.lg. Logo top-start. The hero hides below desktop in product code. Tokens only.
+ */
+.nl-auth-layout {
+  position: relative;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--nl-space-lg);
+  min-block-size: var(--sandbox-auth-height);
+  padding: var(--nl-space-lg);
+  background-color: var(--nl-bg-page);
+}
+
+.nl-auth-layout__logo { position: absolute; inset-block-start: var(--nl-space-3xl); inset-inline-start: var(--nl-space-3xl); }
+
+.nl-auth-layout__form {
+  justify-self: center;
+  inline-size: var(--sandbox-auth-form-width);
+  max-inline-size: 100%;
+  padding-block-start: var(--nl-auth-layout-form-offset-top);
+}
+
+.nl-auth-layout__hero { display: flex; }
+.nl-auth-layout__hero > * { flex: 1; }

@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import buttonCss from './button.css?raw';
 import { ComponentsPage } from './ComponentsPage';
+import { PatternsPage } from './PatternsPage';
 import { chain, light, noToken, px, semanticNames, type Theme } from './tokens';
 
 type Dir = 'ltr' | 'rtl';
@@ -46,8 +47,8 @@ function computed(name: string) {
   return getComputedStyle(document.documentElement).getPropertyValue(`--${name}`).trim();
 }
 
-type Route = 'tokens' | 'components';
-const routeFromHash = (): Route => (location.hash === '#components' ? 'components' : 'tokens');
+type Route = 'tokens' | 'components' | 'patterns';
+const routeFromHash = (): Route => (location.hash === '#components' ? 'components' : location.hash === '#patterns' ? 'patterns' : 'tokens');
 
 export function App() {
   const [theme, setTheme] = useState<Theme>('light');
@@ -78,6 +79,9 @@ export function App() {
             <a className="toggle" href="#components" aria-current={route === 'components' ? 'page' : undefined}>
               Components
             </a>
+            <a className="toggle" href="#patterns" aria-current={route === 'patterns' ? 'page' : undefined}>
+              Patterns
+            </a>
           </nav>
           <div className="toolbar" role="toolbar" aria-label="Preview settings">
             <div className="toggle-group" role="group" aria-label="Theme">
@@ -97,7 +101,7 @@ export function App() {
           </div>
         </div>
       </header>
-      {route === 'components' ? <ComponentsPage /> : <TokensPage theme={theme} dir={dir} />}
+      {route === 'components' ? <ComponentsPage /> : route === 'patterns' ? <PatternsPage /> : <TokensPage theme={theme} dir={dir} />}
     </main>
   );
 }

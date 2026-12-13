@@ -1,0 +1,50 @@
+/*
+ * Panel — Figma 367:20. bg.surface, radius.md, elevation/card (no-token shadow). compact: padding / gap space.md; comfortable:
+ * space.lg. Header (space-between, gap space.md): title font.bodyStrong.lg text.primary (h2) + optional number Badge (gap
+ * space.sm), description font.body.sm text.secondary (gap space.3xs), actions on the end (gap space.sm). Tokens only.
+ */
+.nl-panel {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--nl-space-md);
+  min-inline-size: 0;
+  padding: var(--nl-space-md);
+  border-radius: var(--nl-radius-md);
+  background-color: var(--nl-bg-surface);
+  box-shadow: var(--sandbox-elevation-card);
+  font-family: var(--nl-font-family-poppins);
+}
+
+[dir='rtl'] .nl-panel { font-family: var(--nl-font-family-ibm-plex-sans-arabic); }
+
+.nl-panel--comfortable { gap: var(--nl-space-lg); padding: var(--nl-space-lg); }
+
+.nl-panel__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--nl-space-md);
+}
+
+.nl-panel__title-block { display: flex; flex-direction: column; gap: var(--nl-space-3xs); min-inline-size: 0; }
+.nl-panel__title-row { display: flex; align-items: center; gap: var(--nl-space-sm); }
+
+.nl-panel__title {
+  margin: 0;
+  color: var(--nl-text-primary);
+  font-size: var(--nl-font-size-16);
+  font-weight: var(--nl-font-weight-medium);
+  line-height: var(--nl-font-line-height-24);
+}
+
+.nl-panel__description {
+  margin: 0;
+  color: var(--nl-text-secondary);
+  font-size: var(--nl-font-size-13);
+  line-height: var(--nl-font-line-height-20);
+}
+
+[dir='rtl'] .nl-panel__description { font-size: var(--nl-font-size-14); }
+
+.nl-panel__actions { display: flex; flex-shrink: 0; align-items: center; gap: var(--nl-space-sm); }

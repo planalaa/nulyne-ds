@@ -28,7 +28,7 @@ for (const f of files) {
   const used = [
     ...[...text.matchAll(/var\(--([\w-]+)\)/g)].map((m) => m[1]),
     // 'nl-…' string literals are token names only on the sandbox pages (App, tokens); in components they are class names.
-    ...(f.endsWith('.css') || f.startsWith('components') ? [] : [...text.matchAll(/(className=)?['"`](nl-[a-z0-9-]+[a-z0-9])['"`]/g)].filter((m) => !m[1]).map((m) => m[2])),
+    ...(f.endsWith('.css') || f.startsWith('components') || f.startsWith('patterns') ? [] : [...text.matchAll(/(className=)?['"`](nl-[a-z0-9-]+[a-z0-9])['"`]/g)].filter((m) => !m[1]).map((m) => m[2])),
   ];
   for (const n of new Set(used)) {
     if (n.startsWith('nl-') && !tokens.has(n)) problems.push(`${file}: --${n} is not in build/css/tokens.css`);

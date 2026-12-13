@@ -1,0 +1,38 @@
+/*
+ * FeedbackNote — Figma 1158:35. bg.warningSubtle, radius.md, padding space.md, gap space.xs. Title font.title.xs text.warning +
+ * status Badge (space-between); message font.body.md text.primary; meta font.body.md text.secondary; response box bg.successSubtle,
+ * radius.sm, padding space.sm, gap space.2xs, title font.title.xs text.success. Tokens only.
+ */
+.nl-feedback-note {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--nl-space-xs);
+  padding: var(--nl-space-md);
+  border-radius: var(--nl-radius-md);
+  background-color: var(--nl-bg-warning-subtle);
+  font-family: var(--nl-font-family-poppins);
+  font-size: var(--nl-font-size-14);
+  line-height: var(--nl-font-line-height-20);
+}
+
+[dir='rtl'] .nl-feedback-note { font-family: var(--nl-font-family-ibm-plex-sans-arabic); }
+
+.nl-feedback-note__header { display: flex; align-items: center; justify-content: space-between; gap: var(--nl-space-sm); }
+
+.nl-feedback-note__title,
+.nl-feedback-note__response-title { margin: 0; font-size: var(--nl-font-size-14); font-weight: var(--nl-font-weight-semibold); line-height: var(--nl-font-line-height-20); }
+.nl-feedback-note__title { color: var(--nl-text-warning); }
+.nl-feedback-note__response-title { color: var(--nl-text-success); }
+
+.nl-feedback-note__message { margin: 0; color: var(--nl-text-primary); }
+.nl-feedback-note__meta { margin: 0; color: var(--nl-text-secondary); }
+
+.nl-feedback-note__response {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nl-space-2xs);
+  padding: var(--nl-space-sm);
+  border-radius: var(--nl-radius-sm);
+  background-color: var(--nl-bg-success-subtle);
+}

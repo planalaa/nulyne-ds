@@ -1,0 +1,54 @@
+/*
+ * KpiCard — Figma 1623:52136. bg.surface, 1px border.subtle, radius.md, padding space.lg, gap space.md. Header gap space.md:
+ * overline font.body.xs text.link, title font.title.sm text.primary, meta font.body.xs text.secondary (gap space.2xs); value
+ * font.title.md text.link + label font.body.xs; chevron 20. Body slot under it. Tokens only.
+ */
+.nl-kpi-card {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--nl-space-md);
+  padding: var(--nl-space-lg);
+  border: var(--nl-border-width-default) solid var(--nl-border-subtle);
+  border-radius: var(--nl-radius-md);
+  background-color: var(--nl-bg-surface);
+  font-family: var(--nl-font-family-poppins);
+}
+
+[dir='rtl'] .nl-kpi-card { font-family: var(--nl-font-family-ibm-plex-sans-arabic); }
+
+.nl-kpi-card__header {
+  display: flex;
+  align-items: center;
+  gap: var(--nl-space-md);
+  padding: 0;
+  border: none;
+  border-radius: var(--nl-radius-sm);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.nl-kpi-card__header:focus-visible {
+  outline: var(--sandbox-focus-gap) solid transparent;
+  box-shadow: 0 0 0 var(--sandbox-focus-gap) var(--nl-bg-surface), 0 0 0 var(--sandbox-focus-ring-outer) var(--nl-border-focus);
+}
+
+.nl-kpi-card__title-block { display: flex; flex: 1; flex-direction: column; gap: var(--nl-space-2xs); min-inline-size: 0; }
+.nl-kpi-card__value-block { display: flex; flex-direction: column; align-items: flex-end; }
+
+.nl-kpi-card__overline,
+.nl-kpi-card__meta { font-size: var(--nl-font-size-12); line-height: var(--nl-font-line-height-16); }
+.nl-kpi-card__overline { color: var(--nl-text-link); }
+.nl-kpi-card__meta { color: var(--nl-text-secondary); }
+
+.nl-kpi-card__title { color: var(--nl-text-primary); font-size: var(--nl-font-size-16); font-weight: var(--nl-font-weight-semibold); line-height: var(--nl-font-line-height-24); }
+
+.nl-kpi-card__value { color: var(--nl-text-link); font-family: var(--nl-font-family-poppins); font-size: var(--nl-font-size-18); font-weight: var(--nl-font-weight-semibold); line-height: var(--nl-font-line-height-24); }
+
+.nl-kpi-card__chevron { flex-shrink: 0; inline-size: var(--nl-sidebar-item-icon-size); block-size: var(--nl-sidebar-item-icon-size); color: var(--nl-icon-default); }
+
+[dir='rtl'] .nl-kpi-card__overline,
+[dir='rtl'] .nl-kpi-card__meta { font-size: var(--nl-font-size-14); line-height: var(--nl-font-line-height-20); }

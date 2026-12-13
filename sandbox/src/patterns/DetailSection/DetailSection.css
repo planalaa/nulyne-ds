@@ -1,0 +1,5 @@
+/* DetailSection — Figma 877:466. Panel comfortable; DetailItems in 1 / 2 / 3 equal columns, gap space.lg. Tokens only. */
+.nl-detail-section__grid { display: grid; gap: var(--nl-space-lg); margin: 0; }
+.nl-detail-section__grid--1 { grid-template-columns: minmax(0, 1fr); }
+.nl-detail-section__grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.nl-detail-section__grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }

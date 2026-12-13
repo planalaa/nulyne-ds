@@ -1,0 +1,20 @@
+/*
+ * SplitLayout — Figma 449:1153. 12-column grid, gap space.lg; panes top-aligned, each hugs its content: listDetail 4 / 8,
+ * equal 6 / 6, mainAside 7 / 5. Panes stack below desktop in product code (media queries need raw widths). Tokens only.
+ */
+.nl-split-layout {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--nl-space-lg);
+}
+
+.nl-split-layout__start,
+.nl-split-layout__end { display: flex; flex-direction: column; gap: var(--nl-space-lg); min-inline-size: 0; }
+
+.nl-split-layout--listDetail .nl-split-layout__start { grid-column: span 4; }
+.nl-split-layout--listDetail .nl-split-layout__end { grid-column: span 8; }
+.nl-split-layout--equal .nl-split-layout__start,
+.nl-split-layout--equal .nl-split-layout__end { grid-column: span 6; }
+.nl-split-layout--mainAside .nl-split-layout__start { grid-column: span 7; }
+.nl-split-layout--mainAside .nl-split-layout__end { grid-column: span 5; }
