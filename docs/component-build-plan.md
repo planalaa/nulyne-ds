@@ -280,7 +280,7 @@ The "Data display" page (142:85) sits under "— Patterns —" in Figma: 22 sets
 
 ### P4 notes (13 Dec)
 - **Figma review** (reviewer agent, cx-team connector): no raw values except EditionTimeline's 3px ring (F136); all instances local, RTL variants use `dir=rtl` instances. RTL variants are complete: their text sits in slots and nested instances. New F136, F137, F139–F142; F41, F64, F72, F78, F79, F80, F82, F119, F129 extended.
-- **Code changes from the review:** TimelineItem time is Latin 24-hour in both languages (the set's own docs; open as F139); PeriodChip count pill uses `text.onPrimary` (F141).
+- **Code changes from the review:** TimelineItem time Arabic-Indic in RTL (times of day added to the digits rule 13 Dec, F139); PeriodChip count pill uses `text.onPrimary` (F141).
 - **axe** (22 stories, Light + LTR and Dark + RTL): no Arabic text below 14px; left are F41 (link colour), F80 (`text.disabled` facts) and matrix-only duplicate landmarks.
 - **Keyboard:** FilterPanel search → Hide filters (aria-expanded, groups hidden, label switches) → segmented controls (one tab stop, Left arrow = next in RTL, selection follows); EditionTimelineEntry Collapse / Expand.
 - Fixed while checking: the visually hidden text showed on pages that did not load `VisuallyHidden.css` (also DataPanel, P2).

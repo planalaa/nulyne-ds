@@ -2,13 +2,12 @@
  * TimelineItem — Figma 1356:29. Row gap space.md, 1px border.subtle below. Time font.label.xs text.secondary (column 64, no token).
  * Rail: 2px border.default lines (borderWidth.strong) around a bg.infoSubtle circle (radius.full, 20, no token) with an icon.info
  * dot (8, no token). Text padding-block space.md, gap space.2xs: title font.title.xs, description font.body.md text.secondary.
- * Actor font.bodyStrong.md. Time: Latin 24-hour in both languages (F139). Tokens only.
+ * Actor font.bodyStrong.md. Times of day are Arabic-Indic in RTL, like dates (rules.md, 13 Dec). Tokens only.
  */
 .nl-timeline-item { display: flex; align-items: stretch; gap: var(--nl-space-md); border-block-end: var(--nl-border-width-default) solid var(--nl-border-subtle); font-family: var(--nl-font-family-poppins); list-style: none; }
 [dir='rtl'] .nl-timeline-item { font-family: var(--nl-font-family-ibm-plex-sans-arabic); }
 .nl-timeline-item__time { flex-shrink: 0; inline-size: var(--sandbox-timeline-time-width); padding-block-start: var(--nl-space-md); color: var(--nl-text-secondary); font-size: var(--nl-font-size-10); font-weight: var(--nl-font-weight-medium); line-height: var(--nl-font-line-height-16); }
-/* The time is Latin in both languages (the set's own docs: "24-hour time, Western digits"), so it keeps the English style in RTL. */
-.nl-timeline-item__time { font-family: var(--nl-font-family-poppins); }
+[dir='rtl'] .nl-timeline-item__time { font-size: var(--nl-font-size-14); line-height: var(--nl-font-line-height-20); }
 .nl-timeline-item__rail { display: flex; flex-direction: column; align-items: center; flex-shrink: 0; }
 .nl-timeline-item__line { flex: 1; min-block-size: var(--nl-space-md); inline-size: var(--nl-border-width-strong); background-color: var(--nl-border-default); }
 .nl-timeline-item__line--off { visibility: hidden; }

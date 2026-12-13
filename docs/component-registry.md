@@ -961,6 +961,41 @@ Charts are reference SVG; swap for the chosen library. Each chart is a `figure` 
 | PillarWheel (1740:1365) | value, label → same · hasLegend → `hasLegend` · (handoff §18) `pillars: { label, value, tone }[]` (4–8; position from the index), `statusLabels` |
 | ChartCard (144:256) | chart (swap) → `children` · hasLegend → `legend: string[]` · hasCount → `count` · hasCaption + caption → `caption` · hasFilter → `filter` (Select) · (code) `title`. A `section` named by its title. |
 
+## Patterns P1 · Layout and content blocks (13 Dec; registry backfilled 13 Dec)
+
+Sources: Figma bindings read 13 Dec (cx-team connector); handoff §7 layout rules (AppShell, Panel, DetailSection). Patterns live in `sandbox/src/patterns/`.
+
+| Set | Figma property → code prop |
+|---|---|
+| AppShell (370:253) | content slot → `children` (inside `<main id="main">`) · (code) `sidebar`, `topBar`, `skipLabel` (skip link "Skip to content") |
+| SplitLayout (449:1153) | split → `split` · start / end slots → `start`, `end` |
+| AuthHero (719:19) | headline → `headline` · hasDescription + description → `description` · visual slot → `visual` · tone → `tone` |
+| AuthLayout (719:52) | form slot → `children` (in `<main>`) · (code) `hero` |
+| Panel (367:20) | hasHeader + title → `title` (h2) · hasDescription + description → `description` · hasActions + actions → `actions` · hasNumber → `number` (Badge) · density → `density` · content slot → `children` |
+| DetailItem (876:52) | label → `label` · value → `children` · valueType → `valueType` · score / scoreMax → same · hasLevel → `level` · hasNote + note → `note` · hasDivider → `hasDivider` · layout → `layout` · (code) `badge`, `surface` |
+| DetailSection (877:466) | columns → `columns` · items → `children` (DetailItems in one `dl`) |
+| FeedbackNote (1158:35) | title, message → same · hasMeta + meta → `meta` · hasStatus → `status` · hasResponse + responseTitle / responseText → `response: { title, text }` |
+| TipCard (1265:418) | title, description → same · icon swap → `icon` |
+| ListCard (1386:1102) | hasTitle + title → `title` · items slot → `children` · tone → `tone` · surface → `surface` |
+| KpiCard (1623:52136) | hasOverline + overline → `overline` · title, meta, value, valueLabel → same · isExpanded → `isExpanded` + `onExpandedChange` · body slot → `children` |
+
+## Patterns P2 · Lists, filters and summaries (13 Dec; registry backfilled 13 Dec)
+
+Sources: Figma bindings read 13 Dec; handoff §7 (ListTemplate, Library, Result).
+
+| Set | Figma property → code prop |
+|---|---|
+| QuestionItem (978:123) | number → `number` (Latin code "Q1") · text → `text` · hasBadge → `badge` · hasEditAction / hasDeleteAction → `onEdit`, `onDelete` (each shows its IconButton) |
+| GroupedListGroup (943:41) | title → `title` (h3 with the disclosure button) · hasCount → `count` · isExpanded → `isExpanded` + `onExpandedChange` · items slot → `children` |
+| GroupedList (978:267) | groups slot → `children` |
+| FilterBar (369:44) | layout → `layout` · hasSearch → `search: { label, placeholder, value, onChange }` · filters slot → `children` · hasReset → `onReset` · (code) `label` names the search landmark |
+| DataPanel (399:2764) | content=[table,empty] → `content` + `empty` · (code) `filterBar`, `pagination`, `resultCount` (announced, aria-live) |
+| CardGrid (399:2027) | columns → `columns` · cards slot → `children` · hasPagination → `pagination` · (code) `label` |
+| LevelItem (528:38) | label → `label` · level → `level` (1–5) |
+| LibraryCard (818:6363) | kind → `kind` · (Figma fixed copy, code props) `title`, `badges`, `description`, `tags`, `meta`, `createdBy`, `updated`, `action`, `onMenu` |
+| SummaryPanel (1690:243) | title → `title` · hasDescription + description → `description` · hasBadge → `badge` · value → `value` · visual → `visual` · footer slot → `footer` |
+| StatRow (398:2002) | count → number of `children` (3–6 StatCards) |
+
 ## Patterns P3 · Data blocks (13 Dec)
 
 Sources: Figma bindings read 13 Dec (cx-team connector); handoff §7 (ResultSummary 22 Nov), §17 (RoadmapChart geometry), §18 (Strategy House, VisionRoof, GoalColumn). Patterns live in `sandbox/src/patterns/`.
