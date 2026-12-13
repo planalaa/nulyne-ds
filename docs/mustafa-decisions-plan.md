@@ -8,7 +8,7 @@ How to approve: one batch at a time. Each batch says exactly what changes; nothi
 
 - **Batch 1: approved.** `border/input` Light → `gray/400`, **Dark → `primary/400` (option B)**. `text/subtle` Light → `primary/500`, Dark unchanged. StatCard info **option A** (label `text/secondary`, value `text/info`). The Light subtitle / secondary order inversion is a visual check for Mustafa, no change. Save a Figma version "Before Mustafa decisions · Batch 1" first.
 - **Batch 2: done and accepted (13 Dec).** Pilot AnalysisDetail, then Tier 1 components, Tier 2 patterns, Tier 3 templates; ~4,230 layers / ~15,670 characters; 0 Arabic-Indic left outside Review · v0.6 (kept as the record). Figma versions "Before Mustafa decisions · Batch 2", "Batch 2 · Tier 1/2/3". Report below.
-- **Batch 3: Part A done (13 Dec)** — descriptions, token descriptions, docs containers (option B), exceptions, handoff row; Figma version "Batch 3 · Part A". Part B (two stops) next; contrast rows wait for #26. F120 decided: A ("‏L 4").
+- **Batch 3: Part A done (13 Dec)** — descriptions, token descriptions, docs containers (option B), exceptions, handoff row; Figma version "Batch 3 · Part A". Part B (two stops) next; contrast rows wait for #26. F120 decided: A ("‏L 4"). **Part B stop 1 done (13 Dec)**: bindings, text styles (F72 14/20), copy and test data; Figma version "Batch 3 · Part B · Stop 1". Stop 2 next (layout incl. F72 fixed heights, variant order, missing states, F138 Properties sections).
 - **Batch 4: on hold** until Alaa confirms which Strategy item list is current.
 - **Batch 5: closed, no change.**
 
@@ -328,8 +328,8 @@ Contrast rows (F41, F68, F69, F80, F84, F96, F114–F118, F130) are still Mustaf
 
 | F | Grp | Node(s) | Before | After | Status |
 |---|---|---|---|---|---|
-| new | a | `75:482`, `I73:1155;71:1598` | TextInput · docs RTL phone example stores the groups reversed: shows "456 123 0955" (the component shows "0955 123 456"). Test data, already wrong before Batch 2. | "0955 123 456", same as the component | Apply |
-| new | a | `I157:745;71:1142`, `I157:718;71:1142`, `I157:732;71:1142` | TextInput · docs date fields show "16-02-2026" style | Agreed format "dd / mm / yyyy": "16 / 02 / 2026", "31 / 03 / 2026", "01 / 01 / 2026" | Apply |
+| new | a | `75:482`, `I73:1155;71:1598` | TextInput · docs RTL phone example stores the groups reversed: shows "456 123 0955" (the component shows "0955 123 456"). Test data, already wrong before Batch 2. | "0955 123 456", same as the component | ✅ Done (stop 1) |
+| new | a | `I157:745;71:1142`, `I157:718;71:1142`, `I157:732;71:1142` | TextInput · docs date fields show "16-02-2026" style | Agreed format "dd / mm / yyyy": "16 / 02 / 2026", "31 / 03 / 2026", "01 / 01 / 2026" | ✅ Done (stop 1) |
 
 F120 decided (Alaa, 13 Dec): **A**, "‏L 4" — apply in Batch 3.
 
