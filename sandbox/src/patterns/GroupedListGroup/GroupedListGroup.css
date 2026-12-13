@@ -1,0 +1,23 @@
+/* GroupedListGroup — Figma 943:41. Header (space-between) padding-block space.md: title font.bodyStrong.md + count Badge (gap space.sm), chevron 20; items gap space.sm, then space.md below. Tokens only. */
+.nl-grouped-list-group { list-style: none; font-family: var(--nl-font-family-poppins); }
+[dir='rtl'] .nl-grouped-list-group { font-family: var(--nl-font-family-ibm-plex-sans-arabic); }
+.nl-grouped-list-group__heading { margin: 0; font: inherit; }
+.nl-grouped-list-group__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  inline-size: 100%;
+  padding: var(--nl-space-md) 0;
+  border: none;
+  border-radius: var(--nl-radius-sm);
+  background: transparent;
+  color: var(--nl-text-primary);
+  font: inherit;
+  cursor: pointer;
+}
+.nl-grouped-list-group__header:focus-visible { outline: var(--sandbox-focus-gap) solid transparent; box-shadow: 0 0 0 var(--sandbox-focus-gap) var(--nl-bg-page), 0 0 0 var(--sandbox-focus-ring-outer) var(--nl-border-focus); }
+.nl-grouped-list-group__title-block { display: flex; align-items: center; gap: var(--nl-space-sm); }
+.nl-grouped-list-group__title { font-size: var(--nl-font-size-14); font-weight: var(--nl-font-weight-medium); line-height: var(--nl-font-line-height-20); }
+.nl-grouped-list-group__chevron { inline-size: var(--nl-sidebar-item-icon-size); block-size: var(--nl-sidebar-item-icon-size); color: var(--nl-icon-default); }
+.nl-grouped-list-group__items { display: flex; flex-direction: column; gap: var(--nl-space-sm); margin: 0 0 var(--nl-space-md); padding: 0; }
+.nl-grouped-list-group__items[hidden] { display: none; }

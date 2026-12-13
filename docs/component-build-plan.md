@@ -278,6 +278,10 @@ The "Data display" page (142:85) sits under "— Patterns —" in Figma: 22 sets
 | 58 | ModalForm | ModalForm | 523:2068 | 34 | P6 | todo |  |
 | 59 | ChangeElementDialog | ChangeElementDialog | 1138:38968 | 68 | P6 | todo |  |
 
+### P2 notes (13 Dec)
+- **Figma review** (by me, cx-team connector): no raw values, no primitives, all local; LTR + RTL; Changelog entries for all. New F129 (SummaryPanel docs without a Code line), F130 (QuestionItem number 2.95:1); F72, F79, F82, F119 extended.
+- **axe:** only F130 and matrix-only duplicate landmarks.
+
 ### P1 notes (13 Dec)
 - **Figma review:** run by me through the cx-team connector (the reviewer agent can't see that connector until a new session loads its new tool list). No raw values, no primitives, all instances local. Rule 5: every set has LTR + RTL, a docs container with a "Code:" line (the front-end handoff) and a Changelog entry; AuthHero and DetailItem share their page's docs container (F79). F72, F78, F79, F82, F119 extended.
 - **axe:** fixed DetailItem's `dl` structure. Left: token contrast (F41, F68 extended); duplicate landmarks only on matrix stories.

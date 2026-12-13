@@ -1,0 +1,8 @@
+/* StatRow — Figma 398:2002. ul grid, gap space.lg: 3 / 4 / 6 per row on the 12-column grid, 5 as repeat(5, 1fr) (handoff §7). Tokens only. */
+.nl-stat-row { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--nl-space-lg); margin: 0; padding: 0; list-style: none; }
+.nl-stat-row--3 > li { grid-column: span 4; }
+.nl-stat-row--4 > li { grid-column: span 3; }
+.nl-stat-row--6 > li { grid-column: span 2; }
+.nl-stat-row--5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.nl-stat-row__item { display: flex; }
+.nl-stat-row__item > * { flex: 1; }

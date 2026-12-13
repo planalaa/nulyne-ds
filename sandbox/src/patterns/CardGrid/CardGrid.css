@@ -1,0 +1,8 @@
+/* CardGrid — Figma 399:2027. ul grid, gap space.lg both ways; 3 columns or 2; Pagination below on the end (gap space.lg). Tokens only. */
+.nl-card-grid { display: flex; flex-direction: column; gap: var(--nl-space-lg); }
+.nl-card-grid__list { display: grid; gap: var(--nl-space-lg); margin: 0; padding: 0; list-style: none; }
+.nl-card-grid__list--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.nl-card-grid__list--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.nl-card-grid__item { display: flex; }
+.nl-card-grid__item > * { flex: 1; }
+.nl-card-grid__pagination { display: flex; justify-content: flex-end; }

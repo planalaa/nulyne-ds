@@ -1,0 +1,6 @@
+/* DataPanel — Figma 399:2764. Panel compact; table in a 1px border.subtle box, radius.sm, scrolls sideways if needed; Pagination at the end. Tokens only. */
+@import '../../components/shared/VisuallyHidden.css';
+.nl-data-panel__table { overflow-x: auto; border: var(--nl-border-width-default) solid var(--nl-border-subtle); border-radius: var(--nl-radius-sm); }
+.nl-data-panel__table > table { inline-size: 100%; border-collapse: collapse; }
+.nl-data-panel__table tbody tr:last-child > td { border-block-end: none; }
+.nl-data-panel__pagination { display: flex; justify-content: flex-end; }

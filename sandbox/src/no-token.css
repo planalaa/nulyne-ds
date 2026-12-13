@@ -134,4 +134,5 @@
   --sandbox-kpi-card-width: 1062px; /* preview only: KpiCard sample width */
   --sandbox-detail-stacked-width: 320px; /* preview only: stacked DetailItem sample width */
   --sandbox-screen-height: 900px; /* preview only: AppShell / screen story height */
+  --sandbox-library-card-width: 448px; /* preview only: LibraryCard / SummaryPanel sample width (Figma 448) */
 }
