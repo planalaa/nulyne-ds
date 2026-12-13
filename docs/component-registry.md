@@ -1031,6 +1031,20 @@ Sources: Figma bindings and text read 13 Dec (cx-team connector); handoff §7 (a
 | FilterGroup (1520:23) | title, summary → same · icon swap → `icon` · fields slot → `children` |
 | FilterPanel (1520:678) | isExpanded → `isExpanded` + `onExpandedChange` · groups slot → `groups` · chips slot → `chips` · (code) `label`, `search`, `toggleLabels`, `showingLabel`, `clearLabel`, `onClear` |
 
+## Patterns P5 · Planning and libraries (13 Dec)
+
+| Set | Figma property → code prop |
+|---|---|
+| GanttRow (1691:786) | barStyle, rowType, status → same · isExpanded → `isExpanded` + `onToggle` · title, caption → same · hasMeta + meta → `meta` · progress → `progress` (0–100) · (code) `start`, `end` (0–1 on the track) |
+| LaneHeader (1754:595) | title → `title` (h3) · hasMeta + meta → `meta` · hasLink → `href` + `linkLabel` · (code) `icon` |
+| GanttChart (1517:237) | layout → `layout` · lanes slot → editions: `lanes: EditionLane[]` (segments, cut-off dots, planned end) + `cutoffs`, `ticks`, `currentPeriod`, `today`, `strategyEnd`, `headers`; roadmap: GanttRows as `children` + `years`, `today` · (code) `label`, `legend` (`GanttLegend`) |
+| StructureTree (469:337) | title → `title` · hasCount → `count` · items slot → `nodes` (data) · content=empty → `empty` · hasAddAction → `addLabel` + `onAdd` · (code) `treeLabel`, `selectedId`, `onSelect`, `defaultExpanded` |
+| QuestionFields (475:117) | (fields as nodes) `question`, `helpText` (hasHelpText), `answerType` · hasEvidence + evidenceLabel → `evidenceLabel` + `evidence` (`EvidenceRow`s) |
+| NodeEditor (476:481) | title, hasDescription + description → same · hasDeleteAction → `deleteLabel` + `onDelete` · fields slot → `fields` · hasChildren + childrenTitle → `childrenTitle` · hasAddChildAction → `addChildLabel` · childItems slot / emptyText (content) → `childItems` / `emptyText` |
+| ScalePreview (528:83) | type → `type` · title, typeLine, rangeLine → same · levels slot → `levels` |
+| LibraryItem (580:282) | layout → `layout` · state=selected → `isSelected` + `onSelectedChange` (hover, focus are CSS) · title → `title` · hasBadges + tags → `tags` · hasDescription + description → `description` · hasMeta + metaLabel → `meta` · hasPreviewAction → `previewLabel` + `onPreview` |
+| LibraryPicker (581:820) | state → composition: results (`children`), noResults (`isEmpty` + `emptyTitle`), grouped (`filters` + `LibraryGroup`s), checklist (compact LibraryItems) · (code) `title`, `description`, `search`, `status`, `cancelLabel`, `addLabel`, `addDisabled` |
+
 ## Not in Figma yet
 
 - **Menu `selection="none"`** (13 Dec, code only): an action menu — plain `menuitem`s, no checked state. Used by table row menus and Breadcrumb's hidden levels.

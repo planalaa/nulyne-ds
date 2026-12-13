@@ -260,15 +260,15 @@ The "Data display" page (142:85) sits under "— Patterns —" in Figma: 22 sets
 | 40 | EditionTimeline | EditionTimeline | 1516:390 | 2 | P4 | committed |  |
 | 41 | FilterGroup | FilterPanel | 1520:23 | 2 | P4 | committed |  |
 | 42 | FilterPanel | FilterPanel | 1520:678 | 4 | P4 | committed |  |
-| 43 | GanttRow | GanttChart | 1691:786 | 40 | P5 | todo |  |
-| 44 | LaneHeader | GanttChart | 1754:595 | 2 | P5 | todo |  |
-| 45 | GanttChart | GanttChart | 1517:237 | 4 | P5 | todo |  |
-| 46 | StructureTree | StructureTree | 469:337 | 4 | P5 | todo |  |
-| 47 | QuestionFields | QuestionFields | 475:117 | 2 | P5 | todo |  |
-| 48 | NodeEditor | NodeEditor | 476:481 | 4 | P5 | todo |  |
-| 49 | ScalePreview | ScalePreview | 528:83 | 4 | P5 | todo |  |
-| 50 | LibraryItem | LibraryPicker | 580:282 | 16 | P5 | todo |  |
-| 51 | LibraryPicker | LibraryPicker | 581:820 | 8 | P5 | todo |  |
+| 43 | GanttRow | GanttChart | 1691:786 | 40 | P5 | committed |  |
+| 44 | LaneHeader | GanttChart | 1754:595 | 2 | P5 | committed |  |
+| 45 | GanttChart | GanttChart | 1517:237 | 4 | P5 | committed |  |
+| 46 | StructureTree | StructureTree | 469:337 | 4 | P5 | committed |  |
+| 47 | QuestionFields | QuestionFields | 475:117 | 2 | P5 | committed |  |
+| 48 | NodeEditor | NodeEditor | 476:481 | 4 | P5 | committed |  |
+| 49 | ScalePreview | ScalePreview | 528:83 | 4 | P5 | committed |  |
+| 50 | LibraryItem | LibraryPicker | 580:282 | 16 | P5 | committed |  |
+| 51 | LibraryPicker | LibraryPicker | 581:820 | 8 | P5 | committed |  |
 | 52 | FormSection | FormPage | 638:253 | 4 | P6 | todo |  |
 | 53 | FormPage | FormPage | 639:436 | 2 | P6 | todo |  |
 | 54 | TableField | TableField | 888:44 | 4 | P6 | todo |  |
@@ -277,6 +277,12 @@ The "Data display" page (142:85) sits under "— Patterns —" in Figma: 22 sets
 | 57 | Composer | Composer | 1623:52085 | 2 | P6 | todo |  |
 | 58 | ModalForm | ModalForm | 523:2068 | 34 | P6 | todo |  |
 | 59 | ChangeElementDialog | ChangeElementDialog | 1138:38968 | 68 | P6 | todo |  |
+
+### P5 notes (13 Dec)
+- **Figma review** (reviewer agent): T1–T3, C2, C4, rule 6 pass; GanttChart RTL mirrors in both layouts. New F143–F147; F9, F41, F64, F68, F71, F72, F78, F79, F82, F119, F129, F137, F138 extended. Known: F24 (`chart/band`), F27 (`chart/level/N`), F21 (`content=[filled,empty]`).
+- **GanttChart:** geometry from data (positions are fractions of the track, RTL through inset-inline); editions layout as a figure with a data table, the "Open Q1–Q3" buttons stay outside it; roadmap rows are GanttRows in a list. Late planned-end labels sit before their line, as in Figma.
+- **Fixed while checking:** GanttRow toggle name now its visible title (axe label-in-name); LibraryItem selected = checked only (no extra border); LRM around "70%" in Arabic.
+- **axe** (18 stories × 2): no Arabic text below 14px; left F41, F68, `text.subtle` 4.3:1 (Mustafa #2) and matrix-only landmarks. **Keyboard:** StructureTree in RTL — one tab stop, ↑ ↓ Home End, ← opens / → closes, Enter selects; GanttRow toggles.
 
 ### P4 notes (13 Dec)
 - **Figma review** (reviewer agent, cx-team connector): no raw values except EditionTimeline's 3px ring (F136); all instances local, RTL variants use `dir=rtl` instances. RTL variants are complete: their text sits in slots and nested instances. New F136, F137, F139–F142; F41, F64, F72, F78, F79, F80, F82, F119, F129 extended.

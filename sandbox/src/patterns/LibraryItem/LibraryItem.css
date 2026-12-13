@@ -1,0 +1,20 @@
+/*
+ * LibraryItem — Figma 580:282. bg.surface, 1px border.subtle, radius.sm, padding space.md (compact space.sm / space.md), gap space.sm:
+ * Checkbox, content gap space.2xs (title font.bodyStrong.md + info Badges gap space.xs; description font.body.sm text.secondary; meta
+ * font.body.sm with a Link), preview IconButton ghost. compact: title font.bodyStrong.sm, description and meta font.body.2xs (meta
+ * text.subtle). hover bg.hover; selected = checked only (as Figma); focus shows the ring. Tokens only.
+ */
+.nl-library-item { display: flex; align-items: flex-start; gap: var(--nl-space-sm); padding: var(--nl-space-md); border: var(--nl-border-width-default) solid var(--nl-border-subtle); border-radius: var(--nl-radius-sm); background-color: var(--nl-bg-surface); font-family: var(--nl-font-family-poppins); list-style: none; }
+[dir='rtl'] .nl-library-item { font-family: var(--nl-font-family-ibm-plex-sans-arabic); }
+.nl-library-item--compact { padding-block: var(--nl-space-sm); }
+.nl-library-item:hover, [data-nl-state='hover'] .nl-library-item { background-color: var(--nl-bg-hover); }
+[data-nl-state='focus'] .nl-library-item { outline: var(--sandbox-focus-gap) solid transparent; box-shadow: 0 0 0 var(--sandbox-focus-gap) var(--nl-bg-surface), 0 0 0 var(--sandbox-focus-ring-outer) var(--nl-border-focus); }
+.nl-library-item__content { display: flex; flex: 1; flex-direction: column; gap: var(--nl-space-2xs); min-inline-size: 0; }
+.nl-library-item--compact .nl-library-item__content { gap: 0; }
+.nl-library-item__title-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--nl-space-xs); }
+.nl-library-item__title { color: var(--nl-text-primary); font-size: var(--nl-font-size-14); font-weight: var(--nl-font-weight-medium); line-height: var(--nl-font-line-height-20); }
+.nl-library-item__description, .nl-library-item__meta { display: inline-flex; flex-wrap: wrap; gap: var(--nl-space-2xs); color: var(--nl-text-secondary); font-size: var(--nl-font-size-13); line-height: var(--nl-font-line-height-20); }
+.nl-library-item--compact .nl-library-item__title { font-size: var(--nl-font-size-13); }
+.nl-library-item--compact :is(.nl-library-item__description, .nl-library-item__meta) { font-size: var(--nl-font-size-11); line-height: var(--nl-font-line-height-16); }
+.nl-library-item--compact .nl-library-item__meta { color: var(--nl-text-subtle); }
+[dir='rtl'] .nl-library-item :is(.nl-library-item__title, .nl-library-item__description, .nl-library-item__meta) { font-size: var(--nl-font-size-14); line-height: var(--nl-font-line-height-20); }

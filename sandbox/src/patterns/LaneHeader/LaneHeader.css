@@ -1,0 +1,9 @@
+/* LaneHeader — Figma 1754:595. bg.infoSubtle, radius.md, padding space.2xsPlus / space.xs + space.sm, gap space.sm: FeaturedIcon info, title font.title.sm text.info, meta font.body.md text.info, arrow link (mirrors in RTL). Tokens only. */
+.nl-lane-header { display: flex; align-items: center; gap: var(--nl-space-sm); padding: var(--nl-space-2xs-plus) var(--nl-space-sm) var(--nl-space-2xs-plus) var(--nl-space-xs); border-radius: var(--nl-radius-md); background-color: var(--nl-bg-info-subtle); font-family: var(--nl-font-family-poppins); }
+[dir='rtl'] .nl-lane-header { padding: var(--nl-space-2xs-plus) var(--nl-space-xs) var(--nl-space-2xs-plus) var(--nl-space-sm); font-family: var(--nl-font-family-ibm-plex-sans-arabic); }
+.nl-lane-header__title { margin: 0; color: var(--nl-text-info); font-size: var(--nl-font-size-16); font-weight: var(--nl-font-weight-semibold); line-height: var(--nl-font-line-height-24); }
+.nl-lane-header__meta { color: var(--nl-text-info); font-size: var(--nl-font-size-14); line-height: var(--nl-font-line-height-20); }
+.nl-lane-header__link { display: inline-flex; margin-inline-start: auto; padding: var(--nl-space-2xs); border-radius: var(--nl-radius-sm); color: var(--nl-icon-info); }
+.nl-lane-header__link > svg { inline-size: var(--nl-input-icon-size); block-size: var(--nl-input-icon-size); }
+[dir='rtl'] .nl-lane-header__link > svg { transform: scaleX(-1); }
+.nl-lane-header__link:focus-visible { outline: var(--sandbox-focus-gap) solid transparent; box-shadow: 0 0 0 var(--sandbox-focus-gap) var(--nl-bg-surface), 0 0 0 var(--sandbox-focus-ring-outer) var(--nl-border-focus); }

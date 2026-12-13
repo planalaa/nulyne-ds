@@ -1,0 +1,7 @@
+/* QuestionFields — Figma 475:117. Gap space.md; evidence gap space.sm: label font.label.lg, rows gap space.md, each a Checkbox and a Required toggle (gap space.xs) at the end. Tokens only. */
+.nl-question-fields { display: flex; flex-direction: column; gap: var(--nl-space-md); font-family: var(--nl-font-family-poppins); }
+[dir='rtl'] .nl-question-fields { font-family: var(--nl-font-family-ibm-plex-sans-arabic); }
+.nl-question-fields__evidence { display: flex; flex-direction: column; gap: var(--nl-space-sm); }
+.nl-question-fields__label { color: var(--nl-text-primary); font-size: var(--nl-font-size-16); font-weight: var(--nl-font-weight-medium); line-height: var(--nl-font-line-height-24); }
+.nl-question-fields__rows { display: flex; flex-direction: column; gap: var(--nl-space-md); }
+.nl-question-fields__row { display: flex; align-items: center; justify-content: space-between; gap: var(--nl-space-xs); }

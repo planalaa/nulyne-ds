@@ -1,0 +1,7 @@
+/* ScalePreview — Figma 528:83. bg.page, radius.md, padding / gap space.sm; title font.bodyStrong.md; lines font.body.sm text.secondary; levels gap space.xs. Tokens only. */
+.nl-scale-preview { display: flex; flex-direction: column; gap: var(--nl-space-sm); padding: var(--nl-space-sm); border-radius: var(--nl-radius-md); background-color: var(--nl-bg-page); font-family: var(--nl-font-family-poppins); }
+[dir='rtl'] .nl-scale-preview { font-family: var(--nl-font-family-ibm-plex-sans-arabic); }
+.nl-scale-preview__title { color: var(--nl-text-primary); font-size: var(--nl-font-size-14); font-weight: var(--nl-font-weight-medium); line-height: var(--nl-font-line-height-20); }
+.nl-scale-preview__line { color: var(--nl-text-secondary); font-size: var(--nl-font-size-13); line-height: var(--nl-font-line-height-20); }
+[dir='rtl'] .nl-scale-preview__line { font-size: var(--nl-font-size-14); }
+.nl-scale-preview__levels { display: flex; flex-direction: column; gap: var(--nl-space-xs); margin: 0; padding: 0; list-style: none; }

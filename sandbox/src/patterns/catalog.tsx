@@ -1,3 +1,19 @@
+import { GanttRowSample } from './GanttRow/GanttRow.preview';
+import { figmaVariants as ganttRowVariants } from './GanttRow/GanttRow.variants';
+import { LaneHeaderSample } from './LaneHeader/LaneHeader.preview';
+import { GanttChartSample } from './GanttChart/GanttChart.preview';
+import { figmaVariants as ganttChartVariants } from './GanttChart/GanttChart.variants';
+import { StructureTreeSample } from './StructureTree/StructureTree.preview';
+import { figmaVariants as structureTreeVariants } from './StructureTree/StructureTree.variants';
+import { QuestionFieldsSample } from './QuestionFields/QuestionFields.preview';
+import { NodeEditorSample } from './NodeEditor/NodeEditor.preview';
+import { figmaVariants as nodeEditorVariants } from './NodeEditor/NodeEditor.variants';
+import { ScalePreviewSample } from './ScalePreview/ScalePreview.preview';
+import { figmaVariants as scalePreviewVariants } from './ScalePreview/ScalePreview.variants';
+import { LibraryItemSample } from './LibraryItem/LibraryItem.preview';
+import { figmaVariants as libraryItemVariants } from './LibraryItem/LibraryItem.variants';
+import { LibraryPickerSample } from './LibraryPicker/LibraryPicker.preview';
+import { figmaVariants as libraryPickerVariants } from './LibraryPicker/LibraryPicker.variants';
 import { TimelineItemSample } from './TimelineItem/TimelineItem.preview';
 import { DayGroupSample } from './DayGroup/DayGroup.preview';
 import { AlertItemSample } from './AlertItem/AlertItem.preview';
@@ -149,4 +165,13 @@ export const patternCatalog: Record<string, () => ReactNode> = {
   EditionTimeline: () => <div style={w('--sandbox-content-width')}><EditionTimelineSample t={t} /></div>,
   FilterGroup: () => <div style={w('--sandbox-list-card-width')}><FilterGroupSample t={t} /></div>,
   FilterPanel: () => <VariantMatrix variants={filterPanelVariants} render={(p) => <div style={w('--sandbox-content-width')}><FilterPanelSample isExpanded={p.isExpanded} t={t} /></div>} />,
+  GanttRow: () => <VariantMatrix variants={ganttRowVariants} render={(p) => <div style={w('--sandbox-content-width')}><GanttRowSample p={p} t={t} /></div>} />,
+  LaneHeader: () => <div style={w('--sandbox-content-width')}><LaneHeaderSample t={t} /></div>,
+  GanttChart: () => <VariantMatrix variants={ganttChartVariants} render={(p) => <div style={w('--sandbox-content-width')}><GanttChartSample layout={p.layout} t={t} /></div>} />,
+  StructureTree: () => <VariantMatrix variants={structureTreeVariants} render={(p) => <div style={w('--sandbox-library-card-width')}><StructureTreeSample content={p.content} t={t} /></div>} />,
+  QuestionFields: () => <div style={w('--sandbox-feedback-width')}><QuestionFieldsSample t={t} /></div>,
+  NodeEditor: () => <VariantMatrix variants={nodeEditorVariants} render={(p) => <div style={w('--sandbox-feedback-width')}><NodeEditorSample content={p.content} t={t} /></div>} />,
+  ScalePreview: () => <VariantMatrix variants={scalePreviewVariants} render={(p) => <div style={w('--sandbox-feedback-width')}><ScalePreviewSample type={p.type} t={t} /></div>} />,
+  LibraryItem: () => <VariantMatrix variants={libraryItemVariants} render={(p) => <div style={w('--sandbox-feedback-width')}><LibraryItemSample p={p} t={t} /></div>} />,
+  LibraryPicker: () => <VariantMatrix variants={libraryPickerVariants} render={(p) => <div style={w('--sandbox-modal-preview-width')}><LibraryPickerSample state={p.state} t={t} /></div>} />,
 };

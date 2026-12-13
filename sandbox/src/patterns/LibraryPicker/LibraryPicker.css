@@ -1,0 +1,14 @@
+/* LibraryPicker — Figma 581:820. Inside Modal md: description font.body.md text.secondary; search row gap space.sm (TextInput iconInside + Selects); status font.body.sm text.secondary; list gap space.xs, scrolls; groups gap space.xs with a title font.bodyStrong.md (code Badge-like in text.secondary, count text.secondary). Tokens only. */
+.nl-library-picker { display: flex; flex-direction: column; gap: var(--nl-space-md); font-family: var(--nl-font-family-poppins); }
+[dir='rtl'] .nl-library-picker { font-family: var(--nl-font-family-ibm-plex-sans-arabic); }
+.nl-library-picker__description { margin: 0; color: var(--nl-text-secondary); font-size: var(--nl-font-size-14); line-height: var(--nl-font-line-height-20); }
+.nl-library-picker__search { display: flex; flex-wrap: wrap; gap: var(--nl-space-sm); }
+.nl-library-picker__input { flex: 1; min-inline-size: var(--sandbox-library-search-min); }
+.nl-library-picker__status { margin: 0; color: var(--nl-text-secondary); font-size: var(--nl-font-size-13); line-height: var(--nl-font-line-height-20); }
+[dir='rtl'] .nl-library-picker__status { font-size: var(--nl-font-size-14); }
+.nl-library-picker__list { display: flex; flex-direction: column; gap: var(--nl-space-md); max-block-size: var(--sandbox-library-list-height); overflow-y: auto; }
+.nl-library-picker__list > ul, .nl-library-picker__items { display: flex; flex-direction: column; gap: var(--nl-space-xs); margin: 0; padding: 0; list-style: none; }
+.nl-library-picker__group { display: flex; flex-direction: column; gap: var(--nl-space-xs); }
+.nl-library-picker__group-title { display: flex; align-items: center; gap: var(--nl-space-xs); margin: 0; color: var(--nl-text-primary); font-size: var(--nl-font-size-14); font-weight: var(--nl-font-weight-medium); line-height: var(--nl-font-line-height-20); }
+.nl-library-picker__code { color: var(--nl-text-secondary); font-family: var(--nl-font-family-poppins); }
+.nl-library-picker__count { color: var(--nl-text-secondary); font-weight: var(--nl-font-weight-regular); }

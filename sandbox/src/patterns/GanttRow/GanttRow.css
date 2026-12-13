@@ -1,0 +1,35 @@
+/*
+ * GanttRow — Figma 1691:786. default: 1px border.subtle below; label column (384, no token) gap space.xs, padding-block space.2xs:
+ * chevron + title font.body.md + caption font.body.sm text.secondary; projects indent space.2xl. Value font.body.md in the status
+ * text colour. Track: planned pill bg.progressTrack, radius.full, 10 high (no token) with the done part bg.progress{Success|Warning|Error}
+ * (completed bg.progress). labelled: bar bg.{status}Subtle, radius.sm, padding-inline space.sm, gap space.xs: title font.bodyStrong.sm,
+ * meta font.body.sm text.secondary, value font.title.xs; a 4 progress line (no token) at the bottom. Geometry from start / end. Tokens only.
+ */
+.nl-gantt-row { display: flex; align-items: center; min-block-size: var(--sandbox-gantt-row-height); font-family: var(--nl-font-family-poppins); list-style: none; }
+[dir='rtl'] .nl-gantt-row { font-family: var(--nl-font-family-ibm-plex-sans-arabic); }
+.nl-gantt-row--success { --_fill: var(--nl-bg-progress-success); --_fg: var(--nl-text-success); --_tint: var(--nl-bg-success-subtle); }
+.nl-gantt-row--warning { --_fill: var(--nl-bg-progress-warning); --_fg: var(--nl-text-warning); --_tint: var(--nl-bg-warning-subtle); }
+.nl-gantt-row--error { --_fill: var(--nl-bg-progress-error); --_fg: var(--nl-text-error); --_tint: var(--nl-bg-error-subtle); }
+.nl-gantt-row--completed { --_fill: var(--nl-bg-progress); --_fg: var(--nl-text-info); --_tint: var(--nl-bg-info-subtle); }
+.nl-gantt-row--default { border-block-end: var(--nl-border-width-default) solid var(--nl-border-subtle); }
+.nl-gantt-row__label { flex-shrink: 0; inline-size: var(--sandbox-gantt-label-width); padding-block: var(--nl-space-2xs); }
+.nl-gantt-row--project .nl-gantt-row__label { box-sizing: border-box; padding-inline-start: var(--nl-space-2xl); }
+.nl-gantt-row__toggle { display: flex; align-items: flex-start; gap: var(--nl-space-xs); padding: 0; border: none; border-radius: var(--nl-radius-sm); background: transparent; color: inherit; font: inherit; text-align: start; cursor: pointer; }
+.nl-gantt-row__toggle:focus-visible { outline: var(--sandbox-focus-gap) solid transparent; box-shadow: 0 0 0 var(--sandbox-focus-gap) var(--nl-bg-surface), 0 0 0 var(--sandbox-focus-ring-outer) var(--nl-border-focus); }
+.nl-gantt-row__chevron { flex-shrink: 0; inline-size: var(--nl-input-icon-size); block-size: var(--nl-input-icon-size); margin-block-start: var(--nl-space-3xs); color: var(--nl-icon-default); }
+[dir='rtl'] .nl-gantt-row:not(.nl-gantt-row--expanded) .nl-gantt-row__toggle[aria-expanded='false'] .nl-gantt-row__chevron { transform: scaleX(-1); }
+.nl-gantt-row__text { display: flex; flex-direction: column; min-inline-size: 0; }
+.nl-gantt-row__title { color: var(--nl-text-primary); font-size: var(--nl-font-size-14); line-height: var(--nl-font-line-height-20); }
+.nl-gantt-row__caption, .nl-gantt-row__meta { color: var(--nl-text-secondary); font-size: var(--nl-font-size-13); line-height: var(--nl-font-line-height-20); }
+[dir='rtl'] .nl-gantt-row__caption, [dir='rtl'] .nl-gantt-row__meta, [dir='rtl'] .nl-gantt-row--labelled .nl-gantt-row__title { font-size: var(--nl-font-size-14); }
+.nl-gantt-row__value { flex-shrink: 0; inline-size: var(--sandbox-gantt-value-width); color: var(--_fg); font-family: var(--nl-font-family-poppins); font-size: var(--nl-font-size-14); line-height: var(--nl-font-line-height-20); }
+.nl-gantt-row__track { position: relative; flex: 1; align-self: stretch; }
+.nl-gantt-row__planned { position: absolute; inset-block-start: 50%; block-size: var(--sandbox-gantt-bar-height); overflow: hidden; border-radius: var(--nl-radius-full); background-color: var(--nl-bg-progress-track); transform: translateY(-50%); }
+.nl-gantt-row__actual { display: block; block-size: 100%; border-radius: var(--nl-radius-full); background-color: var(--_fill); }
+.nl-gantt-row--labelled .nl-gantt-row__track { min-block-size: var(--sandbox-gantt-row-height); }
+.nl-gantt-row__bar { position: absolute; inset-block: 0; display: flex; flex-direction: column; overflow: hidden; border-radius: var(--nl-radius-sm); background-color: var(--_tint); }
+.nl-gantt-row__content { display: flex; flex: 1; align-items: center; gap: var(--nl-space-xs); min-inline-size: 0; padding-inline: var(--nl-space-sm); }
+.nl-gantt-row--labelled .nl-gantt-row__title { overflow: hidden; font-size: var(--nl-font-size-13); font-weight: var(--nl-font-weight-medium); text-overflow: ellipsis; white-space: nowrap; }
+.nl-gantt-row--labelled .nl-gantt-row__value { inline-size: auto; margin-inline-start: auto; font-weight: var(--nl-font-weight-semibold); }
+.nl-gantt-row__line { block-size: var(--nl-border-width-accent); }
+.nl-gantt-row__line > span { display: block; block-size: 100%; background-color: var(--_fill); }

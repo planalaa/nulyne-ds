@@ -157,4 +157,23 @@
   --sandbox-edition-dot: 16px; /* no token: EditionTimelineEntry published dot 16 (Figma) */
   --sandbox-edition-dot-small: 12px; /* no token: EditionTimelineEntry notEnded dot 12 (Figma) */
   --sandbox-jump-dot: 6px; /* no token: EditionTimeline jump chip dot 6 (Figma) */
+  --sandbox-gantt-row-height: 48px; /* no token: GanttRow 48 (Figma) */
+  --sandbox-gantt-label-width: 384px; /* no token: GanttRow label column 384 (Figma) */
+  --sandbox-gantt-value-width: 96px; /* no token: GanttRow progress column */
+  --sandbox-gantt-bar-height: 10px; /* no token: GanttRow planned bar 10 (Figma) */
+  --sandbox-gantt-header-height: 56px; /* no token: GanttChart roadmap header 56 (Figma) */
+  --sandbox-gantt-lane-height: 62px; /* no token: GanttChart editions lane 62 (Figma) */
+  --sandbox-gantt-editions-height: 32px; /* no token: GanttChart editions row 32 (Figma) */
+  --sandbox-gantt-axis-height: 40px; /* no token: GanttChart axis row 40 (Figma) */
+  --sandbox-gantt-lane-label-width: 280px; /* no token: GanttChart lane label column 280 (Figma) */
+  --sandbox-gantt-segment-height: 6px; /* no token: GanttChart status segment 6 (Figma) */
+  --sandbox-gantt-dot: 12px; /* no token: GanttChart cut-off dot 12 (Figma) */
+  --sandbox-gantt-swatch-width: 18px; /* no token: GanttChart legend swatch 18 × 9 (Figma) */
+  --sandbox-gantt-swatch-height: 9px;
+  --sandbox-gantt-goal-tint: color-mix(in srgb, var(--nl-bg-info) 8%, transparent); /* no token: goal lane tint bg/info at 8% (Figma layer opacity) */
+  --sandbox-gantt-current-tint: color-mix(in srgb, var(--nl-bg-info) 6%, transparent); /* no token: current period bg/info at 6% (Figma layer opacity) */
+  --sandbox-library-search-min: 240px; /* no token: LibraryPicker search min width */
+  --sandbox-library-list-height: 420px; /* no token: LibraryPicker list scroll height */
+  --sandbox-modal-preview-width: 784px; /* preview only: LibraryPicker frame 784 (Figma) */
+  --sandbox-value-entry-col: 264px; /* no token: ValueEntryRow label / previous columns 264 (Figma) */
 }
