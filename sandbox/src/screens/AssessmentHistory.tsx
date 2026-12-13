@@ -94,11 +94,12 @@ export function AssessmentHistory({ isRtl }: { isRtl: boolean }) {
         topBar={<TopBar title={t('Admin Dashboard', 'لوحة تحكم المسؤول')} subtitle={t('Assessment Management System', 'نظام إدارة التقييمات')} user={{ name: t('Ahmed Hassan', 'أحمد حسن'), role: t('Admin', 'مسؤول'), initials: t('AH', 'أح') }} />}
       >
         <PageHeader title={t('Assessment History', 'سجل التقييمات')} description={t('Historical assessment executions and results', 'عمليات التقييم السابقة ونتائجها')} />
+        {/* Stat values stay Western digits in RTL (handoff §7 Result / Library, §9). */}
         <StatRow aria-label={t('Summary', 'ملخص')}>
-          <StatCard title={t('Total Assessments', 'إجمالي التقييمات')} value={t('14', '١٤')} icon={Copy} />
-          <StatCard title={t('scheduled assessment', 'تقييم مجدول')} value={t('3', '٣')} icon={FileText} />
-          <StatCard title={t('in progress', 'قيد التنفيذ')} value={t('8', '٨')} icon={Timer} />
-          <StatCard title={t('Completed', 'مكتمل')} value={t('11', '١١')} icon={CircleCheck} iconTone="success" />
+          <StatCard title={t('Total Assessments', 'إجمالي التقييمات')} value="14" icon={Copy} />
+          <StatCard title={t('scheduled assessment', 'تقييم مجدول')} value="3" icon={FileText} />
+          <StatCard title={t('in progress', 'قيد التنفيذ')} value="8" icon={Timer} />
+          <StatCard title={t('Completed', 'مكتمل')} value="11" icon={CircleCheck} iconTone="success" />
         </StatRow>
         <FilterBar
           layout="labelled"
