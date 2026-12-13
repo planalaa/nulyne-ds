@@ -7,7 +7,7 @@ How to approve: one batch at a time. Each batch says exactly what changes; nothi
 ## Status (Alaa, 13 Dec)
 
 - **Batch 1: approved.** `border/input` Light → `gray/400`, **Dark → `primary/400` (option B)**. `text/subtle` Light → `primary/500`, Dark unchanged. StatCard info **option A** (label `text/secondary`, value `text/info`). The Light subtitle / secondary order inversion is a visual check for Mustafa, no change. Save a Figma version "Before Mustafa decisions · Batch 1" first.
-- **Batch 2: method approved, not started.** On "go": save a Figma version; replace digits character by character in place (styled ranges survive); update Arabic text property defaults too (`titleAr` …); one pilot set first with LTR / RTL screenshots.
+- **Batch 2: done and accepted (13 Dec).** Pilot AnalysisDetail, then Tier 1 components, Tier 2 patterns, Tier 3 templates; ~4,230 layers / ~15,670 characters; 0 Arabic-Indic left outside Review · v0.6 (kept as the record). Figma versions "Before Mustafa decisions · Batch 2", "Batch 2 · Tier 1/2/3". Report below.
 - **Batch 3: sorting approved.** Before applying: the 105 rows as a short list grouped by type.
 - **Batch 4: on hold** until Alaa confirms which Strategy item list is current.
 - **Batch 5: closed, no change.**
@@ -177,6 +177,17 @@ Same pass: Pagination RTL page numbers → Latin, which also closes F131.
 - Handoff: §7 (ListTemplate dates and times, "١٠:٣٤ ص"), §8 (number inputs), §9 (ChangePackage "الجولة ١"), §12 (digits), roadmap "ه١." → add to `docs/handoff-corrections.md`.
 - Registry: remove "Arabic-Indic" notes on Pagination, CountBadge, DateField, StatCard.
 
+### Batch 2 report (13 Dec)
+
+| Tier | Pages | Layers | Characters | Left | Notes |
+|---|---|---|---|---|---|
+| Pilot | AnalysisDetail | 24 | 90 | 0 | 5 Arabic defaults followed their bound layers |
+| 1 Components | 30 | 258 + Stepper | 804 | 0 | own layers first, then 80 overrides + 7 hidden; no line or overflow change |
+| 2 Patterns | 44 (incl. Data display) | 420 | 1,182 | 0 | 116 own + 304 overrides; no line or overflow change |
+| 3 Templates | 17 | 3,544 | 13,595 | 0 | rescan first: 3,576 left (from 4,178); only overrides converted |
+
+Method: character by character in place (styled ranges kept), Arabic text property defaults included. Truncation checked by measuring each truncated text now and with the old digits: nothing was cut off by Batch 2.
+
 ---
 
 ## Batch 3 — pending audit fixes, groups (a) and (b)
@@ -321,6 +332,14 @@ Contrast rows (F41, F68, F69, F80, F84, F96, F114–F118, F130) are still Mustaf
 | new | a | `I157:745;71:1142`, `I157:718;71:1142`, `I157:732;71:1142` | TextInput · docs date fields show "16-02-2026" style | Agreed format "dd / mm / yyyy": "16 / 02 / 2026", "31 / 03 / 2026", "01 / 01 / 2026" | Apply |
 
 F120 decided (Alaa, 13 Dec): **A**, "‏L 4" — apply in Batch 3.
+
+**Added 13 Dec (from Batch 2 Tier 3, Alaa):**
+
+| F | Grp | Node(s) | Before | After | Status |
+|---|---|---|---|---|---|
+| new | a | List RTL variant `I1244:29037…` cells `…1244:29064/65/74/75/84/85/94/95/104/105/114/115;171:60` | Date cells "10 / 10 / 2026" wrap to 2 lines (since Latin digits) | Widen the date column so the date fits on one line, LTR and RTL; keep the format | Apply (Part B) |
+| new | a | ChangePackage `…;1157:3676` in `I1161:12677`, `I1161:15636`, `I1161:17906`, `I1161:20389`, `I1161:22753`, `I1162:27588`, `I1162:29689`, `I1178:16954`, `I1178:28500`, `I1178:33652`, `I1178:36155`, `I1178:38656` | Goal line "رفع الرضا إلى 90% بحلول 2028 من خلال الت…" wraps to 2 lines | Follow the ChangePackage reference: one line + ellipsis if the reference shows that, else accept 2 lines | See reference check |
+| new | — | Detail RoadmapChart "G3. Increase customer satisfaction to 90…" (4×), StrategyAnalysis GanttChart G-02 / P-02 / P-04 / P-06 / P-10 labels, "Satisfaction is 71 / 73 …" sentences (EN + AR `I1600:93366…1584:18614`) | Cut off with ellipsis (before Batch 2 too) | **Record only, as designed:** full text in a tooltip in code. No Figma change. | Record |
 
 ---
 
