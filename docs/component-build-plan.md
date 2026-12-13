@@ -278,6 +278,20 @@ The "Data display" page (142:85) sits under "— Patterns —" in Figma: 22 sets
 | 58 | ModalForm | ModalForm | 523:2068 | 34 | P6 | committed |  |
 | 59 | ChangeElementDialog | ChangeElementDialog | 1138:38968 | 68 | P6 | committed |  |
 
+### Copy check · ModalForm, ChangeElementDialog, FormPage vs the handoff (13 Dec, not changed)
+Most labels match the handoff word for word. Differences, for Alaa to decide (wording not changed in code):
+- `Reviewer’s request` (curly apostrophe) vs handoff §9 "Reviewer's request" (l.1669).
+- Published banner: code title "Published in v2.1" + "Read-only. To change this element, add an edit to the package from Strategy Elements." (from Figma) vs handoff §9 "Published in v2.1 · Read-only" (l.1670).
+- `Status (system-managed)` matches round 3 (l.1719); the older 29 Nov table says "Status · system-managed" (l.1667, outdated).
+- Value form: the NOMA Select is named "Assessment"; handoff says "Source" (l.1659, l.1718: no visible label).
+- Fixed score scale remove button: code "Remove {value}"; handoff "Remove value" (l.1015).
+- "Create a Contact" vs the menu item "Create a contact" (l.949; the handoff gives no dialog title).
+- Select Workshop: participants are text in the description ("Completed … · 12 Participants"); handoff shows a Badge "12 Participants" (l.1858, l.1905).
+- RACI / Team Members add buttons "Add Department" / "Add Member" vs the pickers they open, "Add Departments" / "Pick Team Members" (l.2040–2041; near match only).
+- Dialog titles: "Add · Goal strategy element" etc. — the handoff truncates after "·", so " strategy element" can't be confirmed.
+- Missing vs handoff: `Measurement Frequency` column in goal / initiative / project KPI tables and `Target Year` in the enabler table (one KPI shape, §7 l.1187); Team Members has an extra `Department` column (handoff: Member · Role, l.1189); Aligned Goals in createStrategyConfigurationAligned is a one-line text, not the TableField Goal · Pillar · Mission (l.1909); pillar status shown in add mode only (29 Nov "always", round 3 unclear).
+- New string written by me: DateInput error "Enter a date as dd-mm-yyyy" (not in Figma or the handoff).
+
 ### P6 notes (13 Dec)
 - **ModalForm and ChangeElementDialog** (D1 A): one shell each, every Figma variant driven by a config file (`ModalForm.config.tsx`: 17 forms; `ChangeElementDialog.config.tsx`: 8 elements × modes × forms = 34). Copy word for word in English; Arabic our own for most (Figma's RTL text sits in slots), for the content owner.
 - **Figma review** (reviewer agent): T1–T3, C2, C4, rule 6 pass; every combination has an LTR and an RTL variant. New F149–F154, F156; open for Alaa F148 (date inputs), F155 (section numbers); F26, F41, F68, F72, F78, F79, F82, F129, F137, F138 extended.

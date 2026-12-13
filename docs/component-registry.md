@@ -1033,6 +1033,8 @@ Sources: Figma bindings and text read 13 Dec (cx-team connector); handoff §7 (a
 
 ## Patterns P5 · Planning and libraries (13 Dec)
 
+Sources: Figma bindings and text read 13 Dec (cx-team connector); handoff §7 Builders (StructureTree, NodeEditor, QuestionFields, ScalePreview, LibraryPicker), §17 (GanttChart geometry). Patterns live in `sandbox/src/patterns/`.
+
 | Set | Figma property → code prop |
 |---|---|
 | GanttRow (1691:786) | barStyle, rowType, status → same · isExpanded → `isExpanded` + `onToggle` · title, caption → same · hasMeta + meta → `meta` · progress → `progress` (0–100) · (code) `start`, `end` (0–1 on the track) |
@@ -1046,6 +1048,8 @@ Sources: Figma bindings and text read 13 Dec (cx-team connector); handoff §7 (a
 | LibraryPicker (581:820) | state → composition: results (`children`), noResults (`isEmpty` + `emptyTitle`), grouped (`filters` + `LibraryGroup`s), checklist (compact LibraryItems) · (code) `title`, `description`, `search`, `status`, `cancelLabel`, `addLabel`, `addDisabled` |
 
 ## Patterns P6 · Forms and dialogs (13 Dec)
+
+Sources: Figma bindings and text read 13 Dec (cx-team connector); handoff §7 Forms and Scale editors, §9 Change Package (29 Nov), §10 Create New Strategy (30 Nov). ModalForm and ChangeElementDialog are one shell each, every Figma variant in a config file (step 09 D1 A).
 
 | Set | Figma property → code prop |
 |---|---|
@@ -1061,6 +1065,8 @@ Sources: Figma bindings and text read 13 Dec (cx-team connector); handoff §7 (a
 ## Not in Figma yet
 
 - **Menu `selection="none"`** (13 Dec, code only): an action menu — plain `menuitem`s, no checked state. Used by table row menus and Breadcrumb's hidden levels.
+- **DateInput** (13 Dec, code only, `components/shared/DateInput.tsx`): a date field on TextInput (iconInside + calendar); shows dates in the page's digits (Arabic-Indic in RTL, Intl `ar-u-nu-arab`), parses typing in either digit set, flags impossible dates. Helpers in `components/shared/digits.ts`. The DS has no date picker set yet.
+- **Panel `number`** (13 Dec): shown in Arabic-Indic in RTL (ordinals, F155).
 - **TextInput add-on box** (13 Dec, fix): the `default` type draws its add-on only when it has an icon or text (it drew an empty box before).
 - **StatCard `iconTone`** (13 Dec): the tone of the exposed FeaturedIcon (an instance override in Figma).
 | Set | What the handoff asks for | Handoff section | Status |
