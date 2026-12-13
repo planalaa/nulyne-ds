@@ -229,16 +229,16 @@ The "Data display" page (142:85) sits under "— Patterns —" in Figma: 22 sets
 | 9 | TipCard | TipCard | 1265:418 | 2 | P1 | committed | Built: `role="note"`. |
 | 10 | ListCard | ListCard | 1386:1102 | 16 | P1 | committed | Built: h3 + ul of BulletItems; 4 tones × card / tinted. |
 | 11 | KpiCard | KpiCard | 1623:52136 | 4 | P1 | committed | Built: the header is a disclosure button (aria-expanded / aria-controls). |
-| 12 | QuestionItem | GroupedList | 978:123 | 2 | P2 | todo |  |
-| 13 | GroupedListGroup | GroupedList | 943:41 | 4 | P2 | todo |  |
-| 14 | GroupedList | GroupedList | 978:267 | 2 | P2 | todo |  |
-| 15 | FilterBar | FilterBar | 369:44 | 4 | P2 | todo |  |
-| 16 | DataPanel | DataPanel | 399:2764 | 4 | P2 | todo |  |
-| 17 | CardGrid | CardGrid | 399:2027 | 4 | P2 | todo |  |
-| 18 | LevelItem | ScalePreview | 528:38 | 10 | P2 | todo |  |
-| 19 | LibraryCard | LibraryCard | 818:6363 | 8 | P2 | todo |  |
-| 20 | SummaryPanel | SummaryPanel | 1690:243 | 6 | P2 | todo |  |
-| 21 | StatRow | StatRow | 398:2002 | 8 | P2 | todo |  |
+| 12 | QuestionItem | GroupedList | 978:123 | 2 | P2 | committed | Built: li; number Latin; action names include it. |
+| 13 | GroupedListGroup | GroupedList | 943:41 | 4 | P2 | committed | Built: header is a disclosure button inside an h3; items ul. |
+| 14 | GroupedList | GroupedList | 978:267 | 2 | P2 | committed | Built: ul of groups, divider as a border. |
+| 15 | FilterBar | FilterBar | 369:44 | 4 | P2 | committed | Built: role="search"; inline (no labels, aria-label) and labelled (filter card, labels above, reset). |
+| 16 | DataPanel | DataPanel | 399:2764 | 4 | P2 | committed | Built: Panel compact + FilterBar + bordered table + Pagination; empty = EmptyState; result count aria-live. |
+| 17 | CardGrid | CardGrid | 399:2027 | 4 | P2 | committed | Built: ul grid 3 / 2; RTL starts on the right. |
+| 18 | LevelItem | ScalePreview | 528:38 | 10 | P2 | committed | Built: li, dot chart.level.N. |
+| 19 | LibraryCard | LibraryCard | 818:6363 | 8 | P2 | committed | Built: 4 kinds as Card compositions; action colours as Figma (fixed: swapped). |
+| 20 | SummaryPanel | SummaryPanel | 1690:243 | 6 | P2 | committed | Built: a section; value display.md Latin; visual is the passed SegmentedProgress / StatusBar / ProgressBar. |
+| 21 | StatRow | StatRow | 398:2002 | 8 | P2 | committed | Built: ul on the 12-column grid (5-up repeat(5)). |
 | 22 | ResultSummary | ResultSummary | 641:45 | 2 | P3 | todo |  |
 | 23 | StrategySummary | StrategySummary | 1353:128 | 2 | P3 | todo |  |
 | 24 | VisionRoof | VisionRoof | 1739:1973 | 2 | P3 | todo |  |
