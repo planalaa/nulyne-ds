@@ -28,6 +28,7 @@
 ## Accessibility
 - WCAG 2.1 AA: text 4.5:1, UI 3:1. Never colour alone.
 - Known exceptions (waiting for Mustafa): `border/input` #D9D9D9 (1.41:1), `text/subtle` #6C7B90 (4.31:1), StatCard `tone=info` Light.
+- C1 / C2 exceptions (raw values allowed, recorded 13 Dec, Batch 3): radius 1 on BarListItem `planMarker` and ComparisonBarRow `target` / `actual` (data geometry, no radius token of 1; F6) · BarChart line stroke 1.5 (chart art; F7) · Logo, LogoMark and Flag art (fixed brand colours; F109, F22).
 - Button borders don't need 3:1 when the label identifies the button (WCAG 1.4.11).
 - Focus: `focus/ring` (2px gap + 2px `border.focus`); fields use `focus/ringInput`; dark surfaces `focus/ringInverse`.
 
