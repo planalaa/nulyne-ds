@@ -313,6 +313,15 @@ Contrast rows (F41, F68, F69, F80, F84, F96, F114–F118, F130) are still Mustaf
 | F148 | b | `I638:186;373:397;638:236;71:1310`, `638:238;71:1310`, `638:238`, `I639:352;638:186;638:236;71:1310` | FormSection / FormPage RTL date values show Latin "02-02-2026" / "02-03-2026" (I638:186;373:397;638:236;71:1310, …;638:238;71:1310; FormPage I639:352;638:186;638:236;71:1310 / 638:238). Code: the date field pattern shows "٠٢ /… | Override the RTL date values in Arabic-Indic and use "dd / mm / yyyy" with an end "Choose date" IconButton. | **Drop** — Obsolete: date inputs show Latin; FormSection already shows Latin dates. "dd / mm / yyyy" + the end "Choose date" IconButton stay as a TextInput pattern fix. |
 | F155 | b | `1140:16504`, `1142:21728`, `1141:23774` | FormSection / Panel number Badges in RTL show "1"–"10"; TableField count Badges show Latin "3", "+1" in ChangeElementDialog RTL (1140:16504, 21950, 26341, 30775; 1142:21728; 1141:23774, 24923). Code: Arabic-Indic for both | Override the RTL number and count Badges in Arabic-Indic. | **Drop** — Obsolete: section numbers are now Latin, which is what Figma shows. |
 
+**Added 13 Dec (from Batch 2 Tier 1, Alaa):**
+
+| F | Grp | Node(s) | Before | After | Status |
+|---|---|---|---|---|---|
+| new | a | `75:482`, `I73:1155;71:1598` | TextInput · docs RTL phone example stores the groups reversed: shows "456 123 0955" (the component shows "0955 123 456"). Test data, already wrong before Batch 2. | "0955 123 456", same as the component | Apply |
+| new | a | `I157:745;71:1142`, `I157:718;71:1142`, `I157:732;71:1142` | TextInput · docs date fields show "16-02-2026" style | Agreed format "dd / mm / yyyy": "16 / 02 / 2026", "31 / 03 / 2026", "01 / 01 / 2026" | Apply |
+
+F120 decided (Alaa, 13 Dec): **A**, "‏L 4" — apply in Batch 3.
+
 ---
 
 ## Batch 4 — one sidebar design (#15)
