@@ -22,7 +22,8 @@ export interface MenuProps {
   selectAllLabel?: string;
   clearLabel?: string;
   /** Figma `selection`. */
-  selection?: MenuVariantProps['selection'];
+  /** Figma `selection`; `none` (code only) = an action menu: plain menuitems, no checked state (row actions, breadcrumb levels). */
+  selection?: MenuVariantProps['selection'] | 'none';
   items: MenuOption[];
   /** Selected value(s). */
   value?: string | string[];
@@ -114,11 +115,11 @@ export function Menu({ title, searchable = false, searchPlaceholder, selectAllLa
           <MenuItem
             key={v}
             {...item}
-            role={multi ? 'menuitemcheckbox' : 'menuitemradio'}
+            role={selection === 'none' ? 'menuitem' : multi ? 'menuitemcheckbox' : 'menuitemradio'}
             size="sm"
             label={label}
             isCheckbox={multi}
-            isSelected={selected.includes(v)}
+            isSelected={selection !== 'none' && selected.includes(v)}
             tabIndex={i === Math.max(0, shown.findIndex((o) => selected.includes(o.value))) ? 0 : -1}
             onClick={() => !item.disabled && choose(v)}
           />

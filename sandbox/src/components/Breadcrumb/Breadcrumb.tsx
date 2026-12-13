@@ -38,6 +38,7 @@ export function Breadcrumb({ items, maxItems = 4, onNavigate, className, ...rest
                   {open && (
                     <span className="nl-breadcrumb__menu">
                       <Menu
+                        selection="none"
                         aria-label={isRtl ? 'مستويات أخرى' : 'More levels'}
                         items={hidden.map((h) => ({ value: h.href ?? '#', label: h.label, hasLeadingIcon: false }))}
                         onSelect={(v) => (onNavigate ? onNavigate(v as string) : (window.location.href = v as string))}

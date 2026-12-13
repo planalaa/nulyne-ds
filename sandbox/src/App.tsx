@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import buttonCss from './button.css?raw';
 import { ComponentsPage } from './ComponentsPage';
 import { PatternsPage } from './PatternsPage';
+import { AssessmentHistory } from './screens/AssessmentHistory';
 import { chain, light, noToken, px, semanticNames, type Theme } from './tokens';
 
 type Dir = 'ltr' | 'rtl';
@@ -50,7 +51,23 @@ function computed(name: string) {
 type Route = 'tokens' | 'components' | 'patterns';
 const routeFromHash = (): Route => (location.hash === '#components' ? 'components' : location.hash === '#patterns' ? 'patterns' : 'tokens');
 
+/** Screens render alone (their own landmarks): #screen-history?dir=rtl&theme=dark */
+function ScreenRoute() {
+  const params = new URLSearchParams(location.hash.split('?')[1] ?? '');
+  const dir = params.get('dir') === 'rtl' ? 'rtl' : 'ltr';
+  useLayoutEffect(() => {
+    document.documentElement.dataset.theme = params.get('theme') === 'dark' ? 'dark' : 'light';
+    document.documentElement.dir = dir;
+    document.documentElement.lang = dir === 'rtl' ? 'ar' : 'en';
+  });
+  return <AssessmentHistory isRtl={dir === 'rtl'} />;
+}
+
 export function App() {
+  return location.hash.startsWith('#screen-history') ? <ScreenRoute /> : <SandboxApp />;
+}
+
+function SandboxApp() {
   const [theme, setTheme] = useState<Theme>('light');
   const [dir, setDir] = useState<Dir>('ltr');
   const [route, setRoute] = useState<Route>(routeFromHash);

@@ -6,7 +6,8 @@ import { SidebarSection } from './SidebarSection';
 import type { SidebarVariantProps } from './Sidebar.variants';
 
 /** Navigation samples per product, from Figma (Arabic item labels are our own; footer and section copy is Figma's). */
-export function SidebarSample({ p, t, onCollapsedChange, hasConfiguration = true }: { p: SidebarVariantProps; t: (en: string, ar: string) => string; onCollapsedChange?: SidebarProps['onCollapsedChange']; hasConfiguration?: boolean }) {
+export function SidebarSample({ p, t, onCollapsedChange, hasConfiguration = true, selected }: { p: SidebarVariantProps; t: (en: string, ar: string) => string; onCollapsedChange?: SidebarProps['onCollapsedChange']; hasConfiguration?: boolean; selected?: string }) {
+  const sel = (en: string, isDefault = false) => (selected ? selected === en : isDefault);
   const count = (n: number) => <Badge>{t(String(n), n.toLocaleString('ar-EG'))}</Badge>;
   const user = p.product === 'strategyWorkspace' ? { name: t('Sarah Chen', 'سارة تشين'), role: t('Strategist', 'استراتيجي'), initials: t('SC', 'ست') } : { name: t('Ahmed Hassan', 'أحمد حسن'), role: t('Admin', 'مدير النظام') };
   let nav;
@@ -14,11 +15,11 @@ export function SidebarSample({ p, t, onCollapsedChange, hasConfiguration = true
     nav = (
       <>
         <SidebarSection>
-          <SidebarItem icon={House} label={t('Dashboard', 'لوحة التحكم')} isSelected />
+          <SidebarItem icon={House} label={t('Dashboard', 'لوحة التحكم')} isSelected={sel('Dashboard', true)} />
           <SidebarItem icon={FileText} label={t('Assessment Models', 'نماذج التقييم')} />
           <SidebarItem icon={Tag} label={t('Pillar Library', 'مكتبة المحاور')} />
           <SidebarItem icon={ClipboardCheck} label={t('My Assessments', 'تقييماتي')} badge={count(3)} />
-          <SidebarItem icon={Clock} label={t('History', 'السجل')} />
+          <SidebarItem icon={Clock} label={t('History', 'السجل')} isSelected={sel('History')} />
           <SidebarItem icon={UsersRound} label={t('Lists', 'القوائم')} />
         </SidebarSection>
         {hasConfiguration && (

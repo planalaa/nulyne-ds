@@ -1,6 +1,6 @@
 import { ChevronLeft, Flag, type LucideIcon } from 'lucide-react';
 import type { HTMLAttributes, ReactNode } from 'react';
-import { FeaturedIcon } from '../FeaturedIcon';
+import { FeaturedIcon, type FeaturedIconProps } from '../FeaturedIcon';
 import { cx } from '../shared/cx';
 import type { StatCardVariantProps } from './StatCard.variants';
 import './StatCard.css';
@@ -15,6 +15,8 @@ export interface StatCardProps extends Omit<HTMLAttributes<HTMLDivElement>, 'tit
   /** Figma `hasIcon`: neutral = FeaturedIcon info at the top end; info = a decorative chevron-left before the title (not mirrored in RTL, as Figma). */
   hasIcon?: boolean;
   icon?: LucideIcon;
+  /** The FeaturedIcon's tone (an override on the exposed FeaturedIcon instance; list pages use info / success, handoff §7). */
+  iconTone?: FeaturedIconProps['tone'];
   /** Figma `hasBadge`: exposed Badge after the title. */
   badge?: ReactNode;
   /** Figma `tone`. */
@@ -24,7 +26,7 @@ export interface StatCardProps extends Omit<HTMLAttributes<HTMLDivElement>, 'tit
 }
 
 /** Handoff §5 / §7 (19 Nov) StatCard. */
-export function StatCard({ title, value, suffix, hasIcon = true, icon = Flag, badge, tone = 'neutral', trend, className, ...rest }: StatCardProps) {
+export function StatCard({ title, value, suffix, hasIcon = true, icon = Flag, iconTone = 'info', badge, tone = 'neutral', trend, className, ...rest }: StatCardProps) {
   const isInfo = tone === 'info';
   return (
     <div className={cx('nl-stat-card', `nl-stat-card--${tone}`, className)} {...rest}>
@@ -45,7 +47,7 @@ export function StatCard({ title, value, suffix, hasIcon = true, icon = Flag, ba
           </div>
         )}
       </div>
-      {!isInfo && hasIcon && <FeaturedIcon icon={icon} tone="info" />}
+      {!isInfo && hasIcon && <FeaturedIcon icon={icon} tone={iconTone} />}
     </div>
   );
 }

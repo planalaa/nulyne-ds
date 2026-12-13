@@ -1,0 +1,8 @@
+/* Assessment History screen — layout only (the parts carry their own styles). Tokens only. */
+@import '../components/shared/VisuallyHidden.css';
+.nl-screen { block-size: var(--sandbox-viewport-height); }
+.nl-history__name { inline-size: 100%; }
+.nl-row-menu { position: relative; display: inline-flex; }
+.nl-row-menu__popover { position: absolute; inset-block-start: calc(100% + var(--nl-space-2xs)); inset-inline-end: 0; z-index: 3; inline-size: var(--sandbox-row-menu-width); }
+.nl-history__nowrap { white-space: nowrap; }
+.nl-history__progress { min-inline-size: var(--sandbox-history-progress-width); }

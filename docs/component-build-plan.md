@@ -278,6 +278,14 @@ The "Data display" page (142:85) sits under "— Patterns —" in Figma: 22 sets
 | 58 | ModalForm | ModalForm | 523:2068 | 34 | P6 | todo |  |
 | 59 | ChangeElementDialog | ChangeElementDialog | 1138:38968 | 68 | P6 | todo |  |
 
+### Screen check · Assessment History (13 Dec)
+ListTemplate `case=history` (Figma 760:3 LTR, 771:4611 RTL) built only from our parts in `sandbox/src/screens/AssessmentHistory.tsx`: AppShell (Sidebar insights, History selected; TopBar) → PageHeader → StatRow 4 → FilterBar labelled (filter card: Search, Date Range, Sort By, Status, reset) → DataPanel (captioned table: name, status Badge, score "out of 5.0", start / end twoLine, completion ProgressBar, row actions) → Pagination. Open it at `http://localhost:5173/#screen-history` (`?dir=rtl&theme=dark`) or Storybook "Screens".
+- **Compared with Figma (LTR + RTL):** same blocks, order, copy (Figma's words, incl. the lowercase stat labels and "مجموعة تركيز تجربة العملاء"), mirrored in RTL (sidebar right, progress fills from the right), dates Arabic-Indic, scores and percentages Latin. Differences: counts and page numbers Arabic-Indic in code, Latin in the Figma RTL template (F131).
+- **axe:** Light + LTR and Dark + RTL clean (whole page). No Arabic text below 14px.
+- **Keyboard pass (real keys):** skip link is first and visible on focus, Enter moves focus to `main` · landmarks: navigation (Sidebar), banner (TopBar), main, search (filter card), the history section, Pagination nav; one h1 · table: caption, 7 column headers, progress bars named per row · row menu: Enter opens an action menu (plain menuitems) with focus on View, ↓ / End move and wrap, Esc closes and focus returns to the row button; Delete opens the ConfirmDialog with focus on Cancel, Esc returns focus to the row button · Pagination: disabled Previous skipped, Enter on page 2 makes it current and keeps focus · search: typing filters the rows and announces "2 assessments".
+- **Code changes it needed:** Menu `selection="none"` (code only) for action menus — row menus and Breadcrumb levels were radio items before; StatCard `iconTone` (override on the exposed FeaturedIcon); SidebarSample can mark the selected item.
+- **Note:** in the sandbox the skip link changes the hash to `#main`, so a reload leaves the screen route; product routing doesn't have this.
+
 ### P2 notes (13 Dec)
 - **Figma review** (by me, cx-team connector): no raw values, no primitives, all local; LTR + RTL; Changelog entries for all. New F129 (SummaryPanel docs without a Code line), F130 (QuestionItem number 2.95:1); F72, F79, F82, F119 extended.
 - **axe:** only F130 and matrix-only duplicate landmarks.

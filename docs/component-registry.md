@@ -962,6 +962,9 @@ Charts are reference SVG; swap for the chosen library. Each chart is a `figure` 
 | ChartCard (144:256) | chart (swap) → `children` · hasLegend → `legend: string[]` · hasCount → `count` · hasCaption + caption → `caption` · hasFilter → `filter` (Select) · (code) `title`. A `section` named by its title. |
 
 ## Not in Figma yet
+
+- **Menu `selection="none"`** (13 Dec, code only): an action menu — plain `menuitem`s, no checked state. Used by table row menus and Breadcrumb's hidden levels.
+- **StatCard `iconTone`** (13 Dec): the tone of the exposed FeaturedIcon (an instance override in Figma).
 | Set | What the handoff asks for | Handoff section | Status |
 |---|---|---|---|
 | Link | `external` (opens in a new tab, `external-link` icon) | §5 Link | Not built; use `hasTrailingIcon` + `trailingIcon` and native `target`. |
