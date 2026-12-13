@@ -1,5 +1,4 @@
-import { useState } from 'react';
-import { DateInput } from '../../components/shared/DateInput';
+import { DateFieldSample } from './dateFieldSample';
 import { Button } from '../../components/Button';
 import { TextInput } from '../../components/TextInput';
 import { Textarea } from '../../components/Textarea';
@@ -7,15 +6,13 @@ import { FormSection } from './FormSection';
 import type { FormSectionVariantProps } from './FormSection.variants';
 
 type T = (en: string, ar: string) => string;
-/** Figma samples (Arabic from Figma). Dates show Arabic-Indic in RTL and accept either digit set (F148, decided 13 Dec). */
+/** Figma samples (Arabic from Figma). Dates use the date field pattern: "dd / mm / yyyy", Arabic-Indic in RTL, either digit set typed (F148). */
 export function AssessmentInfo({ t }: { t: T }) {
-  const [start, setStart] = useState<Date | null>(new Date(2026, 1, 2));
-  const [end, setEnd] = useState<Date | null>(new Date(2026, 2, 2));
   return (
     <FormSection columns={2} title={t('Assessment Information', 'معلومات التقييم')}>
       <Textarea className="nl-form-section__wide" label={t('Assessment Goal', 'هدف التقييم')} isRequired placeholder={t('Description', 'الوصف')} />
-      <DateInput label={t('Start Date', 'تاريخ البدء')} value={start} onChange={setStart} invalidMessage={t('Enter a date as dd-mm-yyyy', 'أدخل التاريخ بصيغة يوم-شهر-سنة')} />
-      <DateInput label={t('End Date', 'تاريخ الانتهاء')} value={end} onChange={setEnd} invalidMessage={t('Enter a date as dd-mm-yyyy', 'أدخل التاريخ بصيغة يوم-شهر-سنة')} />
+      <DateFieldSample t={t} label={t('Start Date', 'تاريخ البدء')} initial={new Date(2026, 1, 2)} />
+      <DateFieldSample t={t} label={t('End Date', 'تاريخ الانتهاء')} initial={new Date(2026, 2, 2)} />
     </FormSection>
   );
 }

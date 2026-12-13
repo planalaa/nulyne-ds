@@ -1,11 +1,15 @@
 import { ChevronDown, type LucideIcon } from 'lucide-react';
-import { useId, type InputHTMLAttributes, type ReactNode } from 'react';
+import { useId, type InputHTMLAttributes, type ReactNode, type Ref } from 'react';
 import { cx } from '../shared/cx';
 import { FieldLabel, FieldMessage } from '../shared/FieldLabel';
 import type { TextInputVariantProps } from './TextInput.variants';
 import './TextInput.css';
 
 export interface TextInputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'size' | 'type'> {
+  /** The input element (e.g. to focus it from an action). */
+  ref?: Ref<HTMLInputElement>;
+  /** Code only: a button at the end of the field (e.g. the date pattern's "Choose date" IconButton). */
+  trailingAction?: ReactNode;
   /** Figma `label` / `labelAr`. */
   label?: ReactNode;
   /** Figma `hasLabel`. Without a visible label, pass `aria-label`. */
@@ -55,6 +59,7 @@ export function TextInput({
   size = 'md',
   hasLeadingIcon = true,
   hasAddonIcon = true,
+  trailingAction,
   leadingIcon: LeadingIcon,
   hasAddonText = false,
   addonText,
@@ -102,6 +107,7 @@ export function TextInput({
           {...rest}
         />
         {hasTrailingIcon && TrailingIcon && <TrailingIcon className="nl-text-input__icon" aria-hidden="true" />}
+        {trailingAction && <span className="nl-text-input__action">{trailingAction}</span>}
       </div>
       <FieldMessage id={messageId} error={error} hasHelperText={hasHelperText} helperText={helperText} />
     </div>

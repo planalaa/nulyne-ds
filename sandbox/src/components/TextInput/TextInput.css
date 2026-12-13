@@ -125,3 +125,6 @@
 .nl-text-input--readonly .nl-text-input__field {
   background-color: var(--nl-bg-surface-sunken);
 }
+
+/* Code-only trailing action (date pattern "Choose date" IconButton): sits at the inline end, inside the field. */
+.nl-text-input__action { display: inline-flex; flex-shrink: 0; margin-inline-end: calc(-1 * var(--nl-space-2xs)); }

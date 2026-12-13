@@ -1,5 +1,5 @@
 import { Check } from 'lucide-react';
-import { DateInput } from '../../components/shared/DateInput';
+import { DateFieldSample } from '../FormSection/dateFieldSample';
 import { useState, type ReactNode } from 'react';
 import { ActivityItem } from '../../components/ActivityItem';
 import { Badge } from '../../components/Badge';
@@ -76,7 +76,7 @@ function Score({ t, manual }: { t: T; manual: boolean }) {
       <Tabs value={tab} onChange={setTab} variant="segmented"><Tab value="noma" label={t('From NOMA assessment', 'من تقييم NOMA')} /><Tab value="manual" label={t('Manual entry', 'إدخال يدوي')} /></Tabs>
       {tab === 'noma' ? (
         <>
-          <Select size="lg" hasLabel={false} aria-label={t('Assessment', 'التقييم')} value="q2" options={[{ value: 'q2', label: t('Q2 2026 Beneficiary Survey · Apr 2026', 'استبيان المستفيدين للربع الثاني ٢٠٢٦، أبريل ٢٠٢٦') }]} />
+          <Select size="lg" label={t('Source', 'المصدر')} value="q2" options={[{ value: 'q2', label: t('Q2 2026 Beneficiary Survey · Apr 2026', 'استبيان المستفيدين للربع الثاني ٢٠٢٦، أبريل ٢٠٢٦') }]} />
           <div className="nl-change-dialog__pair"><TextInput size="lg" label={t('Score', 'الدرجة')} value="3.5" readOnly /><TextInput size="lg" label={t('Level', 'المستوى')} value={t('Operator', 'مشغّل')} readOnly /></div>
         </>
       ) : <div className="nl-change-dialog__pair"><TextInput size="lg" label={t('Score', 'الدرجة')} placeholder="0.0" inputMode="decimal" /><TextInput size="lg" label={t('Level', 'المستوى')} placeholder={t('e.g. Operator', 'مثال: مشغّل')} /></div>}
@@ -156,7 +156,7 @@ export function elementFields(p: ChangeElementDialogVariantProps, t: T): ReactNo
         {multi(t, ['Linked Goals', 'الأهداف المرتبطة'], [['G3', 'G3 · ' + t('Modernize Digital Service Channels', 'تحديث قنوات الخدمات الرقمية')], ['G8', 'G8']])}
       </FormSection>
       <FormSection number={3} title={t('Execution Details', 'تفاصيل التنفيذ')}>
-        <div className="nl-change-dialog__triple"><DateInput label={t('Timeline Start', 'بداية الجدول الزمني')} isRequired value={new Date(2026, 3, 1)} separator="/" /><DateInput label={t('Timeline End', 'نهاية الجدول الزمني')} isRequired value={new Date(2027, 8, 30)} separator="/" /><TextInput size="lg" label={t('Duration (auto)', 'المدة (تلقائي)')} value={t('18 months', '١٨ شهرًا')} disabled /></div>
+        <div className="nl-change-dialog__triple"><DateFieldSample t={t} label={t('Timeline Start', 'بداية الجدول الزمني')} isRequired initial={new Date(2026, 3, 1)} /><DateFieldSample t={t} label={t('Timeline End', 'نهاية الجدول الزمني')} isRequired initial={new Date(2027, 8, 30)} /><TextInput size="lg" label={t('Duration (auto)', 'المدة (تلقائي)')} value={t('18 months', '١٨ شهرًا')} disabled /></div>
         <div className="nl-change-dialog__triple"><Select size="lg" label={t('Effort (1–5)', 'الجهد (1–5)')} value="5" options={[{ value: '5', label: '5' }]} /><Select size="lg" label={t('Impact (1–5)', 'الأثر (1–5)')} value="4" options={[{ value: '4', label: '4' }]} /><TextInput size="lg" label={t('Prioritization (auto)', 'الأولوية (تلقائي)')} value={t('4.6 / 5 (High)', '4.6 / 5 (عالية)')} disabled hasHelperText helperText={t('Computed via Priority × Impact weighting equation.', 'تُحسب بمعادلة ترجيح الأولوية × الأثر.')} /></div>
       </FormSection>
       <FormSection number={4} title={t('Financials', 'الماليات')}><TextInput size="lg" label={t('Budget', 'الميزانية')} defaultValue="$ 4,200,000" hasHelperText helperText={t('Total Initiative budget envelope (USD).', 'إجمالي ميزانية المبادرة (بالدولار الأمريكي).')} /></FormSection>
@@ -183,7 +183,7 @@ export function elementFields(p: ChangeElementDialogVariantProps, t: T): ReactNo
       </FormSection>
       <FormSection number={4} title={t('Deliverables', 'المخرجات')}><Textarea label={t('Key Deliverables', 'المخرجات الرئيسية')} defaultValue={t('• Unified service portal (production launch by Q3 2026)\n• Mobile app v2 with biometric authentication\n• Beneficiary analytics dashboard for the CDO Office\n• Decommissioning playbook for legacy portal sunsetting', '• بوابة خدمات موحّدة (إطلاق بحلول الربع الثالث ٢٠٢٦)\n• تطبيق جوال v2 بمصادقة حيوية\n• لوحة تحليلات المستفيدين لمكتب الرئيس الرقمي\n• دليل إيقاف البوابة القديمة')} /></FormSection>
       <FormSection number={5} title={t('Execution Details', 'تفاصيل التنفيذ')}>
-        <div className="nl-change-dialog__triple"><DateInput label={t('Timeline Start', 'بداية الجدول الزمني')} value={new Date(2026, 3, 15)} separator="/" /><DateInput label={t('Timeline End', 'نهاية الجدول الزمني')} value={new Date(2027, 2, 31)} separator="/" /><TextInput size="lg" label={t('Duration (auto)', 'المدة (تلقائي)')} value={t('11.5 months', '11.5 شهرًا')} disabled /></div>
+        <div className="nl-change-dialog__triple"><DateFieldSample t={t} label={t('Timeline Start', 'بداية الجدول الزمني')} initial={new Date(2026, 3, 15)} /><DateFieldSample t={t} label={t('Timeline End', 'نهاية الجدول الزمني')} initial={new Date(2027, 2, 31)} /><TextInput size="lg" label={t('Duration (auto)', 'المدة (تلقائي)')} value={t('11.5 months', '11.5 شهرًا')} disabled /></div>
         <div className="nl-change-dialog__pair"><Select size="lg" label={t('Project Manager', 'مدير المشروع')} value="lm" options={[{ value: 'lm', label: t('Layla Mansour', 'ليلى منصور') }]} /><Select size="lg" label={t('Delivery Methodology', 'منهجية التنفيذ')} value="agile" options={[{ value: 'agile', label: 'Agile' }]} /></div>
         <TableField title={t('Team Members · from staff directory', 'أعضاء الفريق، من دليل الموظفين')} addLabel={t('Add Member', 'إضافة عضو')} columnCount={4} columns={<><H>{t('Member', 'العضو')}</H><H>{t('Role', 'الدور')}</H><H>{t('Department', 'الإدارة')}</H><Blank t={t} /></>}>
           {([['Ahmed Khalil', 'أحمد خليل', 'ahmed.khalil@example.com', 'Product Manager', 'مدير المنتج', 'Digital Office', 'المكتب الرقمي'], ['Sarah Bin Saud', 'سارة بن سعود', 'sarah.binsaud@example.com', 'Senior Engineer', 'مهندسة أولى', 'Digital Office', 'المكتب الرقمي']] as const).map(([en, a, mail, r, ra, d, da]) => <tr key={en}><TableCell type="avatar" title={t(en, a)} subtitle={mail} /><TableCell text={t(r, ra)} /><TableCell text={t(d, da)} /><TableCell type="actions" /></tr>)}
@@ -195,7 +195,7 @@ export function elementFields(p: ChangeElementDialogVariantProps, t: T): ReactNo
         <Textarea label={t('Risks', 'المخاطر')} defaultValue={t('Legacy data quality may delay migration milestones by 2–3 months. Talent gap in cloud-native engineering.', 'قد تؤخّر جودة البيانات القديمة مراحل النقل ٢–٣ أشهر. فجوة مهارات في الهندسة السحابية.')} />
         <Textarea label={t('Issues', 'المشكلات')} defaultValue={t('Identity Hub vendor delivery slipped 3 weeks (resolution in progress).', 'تأخّر تسليم مورّد مركز الهوية ٣ أسابيع (المعالجة جارية).')} />
       </FormSection>
-      <FormSection number={8} title={t('Performance', 'الأداء')}><Kpis t={t} title={['KPIs · inherited from linked Initiative', 'المؤشرات، موروثة من المبادرة المرتبطة']} add={['Add KPI', 'إضافة مؤشر']} rows={[kpiAdoption, kpiCsat].map((r) => [r[0], r[1], r[2], r[3], '34', '74', r[6]] as KpiRow)} /></FormSection>
+      <FormSection number={8} title={t('Performance', 'الأداء')}><Kpis t={t} title={['KPIs · inherited from linked Initiative · post status updates per KPI', 'المؤشرات، موروثة من المبادرة المرتبطة، انشر تحديثات الحالة لكل مؤشر']} add={['Add KPI', 'إضافة مؤشر']} rows={[kpiAdoption, kpiCsat].map((r) => [r[0], r[1], r[2], r[3], '34', '74', r[6]] as KpiRow)} /></FormSection>
       <FormSection number={9} title={t('Enablers', 'الممكّنات')}>
         <ToggleSection checked title={t('Has Enablers', 'لديه ممكّنات')} description={t('Enabler KPIs · multi-select from related Goal Enablers', 'مؤشرات الممكّنات، اختيار متعدد من ممكّنات الأهداف المرتبطة')}>
           <Kpis t={t} title={['Enabler KPIs', 'مؤشرات الممكّنات']} add={['Add Enabler KPI', 'إضافة مؤشر ممكّن']} rows={[['Employee engagement score', 'درجة ارتباط الموظفين', 'Strategic', 'استراتيجي', '34', '84', '2030'], ['Process automation coverage', 'تغطية أتمتة العمليات', 'Strategic', 'استراتيجي', '34', '84', '2030']]} />

@@ -1065,7 +1065,8 @@ Sources: Figma bindings and text read 13 Dec (cx-team connector); handoff §7 Fo
 ## Not in Figma yet
 
 - **Menu `selection="none"`** (13 Dec, code only): an action menu — plain `menuitem`s, no checked state. Used by table row menus and Breadcrumb's hidden levels.
-- **DateInput** (13 Dec, code only, `components/shared/DateInput.tsx`): a date field on TextInput (iconInside + calendar); shows dates in the page's digits (Arabic-Indic in RTL, Intl `ar-u-nu-arab`), parses typing in either digit set, flags impossible dates. Helpers in `components/shared/digits.ts`. The DS has no date field set (open question #27 for Mustafa).
+- **Date field = TextInput pattern** (13 Dec; handoff §5, 12 Nov: not a new component): TextInput `iconInside` without a leading icon + `trailingAction` IconButton ghost sm "Choose date" (calendar, at the inline end). Format "dd / mm / yyyy" (as the Strategy reference), shown in the page's digits (Arabic-Indic in RTL, F148); typing accepts either digit set; impossible dates show an error on blur. Behaviour: `useDateField()` in `components/shared/dateField.ts`; helpers in `digits.ts`; preview sample `patterns/FormSection/dateFieldSample.tsx`. "Choose date" focuses and selects the field (no calendar popover in v1).
+- **TextInput `trailingAction`, `ref`** (13 Dec, code only): a button slot at the end of the field, and the input ref (used by the date pattern).
 - **Panel `number`** (13 Dec): shown in Arabic-Indic in RTL (ordinals, F155).
 - **TextInput add-on box** (13 Dec, fix): the `default` type draws its add-on only when it has an icon or text (it drew an empty box before).
 - **StatCard `iconTone`** (13 Dec): the tone of the exposed FeaturedIcon (an instance override in Figma).

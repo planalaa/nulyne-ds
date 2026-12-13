@@ -14,3 +14,4 @@ These live in the claude.ai Project "Nulyne Design System". A Claude Code sessio
 | `claude/agentic-ds-guide-mapping-2026-12-11.md` | The agentic guide's 10 steps vs NuLyne |
 | `claude/*-scan-*.md` | Reference scans per template (decisions and node ids) |
 | Claude Doc "NuLyne Design System V1.0 — Proposed Structure & Execution Plan" | Alaa's plan; the source of truth for structure. Draft, Alaa edits it. |
+- Corrections to apply to the handoff: `docs/handoff-corrections.md` (13 Dec).

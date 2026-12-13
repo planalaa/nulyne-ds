@@ -28,9 +28,9 @@ export function formatDate(date: Date, isRtl: boolean, separator = '-'): string 
   return [get('day'), get('month'), get('year')].join(separator);
 }
 
-/** Parses "dd-mm-yyyy" or "dd/mm/yyyy" typed in either digit set. Returns null if it is not a real date. */
+/** Parses "dd / mm / yyyy", "dd-mm-yyyy" or "dd/mm/yyyy" (spaces optional) typed in either digit set. Returns null if it is not a real date. */
 export function parseDate(text: string): Date | null {
-  const m = toLatinDigits(text).trim().match(/^(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})$/);
+  const m = toLatinDigits(text).trim().match(/^(\d{1,2})\s*[-/.]\s*(\d{1,2})\s*[-/.]\s*(\d{4})$/);
   if (!m) return null;
   const [d, mo, y] = [Number(m[1]), Number(m[2]), Number(m[3])];
   const date = new Date(y, mo - 1, d);

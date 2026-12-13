@@ -53,6 +53,6 @@ Everything in audit group (c) "Needs Ahmed and Hani", plus F113. Each line: the 
 - F126 muted BarChartColumn text 2:1 → part of Mustafa's contrast pack (#26); listed here because the fix is an API call (`isMuted` + `text.secondary`).
 
 ## 4. Other front-end items (from open-questions.md)
-- Grid breakpoints; lucide-react version, stroke scaling, RTL icon flip; forced dark opt-out; chart library (sandbox charts are reference SVG/CSS); date input approach (sandbox `DateInput`: Arabic-Indic display, parses both digit sets, F148).
+- Grid breakpoints; lucide-react version, stroke scaling, RTL icon flip; forced dark opt-out; chart library (sandbox charts are reference SVG/CSS); date field approach (TextInput pattern + "Choose date" button, "dd / mm / yyyy", Arabic-Indic display, parses both digit sets, F148; masked input or not is still yours).
 - Names: `control.*` group, `space.2xsPlus` / `xsPlus`, `bg/category/N`, split-modal component tokens.
 - Token build (Mohammed Bash): where the JSON lives, Style Dictionary setup, CSS output.
