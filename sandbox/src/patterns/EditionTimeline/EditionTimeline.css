@@ -1,0 +1,25 @@
+/*
+ * EditionTimeline — Figma 1516:390. Gap space.md. Jump strip: bg.surface, 1px border.subtle, radius.md, padding space.sm / space.md,
+ * gap space.sm: overline, year font.bodyStrong.sm, chips (bg.surface, 1px border.subtle, radius.sm, padding space.xs / space.md, gap
+ * space.2xs: 6 dot (no token) + font.bodyStrong.xs), legend at the end. Year Badge solid neutral. Entries on a rail. Tokens only.
+ */
+.nl-edition-timeline { display: flex; flex-direction: column; align-items: flex-start; gap: var(--nl-space-md); font-family: var(--nl-font-family-poppins); }
+[dir='rtl'] .nl-edition-timeline { font-family: var(--nl-font-family-ibm-plex-sans-arabic); }
+.nl-edition-timeline__jump { box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: var(--nl-space-sm); align-self: stretch; padding: var(--nl-space-sm) var(--nl-space-md); border: var(--nl-border-width-default) solid var(--nl-border-subtle); border-radius: var(--nl-radius-md); background-color: var(--nl-bg-surface); }
+.nl-edition-timeline__year { color: var(--nl-text-primary); font-size: var(--nl-font-size-13); font-weight: var(--nl-font-weight-medium); line-height: var(--nl-font-line-height-20); }
+[dir='rtl'] .nl-edition-timeline__year { font-size: var(--nl-font-size-14); }
+.nl-edition-timeline__chips, .nl-edition-timeline__legend { display: flex; flex-wrap: wrap; align-items: center; gap: var(--nl-space-xs); margin: 0; padding: 0; list-style: none; }
+.nl-edition-timeline__legend { gap: var(--nl-space-md); margin-inline-start: auto; }
+.nl-edition-timeline__legend > li { display: flex; align-items: center; gap: var(--nl-space-2xs); color: var(--nl-text-secondary); font-size: var(--nl-font-size-12); line-height: var(--nl-font-line-height-16); }
+[dir='rtl'] .nl-edition-timeline__legend > li { font-size: var(--nl-font-size-14); line-height: var(--nl-font-line-height-20); }
+.nl-edition-timeline__chip { display: inline-flex; align-items: center; gap: var(--nl-space-2xs); padding: var(--nl-space-xs) var(--nl-space-md); border: var(--nl-border-width-default) solid var(--nl-border-subtle); border-radius: var(--nl-radius-sm); background-color: var(--nl-bg-surface); color: var(--nl-text-primary); font-size: var(--nl-font-size-12); font-weight: var(--nl-font-weight-medium); line-height: var(--nl-font-line-height-16); text-decoration: none; }
+[dir='rtl'] .nl-edition-timeline__chip { font-size: var(--nl-font-size-14); line-height: var(--nl-font-line-height-20); }
+.nl-edition-timeline__chip:hover { background-color: var(--nl-bg-hover); }
+.nl-edition-timeline__chip:focus-visible { outline: var(--sandbox-focus-gap) solid transparent; box-shadow: 0 0 0 var(--sandbox-focus-gap) var(--nl-bg-surface), 0 0 0 var(--sandbox-focus-ring-outer) var(--nl-border-focus); }
+.nl-edition-timeline__dot { box-sizing: border-box; inline-size: var(--sandbox-jump-dot); block-size: var(--sandbox-jump-dot); border-radius: var(--nl-radius-full); }
+.nl-edition-timeline__dot--published { background-color: var(--nl-bg-progress-success); }
+.nl-edition-timeline__dot--notPublished { background-color: var(--nl-border-error); }
+.nl-edition-timeline__dot--notEnded { border: var(--nl-border-width-default) solid var(--nl-border-strong); }
+.nl-edition-timeline__entries { align-self: stretch; margin: 0; padding: 0; list-style: none; }
+.nl-edition-timeline__overline { color: var(--nl-text-secondary); font-size: var(--nl-font-size-12); font-weight: var(--nl-font-weight-semibold); line-height: var(--nl-font-line-height-16); letter-spacing: var(--sandbox-overline-tracking); text-transform: uppercase; }
+[dir='rtl'] .nl-edition-timeline__overline { font-size: var(--nl-font-size-14); line-height: var(--nl-font-line-height-20); letter-spacing: normal; text-transform: none; }

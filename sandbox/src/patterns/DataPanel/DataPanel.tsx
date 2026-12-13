@@ -1,3 +1,4 @@
+import '../../components/shared/VisuallyHidden.css';
 import type { ReactNode } from 'react';
 import { cx } from '../../components/shared/cx';
 import { Panel, type PanelProps } from '../Panel';

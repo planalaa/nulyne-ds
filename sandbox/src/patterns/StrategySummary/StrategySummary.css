@@ -1,0 +1,28 @@
+/*
+ * StrategySummary — Figma 1353:128. bg.surfaceSunken, 1px border.subtle, radius.lg, padding / gap space.md. Vision: bg.brand,
+ * radius.lg, padding space.lg, gap space.sm; title font.bodyStrong.lg, 1px border.inverse rule, overline, vision font.heading.sm,
+ * all text.onPrimary (Figma binds text.inverse, 1.46:1 in Dark; F133). Levels: 3 columns gap space.lg; current bg.errorSubtle, future bg.successSubtle (radius.lg, padding space.lg,
+ * label font.bodyStrong.sm text.secondary, value font.heading.md); pillars bg.surface + 1px border.accent, overline text.accent,
+ * count font.heading.lg, chips gap space.xs. Tokens only.
+ */
+.nl-strategy-summary { display: flex; flex-direction: column; gap: var(--nl-space-md); padding: var(--nl-space-md); border: var(--nl-border-width-default) solid var(--nl-border-subtle); border-radius: var(--nl-radius-lg); background-color: var(--nl-bg-surface-sunken); font-family: var(--nl-font-family-poppins); }
+[dir='rtl'] .nl-strategy-summary { font-family: var(--nl-font-family-ibm-plex-sans-arabic); }
+.nl-strategy-summary__vision { display: flex; flex-direction: column; gap: var(--nl-space-sm); padding: var(--nl-space-lg); border-radius: var(--nl-radius-lg); background-color: var(--nl-bg-brand); color: var(--nl-text-on-primary); }
+.nl-strategy-summary__title { margin: 0; font-size: var(--nl-font-size-16); font-weight: var(--nl-font-weight-medium); line-height: var(--nl-font-line-height-24); }
+.nl-strategy-summary__rule { block-size: var(--nl-border-width-default); background-color: var(--nl-border-inverse); }
+.nl-strategy-summary__quote { display: flex; flex-direction: column; gap: var(--nl-space-sm); margin: 0; }
+.nl-strategy-summary__overline { font-size: var(--nl-font-size-12); font-weight: var(--nl-font-weight-semibold); line-height: var(--nl-font-line-height-16); letter-spacing: var(--sandbox-overline-tracking); text-transform: uppercase; }
+.nl-strategy-summary__overline--accent { color: var(--nl-text-accent); }
+.nl-strategy-summary__vision-text { margin: 0; font-size: var(--nl-font-size-24); font-weight: var(--nl-font-weight-semibold); line-height: var(--nl-font-line-height-32); }
+.nl-strategy-summary__levels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: center; gap: var(--nl-space-lg); }
+.nl-strategy-summary__level { display: flex; flex-direction: column; align-items: center; gap: var(--nl-space-2xs); padding: var(--nl-space-lg); border-radius: var(--nl-radius-lg); text-align: center; }
+.nl-strategy-summary__level--current { background-color: var(--nl-bg-error-subtle); }
+.nl-strategy-summary__level--future { background-color: var(--nl-bg-success-subtle); }
+.nl-strategy-summary__level-label { color: var(--nl-text-secondary); font-size: var(--nl-font-size-13); font-weight: var(--nl-font-weight-medium); line-height: var(--nl-font-line-height-20); }
+.nl-strategy-summary__level-value { color: var(--nl-text-primary); font-family: var(--nl-font-family-poppins); font-size: var(--nl-font-size-30); font-weight: var(--nl-font-weight-semibold); line-height: var(--nl-font-line-height-40); }
+.nl-strategy-summary__pillars { display: flex; flex-direction: column; align-items: center; gap: var(--nl-space-sm); padding: var(--nl-space-lg); border: var(--nl-border-width-default) solid var(--nl-border-accent); border-radius: var(--nl-radius-lg); background-color: var(--nl-bg-surface); text-align: center; }
+.nl-strategy-summary__count { color: var(--nl-text-primary); font-family: var(--nl-font-family-poppins); font-size: var(--nl-font-size-36); font-weight: var(--nl-font-weight-semibold); line-height: var(--nl-font-line-height-44); }
+.nl-strategy-summary__chips { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--nl-space-xs); }
+[dir='rtl'] .nl-strategy-summary__overline { font-size: var(--nl-font-size-14); line-height: var(--nl-font-line-height-20); letter-spacing: normal; text-transform: none; }
+[dir='rtl'] .nl-strategy-summary__level-label { font-size: var(--nl-font-size-14); }
+[dir='rtl'] .nl-strategy-summary__vision-text { line-height: var(--nl-font-line-height-36); }

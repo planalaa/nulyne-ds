@@ -138,4 +138,23 @@
   --sandbox-viewport-height: 100vh; /* preview only: a screen fills the viewport */
   --sandbox-row-menu-width: 200px; /* no token: row action Menu width (not designed; Menu default is 320) */
   --sandbox-history-progress-width: 200px; /* no token: completion column in the history table (Figma ~200) */
+  --sandbox-vision-roof-height: 280px; /* no token: VisionRoof 280 (Campus; 200 in the Strategy House, handoff §18) */
+  --sandbox-house-roof-height: 200px; /* no token: VisionRoof in the Strategy House */
+  --sandbox-vision-max: 560px; /* no token: VisionRoof vision max width 560 (handoff §18) */
+  --sandbox-goal-column-width: 160px; /* no token: GoalColumn capital / base 160 (handoff §18) */
+  --sandbox-goal-width: 144px; /* no token: GoalColumn goals 144 (handoff §18) */
+  --sandbox-goal-cap: 8px; /* no token: GoalColumn capital / base 8 high (handoff §18) */
+  --sandbox-level-label-width: 240px; /* no token: LevelLabel width 240 */
+  --sandbox-roadmap-period-height: 52px; /* no token: RoadmapChart period cell 52 */
+  --sandbox-roadmap-bar-height: 32px; /* no token: RoadmapChart bar 32 (handoff) */
+  --sandbox-tree-progress-width: 280px; /* no token: ProgressTreeItem progress (bar 240 + value) */
+  --sandbox-timeline-time-width: 64px; /* no token: TimelineItem time column */
+  --sandbox-timeline-marker: 20px; /* no token: TimelineItem marker circle */
+  --sandbox-timeline-dot: 8px; /* no token: TimelineItem marker dot */
+  --sandbox-coverage-year-width: 48px; /* no token: CoverageGrid year column */
+  --sandbox-legend-swatch: 12px; /* no token: CoverageGrid legend swatch 12 (Figma) */
+  --sandbox-edition-period-width: 90px; /* no token: EditionTimelineEntry period column 90 (Figma) */
+  --sandbox-edition-dot: 16px; /* no token: EditionTimelineEntry published dot 16 (Figma) */
+  --sandbox-edition-dot-small: 12px; /* no token: EditionTimelineEntry notEnded dot 12 (Figma) */
+  --sandbox-jump-dot: 6px; /* no token: EditionTimeline jump chip dot 6 (Figma) */
 }

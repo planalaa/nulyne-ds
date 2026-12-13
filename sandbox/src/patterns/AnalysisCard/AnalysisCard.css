@@ -1,0 +1,25 @@
+/*
+ * AnalysisCard — Figma 1514:489. bg.surface, 1px border.subtle, radius.md, padding space.lg, gap space.md. Header gap space.sm:
+ * title font.bodyStrong.md, type Badge, counts font.body.xs text.secondary, status Badges at the end. Summary font.body.md + Show
+ * more link. Columns gap space.xl, each gap space.xs: overline heading, BulletItems, Show N more link. Related gap space.sm:
+ * heading row + Expand all; table in 1px border.default, radius.md. Tokens only.
+ */
+.nl-analysis-card { display: flex; flex-direction: column; gap: var(--nl-space-md); padding: var(--nl-space-lg); border: var(--nl-border-width-default) solid var(--nl-border-subtle); border-radius: var(--nl-radius-md); background-color: var(--nl-bg-surface); font-family: var(--nl-font-family-poppins); }
+[dir='rtl'] .nl-analysis-card { font-family: var(--nl-font-family-ibm-plex-sans-arabic); }
+.nl-analysis-card__header { display: flex; flex-wrap: wrap; align-items: center; gap: var(--nl-space-sm); }
+.nl-analysis-card__title { margin: 0; color: var(--nl-text-primary); font-size: var(--nl-font-size-14); font-weight: var(--nl-font-weight-medium); line-height: var(--nl-font-line-height-20); }
+.nl-analysis-card__spacer { flex: 1; }
+.nl-analysis-card__counts { color: var(--nl-text-secondary); font-size: var(--nl-font-size-12); line-height: var(--nl-font-line-height-16); }
+[dir='rtl'] .nl-analysis-card__counts { font-size: var(--nl-font-size-14); line-height: var(--nl-font-line-height-20); }
+.nl-analysis-card__summary { display: flex; flex-direction: column; align-items: flex-start; gap: var(--nl-space-2xs); }
+.nl-analysis-card__summary p { margin: 0; color: var(--nl-text-primary); font-size: var(--nl-font-size-14); line-height: var(--nl-font-line-height-20); }
+.nl-analysis-card__columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--nl-space-xl); }
+.nl-analysis-card__column { display: flex; flex-direction: column; align-items: flex-start; gap: var(--nl-space-xs); }
+.nl-analysis-card__column ul { display: flex; flex-direction: column; gap: var(--nl-space-xs); margin: 0; padding: 0; list-style: none; }
+.nl-analysis-card__overline { margin: 0; }
+.nl-analysis-card__related { display: flex; flex-direction: column; gap: var(--nl-space-sm); }
+.nl-analysis-card__related-header { display: flex; align-items: center; justify-content: space-between; gap: var(--nl-space-sm); }
+.nl-analysis-card__table { overflow: hidden; border: var(--nl-border-width-default) solid var(--nl-border-default); border-radius: var(--nl-radius-md); }
+.nl-analysis-card__table table { inline-size: 100%; border-collapse: collapse; }
+.nl-analysis-card__overline { color: var(--nl-text-secondary); font-size: var(--nl-font-size-12); font-weight: var(--nl-font-weight-semibold); line-height: var(--nl-font-line-height-16); letter-spacing: var(--sandbox-overline-tracking); text-transform: uppercase; }
+[dir='rtl'] .nl-analysis-card__overline { font-size: var(--nl-font-size-14); line-height: var(--nl-font-line-height-20); letter-spacing: normal; text-transform: none; }

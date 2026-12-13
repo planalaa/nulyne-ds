@@ -1,0 +1,28 @@
+/*
+ * StrategyHouse — Figma 1756:703. Two columns: LevelLabels (240, no token) and the temple; one row per tier, gap space.md.
+ * Tiers on bg.brandSubtle, radius.sm, padding / gap space.xs: missions and enablers tiles bg.surface + 1px border.default font.body.md;
+ * pillars bg.brand tiles font.bodyStrong.sm text.onPrimary; goals = GoalColumns (gap space.md); initiatives groups with an icon title
+ * font.bodyStrong.sm and small tiles; values on bg.brand with bg.brandHover tiles. Tokens only.
+ */
+.nl-strategy-house { display: grid; grid-template-columns: var(--sandbox-level-label-width) minmax(0, 1fr); align-items: center; gap: var(--nl-space-md) var(--nl-space-lg); font-family: var(--nl-font-family-poppins); }
+[dir='rtl'] .nl-strategy-house { font-family: var(--nl-font-family-ibm-plex-sans-arabic); }
+.nl-strategy-house__tier { padding: var(--nl-space-xs); border-radius: var(--nl-radius-sm); background-color: var(--nl-bg-brand-subtle); }
+.nl-strategy-house__tier--vision, .nl-strategy-house__tier--goals { padding: 0; background: none; }
+.nl-strategy-house__tier--vision .nl-strategy-house__roof { --_h: var(--sandbox-house-roof-height); }
+.nl-strategy-house__tier--values { background-color: var(--nl-bg-brand); }
+.nl-strategy-house__tiles { display: grid; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; gap: var(--nl-space-xs); margin: 0; padding: 0; list-style: none; }
+.nl-strategy-house__tiles > li { display: flex; align-items: center; justify-content: center; padding: var(--nl-space-sm); border: var(--nl-border-width-default) solid var(--nl-border-default); border-radius: var(--nl-radius-sm); background-color: var(--nl-bg-surface); color: var(--nl-text-primary); font-size: var(--nl-font-size-14); line-height: var(--nl-font-line-height-20); text-align: center; }
+.nl-strategy-house__tiles--pillars { gap: var(--nl-space-md); }
+.nl-strategy-house__tiles--pillars > li, .nl-strategy-house__tiles--values > li { border-color: transparent; color: var(--nl-text-on-primary); font-size: var(--nl-font-size-13); font-weight: var(--nl-font-weight-medium); }
+.nl-strategy-house__tiles--pillars > li { background-color: var(--nl-bg-brand); }
+.nl-strategy-house__tiles--values > li { background-color: var(--nl-bg-brand-hover); }
+.nl-strategy-house__goals { display: grid; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; align-items: stretch; gap: var(--nl-space-md); }
+.nl-strategy-house__goals .nl-goal-column { inline-size: auto; }
+.nl-strategy-house__goals .nl-goal-column__goals { inline-size: 90%; }
+.nl-strategy-house__groups { display: grid; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; gap: var(--nl-space-xs); }
+.nl-strategy-house__group { display: flex; flex-direction: column; gap: var(--nl-space-xs); padding: var(--nl-space-xs); }
+.nl-strategy-house__group-title { display: flex; align-items: center; justify-content: center; gap: var(--nl-space-xs); margin: 0; color: var(--nl-text-primary); font-size: var(--nl-font-size-13); font-weight: var(--nl-font-weight-medium); line-height: var(--nl-font-line-height-20); }
+.nl-strategy-house__group-title > svg { inline-size: var(--nl-input-icon-size); block-size: var(--nl-input-icon-size); }
+.nl-strategy-house__tiles--small { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.nl-strategy-house__tiles--small > li { font-size: var(--nl-font-size-12); line-height: var(--nl-font-line-height-16); }
+[dir='rtl'] .nl-strategy-house__tiles--pillars > li, [dir='rtl'] .nl-strategy-house__tiles--values > li, [dir='rtl'] .nl-strategy-house__group-title, [dir='rtl'] .nl-strategy-house__tiles--small > li { font-size: var(--nl-font-size-14); line-height: var(--nl-font-line-height-20); }

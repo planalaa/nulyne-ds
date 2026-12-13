@@ -1,0 +1,5 @@
+/* LevelLabel — Figma 1741:46. Gap space.sm; FeaturedIcon brand; label font.bodyStrong.md text.primary; leader 1px border.default fills the rest. Tokens only. */
+.nl-level-label { display: flex; align-items: center; gap: var(--nl-space-sm); font-family: var(--nl-font-family-poppins); }
+[dir='rtl'] .nl-level-label { font-family: var(--nl-font-family-ibm-plex-sans-arabic); }
+.nl-level-label__label { color: var(--nl-text-primary); font-size: var(--nl-font-size-14); font-weight: var(--nl-font-weight-medium); line-height: var(--nl-font-line-height-20); white-space: nowrap; }
+.nl-level-label__leader { flex: 1; block-size: var(--nl-border-width-default); background-color: var(--nl-border-default); }

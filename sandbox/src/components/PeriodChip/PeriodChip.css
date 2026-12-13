@@ -81,7 +81,7 @@
   padding-inline: var(--nl-space-2xs);
   border-radius: var(--nl-radius-full);
   background-color: var(--nl-bg-info);
-  color: var(--nl-text-inverse);
+  color: var(--nl-text-on-primary); /* Figma: text.inverse, ~1.8:1 on bg.info in Dark (F141) */
   font-size: var(--nl-font-size-10);
   font-weight: var(--nl-font-weight-medium);
   line-height: var(--nl-font-line-height-16);

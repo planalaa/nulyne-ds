@@ -1,0 +1,32 @@
+/*
+ * CoverageGrid — Figma 1512:421. bg.surface, 1px border.subtle, radius.md, padding / gap space.md. Summary gap space.lg: scope Select,
+ * range font.body.xs text.secondary, counts (font.title.md text.primary / warning / error + font.body.md text.secondary, gap space.2xs),
+ * Hide link at the end. Rows gap space.xs: year font.bodyStrong.md, 12 PeriodChips gap space.xs. Legend gap space.md: 12 swatch
+ * (no token) radius.xs in each status colour + font.body.xs text.secondary. Tokens only.
+ */
+.nl-coverage-grid { display: flex; flex-direction: column; gap: var(--nl-space-md); padding: var(--nl-space-md); border: var(--nl-border-width-default) solid var(--nl-border-subtle); border-radius: var(--nl-radius-md); background-color: var(--nl-bg-surface); font-family: var(--nl-font-family-poppins); }
+[dir='rtl'] .nl-coverage-grid { font-family: var(--nl-font-family-ibm-plex-sans-arabic); }
+.nl-coverage-grid__summary { display: flex; flex-wrap: wrap; align-items: center; gap: var(--nl-space-lg); }
+.nl-coverage-grid__range { color: var(--nl-text-secondary); font-size: var(--nl-font-size-12); line-height: var(--nl-font-line-height-16); }
+.nl-coverage-grid__count { display: inline-flex; align-items: baseline; gap: var(--nl-space-2xs); }
+.nl-coverage-grid__value { font-size: var(--nl-font-size-18); font-weight: var(--nl-font-weight-semibold); line-height: var(--nl-font-line-height-24); }
+.nl-coverage-grid__value--primary { color: var(--nl-text-primary); }
+.nl-coverage-grid__value--warning { color: var(--nl-text-warning); }
+.nl-coverage-grid__value--error { color: var(--nl-text-error); }
+.nl-coverage-grid__count-label { color: var(--nl-text-secondary); font-size: var(--nl-font-size-14); line-height: var(--nl-font-line-height-20); }
+.nl-coverage-grid__hide { margin-inline-start: auto; }
+.nl-coverage-grid__rows { display: flex; flex-direction: column; gap: var(--nl-space-xs); }
+.nl-coverage-grid__row { display: flex; align-items: center; gap: var(--nl-space-xs); }
+.nl-coverage-grid__year { flex-shrink: 0; inline-size: var(--sandbox-coverage-year-width); margin: 0; color: var(--nl-text-primary); font-size: var(--nl-font-size-14); font-weight: var(--nl-font-weight-medium); line-height: var(--nl-font-line-height-20); }
+.nl-coverage-grid__chips { display: flex; flex-wrap: wrap; gap: var(--nl-space-xs); margin: 0; padding: 0; list-style: none; }
+.nl-coverage-grid__legend { display: flex; flex-wrap: wrap; gap: var(--nl-space-md); margin: 0; padding: 0; list-style: none; }
+.nl-coverage-grid__legend > li { display: flex; align-items: center; gap: var(--nl-space-2xs); color: var(--nl-text-secondary); font-size: var(--nl-font-size-12); line-height: var(--nl-font-line-height-16); }
+[dir='rtl'] .nl-coverage-grid__range, [dir='rtl'] .nl-coverage-grid__legend > li { font-size: var(--nl-font-size-14); line-height: var(--nl-font-line-height-20); }
+.nl-coverage-grid__swatch { box-sizing: border-box; inline-size: var(--sandbox-legend-swatch); block-size: var(--sandbox-legend-swatch); border-radius: var(--nl-radius-xs); }
+.nl-coverage-grid__swatch--published { background-color: var(--nl-bg-success-subtle); }
+.nl-coverage-grid__swatch--due { border: var(--nl-border-width-default) solid var(--nl-border-warning); background-color: var(--nl-bg-warning-subtle); }
+.nl-coverage-grid__swatch--missing { background-color: var(--nl-bg-error-subtle); }
+.nl-coverage-grid__swatch--notRequired { background-color: var(--nl-bg-surface-sunken); }
+.nl-coverage-grid__swatch--notEnded { border: var(--nl-border-width-default) solid var(--nl-border-default); background-color: var(--nl-bg-surface); }
+.nl-coverage-grid__swatch--outside { border: var(--nl-border-width-default) dashed var(--nl-border-default); }
+.nl-coverage-grid__swatch--draft { inline-size: var(--sandbox-period-chip-dot); block-size: var(--sandbox-period-chip-dot); border-radius: var(--nl-radius-full); background-color: var(--nl-bg-info); }

@@ -14,7 +14,7 @@
   padding: var(--nl-space-3xl) var(--nl-space-2xl);
   border-radius: var(--nl-radius-lg);
   background-color: var(--nl-bg-brand);
-  color: var(--nl-text-inverse);
+  color: var(--nl-text-on-primary);
   font-family: var(--nl-font-family-poppins);
   text-align: center;
 }

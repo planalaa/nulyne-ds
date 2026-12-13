@@ -1,0 +1,26 @@
+/*
+ * RoadmapChart — Figma 1354:328. Header: title font.title.lg, description font.body.xs text.secondary (gap space.2xs). Period cells
+ * bg.surfaceSunken, radius.md, 52 high (no token), label font.bodyStrong.sm centred; the last ends in an arrow (clip-path). Grid
+ * lines 1px border.subtle between periods. Rows gap space.xs; bars 32 high (no token), label + value font.bodyStrong.sm text.primary,
+ * shaded completion bg.infoSubtle over a bg.surface track. Geometry from the data. Tokens only.
+ */
+.nl-roadmap-chart { display: flex; flex-direction: column; gap: var(--nl-space-md); font-family: var(--nl-font-family-poppins); }
+[dir='rtl'] .nl-roadmap-chart { font-family: var(--nl-font-family-ibm-plex-sans-arabic); }
+.nl-roadmap-chart__header { display: flex; flex-direction: column; gap: var(--nl-space-2xs); }
+.nl-roadmap-chart__title { margin: 0; color: var(--nl-text-primary); font-size: var(--nl-font-size-20); font-weight: var(--nl-font-weight-semibold); line-height: var(--nl-font-line-height-28); }
+.nl-roadmap-chart__description { margin: 0; color: var(--nl-text-secondary); font-size: var(--nl-font-size-12); line-height: var(--nl-font-line-height-16); }
+[dir='rtl'] .nl-roadmap-chart__description { font-size: var(--nl-font-size-14); line-height: var(--nl-font-line-height-20); }
+.nl-roadmap-chart__periods { display: grid; gap: var(--nl-space-xs); padding-inline: var(--nl-space-md); margin-block-end: var(--nl-space-md); }
+.nl-roadmap-chart__period { display: flex; align-items: center; justify-content: center; block-size: var(--sandbox-roadmap-period-height); border-radius: var(--nl-radius-md); background-color: var(--nl-bg-surface-sunken); color: var(--nl-text-primary); font-size: var(--nl-font-size-13); font-weight: var(--nl-font-weight-medium); }
+.nl-roadmap-chart__period--last { border-radius: var(--nl-radius-md) 0 0 var(--nl-radius-md); clip-path: polygon(0 0, calc(100% - var(--nl-space-md)) 0, 100% 50%, calc(100% - var(--nl-space-md)) 100%, 0 100%); }
+[dir='rtl'] .nl-roadmap-chart__period--last { border-radius: 0 var(--nl-radius-md) var(--nl-radius-md) 0; clip-path: polygon(var(--nl-space-md) 0, 100% 0, 100% 100%, var(--nl-space-md) 100%, 0 50%); }
+.nl-roadmap-chart__body { position: relative; display: flex; flex-direction: column; gap: var(--nl-space-xs); }
+.nl-roadmap-chart__grid { position: absolute; inset: 0 var(--nl-space-md); pointer-events: none; }
+.nl-roadmap-chart__grid > span { position: absolute; inset-block: 0; inline-size: var(--nl-border-width-default); background-color: var(--nl-border-subtle); }
+.nl-roadmap-chart__row { position: relative; block-size: var(--sandbox-roadmap-bar-height); margin-inline: var(--nl-space-md); }
+.nl-roadmap-chart__bar { position: absolute; inset-block: 0; display: flex; align-items: center; gap: var(--nl-space-xs); overflow: hidden; padding-inline: var(--nl-space-sm); border-radius: var(--nl-radius-sm); background-color: var(--nl-bg-surface); }
+.nl-roadmap-chart__fill { position: absolute; inset-block: 0; inset-inline-start: 0; background-color: var(--nl-bg-info-subtle); }
+.nl-roadmap-chart__label, .nl-roadmap-chart__value { position: relative; color: var(--nl-text-primary); font-size: var(--nl-font-size-13); font-weight: var(--nl-font-weight-medium); line-height: var(--nl-font-line-height-20); }
+.nl-roadmap-chart__label { flex: 1; min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nl-roadmap-chart__value { font-family: var(--nl-font-family-poppins); }
+[dir='rtl'] .nl-roadmap-chart__label, [dir='rtl'] .nl-roadmap-chart__period { font-size: var(--nl-font-size-14); }

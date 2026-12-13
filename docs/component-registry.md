@@ -961,6 +961,41 @@ Charts are reference SVG; swap for the chosen library. Each chart is a `figure` 
 | PillarWheel (1740:1365) | value, label → same · hasLegend → `hasLegend` · (handoff §18) `pillars: { label, value, tone }[]` (4–8; position from the index), `statusLabels` |
 | ChartCard (144:256) | chart (swap) → `children` · hasLegend → `legend: string[]` · hasCount → `count` · hasCaption + caption → `caption` · hasFilter → `filter` (Select) · (code) `title`. A `section` named by its title. |
 
+## Patterns P3 · Data blocks (13 Dec)
+
+Sources: Figma bindings read 13 Dec (cx-team connector); handoff §7 (ResultSummary 22 Nov), §17 (RoadmapChart geometry), §18 (Strategy House, VisionRoof, GoalColumn). Patterns live in `sandbox/src/patterns/`.
+
+| Set | Figma property → code prop |
+|---|---|
+| ResultSummary (641:45) | title → `title` (h2) · hasStatus → `status` (Badge) · hasDescription + description → `description` · hasMeta + metaAuthor / metaDate → `meta: { author, date }` |
+| StrategySummary (1353:128) | title, visionLabel, vision → same · currentLabel / currentValue → `current: { label, value }` · futureLabel / futureValue → `future` · pillarsLabel / pillarsCount + pillarChips slot → `pillars: { label, count, chips }` |
+| VisionRoof (1739:1973) | hasOverline + overline → `overline` · vision → `vision` · hasMeta + period / counts → `period`, `counts` |
+| GoalCell (1741:7) | text → `children` |
+| GoalColumn (1741:32) | goals slot → `children` (GoalCells) · (code) `label` names the list |
+| LevelLabel (1741:46) | label → `label` · icon swap → `icon` |
+| StrategyHouse (1756:703) | tiers as data: `vision`, `missions`, `pillars: { label, goals }[]`, `initiatives: { title, icon, items }[]`, `enablers`, `values`, `levels` (tier names) |
+| RoadmapGroup (1354:7) | label → `label` (heading level 3) |
+| RoadmapChart (1354:328) | title, description → same · scale → number of `periods` (4 = year, 6 = quarter) · period1–6 → `periods` · rows slot → `groups: { label, rows: RoadmapBar[][] }[]` (bar `start`, `end` in periods, `progress` 0–100) · (code) `label`, `headers` for the data table |
+| ProgressTreeItem (1355:209) | level → `level` · isExpanded → `isExpanded` + `onExpandedChange` · title → `title` · hasCodes → `codes` · hasMeta + meta → `meta` · hasDescription + description → `description` · hasStatus → `status` · value → `progress` (0–100) · children slot → `children` |
+
+## Patterns P4 · Activity and analysis (13 Dec)
+
+Sources: Figma bindings and text read 13 Dec (cx-team connector); handoff §7 (analysis editions).
+
+| Set | Figma property → code prop |
+|---|---|
+| TimelineItem (1356:29) | time, title, actor → same · hasDescription + description → `description` · hasLineBefore / hasLineAfter → same |
+| DayGroup (1356:52) | hasDay + day → `day` · date → `date` · count Badge → `count` |
+| AlertItem (1441:1903) | tone → `tone` · title → `title` · hasDescription + description → `description` · hasDivider → `hasDivider` · (code) `toneLabel`, spoken before the title (the tone is only a colour bar) |
+| AIInsightsPanel (1443:35) | layout → `layout` · title → `title` · hasMeta + meta → `meta` · hasRegenerate → `regenerateLabel` + `onRegenerate` · hasSummary + summaryLabel / summary → `summary: { label, content }` · hasInsights + insightsLabel + insights slot → `insights` · hasRecommendations + … → `recommendations` |
+| CoverageGrid (1512:421) | rows slot → `rows: { year, chips: PeriodChipProps[] }[]` · (code, Figma has fixed copy) `scope`, `range`, `counts`, `hideLabel`, `legend`, `label` |
+| AnalysisDetail (1513:383) | mode → `mode` · code, title → same · meta / source slots → `meta`, `source` · summary + heading, gapsHeading + gapsList, recommendationsHeading + recommendationsList → `summary`, `gaps`, `recommendations: { heading, content }` · isClosing → `isClosing` · hasFootnote + footnote → `footnote` · hasRelatedProjects + heading + list → `relatedProjects` · (code) `actions`, `endActions` |
+| AnalysisCard (1514:489) | title → `title` (+ `type` Badge) · counts → `counts` · summary → `summary` (+ `summaryMore`) · gapsList, recommendationsList → `gaps`, `recommendations: { heading, list, more }` · hasRelated + relatedProjects → `related: { heading, action, content }` · (code) `statuses` |
+| EditionTimelineEntry (1516:135) | type → `type` · periodLabel, periodDate, editionType, title, meta, summary → same · content slot → `children` · hasRailTop / hasRailBottom → same · (code) `actions`, `toggle`, `isExpanded` |
+| EditionTimeline (1516:390) | entries slot → `children` · (code, Figma has fixed copy) `label`, `jumpLabel`, `year`, `jumps`, `legend`, `yearBadge` |
+| FilterGroup (1520:23) | title, summary → same · icon swap → `icon` · fields slot → `children` |
+| FilterPanel (1520:678) | isExpanded → `isExpanded` + `onExpandedChange` · groups slot → `groups` · chips slot → `chips` · (code) `label`, `search`, `toggleLabels`, `showingLabel`, `clearLabel`, `onClear` |
+
 ## Not in Figma yet
 
 - **Menu `selection="none"`** (13 Dec, code only): an action menu — plain `menuitem`s, no checked state. Used by table row menus and Breadcrumb's hidden levels.

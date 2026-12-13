@@ -1,0 +1,18 @@
+/*
+ * AIInsightsPanel — Figma 1443:35. bg.unread, 1px border.infoSubtle, radius.lg, padding / gap space.lg. Header gap space.md:
+ * title font.title.lg text.onPrimarySubtle, meta font.body.md text.secondary (gap space.3xs), Regenerate Button secondary sm.
+ * Sections gap space.lg (vertical) or side by side (horizontal); each gap space.md: heading FeaturedIcon accent + font.title.sm
+ * (gap space.xsPlus); paragraphs font.body.md text.primary, gap space.md. Tokens only.
+ */
+.nl-ai-insights { display: flex; flex-direction: column; gap: var(--nl-space-lg); padding: var(--nl-space-lg); border: var(--nl-border-width-default) solid var(--nl-border-info-subtle); border-radius: var(--nl-radius-lg); background-color: var(--nl-bg-unread); font-family: var(--nl-font-family-poppins); }
+[dir='rtl'] .nl-ai-insights { font-family: var(--nl-font-family-ibm-plex-sans-arabic); }
+.nl-ai-insights__header { display: flex; align-items: flex-start; gap: var(--nl-space-md); }
+.nl-ai-insights__title-block { display: flex; flex: 1; flex-direction: column; gap: var(--nl-space-3xs); }
+.nl-ai-insights__title { margin: 0; color: var(--nl-text-on-primary-subtle); font-size: var(--nl-font-size-20); font-weight: var(--nl-font-weight-semibold); line-height: var(--nl-font-line-height-28); }
+.nl-ai-insights__meta { margin: 0; color: var(--nl-text-secondary); font-size: var(--nl-font-size-14); line-height: var(--nl-font-line-height-20); }
+.nl-ai-insights__sections { display: flex; flex-direction: column; gap: var(--nl-space-lg); }
+.nl-ai-insights--horizontal .nl-ai-insights__sections { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.nl-ai-insights__section { display: flex; flex-direction: column; gap: var(--nl-space-md); }
+.nl-ai-insights__heading { display: flex; align-items: center; gap: var(--nl-space-xs-plus); margin: 0; color: var(--nl-text-primary); font-size: var(--nl-font-size-16); font-weight: var(--nl-font-weight-semibold); line-height: var(--nl-font-line-height-24); }
+.nl-ai-insights__content { display: flex; flex-direction: column; gap: var(--nl-space-md); color: var(--nl-text-primary); font-size: var(--nl-font-size-14); line-height: var(--nl-font-line-height-20); }
+.nl-ai-insights__content p { margin: 0; }

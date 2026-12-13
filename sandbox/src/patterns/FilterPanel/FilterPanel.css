@@ -1,0 +1,16 @@
+/*
+ * FilterPanel — Figma 1520:678. bg.surface, 1px border.subtle, radius.md. Search row padding / gap space.md (TextInput iconInside +
+ * Button neutral md). Groups: 3 columns, 1px border.subtle above and between. Showing row bg.surfaceSunken, 1px border.subtle above,
+ * padding space.sm / space.md, gap space.sm: overline text.secondary, Tag chips gap space.xs, Clear all link. Tokens only.
+ */
+.nl-filter-panel { display: flex; flex-direction: column; overflow: hidden; border: var(--nl-border-width-default) solid var(--nl-border-subtle); border-radius: var(--nl-radius-md); background-color: var(--nl-bg-surface); font-family: var(--nl-font-family-poppins); }
+[dir='rtl'] .nl-filter-panel { font-family: var(--nl-font-family-ibm-plex-sans-arabic); }
+.nl-filter-panel__search { display: flex; align-items: center; gap: var(--nl-space-md); padding: var(--nl-space-md); }
+.nl-filter-panel__input { flex: 1; }
+.nl-filter-panel__groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-block-start: var(--nl-border-width-default) solid var(--nl-border-subtle); }
+.nl-filter-panel__groups[hidden] { display: none; }
+.nl-filter-panel__groups > * + * { border-inline-start: var(--nl-border-width-default) solid var(--nl-border-subtle); }
+.nl-filter-panel__showing { display: flex; flex-wrap: wrap; align-items: center; gap: var(--nl-space-sm); padding: var(--nl-space-sm) var(--nl-space-md); border-block-start: var(--nl-border-width-default) solid var(--nl-border-subtle); background-color: var(--nl-bg-surface-sunken); }
+.nl-filter-panel__overline { color: var(--nl-text-secondary); font-size: var(--nl-font-size-12); font-weight: var(--nl-font-weight-semibold); line-height: var(--nl-font-line-height-16); letter-spacing: var(--sandbox-overline-tracking); text-transform: uppercase; }
+[dir='rtl'] .nl-filter-panel__overline { font-size: var(--nl-font-size-14); line-height: var(--nl-font-line-height-20); letter-spacing: normal; text-transform: none; }
+.nl-filter-panel__chips { display: flex; flex: 1; flex-wrap: wrap; gap: var(--nl-space-xs); }

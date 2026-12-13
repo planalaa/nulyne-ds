@@ -1,3 +1,31 @@
+import { TimelineItemSample } from './TimelineItem/TimelineItem.preview';
+import { DayGroupSample } from './DayGroup/DayGroup.preview';
+import { AlertItemSample } from './AlertItem/AlertItem.preview';
+import { figmaVariants as alertItemVariants } from './AlertItem/AlertItem.variants';
+import { AIInsightsPanelSample } from './AIInsightsPanel/AIInsightsPanel.preview';
+import { figmaVariants as aiInsightsVariants } from './AIInsightsPanel/AIInsightsPanel.variants';
+import { CoverageGridSample } from './CoverageGrid/CoverageGrid.preview';
+import { AnalysisDetailSample } from './AnalysisDetail/AnalysisDetail.preview';
+import { figmaVariants as analysisDetailVariants } from './AnalysisDetail/AnalysisDetail.variants';
+import { AnalysisCardSample } from './AnalysisCard/AnalysisCard.preview';
+import { EditionTimelineEntrySample } from './EditionTimelineEntry/EditionTimelineEntry.preview';
+import { figmaVariants as editionEntryVariants } from './EditionTimelineEntry/EditionTimelineEntry.variants';
+import { EditionTimelineSample } from './EditionTimeline/EditionTimeline.preview';
+import { FilterGroupSample } from './FilterGroup/FilterGroup.preview';
+import { FilterPanelSample } from './FilterPanel/FilterPanel.preview';
+import { figmaVariants as filterPanelVariants } from './FilterPanel/FilterPanel.variants';
+import { ResultSummarySample } from './ResultSummary/ResultSummary.preview';
+import { StrategySummarySample } from './StrategySummary/StrategySummary.preview';
+import { VisionRoofSample } from './VisionRoof/VisionRoof.preview';
+import { GoalCell } from './GoalCell';
+import { GoalColumnSample } from './GoalColumn/GoalColumn.preview';
+import { LevelLabel } from './LevelLabel';
+import { StrategyHouseSample } from './StrategyHouse/StrategyHouse.preview';
+import { RoadmapGroup } from './RoadmapGroup';
+import { RoadmapChartSample } from './RoadmapChart/RoadmapChart.preview';
+import { figmaVariants as roadmapChartVariants } from './RoadmapChart/RoadmapChart.variants';
+import { ProgressTreeItemSample } from './ProgressTreeItem/ProgressTreeItem.preview';
+import { figmaVariants as progressTreeItemVariants } from './ProgressTreeItem/ProgressTreeItem.variants';
 import { QuestionItem } from './QuestionItem';
 import { GroupedListGroupSample } from './GroupedListGroup/GroupedListGroup.preview';
 import { figmaVariants as groupedListGroupVariants } from './GroupedListGroup/GroupedListGroup.variants';
@@ -100,4 +128,25 @@ export const patternCatalog: Record<string, () => ReactNode> = {
   LibraryCard: () => <VariantMatrix variants={libraryCardVariants} render={(p) => <div style={w('--sandbox-library-card-width')}><LibraryCardSample kind={p.kind} t={t} /></div>} />,
   SummaryPanel: () => <VariantMatrix variants={summaryPanelVariants} render={(p) => <div style={w('--sandbox-library-card-width')}><SummaryPanelSample visual={p.visual} t={t} /></div>} />,
   StatRow: () => <VariantMatrix variants={statRowVariants} render={(p) => <div style={w('--sandbox-content-width')}><StatRowSample count={p.count} t={t} /></div>} />,
+  ResultSummary: () => <div style={w('--sandbox-content-width')}><ResultSummarySample t={t} /></div>,
+  StrategySummary: () => <div style={w('--sandbox-content-width')}><StrategySummarySample t={t} /></div>,
+  VisionRoof: () => <div style={w('--sandbox-content-width')}><VisionRoofSample t={t} /></div>,
+  GoalCell: () => <ul style={{ margin: 0, padding: 0, ...w('--sandbox-goal-width'), backgroundColor: 'var(--nl-bg-surface)' }}><GoalCell>{t('Establish secure and trusted data foundations', 'إرساء أسس بيانات آمنة وموثوقة')}</GoalCell></ul>,
+  GoalColumn: () => <GoalColumnSample t={t} />,
+  LevelLabel: () => <div style={w('--sandbox-level-label-width')}><LevelLabel label={t('Goals', 'الأهداف')} /></div>,
+  StrategyHouse: () => <div style={w('--sandbox-content-width')}><StrategyHouseSample t={t} /></div>,
+  RoadmapGroup: () => <div style={w('--sandbox-content-width')}><RoadmapGroup label={t('Strategic Goals', 'الأهداف الاستراتيجية')} /></div>,
+  RoadmapChart: () => <VariantMatrix variants={roadmapChartVariants} render={(p) => <div style={w('--sandbox-content-width')}><RoadmapChartSample scale={p.scale} t={t} /></div>} />,
+  ProgressTreeItem: () => <VariantMatrix variants={progressTreeItemVariants} render={(p) => <div style={w('--sandbox-kpi-card-width')}><ProgressTreeItemSample p={p} t={t} /></div>} />,
+  TimelineItem: () => <div style={w('--sandbox-feedback-width')}><TimelineItemSample t={t} /></div>,
+  DayGroup: () => <DayGroupSample t={t} />,
+  AlertItem: () => <VariantMatrix variants={alertItemVariants} render={(p) => <div style={w('--sandbox-feedback-width')}><AlertItemSample tone={p.tone} t={t} /></div>} />,
+  AIInsightsPanel: () => <VariantMatrix variants={aiInsightsVariants} render={(p) => <div style={w('--sandbox-content-width')}><AIInsightsPanelSample layout={p.layout} t={t} /></div>} />,
+  CoverageGrid: () => <div style={w('--sandbox-content-width')}><CoverageGridSample t={t} /></div>,
+  AnalysisDetail: () => <VariantMatrix variants={analysisDetailVariants} render={(p) => <div style={w('--sandbox-feedback-width')}><AnalysisDetailSample mode={p.mode} t={t} /></div>} />,
+  AnalysisCard: () => <div style={w('--sandbox-content-width')}><AnalysisCardSample t={t} /></div>,
+  EditionTimelineEntry: () => <VariantMatrix variants={editionEntryVariants} render={(p) => <div style={w('--sandbox-content-width')}><EditionTimelineEntrySample type={p.type} t={t} /></div>} />,
+  EditionTimeline: () => <div style={w('--sandbox-content-width')}><EditionTimelineSample t={t} /></div>,
+  FilterGroup: () => <div style={w('--sandbox-list-card-width')}><FilterGroupSample t={t} /></div>,
+  FilterPanel: () => <VariantMatrix variants={filterPanelVariants} render={(p) => <div style={w('--sandbox-content-width')}><FilterPanelSample isExpanded={p.isExpanded} t={t} /></div>} />,
 };

@@ -1,0 +1,34 @@
+/*
+ * ProgressTreeItem — Figma 1355:209. goal: bg.surfaceSunken (bg.surface when open), 1px border.default + start border
+ * borderWidth.accent, radius.md, padding space.md / space.lg, title font.title.md. initiative: bg.primarySubtle, start border
+ * borderWidth.accent border.info, padding-inline-start space.xl, title font.bodyStrong.lg text.onPrimarySubtle. project: padding
+ * space.sm / space.xl, title font.body.md. Codes Badge, meta / description font.body.sm text.secondary; progress ProgressBar sm 240
+ * (no token) + value font.bodyStrong.sm (Latin). Tokens only.
+ */
+.nl-progress-tree-item { list-style: none; font-family: var(--nl-font-family-poppins); }
+[dir='rtl'] .nl-progress-tree-item { font-family: var(--nl-font-family-ibm-plex-sans-arabic); }
+.nl-progress-tree-item__header { display: flex; align-items: center; gap: var(--nl-space-md); }
+.nl-progress-tree-item__toggle { display: flex; flex: 1; align-items: center; gap: var(--nl-space-sm); min-inline-size: 0; padding: 0; border: none; border-radius: var(--nl-radius-sm); background: transparent; color: inherit; font: inherit; text-align: start; cursor: pointer; }
+span.nl-progress-tree-item__toggle { cursor: default; }
+.nl-progress-tree-item__toggle:focus-visible { outline: var(--sandbox-focus-gap) solid transparent; box-shadow: 0 0 0 var(--sandbox-focus-gap) var(--nl-bg-surface), 0 0 0 var(--sandbox-focus-ring-outer) var(--nl-border-focus); }
+.nl-progress-tree-item__chevron { flex-shrink: 0; inline-size: var(--nl-sidebar-item-icon-size); block-size: var(--nl-sidebar-item-icon-size); color: var(--nl-icon-default); }
+[dir='rtl'] .nl-progress-tree-item:not(.nl-progress-tree-item--expanded) > .nl-progress-tree-item__header .nl-progress-tree-item__chevron { transform: scaleX(-1); }
+.nl-progress-tree-item__title-block { display: flex; flex-direction: column; gap: var(--nl-space-3xs); min-inline-size: 0; }
+.nl-progress-tree-item__title-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--nl-space-sm); }
+.nl-progress-tree-item__title { color: var(--nl-text-primary); font-size: var(--nl-font-size-14); line-height: var(--nl-font-line-height-20); }
+.nl-progress-tree-item__meta, .nl-progress-tree-item__description { color: var(--nl-text-secondary); font-size: var(--nl-font-size-13); line-height: var(--nl-font-line-height-20); }
+[dir='rtl'] .nl-progress-tree-item__meta, [dir='rtl'] .nl-progress-tree-item__description { font-size: var(--nl-font-size-14); }
+.nl-progress-tree-item__progress { display: flex; flex-shrink: 0; align-items: center; gap: var(--nl-space-sm); inline-size: var(--sandbox-tree-progress-width); }
+.nl-progress-tree-item__progress > :first-child { flex: 1; }
+.nl-progress-tree-item__value { color: var(--nl-text-primary); font-family: var(--nl-font-family-poppins); font-size: var(--nl-font-size-13); font-weight: var(--nl-font-weight-medium); line-height: var(--nl-font-line-height-20); }
+.nl-progress-tree-item__children { display: flex; flex-direction: column; gap: var(--nl-space-sm); margin: var(--nl-space-md) 0 0; padding: 0; }
+.nl-progress-tree-item__children[hidden] { display: none; }
+
+.nl-progress-tree-item--goal { padding: var(--nl-space-md) var(--nl-space-lg); border: var(--nl-border-width-default) solid var(--nl-border-default); border-inline-start-width: var(--nl-border-width-accent); border-radius: var(--nl-radius-md); background-color: var(--nl-bg-surface-sunken); }
+.nl-progress-tree-item--goal.nl-progress-tree-item--expanded { padding-block: var(--nl-space-lg); background-color: var(--nl-bg-surface); }
+.nl-progress-tree-item--goal > .nl-progress-tree-item__header .nl-progress-tree-item__title { font-size: var(--nl-font-size-18); font-weight: var(--nl-font-weight-semibold); line-height: var(--nl-font-line-height-24); }
+.nl-progress-tree-item--initiative { padding: var(--nl-space-md) var(--nl-space-lg) var(--nl-space-md) var(--nl-space-xl); border-inline-start: var(--nl-border-width-accent) solid var(--nl-border-info); border-radius: var(--nl-radius-sm); background-color: var(--nl-bg-primary-subtle); }
+[dir='rtl'] .nl-progress-tree-item--initiative { padding: var(--nl-space-md) var(--nl-space-xl) var(--nl-space-md) var(--nl-space-lg); }
+.nl-progress-tree-item--initiative > .nl-progress-tree-item__header .nl-progress-tree-item__title { color: var(--nl-text-on-primary-subtle); font-size: var(--nl-font-size-16); font-weight: var(--nl-font-weight-medium); line-height: var(--nl-font-line-height-24); }
+.nl-progress-tree-item--project { padding: var(--nl-space-sm) var(--nl-space-lg) var(--nl-space-sm) var(--nl-space-xl); border-radius: var(--nl-radius-sm); background-color: var(--nl-bg-surface); }
+[dir='rtl'] .nl-progress-tree-item--project { padding: var(--nl-space-sm) var(--nl-space-xl) var(--nl-space-sm) var(--nl-space-lg); }

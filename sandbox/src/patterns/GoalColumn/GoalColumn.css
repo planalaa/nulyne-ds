@@ -1,0 +1,4 @@
+/* GoalColumn — Figma 1741:32. Capital / base 8 (no token) bg.brand, 160 wide; shaft bg.surface 144 wide (no token), centred. Tokens only. */
+.nl-goal-column { display: flex; flex-direction: column; align-items: center; inline-size: var(--sandbox-goal-column-width); }
+.nl-goal-column__cap { align-self: stretch; block-size: var(--sandbox-goal-cap); background-color: var(--nl-bg-brand); }
+.nl-goal-column__goals { flex: 1; inline-size: var(--sandbox-goal-width); margin: 0; padding: 0; background-color: var(--nl-bg-surface); }

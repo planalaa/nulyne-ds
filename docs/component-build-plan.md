@@ -239,27 +239,27 @@ The "Data display" page (142:85) sits under "— Patterns —" in Figma: 22 sets
 | 19 | LibraryCard | LibraryCard | 818:6363 | 8 | P2 | committed | Built: 4 kinds as Card compositions; action colours as Figma (fixed: swapped). |
 | 20 | SummaryPanel | SummaryPanel | 1690:243 | 6 | P2 | committed | Built: a section; value display.md Latin; visual is the passed SegmentedProgress / StatusBar / ProgressBar. |
 | 21 | StatRow | StatRow | 398:2002 | 8 | P2 | committed | Built: ul on the 12-column grid (5-up repeat(5)). |
-| 22 | ResultSummary | ResultSummary | 641:45 | 2 | P3 | todo |  |
-| 23 | StrategySummary | StrategySummary | 1353:128 | 2 | P3 | todo |  |
-| 24 | VisionRoof | VisionRoof | 1739:1973 | 2 | P3 | todo |  |
-| 25 | GoalCell | StrategyHouse | 1741:7 | 2 | P3 | todo |  |
-| 26 | GoalColumn | StrategyHouse | 1741:32 | 2 | P3 | todo |  |
-| 27 | LevelLabel | StrategyHouse | 1741:46 | 2 | P3 | todo |  |
-| 28 | StrategyHouse | StrategyHouse | 1756:703 | 2 | P3 | todo |  |
-| 29 | RoadmapGroup | RoadmapChart | 1354:7 | 2 | P3 | todo |  |
-| 30 | RoadmapChart | RoadmapChart | 1354:328 | 4 | P3 | todo |  |
-| 31 | ProgressTreeItem | ProgressTree | 1355:209 | 10 | P3 | todo |  |
-| 32 | TimelineItem | ActivityFeed | 1356:29 | 2 | P4 | todo |  |
-| 33 | DayGroup | ActivityFeed | 1356:52 | 2 | P4 | todo |  |
-| 34 | AlertItem | AlertList | 1441:1903 | 6 | P4 | todo |  |
-| 35 | AIInsightsPanel | AIInsightsPanel | 1443:35 | 4 | P4 | todo |  |
-| 36 | CoverageGrid | CoverageGrid | 1512:421 | 2 | P4 | todo |  |
-| 37 | AnalysisDetail | AnalysisDetail | 1513:383 | 4 | P4 | todo |  |
-| 38 | AnalysisCard | AnalysisCard | 1514:489 | 2 | P4 | todo |  |
-| 39 | EditionTimelineEntry | EditionTimeline | 1516:135 | 4 | P4 | todo |  |
-| 40 | EditionTimeline | EditionTimeline | 1516:390 | 2 | P4 | todo |  |
-| 41 | FilterGroup | FilterPanel | 1520:23 | 2 | P4 | todo |  |
-| 42 | FilterPanel | FilterPanel | 1520:678 | 4 | P4 | todo |  |
+| 22 | ResultSummary | ResultSummary | 641:45 | 2 | P3 | committed |  |
+| 23 | StrategySummary | StrategySummary | 1353:128 | 2 | P3 | committed |  |
+| 24 | VisionRoof | VisionRoof | 1739:1973 | 2 | P3 | committed |  |
+| 25 | GoalCell | StrategyHouse | 1741:7 | 2 | P3 | committed |  |
+| 26 | GoalColumn | StrategyHouse | 1741:32 | 2 | P3 | committed |  |
+| 27 | LevelLabel | StrategyHouse | 1741:46 | 2 | P3 | committed |  |
+| 28 | StrategyHouse | StrategyHouse | 1756:703 | 2 | P3 | committed |  |
+| 29 | RoadmapGroup | RoadmapChart | 1354:7 | 2 | P3 | committed |  |
+| 30 | RoadmapChart | RoadmapChart | 1354:328 | 4 | P3 | committed |  |
+| 31 | ProgressTreeItem | ProgressTree | 1355:209 | 10 | P3 | committed |  |
+| 32 | TimelineItem | ActivityFeed | 1356:29 | 2 | P4 | committed |  |
+| 33 | DayGroup | ActivityFeed | 1356:52 | 2 | P4 | committed |  |
+| 34 | AlertItem | AlertList | 1441:1903 | 6 | P4 | committed |  |
+| 35 | AIInsightsPanel | AIInsightsPanel | 1443:35 | 4 | P4 | committed |  |
+| 36 | CoverageGrid | CoverageGrid | 1512:421 | 2 | P4 | committed |  |
+| 37 | AnalysisDetail | AnalysisDetail | 1513:383 | 4 | P4 | committed |  |
+| 38 | AnalysisCard | AnalysisCard | 1514:489 | 2 | P4 | committed |  |
+| 39 | EditionTimelineEntry | EditionTimeline | 1516:135 | 4 | P4 | committed |  |
+| 40 | EditionTimeline | EditionTimeline | 1516:390 | 2 | P4 | committed |  |
+| 41 | FilterGroup | FilterPanel | 1520:23 | 2 | P4 | committed |  |
+| 42 | FilterPanel | FilterPanel | 1520:678 | 4 | P4 | committed |  |
 | 43 | GanttRow | GanttChart | 1691:786 | 40 | P5 | todo |  |
 | 44 | LaneHeader | GanttChart | 1754:595 | 2 | P5 | todo |  |
 | 45 | GanttChart | GanttChart | 1517:237 | 4 | P5 | todo |  |
@@ -277,6 +277,19 @@ The "Data display" page (142:85) sits under "— Patterns —" in Figma: 22 sets
 | 57 | Composer | Composer | 1623:52085 | 2 | P6 | todo |  |
 | 58 | ModalForm | ModalForm | 523:2068 | 34 | P6 | todo |  |
 | 59 | ChangeElementDialog | ChangeElementDialog | 1138:38968 | 68 | P6 | todo |  |
+
+### P4 notes (13 Dec)
+- **Figma review** (reviewer agent, cx-team connector): no raw values except EditionTimeline's 3px ring (F136); all instances local, RTL variants use `dir=rtl` instances. RTL variants are complete: their text sits in slots and nested instances. New F136, F137, F139–F142; F41, F64, F72, F78, F79, F80, F82, F119, F129 extended.
+- **Code changes from the review:** TimelineItem time is Latin 24-hour in both languages (the set's own docs; open as F139); PeriodChip count pill uses `text.onPrimary` (F141).
+- **axe** (22 stories, Light + LTR and Dark + RTL): no Arabic text below 14px; left are F41 (link colour), F80 (`text.disabled` facts) and matrix-only duplicate landmarks.
+- **Keyboard:** FilterPanel search → Hide filters (aria-expanded, groups hidden, label switches) → segmented controls (one tab stop, Left arrow = next in RTL, selection follows); EditionTimelineEntry Collapse / Expand.
+- Fixed while checking: the visually hidden text showed on pages that did not load `VisuallyHidden.css` (also DataPanel, P2).
+
+### P3 notes (13 Dec)
+- **Figma review** (reviewer agent, now on the cx-team connector): T1–T3, C2, C4, rule 6 pass. New F133–F135, F138; F71, F72, F78, F79, F82, F98, F119, F120, F129 extended.
+- **Dark bug fixed in code:** `text.inverse` on `bg.brand` is 1.46:1 in Dark (StrategySummary, VisionRoof, RoadmapGroup, and AuthHero from P1); code uses `text.onPrimary` (F133).
+- **RoadmapChart:** bars come from start / end / progress (Figma's quarter scale is broken, F134); the quarter sample uses Figma's labels (years 2026–2031, test data).
+- **axe:** after the fix, only F68 (ProgressTreeItem initiative meta) and matrix-only duplicate landmarks. **Keyboard:** ProgressTreeItem goal and initiative rows open with Enter / Space (RTL), aria-expanded follows.
 
 ### Screen check · Assessment History (13 Dec)
 ListTemplate `case=history` (Figma 760:3 LTR, 771:4611 RTL) built only from our parts in `sandbox/src/screens/AssessmentHistory.tsx`: AppShell (Sidebar insights, History selected; TopBar) → PageHeader → StatRow 4 → FilterBar labelled (filter card: Search, Date Range, Sort By, Status, reset) → DataPanel (captioned table: name, status Badge, score "out of 5.0", start / end twoLine, completion ProgressBar, row actions) → Pagination. Open it at `http://localhost:5173/#screen-history` (`?dir=rtl&theme=dark`) or Storybook "Screens".

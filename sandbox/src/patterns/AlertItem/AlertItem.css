@@ -1,0 +1,12 @@
+/* AlertItem — Figma 1441:1903. Row gap space.sm, padding-block space.sm; bar borderWidth.accent wide, radius.xs, border.error / warning / info; title font.bodyStrong.md, description font.body.xs text.secondary (14 in Arabic); divider 1px border.subtle. Tokens only. */
+.nl-alert-item { display: flex; align-items: stretch; gap: var(--nl-space-sm); padding-block: var(--nl-space-sm); font-family: var(--nl-font-family-poppins); }
+[dir='rtl'] .nl-alert-item { font-family: var(--nl-font-family-ibm-plex-sans-arabic); }
+.nl-alert-item--divided { border-block-end: var(--nl-border-width-default) solid var(--nl-border-subtle); }
+.nl-alert-item__bar { flex-shrink: 0; inline-size: var(--nl-border-width-accent); border-radius: var(--nl-radius-xs); background-color: var(--_bar); }
+.nl-alert-item--error { --_bar: var(--nl-border-error); }
+.nl-alert-item--warning { --_bar: var(--nl-border-warning); }
+.nl-alert-item--info { --_bar: var(--nl-border-info); }
+.nl-alert-item__text { display: flex; flex-direction: column; gap: var(--nl-space-2xs); min-inline-size: 0; }
+.nl-alert-item__title { color: var(--nl-text-primary); font-size: var(--nl-font-size-14); font-weight: var(--nl-font-weight-medium); line-height: var(--nl-font-line-height-20); }
+.nl-alert-item__description { color: var(--nl-text-secondary); font-size: var(--nl-font-size-12); line-height: var(--nl-font-line-height-16); }
+[dir='rtl'] .nl-alert-item__description { font-size: var(--nl-font-size-14); line-height: var(--nl-font-line-height-20); }

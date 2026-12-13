@@ -1,0 +1,5 @@
+/* DayGroup — Figma 1356:52. Row gap space.sm, padding-block space.xs; day font.body.md text.secondary, date font.title.xs text.primary, count Badge. Tokens only. */
+.nl-day-group { display: flex; align-items: center; gap: var(--nl-space-sm); margin: 0; padding-block: var(--nl-space-xs); font-family: var(--nl-font-family-poppins); font-weight: var(--nl-font-weight-regular); }
+[dir='rtl'] .nl-day-group { font-family: var(--nl-font-family-ibm-plex-sans-arabic); }
+.nl-day-group__day { color: var(--nl-text-secondary); font-size: var(--nl-font-size-14); line-height: var(--nl-font-line-height-20); }
+.nl-day-group__date { color: var(--nl-text-primary); font-size: var(--nl-font-size-14); font-weight: var(--nl-font-weight-semibold); line-height: var(--nl-font-line-height-20); }

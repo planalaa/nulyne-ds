@@ -1,0 +1,13 @@
+/* FilterGroup — Figma 1520:23. Padding space.md, gap space.sm; header gap space.sm: icon box bg.infoSubtle radius.sm (FeaturedIcon info), title font.bodyStrong.md, summary font.body.xs text.secondary; fields gap space.sm. Tokens only. */
+.nl-filter-group { display: flex; flex-direction: column; gap: var(--nl-space-sm); padding: var(--nl-space-md); font-family: var(--nl-font-family-poppins); }
+[dir='rtl'] .nl-filter-group { font-family: var(--nl-font-family-ibm-plex-sans-arabic); }
+.nl-filter-group__header { display: flex; align-items: center; gap: var(--nl-space-sm); }
+.nl-filter-group__text { display: flex; flex-direction: column; min-inline-size: 0; }
+.nl-filter-group__title { color: var(--nl-text-primary); font-size: var(--nl-font-size-14); font-weight: var(--nl-font-weight-medium); line-height: var(--nl-font-line-height-20); }
+.nl-filter-group__summary { color: var(--nl-text-secondary); font-size: var(--nl-font-size-12); line-height: var(--nl-font-line-height-16); }
+[dir='rtl'] .nl-filter-group__summary { font-size: var(--nl-font-size-14); line-height: var(--nl-font-line-height-20); }
+.nl-filter-group__fields { display: flex; flex-direction: column; gap: var(--nl-space-sm); }
+.nl-filter-group__pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--nl-space-sm); }
+.nl-filter-group__note { margin: 0; color: var(--nl-text-secondary); font-size: var(--nl-font-size-12); line-height: var(--nl-font-line-height-16); }
+.nl-filter-group__label { color: var(--nl-text-primary); font-size: var(--nl-font-size-14); font-weight: var(--nl-font-weight-medium); line-height: var(--nl-font-line-height-20); }
+[dir='rtl'] .nl-filter-group__note { font-size: var(--nl-font-size-14); line-height: var(--nl-font-line-height-20); }
