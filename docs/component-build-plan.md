@@ -212,6 +212,7 @@ The "Data display" page (142:85) sits under "— Patterns —" in Figma: 22 sets
 - **axe:** fixed MaturityStateCard steps (no name). Remaining are token contrast: StatCard info (Mustafa #3), PillarWheelPoint values (F115), MaturityStateCard label (F68). No Arabic text below 14px.
 - **Reviewer (Figma side):** new F115–F123; F68, F71, F72, F79, F82, F95 extended. Code changes from it: Latin numbers keep Poppins in RTL (StatCard, StatusLegendItem, RadarLabel); ScoreCard level codes stay "L 4".
 - **Arabic we wrote (flag for the content owner):** StatCard trend labels, HeatmapCell names, RatingDisplay "من", MaturityStateCard target sample.
+- **Arabic we wrote in Figma (13 Dec, Batch 3 stop 1; flag for the content owner):** PageHeader `type=detail` RTL meta "العملية: ‏employeeOnboarding، المنصة الأساسية، ‏employee-onboarding" (F108).
 
 ## Step 09 · Patterns (13 Dec)
 59 sets, 394 variants on the "— Patterns —" pages outside Data display. Snapshot: `docs/figma/pattern-sets.txt`. Code: `sandbox/src/patterns/`, Storybook "Patterns/…", sandbox page `#patterns`. How they fit together: `docs/patterns.md`. Decisions (13 Dec): D1 A (ModalForm / ChangeElementDialog as configs), D2 A (own folder), D3 A (AlertItem built, AlertList question stays open), D4 A (reviewer and skill on the cx-team connector only). AppShell moved into P1.
