@@ -1,0 +1,28 @@
+/*
+ * RatingDisplay — Figma 1386:1859. Gap space.sm; dots 12 (no token), gap space.2xs, radius.full: filled bg.primary, empty
+ * border.default; value font.bodyStrong.sm text.primary. Tokens only.
+ */
+.nl-rating-display {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--nl-space-sm);
+  color: var(--nl-text-primary);
+  font-family: var(--nl-font-family-poppins);
+  font-size: var(--nl-font-size-13);
+  font-weight: var(--nl-font-weight-medium);
+  line-height: var(--nl-font-line-height-20);
+}
+
+.nl-rating-display__dots { display: inline-flex; gap: var(--nl-space-2xs); }
+
+.nl-rating-display__dot {
+  inline-size: var(--sandbox-rating-dot);
+  block-size: var(--sandbox-rating-dot);
+  border-radius: var(--nl-radius-full);
+  background-color: var(--nl-border-default);
+}
+
+.nl-rating-display__dot--filled { background-color: var(--nl-bg-primary); }
+
+/* "N / 5" is a score (Latin) and stays in Poppins; RTL only raises it to 14 like Arabic text around it. */
+[dir='rtl'] .nl-rating-display { font-size: var(--nl-font-size-14); }

@@ -1,0 +1,15 @@
+/* Fill per status tone (StatusLegendItem dot, StatusBarSegment): the same tokens as Figma. Sets --_tone on the element. */
+.nl-tone--success { --_tone: var(--nl-bg-progress-success); }
+.nl-tone--warning { --_tone: var(--nl-bg-progress-warning); }
+.nl-tone--attention { --_tone: var(--nl-chart-level-3); }
+.nl-tone--error { --_tone: var(--nl-bg-progress-error); }
+.nl-tone--completed { --_tone: var(--nl-bg-progress); }
+.nl-tone--neutral { --_tone: var(--nl-bg-progress-track); }
+.nl-tone--severe { --_tone: var(--nl-chart-level-1); }
+.nl-tone--critical { --_tone: var(--nl-chart-level-2); }
+.nl-tone--major { --_tone: var(--nl-chart-level-3); }
+.nl-tone--moderate { --_tone: var(--nl-chart-level-4); }
+.nl-tone--low { --_tone: var(--nl-chart-level-5); }
+.nl-tone--series1 { --_tone: var(--nl-chart-series-1); }
+.nl-tone--series2 { --_tone: var(--nl-chart-series-2); }
+.nl-tone--series3 { --_tone: var(--nl-chart-series-3); }

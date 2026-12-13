@@ -1,0 +1,48 @@
+/*
+ * PillarWheelPoint — Figma 1740:1266. Row gap space.sm; label font.body.md text.primary (max 140, no token) on the outer side;
+ * dot 64 (no token), radius.full, bg.progressSuccess / Warning / Error with a 3px bg.surface ring (no token); value
+ * font.label.md text.onPrimary (text.primary on warning for contrast). Tokens only.
+ */
+.nl-pillar-wheel-point {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--nl-space-sm);
+  font-family: var(--nl-font-family-poppins);
+}
+
+[dir='rtl'] .nl-pillar-wheel-point { font-family: var(--nl-font-family-ibm-plex-sans-arabic); }
+
+.nl-pillar-wheel-point--end { flex-direction: row-reverse; }
+
+.nl-pillar-wheel-point__label {
+  max-inline-size: var(--sandbox-wheel-label-max);
+  color: var(--nl-text-primary);
+  font-size: var(--nl-font-size-14);
+  line-height: var(--nl-font-line-height-20);
+}
+
+.nl-pillar-wheel-point--start .nl-pillar-wheel-point__label { text-align: end; }
+
+.nl-pillar-wheel-point__dot {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--sandbox-wheel-dot);
+  block-size: var(--sandbox-wheel-dot);
+  border: var(--sandbox-wheel-dot-ring) solid var(--nl-bg-surface);
+  border-radius: var(--nl-radius-full);
+  color: var(--nl-text-on-primary);
+  font-family: var(--nl-font-family-poppins);
+  font-size: var(--nl-font-size-12);
+  font-weight: var(--nl-font-weight-medium);
+  line-height: var(--nl-font-line-height-16);
+}
+
+.nl-pillar-wheel-point--success .nl-pillar-wheel-point__dot { background-color: var(--nl-bg-progress-success); }
+.nl-pillar-wheel-point--error .nl-pillar-wheel-point__dot { background-color: var(--nl-bg-progress-error); }
+.nl-pillar-wheel-point--warning .nl-pillar-wheel-point__dot {
+  background-color: var(--nl-bg-progress-warning);
+  color: var(--nl-text-primary);
+}

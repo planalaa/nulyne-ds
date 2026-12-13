@@ -1,0 +1,56 @@
+/*
+ * StatusLegendItem — Figma 1673:984. inline: gap space.xs, dot 8 (no token, radius.full, tone fill), label font.body.md
+ * text.secondary fills the row, value font.bodyStrong.md text.primary, percent font.body.sm text.secondary.
+ * stacked: gap space.2xs; value row gap space.2xsPlus, value font.title.md. Tokens only.
+ */
+.nl-status-legend-item {
+  display: flex;
+  align-items: center;
+  gap: var(--nl-space-xs);
+  color: var(--nl-text-secondary);
+  font-family: var(--nl-font-family-poppins);
+  font-size: var(--nl-font-size-14);
+  line-height: var(--nl-font-line-height-20);
+  list-style: none;
+}
+
+[dir='rtl'] .nl-status-legend-item { font-family: var(--nl-font-family-ibm-plex-sans-arabic); }
+
+.nl-status-legend-item--inline .nl-status-legend-item__label { flex: 1; min-inline-size: 0; }
+
+.nl-status-legend-item--stacked {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--nl-space-2xs);
+}
+
+.nl-status-legend-item__row {
+  display: flex;
+  align-items: center;
+  gap: var(--nl-space-xs);
+}
+
+.nl-status-legend-item__row--values { align-items: baseline; gap: var(--nl-space-2xs-plus); }
+
+.nl-status-legend-item__dot {
+  flex-shrink: 0;
+  inline-size: var(--sandbox-status-dot);
+  block-size: var(--sandbox-status-dot);
+  border-radius: var(--nl-radius-full);
+  background-color: var(--_tone);
+}
+
+.nl-status-legend-item__value {
+  color: var(--nl-text-primary);
+  font-weight: var(--nl-font-weight-medium);
+}
+
+.nl-status-legend-item--stacked .nl-status-legend-item__value {
+  font-size: var(--nl-font-size-18);
+  font-weight: var(--nl-font-weight-semibold);
+  line-height: var(--nl-font-line-height-24);
+}
+
+.nl-status-legend-item__percent { font-family: var(--nl-font-family-poppins); font-size: var(--nl-font-size-13); }
+
+[dir='rtl'] .nl-status-legend-item__percent { font-size: var(--nl-font-size-14); }

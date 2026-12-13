@@ -1,0 +1,71 @@
+/*
+ * DateRange — Figma 1387:701. Row gap space.md; parts gap space.3xs: label font.body.xs text.secondary, date
+ * font.bodyStrong.md text.primary. Track fills: line 2 bg.primary, end dots 10 (no token) bg.surface with a 2px bg.primary
+ * ring; duration Badge info centred on a bg.surface backing (padding space.2xs). Tokens only.
+ */
+.nl-date-range {
+  display: flex;
+  align-items: center;
+  gap: var(--nl-space-md);
+  font-family: var(--nl-font-family-poppins);
+}
+
+[dir='rtl'] .nl-date-range { font-family: var(--nl-font-family-ibm-plex-sans-arabic); }
+
+.nl-date-range__part {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nl-space-3xs);
+  white-space: nowrap;
+}
+
+.nl-date-range__label {
+  color: var(--nl-text-secondary);
+  font-size: var(--nl-font-size-12);
+  line-height: var(--nl-font-line-height-16);
+}
+
+.nl-date-range__date {
+  color: var(--nl-text-primary);
+  font-size: var(--nl-font-size-14);
+  font-weight: var(--nl-font-weight-medium);
+  line-height: var(--nl-font-line-height-20);
+}
+
+.nl-date-range__track {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  min-inline-size: 0;
+}
+
+.nl-date-range__line {
+  flex: 1;
+  block-size: var(--nl-border-width-strong);
+  background-color: var(--nl-bg-primary);
+}
+
+.nl-date-range__dot {
+  box-sizing: border-box;
+  flex-shrink: 0;
+  inline-size: var(--sandbox-date-range-dot);
+  block-size: var(--sandbox-date-range-dot);
+  border: var(--nl-border-width-strong) solid var(--nl-bg-primary);
+  border-radius: var(--nl-radius-full);
+  background-color: var(--nl-bg-surface);
+}
+
+.nl-date-range__duration {
+  position: absolute;
+  inset-inline-start: 50%;
+  transform: translateX(-50%);
+  box-shadow: 0 0 0 var(--nl-space-2xs) var(--nl-bg-surface);
+}
+
+[dir='rtl'] .nl-date-range__duration { transform: translateX(50%); }
+
+[dir='rtl'] .nl-date-range__label {
+  font-size: var(--nl-font-size-14);
+  line-height: var(--nl-font-line-height-20);
+}

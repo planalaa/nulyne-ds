@@ -170,6 +170,41 @@ All 10 sets + FeaturedIcon: T2, T3, C2 and Rule 6 pass; slots walked (no raw val
 - **Fixed in code:** Sidebar `strategyWorkspace` is taller than a screen; its footer spilled out of the dark background (white text on the page, 1.04:1). The nav now scrolls and header and footer stay in view.
 - **Accepted, no change:** Tab with a count named "Overview, 3 items" (axe label-content-name-mismatch): the name starts with the visible label, as WCAG 2.5.3 asks, and adds the count in words (handoff). Disabled Tag (1.48 / 1.81:1): disabled controls are exempt. Duplicate landmarks on matrix stories (several Sidebars / NotificationPanels on one page).
 
+## Batch 10 · Data display (13 Dec)
+The "Data display" page (142:85) sits under "— Patterns —" in Figma: 22 sets, 224 variants. FeaturedIcon was built before batch 7 (row 0a), so 21 sets with 218 variants are new. Snapshot: `docs/figma/data-display-sets.txt` (the variant check reads it). GanttRow and SummaryPanel are patterns (step 09), not here.
+- **Charts are reference SVG / CSS, drawn from data props, no chart library** (front-end hasn't chosen one). Geometry is computed from values (handoff §17), not copied from Figma padding. Each chart is a `figure`: the drawing is `aria-hidden` and a visually hidden table carries the data (D1 A).
+- Two commits: 10a parts and cards (10 sets, 158 variants), 10b charts (11 sets, 60 variants).
+
+| # | Set | Node | Variants | Depends on | Commit | Status | Notes |
+|---|---|---|---|---|---|---|---|
+| 89 | StatCard | 142:135 | 8 | Badge, FeaturedIcon | 10a | committed | Built + Figma compared: tones × trends; info = chevron + infoLabel / infoValue. Scores Latin and Poppins in RTL (Figma "٣٫٧" — F95). Info contrast = Mustafa #3. |
+| 90 | ScoreCard | 142:237 | 12 | CircularProgress, Badge | 10a | committed | Built + Figma compared: a button with `aria-pressed`; selected bg.unread + border.info. Level code "L 4" Latin in RTL (F120). Audit: F8, F121 |
+| 91 | RatingDisplay | 1386:1859 | 12 | — | 10a | committed | Built + Figma compared: `role="img"`, name "Priority 4 out of 5" (handoff). Audit: F117, F119 |
+| 92 | DateRange | 1387:701 | 2 | Badge | 10a | committed | Built + Figma compared: two <time>s; the line is decorative; read as one text with the duration. |
+| 93 | MaturityStateCard | 1739:1954 | 4 | SegmentedProgress | 10a | committed | Built + Figma compared: current / target colours; steps aria-hidden (the level text says it; axe fix). Audit: F68, F122 |
+| 94 | ChartLegendItem | 144:167 | 12 | — | 10a | committed | Built + Figma compared: li with a decorative swatch. Audit: F118 |
+| 95 | StatusLegendItem | 1673:984 | 56 | — | 10a | committed | Built + Figma compared: 14 tones × inline / stacked; shared tone map with StatusBarSegment. Audit: F118, F119 |
+| 96 | HeatmapCell | 1686:1082 | 32 | — | 10a | committed | Built + Figma compared: a button with `aria-pressed`; tint opacity 25 / 45 / 70 by intensity; none = "–". Fixed: severity and intensity "low" shared a class (all low cells were green). Audit: F116, F118 |
+| 97 | RadarLabel | 1682:917 | 8 | — | 10a | committed | Built + Figma compared: value Latin in Poppins. Audit: F119 |
+| 98 | PillarWheelPoint | 1740:1266 | 12 | — | 10a | committed | Built + Figma compared: `side` is logical in code (Figma acts physical, F123). Audit: F115 |
+| 99 | BarChartColumn | 1681:800 | 16 | — | 10b | todo |  |
+| 100 | BarChart | 1682:892 | 4 | BarChartColumn | 10b | todo |  |
+| 101 | LineChart | 690:742 | 4 | — | 10b | todo |  |
+| 102 | PieChart | 144:130 | 4 | — | 10b | todo |  |
+| 103 | RadarChart | 1682:969 | 4 | RadarLabel | 10b | todo |  |
+| 104 | StatusBarSegment | 1673:996 | 14 | — | 10b | todo |  |
+| 105 | StatusBar | 1673:1011 | 2 | StatusBarSegment | 10b | todo |  |
+| 106 | ComparisonBarRow | 1685:936 | 6 | Badge | 10b | todo |  |
+| 107 | ComparisonBarChart | 1685:1213 | 2 | ComparisonBarRow, Badge | 10b | todo |  |
+| 108 | PillarWheel | 1740:1365 | 2 | PillarWheelPoint | 10b | todo |  |
+| 109 | ChartCard | 144:256 | 2 | Badge, ChartLegendItem, Select, BarChart | 10b | todo |  |
+
+### Batch 10a notes (13 Dec)
+- **Figma compared:** bindings of every set; screenshots of StatCard, MaturityStateCard, HeatmapCell and PillarWheelPoint next to Storybook (LTR + RTL).
+- **axe:** fixed MaturityStateCard steps (no name). Remaining are token contrast: StatCard info (Mustafa #3), PillarWheelPoint values (F115), MaturityStateCard label (F68). No Arabic text below 14px.
+- **Reviewer (Figma side):** new F115–F123; F68, F71, F72, F79, F82, F95 extended. Code changes from it: Latin numbers keep Poppins in RTL (StatCard, StatusLegendItem, RadarLabel); ScoreCard level codes stay "L 4".
+- **Arabic we wrote (flag for the content owner):** StatCard trend labels, HeatmapCell names, RatingDisplay "من", MaturityStateCard target sample.
+
 ## Icons (lucide-react 1.90.0)
 1,666 Figma `icon/*` names compared with lucide-react 1.90.0 (2,505 icons, 12 Dec): **1,648 match exactly** (the kebab name is the same); 18 don't:
 - **Brand logos, not in lucide-react 1.x (16):** chromium, codepen, codesandbox, dribbble, facebook, figma, framer, github, gitlab, instagram, linkedin, slack, trello, twitch, twitter, youtube.
@@ -298,7 +333,7 @@ Not yet checked: whether any of the 18 is the default icon of a component set. E
 ### Helpers outside the 88 (decided 12 Dec)
 | # | Helper | From | Needed by | Before | Status | Notes |
 |---|---|---|---|---|---|---|
-| 0a | FeaturedIcon | Data display (142:85), set 142:104 | EmptyState, ConfirmDialog | batch 7 | built (12 Dec) | Built with the skill: 6 tones, all bound (`featuredIcon.size`, `featuredIcon.iconSize`, `bg.<tone>Subtle`, `icon.<tone>`); aria-hidden. Storybook "Helpers"; variant check reads `docs/figma/helper-sets.txt`. Not on the Components page (it lists the 88). |
+| 0a | FeaturedIcon | Data display (142:85), set 142:104 | EmptyState, ConfirmDialog | batch 7 | built (12 Dec) | Built with the skill: 6 tones, all bound (`featuredIcon.size`, `featuredIcon.iconSize`, `bg.<tone>Subtle`, `icon.<tone>`); aria-hidden. Storybook "Helpers"; variant check reads `docs/figma/data-display-sets.txt`. Not on the Components page (it lists the 88). |
 | 0b | Logo, LogoMark | Logo page (120:2) | Sidebar | batch 9 | built | Exported 12 Dec with Figma's own SVG export (read-only), not redrawn: `sandbox/src/assets/logo/` logo-{default,inverse,dark}.svg, logomark-{default,inverse,dark}.svg. |
 
 ## Batches

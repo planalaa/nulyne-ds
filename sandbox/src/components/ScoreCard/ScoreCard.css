@@ -1,0 +1,79 @@
+/*
+ * ScoreCard — Figma 142:237. bg.surface, 1px border.subtle, radius.md, padding space.sm, gap space.sm; CircularProgress md;
+ * content gap space.2xs: level Badge, title font.title.md text.primary, meta (gap space.md) items gap space.2xs with
+ * scoreCard.metaIconSize icons + font.body.xs text.secondary. selected: bg.unread + border.info. Tokens only.
+ */
+.nl-score-card {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--nl-space-sm);
+  inline-size: 100%;
+  padding: var(--nl-space-sm);
+  border: var(--nl-border-width-default) solid var(--nl-border-subtle);
+  border-radius: var(--nl-radius-md);
+  background-color: var(--nl-bg-surface);
+  color: var(--nl-text-primary);
+  font-family: var(--nl-font-family-poppins);
+  text-align: start;
+  cursor: pointer;
+}
+
+[dir='rtl'] .nl-score-card { font-family: var(--nl-font-family-ibm-plex-sans-arabic); }
+
+.nl-score-card:hover,
+[data-nl-state='hover'] .nl-score-card { border-color: var(--nl-border-default); }
+
+.nl-score-card--selected,
+.nl-score-card--selected:hover {
+  border-color: var(--nl-border-info);
+  background-color: var(--nl-bg-unread);
+}
+
+.nl-score-card:focus-visible,
+[data-nl-state='focus'] .nl-score-card {
+  outline: var(--sandbox-focus-gap) solid transparent;
+  box-shadow:
+    0 0 0 var(--sandbox-focus-gap) var(--nl-bg-surface),
+    0 0 0 var(--sandbox-focus-ring-outer) var(--nl-border-focus);
+}
+
+.nl-score-card__content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--nl-space-2xs);
+  min-inline-size: 0;
+}
+
+.nl-score-card__title {
+  font-size: var(--nl-font-size-18);
+  font-weight: var(--nl-font-weight-semibold);
+  line-height: var(--nl-font-line-height-24);
+}
+
+.nl-score-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--nl-space-md);
+  color: var(--nl-text-secondary);
+  font-size: var(--nl-font-size-12);
+  line-height: var(--nl-font-line-height-16);
+}
+
+.nl-score-card__meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--nl-space-2xs);
+}
+
+.nl-score-card__meta-icon {
+  inline-size: var(--nl-score-card-meta-icon-size);
+  block-size: var(--nl-score-card-meta-icon-size);
+}
+
+/* RTL: Arabic text is never below 14px (handoff §3). */
+[dir='rtl'] .nl-score-card__meta {
+  font-size: var(--nl-font-size-14);
+  line-height: var(--nl-font-line-height-20);
+}

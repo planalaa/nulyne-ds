@@ -1,0 +1,56 @@
+/*
+ * HeatmapCell — Figma 1686:1082. control.height.lg high, radius.md; tint = chart.level.N (severe 1 … low 5) at 25 / 45 / 70%
+ * (low / medium / high; opacities have no token); none: no tint, count text.secondary (Figma shows "–"). Count font.bodyStrong.md
+ * text.primary. Selected: 2px ring in the severity colour. Tokens only.
+ */
+.nl-heatmap-cell {
+  position: relative;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 100%;
+  min-block-size: var(--nl-control-height-lg);
+  padding: 0 var(--nl-space-sm);
+  border: none;
+  border-radius: var(--nl-radius-md);
+  background: transparent;
+  color: var(--nl-text-primary);
+  font-family: var(--nl-font-family-poppins);
+  font-size: var(--nl-font-size-14);
+  font-weight: var(--nl-font-weight-medium);
+  line-height: var(--nl-font-line-height-20);
+  cursor: pointer;
+}
+
+.nl-heatmap-cell--severity-severe { --_level: var(--nl-chart-level-1); }
+.nl-heatmap-cell--severity-critical { --_level: var(--nl-chart-level-2); }
+.nl-heatmap-cell--severity-major { --_level: var(--nl-chart-level-3); }
+.nl-heatmap-cell--severity-moderate { --_level: var(--nl-chart-level-4); }
+.nl-heatmap-cell--severity-low { --_level: var(--nl-chart-level-5); }
+
+.nl-heatmap-cell__tint {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-color: var(--_level);
+  opacity: var(--sandbox-heat-low);
+}
+
+.nl-heatmap-cell--intensity-medium .nl-heatmap-cell__tint { opacity: var(--sandbox-heat-medium); }
+.nl-heatmap-cell--intensity-high .nl-heatmap-cell__tint { opacity: var(--sandbox-heat-high); }
+
+.nl-heatmap-cell--severity-none { color: var(--nl-text-secondary); }
+.nl-heatmap-cell--severity-none .nl-heatmap-cell__tint { display: none; }
+
+.nl-heatmap-cell__count { position: relative; }
+
+.nl-heatmap-cell--selected { box-shadow: inset 0 0 0 var(--nl-border-width-strong) var(--_level, var(--nl-border-default)); }
+
+.nl-heatmap-cell:focus-visible,
+[data-nl-state='focus'] .nl-heatmap-cell {
+  outline: var(--sandbox-focus-gap) solid transparent;
+  box-shadow:
+    0 0 0 var(--sandbox-focus-gap) var(--nl-bg-surface),
+    0 0 0 var(--sandbox-focus-ring-outer) var(--nl-border-focus);
+}

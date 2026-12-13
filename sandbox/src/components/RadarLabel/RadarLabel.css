@@ -1,0 +1,25 @@
+/* RadarLabel — Figma 1682:917. Column centred, gap space.3xs, 120 wide (no token); label font.body.xs chart.axis; value font.bodyStrong.xs text.{success|warning|error|primary}. Tokens only. */
+.nl-radar-label {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--nl-space-3xs);
+  inline-size: var(--sandbox-radar-label-width);
+  font-family: var(--nl-font-family-poppins);
+  font-size: var(--nl-font-size-12);
+  line-height: var(--nl-font-line-height-16);
+  text-align: center;
+}
+
+[dir='rtl'] .nl-radar-label {
+  font-family: var(--nl-font-family-ibm-plex-sans-arabic);
+  font-size: var(--nl-font-size-14);
+  line-height: var(--nl-font-line-height-20);
+}
+
+.nl-radar-label__label { color: var(--nl-chart-axis); }
+.nl-radar-label__value { font-family: var(--nl-font-family-poppins); font-weight: var(--nl-font-weight-medium); }
+.nl-radar-label--success .nl-radar-label__value { color: var(--nl-text-success); }
+.nl-radar-label--warning .nl-radar-label__value { color: var(--nl-text-warning); }
+.nl-radar-label--error .nl-radar-label__value { color: var(--nl-text-error); }
+.nl-radar-label--neutral .nl-radar-label__value { color: var(--nl-text-primary); }

@@ -27,7 +27,7 @@
   --sandbox-period-chip-width: 96px; /* no token: PeriodChip width 96 (unbound in Figma) */
   --sandbox-period-chip-dot: 8px; /* no token: PeriodChip draft dot 8 (unbound in Figma) */
   --sandbox-period-chip-count-inset: 3px; /* no token: PeriodChip count pill inset 3 (unbound in Figma) */
-  --sandbox-status-dot: 8px; /* no token: StatusTrendDot 8 and CountBadge dot 8 (unbound in Figma) */
+  --sandbox-status-dot: 8px; /* no token: StatusTrendDot 8, CountBadge dot 8 and StatusLegendItem dot 8 (unbound in Figma) */
   --sandbox-faded-opacity: 0.5; /* no token: MatrixCell state=faded opacity 50% (Figma layer opacity) */
   --sandbox-matrix-cell-width: 160px; /* no token: MatrixCell width 160 (unbound in Figma) */
   --sandbox-count-badge-size: 16px; /* no token: CountBadge min size 16 (unbound in Figma; handoff "min 16") */
@@ -72,4 +72,53 @@
   --sandbox-table-preview-width: 320px; /* preview only: table width in the variant matrix */
   --sandbox-page-header-preview-width: 1000px; /* preview only: PageHeader / FormulaBuilder width in the variant matrix */
   --sandbox-sidebar-preview-height: 820px; /* preview only: Sidebar story height (Figma 820) */
+  --sandbox-stat-card-width: 220px; /* preview only: StatCard width in Figma samples */
+  --sandbox-score-card-width: 340px; /* preview only: ScoreCard width in Figma samples */
+  --sandbox-rating-dot: 12px; /* no token: RatingDisplay dot 12 (handoff G13 A) */
+  --sandbox-date-range-dot: 10px; /* no token: DateRange end dots 10 (handoff G12 A) */
+  --sandbox-maturity-card-width: 300px; /* preview only: MaturityStateCard sample width */
+  --sandbox-maturity-card-height: 440px; /* preview only: MaturityStateCard sample height (fills its column) */
+  --sandbox-legend-width: 240px; /* preview only: legend list width */
+  --sandbox-heatmap-cell-width: 142px; /* preview only: HeatmapCell sample width */
+  --sandbox-heat-low: 0.25; /* no token: HeatmapCell tint opacity, intensity low */
+  --sandbox-heat-medium: 0.45; /* no token: HeatmapCell tint opacity, intensity medium */
+  --sandbox-heat-high: 0.7; /* no token: HeatmapCell tint opacity, intensity high */
+  --sandbox-radar-label-width: 120px; /* no token: RadarLabel width 120 */
+  --sandbox-wheel-label-max: 140px; /* no token: PillarWheelPoint label max 140 (handoff §18) */
+  --sandbox-wheel-dot: 64px; /* no token: PillarWheelPoint dot 64 (handoff §18) */
+  --sandbox-wheel-dot-ring: 3px; /* no token: PillarWheelPoint 3px bg.surface ring (handoff §18) */
+  --sandbox-chart-width: 800px; /* preview only: chart sample width (Figma 600–800) */
+  --sandbox-chart-card-width: 632px; /* preview only: ChartCard sample width (Figma 632) */
+  --sandbox-chart-plot-height: 240px; /* no token: BarChart plot height 240 (handoff §17) */
+  --sandbox-chart-axis-width: 36px; /* no token: BarChart y-axis column 36 */
+  --sandbox-bar-width-status: 56px; /* no token: BarChartColumn bar 56 */
+  --sandbox-bar-width-series: 16px; /* no token: BarChart series bar 16 */
+  --sandbox-bar-column-width: 96px; /* preview only: BarChartColumn width 96 */
+  --sandbox-bar-muted-opacity: 0.35; /* no token: muted BarChartColumn bar (Figma lighter fill) */
+  --sandbox-threshold-width: 1.5px; /* no token: BarChart threshold line 1.5, dash 6/4 in Figma (CSS dashed) */
+  --sandbox-line-axis-width: 20px; /* no token: LineChart y-axis column 20 */
+  --sandbox-line-plot-height: 232px; /* no token: LineChart plot height 232 */
+  --sandbox-line-label-height: 40px; /* no token: LineChart x-label row */
+  --sandbox-line-label-width: 120px; /* no token: LineChart x-label width 120 */
+  --sandbox-line-point: 8px; /* no token: LineChart point 8 */
+  --sandbox-pie-size: 240px; /* no token: PieChart 240 */
+  --sandbox-radar-size: 240px; /* no token: RadarChart (5 axes) diameter */
+  --sandbox-radar-size-lg: 330px; /* no token: RadarChart (8 axes) diameter 330 */
+  --sandbox-radar-margin: 40px; /* no token: room for the RadarLabels */
+  --sandbox-radar-label-offset-x: 72px; /* no token: RadarLabel distance outside the ring, horizontal */
+  --sandbox-radar-label-offset-y: 24px; /* no token: RadarLabel distance outside the ring, vertical */
+  --sandbox-radar-fill-opacity: 0.1; /* no token: RadarChart fill 10% (handoff §17) */
+  --sandbox-status-bar-height: 12px; /* no token: StatusBar 12 high */
+  --sandbox-status-bar-width: 480px; /* preview only: StatusBar sample width */
+  --sandbox-segment-preview-width: 96px; /* preview only: StatusBarSegment sample */
+  --sandbox-comparison-width: 864px; /* preview only: ComparisonBarChart sample width */
+  --sandbox-comparison-kpi-width: 220px; /* no token: ComparisonBarRow KPI column 220 */
+  --sandbox-comparison-variance-width: 80px; /* no token: ComparisonBarRow variance column 80 */
+  --sandbox-comparison-status-width: 120px; /* no token: ComparisonBarRow status column 120 */
+  --sandbox-comparison-bar-height: 10px; /* no token: ComparisonBarRow bar 10 high */
+  --sandbox-wheel-width: 696px; /* no token: PillarWheel frame width 696 */
+  --sandbox-wheel-ring: 320px; /* no token: PillarWheel ring 320 (handoff §18) */
+  --sandbox-wheel-hub: 132px; /* no token: PillarWheel hub 132 (handoff §18) */
+  --sandbox-wheel-needle-width: 14px; /* no token: PillarWheel needle 14 */
+  --sandbox-chart-filter-width: 160px; /* no token: ChartCard filter Select 160 */
 }

@@ -1,0 +1,31 @@
+/* ChartLegendItem — Figma 144:167. Gap space.2xs; swatch chartLegendItem.swatchSize, radius.xs, chart.series.N; label font.body.xs text.secondary. Tokens only. */
+.nl-chart-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--nl-space-2xs);
+  color: var(--nl-text-secondary);
+  font-family: var(--nl-font-family-poppins);
+  font-size: var(--nl-font-size-12);
+  line-height: var(--nl-font-line-height-16);
+  list-style: none;
+}
+
+[dir='rtl'] .nl-chart-legend-item {
+  font-family: var(--nl-font-family-ibm-plex-sans-arabic);
+  font-size: var(--nl-font-size-14);
+  line-height: var(--nl-font-line-height-20);
+}
+
+.nl-chart-legend-item__swatch {
+  flex-shrink: 0;
+  inline-size: var(--nl-chart-legend-item-swatch-size);
+  block-size: var(--nl-chart-legend-item-swatch-size);
+  border-radius: var(--nl-radius-xs);
+}
+
+.nl-chart-legend-item--series-1 .nl-chart-legend-item__swatch { background-color: var(--nl-chart-series-1); }
+.nl-chart-legend-item--series-2 .nl-chart-legend-item__swatch { background-color: var(--nl-chart-series-2); }
+.nl-chart-legend-item--series-3 .nl-chart-legend-item__swatch { background-color: var(--nl-chart-series-3); }
+.nl-chart-legend-item--series-4 .nl-chart-legend-item__swatch { background-color: var(--nl-chart-series-4); }
+.nl-chart-legend-item--series-5 .nl-chart-legend-item__swatch { background-color: var(--nl-chart-series-5); }
+.nl-chart-legend-item--series-6 .nl-chart-legend-item__swatch { background-color: var(--nl-chart-series-6); }

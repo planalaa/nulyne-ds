@@ -1,0 +1,114 @@
+/*
+ * StatCard — Figma 142:135. neutral: bg.surface, radius.md, padding space.md, elevation/2, gap space.xs; title font.bodyStrong.md
+ * text.secondary; value font.heading.sm text.primary + suffix font.bodyStrong.md (gap space.2xs, baseline); trend font.body.xs:
+ * label statCard.trendLabel, value text.success / text.error. FeaturedIcon info at the top end.
+ * info: bg.unread + 1px statCard.infoBorder, chevron + title font.body.md statCard.infoLabel, value font.title.sm statCard.infoValue.
+ * Tokens only (elevation/2 is the no-token shadow).
+ */
+.nl-stat-card {
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--nl-space-xs);
+  padding: var(--nl-space-md);
+  border: var(--nl-border-width-default) solid transparent;
+  border-radius: var(--nl-radius-md);
+  background-color: var(--nl-bg-surface);
+  box-shadow: var(--sandbox-elevation-2);
+  font-family: var(--nl-font-family-poppins);
+}
+
+[dir='rtl'] .nl-stat-card { font-family: var(--nl-font-family-ibm-plex-sans-arabic); }
+
+.nl-stat-card--info {
+  border-color: var(--nl-stat-card-info-border);
+  background-color: var(--nl-bg-unread);
+}
+
+.nl-stat-card__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nl-space-xs);
+  min-inline-size: 0;
+}
+
+.nl-stat-card__title-row,
+.nl-stat-card__trend {
+  display: flex;
+  align-items: center;
+  gap: var(--nl-space-xs);
+}
+
+.nl-stat-card__trend { gap: var(--nl-space-2xs); }
+
+.nl-stat-card__title {
+  color: var(--nl-text-secondary);
+  font-size: var(--nl-font-size-14);
+  font-weight: var(--nl-font-weight-medium);
+  line-height: var(--nl-font-line-height-20);
+}
+
+.nl-stat-card--info .nl-stat-card__title {
+  color: var(--nl-stat-card-info-label);
+  font-weight: var(--nl-font-weight-regular);
+}
+
+.nl-stat-card__chevron {
+  flex-shrink: 0;
+  inline-size: var(--nl-input-icon-size);
+  block-size: var(--nl-input-icon-size);
+  color: var(--nl-stat-card-info-label);
+}
+
+
+.nl-stat-card__value-row {
+  display: flex;
+  align-items: baseline;
+  gap: var(--nl-space-2xs);
+  color: var(--nl-text-primary);
+}
+
+.nl-stat-card__value {
+  font-size: var(--nl-font-size-24);
+  font-weight: var(--nl-font-weight-semibold);
+  line-height: var(--nl-font-line-height-32);
+}
+
+.nl-stat-card--info .nl-stat-card__value {
+  color: var(--nl-stat-card-info-value);
+  font-size: var(--nl-font-size-16);
+  line-height: var(--nl-font-line-height-24);
+}
+
+.nl-stat-card--info .nl-stat-card__suffix {
+  color: var(--nl-stat-card-info-value);
+  font-size: var(--nl-font-size-16);
+  font-weight: var(--nl-font-weight-semibold);
+  line-height: var(--nl-font-line-height-24);
+}
+
+.nl-stat-card__suffix {
+  font-size: var(--nl-font-size-14);
+  font-weight: var(--nl-font-weight-medium);
+  line-height: var(--nl-font-line-height-20);
+}
+
+.nl-stat-card__trend {
+  font-size: var(--nl-font-size-12);
+  line-height: var(--nl-font-line-height-16);
+}
+
+.nl-stat-card__trend-label { color: var(--nl-stat-card-trend-label); }
+.nl-stat-card__trend-value--increase { color: var(--nl-text-success); }
+.nl-stat-card__trend-value--decrease { color: var(--nl-text-error); }
+
+/* RTL: Arabic text is never below 14px (handoff §3). */
+[dir='rtl'] .nl-stat-card__trend {
+  font-size: var(--nl-font-size-14);
+  line-height: var(--nl-font-line-height-20);
+}
+
+/* Scores and percentages are Latin and keep Poppins in RTL (rules.md). */
+.nl-stat-card__value-row,
+.nl-stat-card__trend-value { font-family: var(--nl-font-family-poppins); }

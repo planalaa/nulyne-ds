@@ -4,6 +4,8 @@ Figma property → code prop, for every component set on the "— Components —
 
 Sources: the Figma snapshot `docs/figma/component-sets.txt` (property names and values) and the front-end handoff `docs/source/frontend-handoff.md` (agreed APIs and accessibility). **The handoff is not in this folder yet; no section is filled until it is.**
 
+> **Charts are reference SVG; swap for the chosen library.** (Batch 10: BarChart, BarChartColumn, LineChart, PieChart, RadarChart, StatusBar, ComparisonBarChart, PillarWheel are plain SVG / CSS drawn from data props. Front-end hasn't chosen a chart library; keep the props, data tables and tokens when swapping.)
+
 ## Mapping rules
 | Figma | Code |
 |---|---|
@@ -923,6 +925,23 @@ Sources: Figma bindings read 12 Dec (every type of TableCell; Sidebar per produc
 |---|---|---|---|---|---|
 | achievementTone | variant | `achievementTone` | `'success' \| 'warning' \| 'error'` | `'success'` | |
 | — (handoff) | — | `title`, `status`, `parent`, `planned`, `actual`, `achievement` | | — | Labels fixed copy; Arabic achievement label from the handoff. |
+
+## Batch 10a · Data display parts and cards (13 Dec)
+
+Sources: Figma bindings read 13 Dec; handoff §5 / §7 (StatCard 19 Nov, ScoreCard 22 / 29 Nov), G12 / G13 (DateRange, RatingDisplay), §17 (StatusLegendItem, HeatmapCell, RadarLabel), §18 (MaturityStateCard, PillarWheelPoint).
+
+| Set | Figma property → code prop |
+|---|---|
+| StatCard (142:135) | title / titleAr → `title` · value → `value` · hasSuffix + suffix → `suffix` · hasIcon → `hasIcon` (+ `icon`) · hasBadge → `badge` · tone → `tone` · hasTrend + trend + trendLabel / trendValue → `trend: { direction, label, value }` (handoff shape) |
+| ScoreCard (142:237) | title → `title` · hasMeta → `meta: { icon, label }[]` · tone → `tone` · state=selected → `isSelected` · (handoff) `score`, `progress`, `level` (Badge) |
+| RatingDisplay (1386:1859) | value → `value` · showValue → `showValue` · (handoff) `max`, `label` (name "Priority 4 out of 5") |
+| DateRange (1387:701) | startLabel / start, endLabel / end → same names · hasDuration → `duration` · (code) `startDateTime`, `endDateTime` |
+| MaturityStateCard (1739:1954) | side → `side` · label, level → same · (handoff) `levelIndex`, `levelCount` |
+| ChartLegendItem (144:167) | label → `label` · series → `series` (1–6) |
+| StatusLegendItem (1673:984) | label → `label` · hasValue + value → `value` · hasPercent + percent → `percent` · tone → `tone` (14) · layout → `layout` |
+| HeatmapCell (1686:1082) | count → `count` · isSelected → `isSelected` · severity → `severity` · intensity → `intensity` · name it with `aria-label` |
+| RadarLabel (1682:917) | label → `label` · hasValue + value → `value` · tone → `tone` |
+| PillarWheelPoint (1740:1266) | label, value → same · tone → `tone` · side → `side` (logical: start = label before the dot in reading order) |
 
 ## Not in Figma yet
 | Set | What the handoff asks for | Handoff section | Status |

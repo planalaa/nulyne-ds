@@ -1,3 +1,25 @@
+import { Box, CircleQuestionMark } from 'lucide-react';
+import { FeaturedIcon } from './FeaturedIcon';
+import { figmaVariants as featuredIconVariants } from './FeaturedIcon/FeaturedIcon.variants';
+import { StatCard } from './StatCard';
+import { figmaVariants as statCardVariants } from './StatCard/StatCard.variants';
+import { ScoreCard } from './ScoreCard';
+import { figmaVariants as scoreCardVariants } from './ScoreCard/ScoreCard.variants';
+import { RatingDisplay } from './RatingDisplay';
+import { figmaVariants as ratingDisplayVariants } from './RatingDisplay/RatingDisplay.variants';
+import { DateRange } from './DateRange';
+import { MaturityStateCard } from './MaturityStateCard';
+import { figmaVariants as maturityStateCardVariants } from './MaturityStateCard/MaturityStateCard.variants';
+import { ChartLegendItem } from './ChartLegendItem';
+import { figmaVariants as chartLegendItemVariants } from './ChartLegendItem/ChartLegendItem.variants';
+import { StatusLegendItem } from './StatusLegendItem';
+import { figmaVariants as statusLegendItemVariants } from './StatusLegendItem/StatusLegendItem.variants';
+import { HeatmapCell } from './HeatmapCell';
+import { figmaVariants as heatmapCellVariants } from './HeatmapCell/HeatmapCell.variants';
+import { RadarLabel } from './RadarLabel';
+import { figmaVariants as radarLabelVariants } from './RadarLabel/RadarLabel.variants';
+import { PillarWheelPoint } from './PillarWheelPoint';
+import { figmaVariants as pillarWheelPointVariants } from './PillarWheelPoint/PillarWheelPoint.variants';
 import { Card } from './Card';
 import { figmaVariants as cardVariants } from './Card/Card.variants';
 import { ProjectPerformanceCard } from './ProjectPerformanceCard';
@@ -567,4 +589,24 @@ export const catalog: Record<string, () => ReactNode> = {
   ),
   TableCell: () => <VariantMatrix variants={tableCellVariants} render={(p) => <table style={{ borderCollapse: 'collapse', inlineSize: 'var(--sandbox-table-preview-width)' }}><tbody><tr><TableCellSample p={p} t={t} /></tr></tbody></table>} />,
   Sidebar: () => <VariantMatrix variants={sidebarVariants} render={(p) => <div style={{ display: 'flex', paddingInlineEnd: 'var(--nl-space-md)' }}><SidebarSample p={p} t={t} /></div>} />,
+  FeaturedIcon: () => <VariantMatrix variants={featuredIconVariants} render={(p) => <FeaturedIcon {...p} />} />,
+  StatCard: () => <VariantMatrix variants={statCardVariants} render={(p) => <div style={{ inlineSize: 'var(--sandbox-stat-card-width)' }}><StatCard tone={p.tone} title={t('Overall Score', 'الدرجة الكلية')} value="3.7" suffix="/ 5" trend={{ direction: p.trend, value: '2.56%', label: p.trend === 'increase' ? t('Increased By', 'زيادة بنسبة') : t('Decreased By', 'انخفاض بنسبة') }} /></div>} />,
+  ScoreCard: () => (
+    <VariantMatrix
+      variants={scoreCardVariants}
+      render={(p) => (
+        <div style={{ inlineSize: 'var(--sandbox-score-card-width)' }}>
+          <ScoreCard tone={p.tone} isSelected={p.isSelected} score={{ success: '4.2', neutral: '3.1', error: '2.0' }[p.tone]} progress={{ success: 84, neutral: 62, error: 40 }[p.tone]} level={<Badge tone={({ success: 'success', neutral: 'accent', error: 'error' } as const)[p.tone]}>{t({ success: 'L 4', neutral: 'L 3', error: 'L 2' }[p.tone], { success: 'L 4', neutral: 'L 3', error: 'L 2' }[p.tone])}</Badge>} title={t('Leadership & Vision', 'القيادة والرؤية')} meta={[{ icon: CircleQuestionMark, label: t('35 Questions', '٣٥ سؤالاً') }, { icon: Box, label: t('7 Dimensions', '٧ أبعاد') }]} />
+        </div>
+      )}
+    />
+  ),
+  RatingDisplay: () => <VariantMatrix variants={ratingDisplayVariants} render={(p) => <RatingDisplay value={p.value} label={t('Priority', 'الأولوية')} />} />,
+  DateRange: () => <div style={wideWidth}><DateRange startLabel={t('Start', 'البداية')} start={t('Apr 1, 2026', '١ أبريل ٢٠٢٦')} endLabel={t('End', 'النهاية')} end={t('Sep 30, 2027', '٣٠ سبتمبر ٢٠٢٧')} duration={t('18 months', '١٨ شهراً')} /></div>,
+  MaturityStateCard: () => <VariantMatrix variants={maturityStateCardVariants} render={(p) => <div style={{ inlineSize: 'var(--sandbox-maturity-card-width)', blockSize: 'var(--sandbox-maturity-card-height)' }}><MaturityStateCard side={p.side} label={p.side === 'current' ? t('Current state', 'الوضع الحالي') : t('Target state', 'الوضع المستهدف')} level={p.side === 'current' ? t('Builder', 'بانٍ') : t('Leader', 'رائد')} levelIndex={p.side === 'current' ? 2 : 4} /></div>} />,
+  ChartLegendItem: () => <VariantMatrix variants={chartLegendItemVariants} render={(p) => <ul style={{ margin: 0, padding: 0 }}><ChartLegendItem series={p.series} label={t('Current Level', 'المستوى الحالي')} /></ul>} />,
+  StatusLegendItem: () => <VariantMatrix variants={statusLegendItemVariants} render={(p) => <ul style={{ margin: 0, padding: 0, inlineSize: 'var(--sandbox-legend-width)' }}><StatusLegendItem {...p} label={t('On track', 'على المسار')} value={t('6', '٦')} percent="15%" /></ul>} />,
+  HeatmapCell: () => <VariantMatrix variants={heatmapCellVariants} render={(p) => <div style={{ inlineSize: 'var(--sandbox-heatmap-cell-width)' }}><HeatmapCell {...p} count={p.severity === 'none' ? '–' : t('2', '٢')} aria-label={t(`${p.severity}, ${p.intensity}: 2 risks`, `${p.severity}، ${p.intensity}: ٢ مخاطر`)} /></div>} />,
+  RadarLabel: () => <VariantMatrix variants={radarLabelVariants} render={(p) => <RadarLabel tone={p.tone} label={t('Strategy', 'الاستراتيجية')} value="86%" />} />,
+  PillarWheelPoint: () => <VariantMatrix variants={pillarWheelPointVariants} render={(p) => <PillarWheelPoint {...p} label={t('Service Modernization', 'تحديث الخدمات')} value="47%" />} />,
 };
