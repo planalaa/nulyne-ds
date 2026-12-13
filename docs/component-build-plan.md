@@ -278,6 +278,10 @@ The "Data display" page (142:85) sits under "— Patterns —" in Figma: 22 sets
 | 58 | ModalForm | ModalForm | 523:2068 | 34 | P6 | committed |  |
 | 59 | ChangeElementDialog | ChangeElementDialog | 1138:38968 | 68 | P6 | committed |  |
 
+### Read-only forms and the date field button (13 Dec, branch fix/readonly-and-date-field)
+- Published ChangeElementDialog: controls get `aria-readonly` (combobox, checkbox, radio group, switch), not `aria-disabled`; system-managed disabled fields become read-only too; no action buttons inside (Add, row actions, Choose date; chips and score tabs show as values) via `ReadOnlyContext`. Checked: 0 disabled / aria-disabled, every control `aria-readonly`, 0 buttons in all 6 published variants; Space / Arrow keys change nothing; fields stay focusable.
+- TextInput: `trailingAction` renamed to Figma's `trailingIcon` names (`hasTrailingIcon` + `trailingIcon`, a button via `onTrailingIconClick` + `trailingIconLabel`). Figma has the icon swap only (default `icon/x`) → front-end meeting list. Calendar popover: not built (story note + meeting list).
+
 ### Copy check · ModalForm, ChangeElementDialog, FormPage vs the handoff (13 Dec, not changed)
 Most labels match the handoff word for word. Differences, for Alaa to decide (wording not changed in code):
 - `Reviewer’s request` (curly apostrophe) vs handoff §9 "Reviewer's request" (l.1669).

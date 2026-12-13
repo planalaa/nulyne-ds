@@ -1,5 +1,6 @@
 import { Check } from 'lucide-react';
 import { DateFieldSample } from '../FormSection/dateFieldSample';
+import { useReadOnly } from '../../components/shared/readOnly';
 import { useState, type ReactNode } from 'react';
 import { ActivityItem } from '../../components/ActivityItem';
 import { Badge } from '../../components/Badge';
@@ -58,6 +59,8 @@ const kpiCsat: KpiRow = ['Service satisfaction score', 'درجة الرضا عن
 
 function Chips({ t, items, label }: { t: T; items: [string, string, boolean][]; label: [string, string] }) {
   const [sel, setSel] = useState(items.filter((i) => i[2]).map((i) => i[0]));
+  const readOnly = useReadOnly();
+  if (readOnly) return <div className="nl-change-dialog__group"><span className="nl-change-dialog__label">{t(...label)}</span><ul className="nl-change-dialog__chips nl-change-dialog__tags">{items.filter(([en]) => sel.includes(en)).map(([en, a]) => <li key={en}><Badge>{t(en, a)}</Badge></li>)}</ul></div>;
   return (
     <div className="nl-change-dialog__group" role="group" aria-label={t(...label)}>
       <span className="nl-change-dialog__label">{t(...label)}</span>
@@ -70,10 +73,11 @@ const types = (t: T, label: [string, string]) => <Chips t={t} label={label} item
 
 function Score({ t, manual }: { t: T; manual: boolean }) {
   const [tab, setTab] = useState(manual ? 'manual' : 'noma');
+  const readOnly = useReadOnly();
   return (
     <div className="nl-change-dialog__group">
       <span className="nl-change-dialog__label">{t('Achievement Score', 'درجة الإنجاز')}</span>
-      <Tabs value={tab} onChange={setTab} variant="segmented"><Tab value="noma" label={t('From NOMA assessment', 'من تقييم NOMA')} /><Tab value="manual" label={t('Manual entry', 'إدخال يدوي')} /></Tabs>
+      {readOnly ? <Badge>{tab === 'noma' ? t('From NOMA assessment', 'من تقييم NOMA') : t('Manual entry', 'إدخال يدوي')}</Badge> : <Tabs value={tab} onChange={setTab} variant="segmented"><Tab value="noma" label={t('From NOMA assessment', 'من تقييم NOMA')} /><Tab value="manual" label={t('Manual entry', 'إدخال يدوي')} /></Tabs>}
       {tab === 'noma' ? (
         <>
           <Select size="lg" label={t('Source', 'المصدر')} value="q2" options={[{ value: 'q2', label: t('Q2 2026 Beneficiary Survey · Apr 2026', 'استبيان المستفيدين للربع الثاني ٢٠٢٦، أبريل ٢٠٢٦') }]} />

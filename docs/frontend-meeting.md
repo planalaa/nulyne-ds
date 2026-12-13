@@ -50,6 +50,8 @@ Everything in audit group (c) "Needs Ahmed and Hani", plus F113. Each line: the 
 - F110 ProjectPerformanceCard has no content properties → add text properties and a status Badge swap.
 - F123 PillarWheelPoint `side` acts as left / right → mirror the RTL variants (code treats it as logical).
 - F125 PieChart has no `dir` → add `dir` with counter-clockwise slices (code mirrors already).
+- **Date picker calendar popover:** not built. The date field is a TextInput pattern with a "Choose date" button that only focuses the field (v1, handoff §5). Decide whether v1 ships a popover (and which library), or the button is removed until it does.
+- **TextInput trailing button:** code makes Figma's `trailingIcon` a button with `onTrailingIconClick` + `trailingIconLabel` (Figma has the icon swap only, default `icon/x`). Agree the API, and whether Figma needs a property for the button's name.
 - F126 muted BarChartColumn text 2:1 → part of Mustafa's contrast pack (#26); listed here because the fix is an API call (`isMuted` + `text.secondary`).
 
 ## 4. Other front-end items (from open-questions.md)
