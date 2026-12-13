@@ -1,0 +1,59 @@
+/*
+ * ChartCard — Figma 144:256. bg.surface, radius.md, padding space.md, gap space.md, elevation/2 (no token). Header gap space.md:
+ * title font.body.md text.secondary, count Badge, legend (gap space.sm) of ChartLegendItems, trailing caption font.body.xs
+ * text.secondary + filter Select sm (160, no token) at the end. Tokens only.
+ */
+.nl-chart-card {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--nl-space-md);
+  padding: var(--nl-space-md);
+  border-radius: var(--nl-radius-md);
+  background-color: var(--nl-bg-surface);
+  box-shadow: var(--sandbox-elevation-2);
+  font-family: var(--nl-font-family-poppins);
+}
+
+[dir='rtl'] .nl-chart-card { font-family: var(--nl-font-family-ibm-plex-sans-arabic); }
+
+.nl-chart-card__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--nl-space-md);
+}
+
+.nl-chart-card__title {
+  margin: 0;
+  color: var(--nl-text-secondary);
+  font-size: var(--nl-font-size-14);
+  font-weight: var(--nl-font-weight-regular);
+  line-height: var(--nl-font-line-height-20);
+}
+
+.nl-chart-card__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--nl-space-sm);
+  margin: 0;
+  padding: 0;
+}
+
+.nl-chart-card__trailing {
+  display: flex;
+  align-items: center;
+  gap: var(--nl-space-md);
+  margin-inline-start: auto;
+}
+
+.nl-chart-card__trailing .nl-select { inline-size: var(--sandbox-chart-filter-width); }
+
+.nl-chart-card__caption {
+  color: var(--nl-text-secondary);
+  font-size: var(--nl-font-size-12);
+  line-height: var(--nl-font-line-height-16);
+  white-space: pre;
+}
+
+[dir='rtl'] .nl-chart-card__caption { font-size: var(--nl-font-size-14); line-height: var(--nl-font-line-height-20); }

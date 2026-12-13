@@ -1,0 +1,53 @@
+/*
+ * BarChartColumn — Figma 1681:800. Column gap space.xs; bar area (--_plot high, bars at the bottom) gap space.2xsPlus: value
+ * font.bodyStrong.sm text.primary, bar 56 wide (no token), radius.sm (top), bg.progressSuccess / Warning / Error / bg.progress.
+ * Label font.body.sm text.secondary, centred. muted: the bar at 35% (no token) and the texts text.disabled. Tokens only.
+ */
+.nl-bar-chart-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--nl-space-xs);
+  min-inline-size: 0;
+  font-family: var(--nl-font-family-poppins);
+}
+
+.nl-bar-chart-column__area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--nl-space-2xs-plus);
+  block-size: var(--_plot, var(--sandbox-chart-plot-height));
+  inline-size: 100%;
+}
+
+.nl-bar-chart-column__value {
+  color: var(--nl-text-primary);
+  font-size: var(--nl-font-size-13);
+  font-weight: var(--nl-font-weight-medium);
+  line-height: var(--nl-font-line-height-20);
+}
+
+.nl-bar-chart-column__bar {
+  flex-shrink: 0;
+  inline-size: var(--sandbox-bar-width-status);
+  border-start-start-radius: var(--nl-radius-sm);
+  border-start-end-radius: var(--nl-radius-sm);
+  background-color: var(--nl-bg-progress);
+}
+
+.nl-bar-chart-column--success .nl-bar-chart-column__bar { background-color: var(--nl-bg-progress-success); }
+.nl-bar-chart-column--warning .nl-bar-chart-column__bar { background-color: var(--nl-bg-progress-warning); }
+.nl-bar-chart-column--error .nl-bar-chart-column__bar { background-color: var(--nl-bg-progress-error); }
+
+.nl-bar-chart-column__label {
+  color: var(--nl-text-secondary);
+  font-size: var(--nl-font-size-13);
+  line-height: var(--nl-font-line-height-20);
+  text-align: center;
+}
+
+.nl-bar-chart-column--muted .nl-bar-chart-column__bar { opacity: var(--sandbox-bar-muted-opacity); }
+.nl-bar-chart-column--muted .nl-bar-chart-column__value,
+.nl-bar-chart-column--muted .nl-bar-chart-column__label { color: var(--nl-text-disabled); }

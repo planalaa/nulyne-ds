@@ -1,0 +1,8 @@
+/* StatusBar — Figma 1673:1011. 12 high (no token), radius.full, segments gap space.3xs; starts at the inline start. Tokens only. */
+.nl-status-bar__track {
+  display: flex;
+  gap: var(--nl-space-3xs);
+  block-size: var(--sandbox-status-bar-height);
+  overflow: hidden;
+  border-radius: var(--nl-radius-full);
+}

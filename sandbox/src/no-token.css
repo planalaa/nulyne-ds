@@ -104,7 +104,8 @@
   --sandbox-pie-size: 240px; /* no token: PieChart 240 */
   --sandbox-radar-size: 240px; /* no token: RadarChart (5 axes) diameter */
   --sandbox-radar-size-lg: 330px; /* no token: RadarChart (8 axes) diameter 330 */
-  --sandbox-radar-margin: 40px; /* no token: room for the RadarLabels */
+  --sandbox-radar-margin: 40px; /* no token: room for the RadarLabels, top and bottom */
+  --sandbox-radar-margin-inline: 140px; /* no token: room for the RadarLabels, sides (offset 72 + half a 120 label) */
   --sandbox-radar-label-offset-x: 72px; /* no token: RadarLabel distance outside the ring, horizontal */
   --sandbox-radar-label-offset-y: 24px; /* no token: RadarLabel distance outside the ring, vertical */
   --sandbox-radar-fill-opacity: 0.1; /* no token: RadarChart fill 10% (handoff §17) */

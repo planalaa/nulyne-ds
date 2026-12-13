@@ -1,0 +1,112 @@
+/*
+ * PillarWheel — Figma 1740:1365. Ring 320 bg.surfaceSunken; needle bg.brand (decorative); hub 132 bg.surface: value
+ * font.heading.sm text.primary + label font.body.sm text.secondary (gap space.3xs). Points on the ring at index angles
+ * (−67.5° + 45° steps; computed). Legend gap space.lg, items gap space.2xsPlus: dot 8 + font.body.sm text.secondary.
+ * Sizes have no token. Tokens only.
+ */
+@import '../shared/VisuallyHidden.css';
+
+.nl-pillar-wheel {
+  --_r: calc(var(--sandbox-wheel-ring) / 2);
+  --_dot: var(--sandbox-wheel-dot);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--nl-space-md);
+  font-family: var(--nl-font-family-poppins);
+}
+
+[dir='rtl'] .nl-pillar-wheel { font-family: var(--nl-font-family-ibm-plex-sans-arabic); }
+
+.nl-pillar-wheel__drawing {
+  position: relative;
+  inline-size: var(--sandbox-wheel-width);
+  max-inline-size: 100%;
+  block-size: calc(var(--sandbox-wheel-ring) + var(--_dot));
+}
+
+.nl-pillar-wheel__ring,
+.nl-pillar-wheel__hub {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-radius: var(--nl-radius-full);
+  transform: translate(-50%, -50%);
+}
+
+.nl-pillar-wheel__ring {
+  inline-size: var(--sandbox-wheel-ring);
+  block-size: var(--sandbox-wheel-ring);
+  background-color: var(--nl-bg-surface-sunken);
+}
+
+.nl-pillar-wheel__needle {
+  position: absolute;
+  bottom: 50%;
+  left: 50%;
+  inline-size: var(--sandbox-wheel-needle-width);
+  block-size: calc(var(--_r) - var(--nl-space-xs));
+  background-color: var(--nl-bg-brand);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  transform: translateX(-50%);
+}
+
+.nl-pillar-wheel__hub {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--nl-space-3xs);
+  inline-size: var(--sandbox-wheel-hub);
+  block-size: var(--sandbox-wheel-hub);
+  background-color: var(--nl-bg-surface);
+  text-align: center;
+}
+
+.nl-pillar-wheel__value {
+  color: var(--nl-text-primary);
+  font-size: var(--nl-font-size-24);
+  font-weight: var(--nl-font-weight-semibold);
+  line-height: var(--nl-font-line-height-32);
+}
+
+.nl-pillar-wheel__label,
+.nl-pillar-wheel__legend {
+  color: var(--nl-text-secondary);
+  font-size: var(--nl-font-size-13);
+  line-height: var(--nl-font-line-height-20);
+}
+
+[dir='rtl'] .nl-pillar-wheel__label,
+[dir='rtl'] .nl-pillar-wheel__legend { font-size: var(--nl-font-size-14); }
+
+.nl-pillar-wheel__point {
+  position: absolute;
+  transform: translateY(-50%);
+}
+
+.nl-pillar-wheel__legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--nl-space-lg);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nl-pillar-wheel__legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--nl-space-2xs-plus);
+}
+
+.nl-pillar-wheel__dot {
+  inline-size: var(--sandbox-status-dot);
+  block-size: var(--sandbox-status-dot);
+  border-radius: var(--nl-radius-full);
+}
+
+.nl-pillar-wheel__dot--success { background-color: var(--nl-bg-progress-success); }
+.nl-pillar-wheel__dot--warning { background-color: var(--nl-bg-progress-warning); }
+.nl-pillar-wheel__dot--error { background-color: var(--nl-bg-progress-error); }

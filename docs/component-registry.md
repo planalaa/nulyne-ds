@@ -943,6 +943,24 @@ Sources: Figma bindings read 13 Dec; handoff §5 / §7 (StatCard 19 Nov, ScoreCa
 | RadarLabel (1682:917) | label → `label` · hasValue + value → `value` · tone → `tone` |
 | PillarWheelPoint (1740:1266) | label, value → same · tone → `tone` · side → `side` (logical: start = label before the dot in reading order) |
 
+## Batch 10b · Data display charts (13 Dec)
+
+Charts are reference SVG; swap for the chosen library. Each chart is a `figure` named by `label`; the drawing is `aria-hidden` and a visually hidden table (`shared/ChartFigure`) carries the data (D1 A). Geometry is computed from the data (handoff §17); RTL mirrors as §17 / §18 say.
+
+| Set | Figma property → code prop |
+|---|---|
+| BarChartColumn (1681:800) | value / valueAr → `valueLabel` (+ `value` 0–100 for the height) · label → `label` · hasValue → whether `valueLabel` is given · tone → `tone` · state=muted → `isMuted` |
+| BarChart (1682:892) | palette → `palette` · hasThreshold + thresholdLabel → `threshold: { value, label }` · (data) `data: { label, values[], tone?, isMuted? }[]`, `series`, `max`, `step`, `format`, `label` |
+| LineChart (690:742) | points → `data.length` (5 or 7) · hasValueLabels → `hasValueLabels` · (data) `data: { label, value }[]`, `min`, `max`, `label`, `valueLabel` |
+| PieChart (144:130) | type → `type` · palette → `palette` · (data) `data: { label, value, tone? }[]`, `label` |
+| RadarChart (1682:969) | axes → `data.length` (5 or 8) · (data) `data: { label, value, tone? }[]`, `showValues`, `rings`, `showScale`, `label` |
+| StatusBarSegment (1673:996) | tone → `tone` · (data) `value` (its share) |
+| StatusBar (1673:1011) | segments (slot) → `segments: { tone, value, label, text? }[]` (data, so the table can list them) · `label` |
+| ComparisonBarRow (1685:936) | title, caption → same · hasActual → `hasActual` · variance → `variance` · varianceTone → `varianceTone` · (data) `target`, `actual`, `status` (Badge). A `tr`. |
+| ComparisonBarChart (1685:1213) | rows (slot) → `children` (ComparisonBarRows) · (code) `label` (caption), `headers`, `ticks`. A real `table`. |
+| PillarWheel (1740:1365) | value, label → same · hasLegend → `hasLegend` · (handoff §18) `pillars: { label, value, tone }[]` (4–8; position from the index), `statusLabels` |
+| ChartCard (144:256) | chart (swap) → `children` · hasLegend → `legend: string[]` · hasCount → `count` · hasCaption + caption → `caption` · hasFilter → `filter` (Select) · (code) `title`. A `section` named by its title. |
+
 ## Not in Figma yet
 | Set | What the handoff asks for | Handoff section | Status |
 |---|---|---|---|

@@ -1,0 +1,85 @@
+/*
+ * BarChart — Figma 1682:892. y axis at the inline start (font.body.xs chart.axis), grid 1px chart.grid, plot --_plot high (240,
+ * no token). series: bands chart.band on every other step, grouped bars 16 wide (no token), radius.sm, chart.series.N;
+ * category labels font.body.xs chart.axis. status: BarChartColumns, labels font.body.sm text.secondary; threshold 1.5px dashed
+ * border.success with its label font.body.sm text.success at the end. Geometry is computed from values. Tokens only.
+ */
+.nl-bar-chart { --_plot: var(--sandbox-chart-plot-height); --_axis: var(--sandbox-chart-axis-width); }
+
+.nl-bar-chart__body {
+  display: grid;
+  grid-template-columns: var(--_axis) 1fr;
+  column-gap: var(--nl-space-xs);
+  padding-block-start: var(--nl-space-md);
+}
+
+.nl-bar-chart__axis,
+.nl-bar-chart__plot { position: relative; block-size: var(--_plot); }
+
+.nl-bar-chart__tick {
+  position: absolute;
+  inset-inline-end: 0;
+  transform: translateY(50%);
+}
+
+.nl-bar-chart__grid,
+.nl-bar-chart__band,
+.nl-bar-chart__threshold {
+  position: absolute;
+  inset-inline: 0;
+}
+
+.nl-bar-chart__grid { block-size: var(--nl-border-width-default); background-color: var(--nl-chart-grid); }
+.nl-bar-chart__band { background-color: var(--nl-chart-band); }
+
+.nl-bar-chart__threshold { border-block-start: var(--sandbox-threshold-width) dashed var(--nl-border-success); }
+
+.nl-bar-chart__threshold-label {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-end: 0;
+  color: var(--nl-text-success);
+  font-family: var(--nl-font-family-poppins);
+  font-size: var(--nl-font-size-13);
+  line-height: var(--nl-font-line-height-20);
+}
+
+[dir='rtl'] .nl-bar-chart__threshold-label {
+  font-family: var(--nl-font-family-ibm-plex-sans-arabic);
+  font-size: var(--nl-font-size-14);
+}
+
+.nl-bar-chart__groups,
+.nl-bar-chart__labels {
+  display: grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  column-gap: var(--nl-space-xs);
+}
+
+.nl-bar-chart__groups { position: absolute; inset: 0; }
+
+.nl-bar-chart__group {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.nl-bar-chart__bar {
+  inline-size: var(--sandbox-bar-width-series);
+  border-start-start-radius: var(--nl-radius-sm);
+  border-start-end-radius: var(--nl-radius-sm);
+}
+
+.nl-bar-chart__bar + .nl-bar-chart__bar { margin-inline-start: calc(-1 * var(--nl-space-3xs)); }
+.nl-bar-chart__bar--series-1 { background-color: var(--nl-chart-series-1); }
+.nl-bar-chart__bar--series-2 { background-color: var(--nl-chart-series-2); }
+.nl-bar-chart__bar--series-3 { background-color: var(--nl-chart-series-3); }
+
+.nl-bar-chart__column { --_plot: var(--sandbox-chart-plot-height); block-size: 100%; }
+.nl-bar-chart__column .nl-bar-chart-column__area { block-size: 100%; }
+
+.nl-bar-chart__labels { grid-column: 2; padding-block-start: var(--nl-space-xs); text-align: center; }
+.nl-bar-chart--status .nl-bar-chart__label { color: var(--nl-text-secondary); font-size: var(--nl-font-size-13); line-height: var(--nl-font-line-height-20); }
+.nl-bar-chart__label--muted { color: var(--nl-text-disabled); }
+[dir='rtl'] .nl-bar-chart--status .nl-bar-chart__label { font-size: var(--nl-font-size-14); }

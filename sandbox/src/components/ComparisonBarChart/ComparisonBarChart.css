@@ -1,0 +1,40 @@
+/*
+ * ComparisonBarChart — Figma 1685:1213. Header row: font.bodyStrong.md text.secondary; scale ticks over the bars column.
+ * Rows and columns gap space.md (border-spacing). Tokens only.
+ */
+@import '../shared/VisuallyHidden.css';
+
+.nl-comparison-bar-chart {
+  inline-size: 100%;
+  border-collapse: separate;
+  border-spacing: var(--nl-space-md);
+  margin: calc(-1 * var(--nl-space-md));
+}
+
+.nl-comparison-bar-chart thead > tr > * {
+  padding: 0;
+  color: var(--nl-text-secondary);
+  font-family: var(--nl-font-family-poppins);
+  font-size: var(--nl-font-size-14);
+  font-weight: var(--nl-font-weight-medium);
+  line-height: var(--nl-font-line-height-20);
+  text-align: start;
+}
+
+[dir='rtl'] .nl-comparison-bar-chart thead > tr > * { font-family: var(--nl-font-family-ibm-plex-sans-arabic); }
+
+.nl-comparison-bar-chart__scale { position: relative; }
+
+.nl-comparison-bar-chart__tick {
+  position: absolute;
+  inset-block-start: 0;
+  transform: translateX(-50%);
+}
+
+[dir='rtl'] .nl-comparison-bar-chart__tick { transform: translateX(50%); }
+
+/* The end ticks stay inside the bars column. */
+.nl-comparison-bar-chart__tick--first { transform: none; }
+.nl-comparison-bar-chart__tick--last { transform: translateX(-100%); }
+[dir='rtl'] .nl-comparison-bar-chart__tick--first { transform: none; }
+[dir='rtl'] .nl-comparison-bar-chart__tick--last { transform: translateX(100%); }

@@ -1,0 +1,20 @@
+/*
+ * PieChart — Figma 144:130. 240 (no token) in a 260 frame; slices with a 2px bg.surface edge. series: chart.series.1–6;
+ * status: bg.progressSuccess / Warning / Error, bg.progress, bg.progressTrack. Donut: inner radius 60% (no token).
+ * RTL: slices run counter-clockwise from the top (mirrored drawing). Tokens only.
+ */
+.nl-pie-chart__svg { display: block; inline-size: var(--sandbox-pie-size); block-size: var(--sandbox-pie-size); }
+[dir='rtl'] .nl-pie-chart__svg { transform: scaleX(-1); }
+
+.nl-pie-chart__slice { stroke: var(--nl-bg-surface); stroke-width: var(--nl-border-width-strong); stroke-linejoin: round; }
+.nl-pie-chart__slice--series-1 { fill: var(--nl-chart-series-1); }
+.nl-pie-chart__slice--series-2 { fill: var(--nl-chart-series-2); }
+.nl-pie-chart__slice--series-3 { fill: var(--nl-chart-series-3); }
+.nl-pie-chart__slice--series-4 { fill: var(--nl-chart-series-4); }
+.nl-pie-chart__slice--series-5 { fill: var(--nl-chart-series-5); }
+.nl-pie-chart__slice--series-6 { fill: var(--nl-chart-series-6); }
+.nl-pie-chart__slice--status-success { fill: var(--nl-bg-progress-success); }
+.nl-pie-chart__slice--status-warning { fill: var(--nl-bg-progress-warning); }
+.nl-pie-chart__slice--status-error { fill: var(--nl-bg-progress-error); }
+.nl-pie-chart__slice--status-progress { fill: var(--nl-bg-progress); }
+.nl-pie-chart__slice--status-track { fill: var(--nl-bg-progress-track); }

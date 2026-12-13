@@ -1,0 +1,17 @@
+/* Chart figure: no margin; the drawing fills the figure. */
+.nl-chart-figure { margin: 0; min-inline-size: 0; }
+.nl-chart-figure__drawing { position: relative; }
+
+/* Axis text shared by the charts: font.body.xs chart.axis (font.body.2xs for LineChart). Arabic labels never below 14px. */
+.nl-chart-axis-text {
+  color: var(--nl-chart-axis);
+  font-family: var(--nl-font-family-poppins);
+  font-size: var(--nl-font-size-12);
+  line-height: var(--nl-font-line-height-16);
+}
+
+[dir='rtl'] .nl-chart-axis-text--label {
+  font-family: var(--nl-font-family-ibm-plex-sans-arabic);
+  font-size: var(--nl-font-size-14);
+  line-height: var(--nl-font-line-height-20);
+}

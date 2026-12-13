@@ -1,0 +1,79 @@
+/*
+ * LineChart — Figma 690:742. y axis at the inline start (font.body.2xs chart.axis), horizontal and vertical grid 1px chart.grid,
+ * line 2px chart.series.3, points 8 (no token) chart.series.2 with a 1px bg.surface ring, value labels font.label.xs text.primary,
+ * x labels font.body.2xs chart.axis (120 wide, no token). Plot 232 high (no token). Positions are computed from values. Tokens only.
+ */
+.nl-line-chart__body {
+  display: grid;
+  grid-template-columns: var(--sandbox-line-axis-width) 1fr;
+  grid-template-rows: var(--sandbox-line-plot-height) auto;
+  column-gap: var(--nl-space-xs);
+  padding-block: var(--nl-space-xs);
+}
+
+.nl-line-chart__axis,
+.nl-line-chart__plot,
+.nl-line-chart__labels { position: relative; }
+
+.nl-line-chart__labels { grid-column: 2; block-size: var(--sandbox-line-label-height); }
+
+.nl-line-chart .nl-chart-axis-text { font-size: var(--nl-font-size-11); }
+[dir='rtl'] .nl-line-chart .nl-chart-axis-text--label { font-size: var(--nl-font-size-14); }
+
+.nl-line-chart__tick {
+  position: absolute;
+  inset-inline-end: 0;
+  transform: translateY(-50%);
+}
+
+.nl-line-chart__grid-h,
+.nl-line-chart__grid-v { position: absolute; background-color: var(--nl-chart-grid); }
+.nl-line-chart__grid-h { inset-inline: 0; block-size: var(--nl-border-width-default); }
+.nl-line-chart__grid-v { inset-block: 0; inline-size: var(--nl-border-width-default); }
+
+.nl-line-chart__svg {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: visible;
+}
+
+.nl-line-chart__line {
+  fill: none;
+  stroke: var(--nl-chart-series-3);
+  stroke-width: var(--nl-border-width-strong);
+  stroke-linejoin: round;
+}
+
+.nl-line-chart__point {
+  position: absolute;
+  box-sizing: border-box;
+  inline-size: var(--sandbox-line-point);
+  block-size: var(--sandbox-line-point);
+  border: var(--nl-border-width-default) solid var(--nl-bg-surface);
+  border-radius: var(--nl-radius-full);
+  background-color: var(--nl-chart-series-2);
+  transform: translate(-50%, -50%);
+}
+
+.nl-line-chart__value {
+  position: absolute;
+  inset-block-end: calc(100% + var(--nl-space-2xs));
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--nl-text-primary);
+  font-family: var(--nl-font-family-poppins);
+  font-size: var(--nl-font-size-10);
+  font-weight: var(--nl-font-weight-medium);
+  line-height: var(--nl-font-line-height-16);
+  white-space: nowrap;
+}
+
+.nl-line-chart__label {
+  position: absolute;
+  inset-block-start: var(--nl-space-xs);
+  inline-size: var(--sandbox-line-label-width);
+  transform: translateX(-50%);
+  text-align: center;
+}

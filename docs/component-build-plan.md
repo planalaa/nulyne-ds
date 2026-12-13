@@ -187,17 +187,24 @@ The "Data display" page (142:85) sits under "— Patterns —" in Figma: 22 sets
 | 96 | HeatmapCell | 1686:1082 | 32 | — | 10a | committed | Built + Figma compared: a button with `aria-pressed`; tint opacity 25 / 45 / 70 by intensity; none = "–". Fixed: severity and intensity "low" shared a class (all low cells were green). Audit: F116, F118 |
 | 97 | RadarLabel | 1682:917 | 8 | — | 10a | committed | Built + Figma compared: value Latin in Poppins. Audit: F119 |
 | 98 | PillarWheelPoint | 1740:1266 | 12 | — | 10a | committed | Built + Figma compared: `side` is logical in code (Figma acts physical, F123). Audit: F115 |
-| 99 | BarChartColumn | 1681:800 | 16 | — | 10b | todo |  |
-| 100 | BarChart | 1682:892 | 4 | BarChartColumn | 10b | todo |  |
-| 101 | LineChart | 690:742 | 4 | — | 10b | todo |  |
-| 102 | PieChart | 144:130 | 4 | — | 10b | todo |  |
-| 103 | RadarChart | 1682:969 | 4 | RadarLabel | 10b | todo |  |
-| 104 | StatusBarSegment | 1673:996 | 14 | — | 10b | todo |  |
-| 105 | StatusBar | 1673:1011 | 2 | StatusBarSegment | 10b | todo |  |
-| 106 | ComparisonBarRow | 1685:936 | 6 | Badge | 10b | todo |  |
-| 107 | ComparisonBarChart | 1685:1213 | 2 | ComparisonBarRow, Badge | 10b | todo |  |
-| 108 | PillarWheel | 1740:1365 | 2 | PillarWheelPoint | 10b | todo |  |
-| 109 | ChartCard | 144:256 | 2 | Badge, ChartLegendItem, Select, BarChart | 10b | todo |  |
+| 99 | BarChartColumn | 1681:800 | 16 | — | 10b | committed | Built + Figma compared: bar height = value % of the plot; muted = faded bar + text.disabled (F126, F127). Numbers stay Poppins in RTL (F119). |
+| 100 | BarChart | 1682:892 | 4 | BarChartColumn | 10b | committed | Built + Figma compared (LTR + RTL): series (grouped bars on bands, 0–5) and status (columns, threshold line + label). Axis at the inline start; RTL reverses the order. Table with category / value headers (fixed during checks). Series bar order: code draws series 1 first, Figma series 2 first. |
+| 101 | LineChart | 690:742 | 4 | — | 10b | committed | Built + Figma compared: points spread evenly, y from the scale; RTL mirrors x, axis on the right (F124). Value labels optional. |
+| 102 | PieChart | 144:130 | 4 | — | 10b | committed | Built: arcs from shares; pie and donut (inner 60%); RTL mirrored (counter-clockwise, F125). Not screenshot-compared (Figma call limit). |
+| 103 | RadarChart | 1682:969 | 4 | RadarLabel | 10b | committed | Built + Figma compared: equal angles from the top, clockwise (counter-clockwise in RTL); rings thirds (5) or 25–100% with scale (8); toned RadarLabels. Fixed: labels overlapped neighbours in the matrix (side margins). |
+| 104 | StatusBarSegment | 1673:996 | 14 | — | 10b | committed | Built: grows by its share; shared tone map with StatusLegendItem. |
+| 105 | StatusBar | 1673:1011 | 2 | StatusBarSegment | 10b | committed | Built + compared with Figma bindings: 12 high, radius.full, gap 3xs; segments as data so the table lists them. |
+| 106 | ComparisonBarRow | 1685:936 | 6 | Badge | 10b | committed | Built + Figma compared: a tr; bars aria-hidden (the caption carries the numbers); grid at 25 / 50 / 75%. Fixed: a 0.5px gradient failed the raw-value check → 1px lines. |
+| 107 | ComparisonBarChart | 1685:1213 | 2 | ComparisonBarRow, Badge | 10b | committed | Built + Figma compared: a real table with KPI / scale / Variance / Status headers. Fixed: end ticks overflowed into the next column. |
+| 108 | PillarWheel | 1740:1365 | 2 | PillarWheelPoint | 10b | committed | Built + Figma compared (LTR + RTL): point i at −67.5° + 45° × i on the ring (index, not value; counter-clockwise in RTL); label on the outer side; hub, needle, legend; a visually hidden list of pillars. 4–8 pillars. |
+| 109 | ChartCard | 144:256 | 2 | Badge, ChartLegendItem, Select, BarChart | 10b | committed | Built + Figma compared: a section named by its h3; legend, count, caption, filter Select; chart as children. |
+
+### Batch 10b notes (13 Dec)
+- **Figma compared:** screenshots of BarChart, RadarChart, PillarWheelPoint and the structure of every chart; Storybook in LTR and RTL for BarChart, LineChart, RadarChart (8 axes RTL), PillarWheel (RTL), ComparisonBarChart and ChartCard (RTL).
+- **Screen readers:** each chart is a named `figure`; drawing `aria-hidden`; the visually hidden table read back correctly in RTL (caption, headers, rows). ComparisonBarChart is a real table; PillarWheel lists its pillars.
+- **axe (53 Data display stories, Light/LTR + Dark/RTL):** only token contrast — StatCard info (Mustafa #3), MaturityStateCard label (F68), PillarWheelPoint values (F115), muted columns (F126). No Arabic text below 14px.
+- **Reviewer — incomplete:** Figma's MCP call limit for the View seat (plan limit) stopped it after 2 of 4 reads. Walked: BarChartColumn, BarChart, LineChart, PieChart, RadarChart. Only props and descriptions for StatusBarSegment, StatusBar, ComparisonBarRow, ComparisonBarChart, PillarWheel, ChartCard; RTL mirroring geometry not read. To re-run when the limit resets. New F124–F127; F71, F72, F82, F118, F119 extended.
+- **Arabic we wrote (flag for the content owner):** chart names, table headers, BarChart / RadarChart category names where Figma has none, ComparisonBarChart headers and rows, PieChart and StatusBar samples.
 
 ### Batch 10a notes (13 Dec)
 - **Figma compared:** bindings of every set; screenshots of StatCard, MaturityStateCard, HeatmapCell and PillarWheelPoint next to Storybook (LTR + RTL).

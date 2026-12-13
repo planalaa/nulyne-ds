@@ -1,3 +1,21 @@
+import { BarChartColumn } from './BarChartColumn';
+import { figmaVariants as barChartColumnVariants } from './BarChartColumn/BarChartColumn.variants';
+import { BarChartSample } from './BarChart/BarChart.preview';
+import { figmaVariants as barChartVariants } from './BarChart/BarChart.variants';
+import { LineChartSample } from './LineChart/LineChart.preview';
+import { figmaVariants as lineChartVariants } from './LineChart/LineChart.variants';
+import { PieChartSample } from './PieChart/PieChart.preview';
+import { figmaVariants as pieChartVariants } from './PieChart/PieChart.variants';
+import { RadarChartSample } from './RadarChart/RadarChart.preview';
+import { figmaVariants as radarChartVariants } from './RadarChart/RadarChart.variants';
+import { StatusBarSegment } from './StatusBarSegment';
+import { figmaVariants as statusBarSegmentVariants } from './StatusBarSegment/StatusBarSegment.variants';
+import { StatusBar } from './StatusBar';
+import { ComparisonBarRowSample } from './ComparisonBarRow/ComparisonBarRow.preview';
+import { figmaVariants as comparisonBarRowVariants } from './ComparisonBarRow/ComparisonBarRow.variants';
+import { ComparisonBarChart } from './ComparisonBarChart';
+import { PillarWheelSample } from './PillarWheel/PillarWheel.preview';
+import { ChartCard } from './ChartCard';
 import { Box, CircleQuestionMark } from 'lucide-react';
 import { FeaturedIcon } from './FeaturedIcon';
 import { figmaVariants as featuredIconVariants } from './FeaturedIcon/FeaturedIcon.variants';
@@ -609,4 +627,33 @@ export const catalog: Record<string, () => ReactNode> = {
   HeatmapCell: () => <VariantMatrix variants={heatmapCellVariants} render={(p) => <div style={{ inlineSize: 'var(--sandbox-heatmap-cell-width)' }}><HeatmapCell {...p} count={p.severity === 'none' ? '–' : t('2', '٢')} aria-label={t(`${p.severity}, ${p.intensity}: 2 risks`, `${p.severity}، ${p.intensity}: ٢ مخاطر`)} /></div>} />,
   RadarLabel: () => <VariantMatrix variants={radarLabelVariants} render={(p) => <RadarLabel tone={p.tone} label={t('Strategy', 'الاستراتيجية')} value="86%" />} />,
   PillarWheelPoint: () => <VariantMatrix variants={pillarWheelPointVariants} render={(p) => <PillarWheelPoint {...p} label={t('Service Modernization', 'تحديث الخدمات')} value="47%" />} />,
+  BarChartColumn: () => <VariantMatrix variants={barChartColumnVariants} render={(p) => <div style={{ inlineSize: 'var(--sandbox-bar-column-width)' }}><BarChartColumn {...p} value={p.tone === 'error' ? 47 : p.tone === 'warning' ? 58 : 86} valueLabel={p.tone === 'error' ? '47%' : p.tone === 'warning' ? '58%' : '86%'} label={t('Trusted Infrastructure', 'البنية التحتية الموثوقة')} /></div>} />,
+  BarChart: () => <VariantMatrix variants={barChartVariants} render={(p) => <div style={{ inlineSize: 'var(--sandbox-chart-width)', maxInlineSize: '100%' }}><BarChartSample p={p} t={t} /></div>} />,
+  LineChart: () => <VariantMatrix variants={lineChartVariants} render={(p) => <div style={{ inlineSize: 'var(--sandbox-chart-width)', maxInlineSize: '100%' }}><LineChartSample points={p.points} t={t} /></div>} />,
+  PieChart: () => <VariantMatrix variants={pieChartVariants} render={(p) => <PieChartSample p={p} t={t} />} />,
+  RadarChart: () => <VariantMatrix variants={radarChartVariants} render={(p) => <RadarChartSample axes={p.axes} t={t} />} />,
+  StatusBarSegment: () => <VariantMatrix variants={statusBarSegmentVariants} render={(p) => <div style={{ display: 'flex', inlineSize: 'var(--sandbox-segment-preview-width)', blockSize: 'var(--sandbox-status-bar-height)' }}><StatusBarSegment tone={p.tone} value={1} /></div>} />,
+  StatusBar: () => (
+    <div style={{ inlineSize: 'var(--sandbox-status-bar-width)', maxInlineSize: '100%' }}>
+      <StatusBar label={t('Project schedule status', 'حالة الجدول الزمني للمشاريع')} valueLabel={t('Projects', 'المشاريع')} segments={[{ tone: 'completed', value: 6, label: t('Completed', 'مكتمل'), text: t('6', '٦') }, { tone: 'success', value: 16, label: t('On track', 'على المسار'), text: t('16', '١٦') }, { tone: 'warning', value: 8, label: t('At risk', 'معرّض للخطر'), text: t('8', '٨') }, { tone: 'error', value: 4, label: t('Off track', 'خارج المسار'), text: t('4', '٤') }, { tone: 'neutral', value: 6, label: t('Not started', 'لم يبدأ'), text: t('6', '٦') }]} />
+    </div>
+  ),
+  ComparisonBarRow: () => <VariantMatrix variants={comparisonBarRowVariants} render={(p) => <table style={{ inlineSize: 'var(--sandbox-comparison-width)', maxInlineSize: '100%', borderCollapse: 'separate', borderSpacing: 'var(--nl-space-md) 0' }}><tbody><ComparisonBarRowSample tone={p.varianceTone} t={t} /></tbody></table>} />,
+  ComparisonBarChart: () => (
+    <div style={{ inlineSize: 'var(--sandbox-comparison-width)', maxInlineSize: '100%' }}>
+      <ComparisonBarChart label={t('KPI target vs actual', 'المستهدف مقابل الفعلي للمؤشرات')}>
+        <ComparisonBarRowSample tone="error" t={t} />
+        <ComparisonBarRowSample tone="success" t={t} />
+        <ComparisonBarRowSample tone="neutral" t={t} />
+      </ComparisonBarChart>
+    </div>
+  ),
+  PillarWheel: () => <PillarWheelSample t={t} />,
+  ChartCard: () => (
+    <div style={{ inlineSize: 'var(--sandbox-chart-card-width)', maxInlineSize: '100%' }}>
+      <ChartCard title={t('Current vs Target Level', 'المستوى الحالي مقابل المستهدف')} legend={[t('Current Level', 'المستوى الحالي'), t('Target Level', 'المستوى المستهدف')]}>
+        <BarChartSample p={{ palette: 'series' }} t={t} />
+      </ChartCard>
+    </div>
+  ),
 };

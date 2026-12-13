@@ -1,0 +1,66 @@
+/*
+ * ComparisonBarRow — Figma 1685:936. Cells gap space.md: KPI 220 (no token) title font.bodyStrong.md text.primary + caption
+ * font.body.sm text.secondary; bars (fills) gap space.3xs: target 10 high chart.series.1, actual chart.series.2, width = value %,
+ * grid lines 1px chart.grid at 25 / 50 / 75%; variance 80 font.bodyStrong.md text.error / success / primary; status 120 Badge.
+ * Tokens only.
+ */
+.nl-comparison-bar-row > * {
+  padding: 0;
+  vertical-align: middle;
+  font-family: var(--nl-font-family-poppins);
+  text-align: start;
+}
+
+[dir='rtl'] .nl-comparison-bar-row > * { font-family: var(--nl-font-family-ibm-plex-sans-arabic); }
+
+.nl-comparison-bar-row__kpi { inline-size: var(--sandbox-comparison-kpi-width); font-weight: inherit; }
+
+.nl-comparison-bar-row__title,
+.nl-comparison-bar-row__caption { display: block; }
+
+.nl-comparison-bar-row__title {
+  color: var(--nl-text-primary);
+  font-size: var(--nl-font-size-14);
+  font-weight: var(--nl-font-weight-medium);
+  line-height: var(--nl-font-line-height-20);
+}
+
+.nl-comparison-bar-row__caption {
+  color: var(--nl-text-secondary);
+  font-size: var(--nl-font-size-13);
+  line-height: var(--nl-font-line-height-20);
+}
+
+[dir='rtl'] .nl-comparison-bar-row__caption { font-size: var(--nl-font-size-14); }
+
+.nl-comparison-bar-row__bars { position: relative; }
+
+.nl-comparison-bar-row__grid {
+  position: absolute;
+  inset-block: calc(-1 * var(--nl-space-xs));
+  inline-size: var(--nl-border-width-default);
+  background-color: var(--nl-chart-grid);
+}
+
+.nl-comparison-bar-row__track {
+  position: relative;
+  display: flex;
+  block-size: var(--sandbox-comparison-bar-height);
+}
+
+.nl-comparison-bar-row__track + .nl-comparison-bar-row__track { margin-block-start: var(--nl-space-3xs); }
+.nl-comparison-bar-row__target { background-color: var(--nl-chart-series-1); }
+.nl-comparison-bar-row__actual { background-color: var(--nl-chart-series-2); }
+
+.nl-comparison-bar-row__variance {
+  inline-size: var(--sandbox-comparison-variance-width);
+  font-size: var(--nl-font-size-14);
+  font-weight: var(--nl-font-weight-medium);
+  line-height: var(--nl-font-line-height-20);
+}
+
+.nl-comparison-bar-row__variance--error { color: var(--nl-text-error); }
+.nl-comparison-bar-row__variance--success { color: var(--nl-text-success); }
+.nl-comparison-bar-row__variance--neutral { color: var(--nl-text-primary); }
+
+.nl-comparison-bar-row__status { inline-size: var(--sandbox-comparison-status-width); }

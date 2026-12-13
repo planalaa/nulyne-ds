@@ -1,0 +1,7 @@
+/* StatusBarSegment — Figma 1673:996. Fills its share of the bar in the tone colour (shared tone map). Tokens only. */
+.nl-status-bar-segment {
+  flex-basis: 0;
+  min-inline-size: var(--nl-border-width-strong);
+  block-size: 100%;
+  background-color: var(--_tone);
+}

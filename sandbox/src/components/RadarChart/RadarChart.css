@@ -1,0 +1,32 @@
+/*
+ * RadarChart — Figma 1682:969. axes=5: 600 × 300 frame, rings at thirds; axes=8: 770 × 460, rings 25–100% with scale labels
+ * (font.body.2xs chart.axis). Rings and spokes 1px chart.grid; data fill chart.series.4 at 10% (no token) under a 2px
+ * chart.series.4 line; RadarLabels outside the points. Diameter and label offsets have no token. Tokens only.
+ */
+.nl-radar-chart__body {
+  --_d: var(--sandbox-radar-size);
+  --_label-offset-x: var(--sandbox-radar-label-offset-x);
+  --_label-offset-y: var(--sandbox-radar-label-offset-y);
+  position: relative;
+  inline-size: var(--_d);
+  block-size: var(--_d);
+  margin-block: var(--sandbox-radar-margin);
+  margin-inline: var(--sandbox-radar-margin-inline);
+}
+
+.nl-radar-chart--large .nl-radar-chart__body { --_d: var(--sandbox-radar-size-lg); }
+
+.nl-radar-chart__svg { display: block; inline-size: 100%; block-size: 100%; overflow: visible; }
+.nl-radar-chart__ring,
+.nl-radar-chart__spoke { fill: none; stroke: var(--nl-chart-grid); stroke-width: var(--nl-border-width-default); }
+.nl-radar-chart__fill { fill: var(--nl-chart-series-4); opacity: var(--sandbox-radar-fill-opacity); }
+.nl-radar-chart__line { fill: none; stroke: var(--nl-chart-series-4); stroke-width: var(--nl-border-width-strong); stroke-linejoin: round; }
+
+.nl-radar-chart__scale {
+  position: absolute;
+  left: 50%;
+  transform: translate(var(--nl-space-2xs), -50%);
+  font-size: var(--nl-font-size-11);
+}
+
+.nl-radar-chart__label { position: absolute; }
