@@ -10,3 +10,8 @@ node_modules/
 # Build output
 sandbox/dist/
 storybook-static/
+
+# Logs and local env
+*.log
+.env
+.env.*
