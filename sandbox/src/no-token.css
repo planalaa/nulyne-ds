@@ -176,4 +176,5 @@
   --sandbox-library-list-height: 420px; /* no token: LibraryPicker list scroll height */
   --sandbox-modal-preview-width: 784px; /* preview only: LibraryPicker frame 784 (Figma) */
   --sandbox-value-entry-col: 264px; /* no token: ValueEntryRow label / previous columns 264 (Figma) */
+  --sandbox-modal-icon: 40px; /* no token: Create New Strategy generating icon */
 }

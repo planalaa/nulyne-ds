@@ -1,0 +1,10 @@
+/* ValueEntryRow — Figma 1623:52028. Row gap space.md, padding-block space.xs; label block 264 (no token): label font.bodyStrong.sm + hint font.body.sm text.secondary; TextInput sm or value font.bodyStrong.md (Latin money); previous 264, font.body.sm text.secondary. Tokens only. */
+.nl-value-entry { display: flex; align-items: center; gap: var(--nl-space-md); padding-block: var(--nl-space-xs); font-family: var(--nl-font-family-poppins); }
+[dir='rtl'] .nl-value-entry { font-family: var(--nl-font-family-ibm-plex-sans-arabic); }
+.nl-value-entry__label-block { display: flex; flex-wrap: wrap; gap: var(--nl-space-2xs); flex-shrink: 0; inline-size: var(--sandbox-value-entry-col); }
+.nl-value-entry__label { color: var(--nl-text-primary); font-size: var(--nl-font-size-13); font-weight: var(--nl-font-weight-medium); line-height: var(--nl-font-line-height-20); }
+.nl-value-entry__hint, .nl-value-entry__previous { color: var(--nl-text-secondary); font-size: var(--nl-font-size-13); line-height: var(--nl-font-line-height-20); }
+.nl-value-entry__input, .nl-value-entry__value { flex: 1; }
+.nl-value-entry__value { color: var(--nl-text-primary); font-size: var(--nl-font-size-14); font-weight: var(--nl-font-weight-medium); line-height: var(--nl-font-line-height-20); }
+.nl-value-entry__previous { flex-shrink: 0; inline-size: var(--sandbox-value-entry-col); }
+[dir='rtl'] :is(.nl-value-entry__label, .nl-value-entry__hint, .nl-value-entry__previous) { font-size: var(--nl-font-size-14); }

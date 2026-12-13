@@ -269,14 +269,20 @@ The "Data display" page (142:85) sits under "— Patterns —" in Figma: 22 sets
 | 49 | ScalePreview | ScalePreview | 528:83 | 4 | P5 | committed |  |
 | 50 | LibraryItem | LibraryPicker | 580:282 | 16 | P5 | committed |  |
 | 51 | LibraryPicker | LibraryPicker | 581:820 | 8 | P5 | committed |  |
-| 52 | FormSection | FormPage | 638:253 | 4 | P6 | todo |  |
-| 53 | FormPage | FormPage | 639:436 | 2 | P6 | todo |  |
-| 54 | TableField | TableField | 888:44 | 4 | P6 | todo |  |
-| 55 | ToggleSection | ToggleSection | 888:287 | 6 | P6 | todo |  |
-| 56 | ValueEntryRow | ValueEntryRow | 1623:52028 | 4 | P6 | todo |  |
-| 57 | Composer | Composer | 1623:52085 | 2 | P6 | todo |  |
-| 58 | ModalForm | ModalForm | 523:2068 | 34 | P6 | todo |  |
-| 59 | ChangeElementDialog | ChangeElementDialog | 1138:38968 | 68 | P6 | todo |  |
+| 52 | FormSection | FormPage | 638:253 | 4 | P6 | committed |  |
+| 53 | FormPage | FormPage | 639:436 | 2 | P6 | committed |  |
+| 54 | TableField | TableField | 888:44 | 4 | P6 | committed |  |
+| 55 | ToggleSection | ToggleSection | 888:287 | 6 | P6 | committed |  |
+| 56 | ValueEntryRow | ValueEntryRow | 1623:52028 | 4 | P6 | committed |  |
+| 57 | Composer | Composer | 1623:52085 | 2 | P6 | committed |  |
+| 58 | ModalForm | ModalForm | 523:2068 | 34 | P6 | committed |  |
+| 59 | ChangeElementDialog | ChangeElementDialog | 1138:38968 | 68 | P6 | committed |  |
+
+### P6 notes (13 Dec)
+- **ModalForm and ChangeElementDialog** (D1 A): one shell each, every Figma variant driven by a config file (`ModalForm.config.tsx`: 17 forms; `ChangeElementDialog.config.tsx`: 8 elements × modes × forms = 34). Copy word for word in English; Arabic our own for most (Figma's RTL text sits in slots), for the content owner.
+- **Figma review** (reviewer agent): T1–T3, C2, C4, rule 6 pass; every combination has an LTR and an RTL variant. New F149–F154, F156; open for Alaa F148 (date inputs), F155 (section numbers); F26, F41, F68, F72, F78, F79, F82, F129, F137, F138 extended.
+- **Fixed while checking:** TextInput drew an empty add-on box when it had no icon or text (component fix); list items placed outside lists (LevelItem, ActivityItem, StepItem); the read-only published dialog is one focusable group, so it can be scrolled by keyboard; Arabic names beside EntityTags (tag keeps the Latin code).
+- **axe** (16 stories × 2): no Arabic below 14px in the pattern code; left F41, F68, the selected ChoiceCard tile label (Mustafa) and matrix-only landmarks. **Keyboard:** ModalForm and ChangeElementDialog — focus to the first field, Esc closes, focus returns to the trigger (LTR and RTL); ToggleSection switch named by its title, controls its content, Space turns it on.
 
 ### P5 notes (13 Dec)
 - **Figma review** (reviewer agent): T1–T3, C2, C4, rule 6 pass; GanttChart RTL mirrors in both layouts. New F143–F147; F9, F41, F64, F68, F71, F72, F78, F79, F82, F119, F129, F137, F138 extended. Known: F24 (`chart/band`), F27 (`chart/level/N`), F21 (`content=[filled,empty]`).

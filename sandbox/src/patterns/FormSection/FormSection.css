@@ -1,0 +1,6 @@
+/* FormSection — Figma 638:253. Panel comfortable; fields gap space.md; 2 columns gap space.md (wide fields span both). Tokens only. */
+.nl-form-section__fields { display: grid; gap: var(--nl-space-md); }
+.nl-form-section__fields--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.nl-form-section__wide { grid-column: 1 / -1; }
+.nl-form-section__row { display: flex; align-items: center; justify-content: space-between; gap: var(--nl-space-md); }
+.nl-form-section__row-label { color: var(--nl-text-primary); font-size: var(--nl-font-size-14); font-weight: var(--nl-font-weight-medium); line-height: var(--nl-font-line-height-20); }

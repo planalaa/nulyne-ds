@@ -1,0 +1,2 @@
+/* FormPage — Figma 639:436. Gap space.lg between header, sections (gap space.lg) and footer. Tokens only. */
+.nl-form-page, .nl-form-page__sections { display: flex; flex-direction: column; gap: var(--nl-space-lg); }

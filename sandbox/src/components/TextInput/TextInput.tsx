@@ -74,7 +74,7 @@ export function TextInput({
     <div className={cx('nl-field', 'nl-text-input', `nl-text-input--${type}`, `nl-text-input--${size}`, error && 'nl-text-input--error', disabled && 'nl-field--disabled nl-text-input--disabled', readOnly && 'nl-field--readonly nl-text-input--readonly', className)}>
       {hasLabel && <FieldLabel htmlFor={inputId} label={label} isRequired={isRequired} hasLabelMeta={hasLabelMeta} labelMeta={labelMeta} />}
       <div className="nl-text-input__field">
-        {type === 'default' && hasLeadingIcon && (hasAddonIcon || hasAddonText) && (
+        {type === 'default' && hasLeadingIcon && ((hasAddonIcon && LeadingIcon) || (hasAddonText && addonText != null)) && (
           <span className="nl-text-input__addon">
             {hasAddonIcon && LeadingIcon && <LeadingIcon className="nl-text-input__icon" aria-hidden="true" />}
             {hasAddonText && addonText != null && <span className="nl-text-input__addon-text">{addonText}</span>}

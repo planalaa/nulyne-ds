@@ -1,3 +1,17 @@
+import { FormSectionSample } from './FormSection/FormSection.preview';
+import { figmaVariants as formSectionVariants } from './FormSection/FormSection.variants';
+import { FormPageSample } from './FormPage/FormPage.preview';
+import { TableFieldSample } from './TableField/TableField.preview';
+import { figmaVariants as tableFieldVariants } from './TableField/TableField.variants';
+import { ToggleSectionSample } from './ToggleSection/ToggleSection.preview';
+import { figmaVariants as toggleSectionVariants } from './ToggleSection/ToggleSection.variants';
+import { ValueEntryRowSample } from './ValueEntryRow/ValueEntryRow.preview';
+import { figmaVariants as valueEntryVariants } from './ValueEntryRow/ValueEntryRow.variants';
+import { ComposerSample } from './Composer/Composer.preview';
+import { ModalFormSample } from './ModalForm/ModalForm.preview';
+import { figmaVariants as modalFormVariants } from './ModalForm/ModalForm.variants';
+import { ChangeElementDialogSample } from './ChangeElementDialog/ChangeElementDialog.preview';
+import { figmaVariants as changeDialogVariants } from './ChangeElementDialog/ChangeElementDialog.variants';
 import { GanttRowSample } from './GanttRow/GanttRow.preview';
 import { figmaVariants as ganttRowVariants } from './GanttRow/GanttRow.variants';
 import { LaneHeaderSample } from './LaneHeader/LaneHeader.preview';
@@ -174,4 +188,12 @@ export const patternCatalog: Record<string, () => ReactNode> = {
   ScalePreview: () => <VariantMatrix variants={scalePreviewVariants} render={(p) => <div style={w('--sandbox-feedback-width')}><ScalePreviewSample type={p.type} t={t} /></div>} />,
   LibraryItem: () => <VariantMatrix variants={libraryItemVariants} render={(p) => <div style={w('--sandbox-feedback-width')}><LibraryItemSample p={p} t={t} /></div>} />,
   LibraryPicker: () => <VariantMatrix variants={libraryPickerVariants} render={(p) => <div style={w('--sandbox-modal-preview-width')}><LibraryPickerSample state={p.state} t={t} /></div>} />,
+  FormSection: () => <VariantMatrix variants={formSectionVariants} render={(p) => <div style={w('--sandbox-content-width')}><FormSectionSample columns={p.columns} t={t} /></div>} />,
+  FormPage: () => <div style={w('--sandbox-content-width')}><FormPageSample t={t} /></div>,
+  TableField: () => <VariantMatrix variants={tableFieldVariants} render={(p) => <div style={w('--sandbox-feedback-width')}><TableFieldSample state={p.state} t={t} /></div>} />,
+  ToggleSection: () => <VariantMatrix variants={toggleSectionVariants} render={(p) => <div style={w('--sandbox-feedback-width')}><ToggleSectionSample p={p} t={t} /></div>} />,
+  ValueEntryRow: () => <VariantMatrix variants={valueEntryVariants} render={(p) => <div style={w('--sandbox-feedback-width')}><ValueEntryRowSample mode={p.mode} t={t} /></div>} />,
+  Composer: () => <div style={w('--sandbox-feedback-width')}><ComposerSample t={t} /></div>,
+  ModalForm: () => <VariantMatrix variants={modalFormVariants} render={(p) => <div style={w('--sandbox-content-width')}><ModalFormSample form={p.form} t={t} /></div>} />,
+  ChangeElementDialog: () => <VariantMatrix variants={changeDialogVariants} render={(p) => <div style={w('--sandbox-content-width')}><ChangeElementDialogSample p={p} t={t} /></div>} />,
 };

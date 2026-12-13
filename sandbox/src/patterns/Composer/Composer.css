@@ -1,0 +1,8 @@
+/* Composer — Figma 1623:52085. bg.infoSubtle, radius.md, padding space.md, gap space.xs: label font.label.md, row gap space.xs (TextInput iconInside md + Button primary md), note font.body.xs text.secondary. Tokens only. */
+.nl-composer { display: flex; flex-direction: column; gap: var(--nl-space-xs); padding: var(--nl-space-md); border-radius: var(--nl-radius-md); background-color: var(--nl-bg-info-subtle); font-family: var(--nl-font-family-poppins); }
+[dir='rtl'] .nl-composer { font-family: var(--nl-font-family-ibm-plex-sans-arabic); }
+.nl-composer__label { color: var(--nl-text-primary); font-size: var(--nl-font-size-14); font-weight: var(--nl-font-weight-medium); line-height: var(--nl-font-line-height-20); }
+.nl-composer__row { display: flex; gap: var(--nl-space-xs); }
+.nl-composer__input { flex: 1; }
+.nl-composer__note { color: var(--nl-text-secondary); font-size: var(--nl-font-size-12); line-height: var(--nl-font-line-height-16); }
+[dir='rtl'] .nl-composer__note { font-size: var(--nl-font-size-14); line-height: var(--nl-font-line-height-20); }

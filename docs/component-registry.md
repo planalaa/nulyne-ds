@@ -1045,9 +1045,23 @@ Sources: Figma bindings and text read 13 Dec (cx-team connector); handoff §7 (a
 | LibraryItem (580:282) | layout → `layout` · state=selected → `isSelected` + `onSelectedChange` (hover, focus are CSS) · title → `title` · hasBadges + tags → `tags` · hasDescription + description → `description` · hasMeta + metaLabel → `meta` · hasPreviewAction → `previewLabel` + `onPreview` |
 | LibraryPicker (581:820) | state → composition: results (`children`), noResults (`isEmpty` + `emptyTitle`), grouped (`filters` + `LibraryGroup`s), checklist (compact LibraryItems) · (code) `title`, `description`, `search`, `status`, `cancelLabel`, `addLabel`, `addDisabled` |
 
+## Patterns P6 · Forms and dialogs (13 Dec)
+
+| Set | Figma property → code prop |
+|---|---|
+| FormSection (638:253) | columns → `columns` · (Panel) `title`, `number`, `description` · fields → `children` (a field can span both columns with `nl-form-section__wide`) |
+| FormPage (639:436) | pageHeader → `header` · sections slot → `children` · hasFooter → `footer` (a `form` element) |
+| TableField (888:44) | title → `title` · hasCount → `count` · hasAddAction → `addLabel` + `onAdd` · table slot → `columns` (header cells) + `children` (rows) · state=empty → no children + `emptyText` · (code) `columnCount` |
+| ToggleSection (888:287) | checked → `checked` + `onCheckedChange` · state=disabled → `disabled` · title, hasDescription + description → same · hasStatus → `status` · hasAction → `action` · content slot → `children` (shown when on) |
+| ValueEntryRow (1623:52028) | mode → `mode` · label, hasHint + hint → same · value → `value` + `onValueChange` · (code) `currency` (the input addon) · hasPrevious + previous → `previous` |
+| Composer (1623:52085) | hasLabel + label → `label` · hasNote + note → `note` · (code) `placeholder`, `value`, `onValueChange`, `submitLabel`, `onPost` (a form; Enter posts) |
+| ModalForm (523:2068) | form → one configuration per form in `ModalForm.config.tsx` (size, title, body, submit); shell props `open`, `onClose`, `inline`, `size`, `title`, `secondaryAction`, `primaryAction`, `footer`; helpers `ModalFormColumns`, `StrategySplit`, `FormGroup` |
+| ChangeElementDialog (1138:38968) | element + form → fields from `elementFields()` in `ChangeElementDialog.config.tsx` · mode → `mode` (add / edit: reason; revise: `request` + response; published: banner, read-only, Close) · (code) `labels`, `published`, `size` |
+
 ## Not in Figma yet
 
 - **Menu `selection="none"`** (13 Dec, code only): an action menu — plain `menuitem`s, no checked state. Used by table row menus and Breadcrumb's hidden levels.
+- **TextInput add-on box** (13 Dec, fix): the `default` type draws its add-on only when it has an icon or text (it drew an empty box before).
 - **StatCard `iconTone`** (13 Dec): the tone of the exposed FeaturedIcon (an instance override in Figma).
 | Set | What the handoff asks for | Handoff section | Status |
 |---|---|---|---|

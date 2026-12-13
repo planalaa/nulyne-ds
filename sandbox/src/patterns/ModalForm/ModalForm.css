@@ -1,0 +1,49 @@
+/*
+ * ModalForm — Figma 523:2068. Body fields gap space.md. Columns (lg forms): 2 columns gap space.lg; aside with a bg.page preview box
+ * (radius.md, padding space.md). StrategySplit (xl): main (content gap space.lg, footer with a 1px border.subtle above, buttons at the
+ * end) and the context aside (bg.surfaceSunken, padding space.lg, details label font.body.sm text.secondary / value; Tip at the bottom).
+ * Group titles font.bodyStrong.md. Tokens only.
+ */
+.nl-modal-form { display: flex; flex-direction: column; gap: var(--nl-space-md); font-family: var(--nl-font-family-poppins); }
+[dir='rtl'] .nl-modal-form { font-family: var(--nl-font-family-ibm-plex-sans-arabic); }
+.nl-modal-form__columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--nl-space-lg); }
+.nl-modal-form__column { display: flex; flex-direction: column; gap: var(--nl-space-md); }
+.nl-modal-form__group { display: flex; flex-direction: column; gap: var(--nl-space-sm); }
+.nl-modal-form__group-title { color: var(--nl-text-primary); font-size: var(--nl-font-size-14); font-weight: var(--nl-font-weight-medium); line-height: var(--nl-font-line-height-20); }
+.nl-modal-form__preview { display: flex; flex-direction: column; gap: var(--nl-space-sm); padding: var(--nl-space-md); border-radius: var(--nl-radius-md); background-color: var(--nl-bg-page); }
+.nl-modal-form__muted { margin: 0; color: var(--nl-text-secondary); font-size: var(--nl-font-size-13); line-height: var(--nl-font-line-height-20); }
+.nl-modal-form__question { margin: 0; color: var(--nl-text-primary); font-size: var(--nl-font-size-14); line-height: var(--nl-font-line-height-20); }
+.nl-modal-form__inline { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--nl-space-sm); }
+.nl-modal-form__value-row { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto; align-items: end; gap: var(--nl-space-sm); }
+.nl-modal-form__level-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: end; gap: var(--nl-space-sm); padding: var(--nl-space-sm); border: var(--nl-border-width-default) solid var(--nl-border-subtle); border-radius: var(--nl-radius-md); }
+.nl-modal-form__level-row > .nl-modal-form__inline { grid-column: 2 / -1; }
+.nl-modal-form__grip { align-self: center; color: var(--nl-icon-subtle); inline-size: var(--nl-input-icon-size); block-size: var(--nl-input-icon-size); }
+.nl-modal-form__mapping { display: flex; flex-direction: column; gap: var(--nl-space-xs); margin: 0; padding: 0; list-style: none; }
+.nl-modal-form__mapping > li { inline-size: 100%; }
+.nl-modal-form__mapping-row { display: inline-flex; flex: 1; justify-content: space-between; gap: var(--nl-space-md); inline-size: 100%; }
+.nl-modal-form__mapping-code { color: var(--nl-text-secondary); font-family: var(--nl-font-family-poppins); font-size: var(--nl-font-size-14); }
+.nl-modal-form__range { display: grid; grid-template-columns: minmax(0, 1fr) auto auto auto auto; align-items: center; gap: var(--nl-space-xs); color: var(--nl-text-secondary); font-size: var(--nl-font-size-13); }
+.nl-modal-form__range > :first-child { color: var(--nl-text-primary); font-weight: var(--nl-font-weight-medium); }
+.nl-modal-form__split { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); margin: calc(-1 * var(--nl-space-lg)); }
+.nl-modal-form__main { display: flex; flex-direction: column; justify-content: space-between; min-block-size: 0; }
+.nl-modal-form__content { display: flex; flex-direction: column; gap: var(--nl-space-lg); padding: var(--nl-space-lg); }
+.nl-modal-form__heading { display: flex; flex-direction: column; gap: var(--nl-space-2xs); }
+.nl-modal-form__heading h3 { margin: 0; color: var(--nl-text-primary); font-size: var(--nl-font-size-18); font-weight: var(--nl-font-weight-semibold); line-height: var(--nl-font-line-height-24); }
+.nl-modal-form__heading p { margin: 0; color: var(--nl-text-secondary); font-size: var(--nl-font-size-14); line-height: var(--nl-font-line-height-20); }
+.nl-modal-form__footer { display: flex; justify-content: flex-end; gap: var(--nl-space-sm); padding: var(--nl-space-md) var(--nl-space-lg); border-block-start: var(--nl-border-width-default) solid var(--nl-border-subtle); }
+.nl-modal-form__footer > :first-child:not(:only-child) { margin-inline-end: auto; }
+.nl-modal-form__context { display: flex; flex-direction: column; justify-content: space-between; gap: var(--nl-space-lg); padding: var(--nl-space-lg); border-inline-start: var(--nl-border-width-default) solid var(--nl-border-subtle); background-color: var(--nl-bg-surface-sunken); }
+.nl-modal-form__details { display: flex; flex-direction: column; gap: var(--nl-space-md); margin: 0; }
+.nl-modal-form__details > div { display: flex; flex-direction: column; align-items: flex-start; gap: var(--nl-space-2xs); }
+.nl-modal-form__details dt { color: var(--nl-text-secondary); font-size: var(--nl-font-size-13); line-height: var(--nl-font-line-height-20); }
+.nl-modal-form__details dd { margin: 0; }
+.nl-modal-form__bottom { display: flex; flex-direction: column; gap: var(--nl-space-md); }
+.nl-modal-form__choices { display: flex; flex-direction: column; gap: var(--nl-space-sm); }
+.nl-modal-form__tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--nl-space-sm); }
+.nl-modal-form__generating { display: flex; flex-direction: column; align-items: center; gap: var(--nl-space-md); padding: var(--nl-space-xl) var(--nl-space-lg); text-align: center; }
+.nl-modal-form__generating > svg { inline-size: var(--sandbox-modal-icon); block-size: var(--sandbox-modal-icon); color: var(--nl-icon-accent); }
+.nl-modal-form__progress { display: flex; align-items: center; gap: var(--nl-space-sm); align-self: stretch; }
+.nl-modal-form__progress > :first-child { flex: 1; }
+.nl-modal-form__steps { display: flex; flex-direction: column; gap: var(--nl-space-xs); align-self: stretch; margin: 0; padding: 0; list-style: none; text-align: start; }
+.nl-modal-form__locked { display: flex; flex-direction: column; align-items: center; gap: var(--nl-space-xs); align-self: stretch; padding: var(--nl-space-lg); border: var(--nl-border-width-default) dashed var(--nl-border-default); border-radius: var(--nl-radius-md); color: var(--nl-text-secondary); }
+[dir='rtl'] :is(.nl-modal-form__muted, .nl-modal-form__details dt, .nl-modal-form__range) { font-size: var(--nl-font-size-14); }
