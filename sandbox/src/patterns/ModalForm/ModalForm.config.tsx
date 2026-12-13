@@ -14,9 +14,13 @@ import { ProgressBar } from '../../components/ProgressBar';
 import { Select } from '../../components/Select';
 import { SettingsLinkCard } from '../../components/SettingsLinkCard';
 import { StepItem } from '../../components/StepItem';
+import { TableCell } from '../../components/TableCell';
+import { TableHeaderCell } from '../../components/TableHeaderCell';
 import { TextInput } from '../../components/TextInput';
+import '../../components/shared/VisuallyHidden.css';
 import { Textarea } from '../../components/Textarea';
 import { LevelItem } from '../LevelItem';
+import { TableField } from '../TableField';
 import { QuestionFieldsSample } from '../QuestionFields/QuestionFields.preview';
 import { ProgramsToggle } from '../ToggleSection/ToggleSection.preview';
 import { ToggleSection } from '../ToggleSection';
@@ -55,7 +59,12 @@ function configuration(t: T, aligned: 'none' | 'goals' | 'programs'): ReactNode 
   return (
     <>
       <ToggleSection checked={aligned === 'goals'} title={t('Align with Organization Strategy', 'المواءمة مع استراتيجية المؤسسة')} description={t('Anchor this Strategy to organization-level Goals. Each picked Goal carries its parent Pillar and Mission so the alignment chain stays visible.', 'اربط هذه الاستراتيجية بأهداف المؤسسة. يحمل كل هدف مختار ركيزته ورسالته الأم لتبقى سلسلة المواءمة ظاهرة.')}>
-        <p className="nl-modal-form__muted">{t('Aligned Goals · 20 · Add Goal', 'الأهداف المواءمة، ٢٠، إضافة هدف')}</p>
+        <TableField title={t('Aligned Goals', 'الأهداف المواءمة')} count={t('20', '٢٠')} addLabel={t('Add Goal', 'إضافة هدف')} columnCount={4}
+          columns={<><TableHeaderCell>{t('Goal', 'الهدف')}</TableHeaderCell><TableHeaderCell>{t('Pillar', 'الركيزة')}</TableHeaderCell><TableHeaderCell>{t('Mission', 'الرسالة')}</TableHeaderCell><TableHeaderCell><span className="nl-visually-hidden">{t('Actions', 'الإجراءات')}</span></TableHeaderCell></>}>
+          {([['G3 Modernize Digital Service Channels', '\u200FG3 تحديث قنوات الخدمات الرقمية', 'P3 Digital Innovation', '\u200FP3 الابتكار الرقمي', 'M1 Distinguished Sports Journeys', '\u200FM1 رحلات رياضية متميزة'], ['G8 Deploy Predictive Analytics Platform', '\u200FG8 إطلاق منصة التحليلات التنبؤية', 'P4 Channels & Communications', '\u200FP4 القنوات والاتصال', 'M2 Digital Frameworks', '\u200FM2 الأطر الرقمية']] as const).map(([g, ga, pl, pa, m, ma]) => (
+            <tr key={g}><TableCell text={t(g, ga)} /><TableCell type="link"><Link href="#pillar">{t(pl, pa)}</Link></TableCell><TableCell type="link"><Link href="#mission">{t(m, ma)}</Link></TableCell><TableCell type="actions" /></tr>
+          ))}
+        </TableField>
       </ToggleSection>
       <ProgramsToggle t={t} checked={aligned === 'programs'} />
       <Select size="lg" label={t('Assessment', 'التقييم')} isRequired placeholder={t('Select Assessment', 'اختر التقييم')} options={[]} hasHelperText helperText={t('Choose the assessment model from NOMA for this workshop (if available)', 'اختر نموذج التقييم من NOMA لهذه الورشة (إن وُجد)')} />
@@ -102,7 +111,7 @@ export function modalFormConfig(form: ModalFormVariantProps['form'], t: T): Form
     case 'createPillar': return simple(t, ['Create New Pillar', 'إنشاء ركيزة جديدة'], ['Create Pillar', 'إنشاء الركيزة'], <><TextInput size="lg" label={t('Pillar Name', 'اسم الركيزة')} isRequired placeholder={t('Pillar Name', 'اسم الركيزة')} /><Textarea label={t('Description', 'الوصف')} placeholder={t('Enter Pillar Description', 'أدخل وصف الركيزة')} /><Select size="lg" label={t('Structure Type', 'نوع الهيكل')} isRequired value="dq" options={[{ value: 'dq', label: t('Dimensions → Questions', 'الأبعاد ← الأسئلة') }]} /></>);
     case 'changePassword': return simple(t, ['Change Password', 'تغيير كلمة المرور'], ['Submit', 'إرسال'], <><TextInput size="lg" type="default" inputMode="text" autoComplete="current-password" label={t('Old Password', 'كلمة المرور القديمة')} isRequired placeholder={t('Enter Old Password', 'أدخل كلمة المرور القديمة')} /><TextInput size="lg" autoComplete="new-password" label={t('New Password', 'كلمة المرور الجديدة')} isRequired placeholder={t('Enter New Password', 'أدخل كلمة المرور الجديدة')} /><TextInput size="lg" autoComplete="new-password" label={t('Confirm New Password', 'تأكيد كلمة المرور الجديدة')} isRequired placeholder={t('Enter New Password to Confirm', 'أدخل كلمة المرور الجديدة للتأكيد')} /></>);
     case 'createList': return simple(t, ['Create New List', 'إنشاء قائمة جديدة'], ['Create List', 'إنشاء القائمة'], <><TextInput size="lg" label={t('List Name', 'اسم القائمة')} isRequired placeholder={t('Enter List Name', 'أدخل اسم القائمة')} /><Textarea label={t('Description', 'الوصف')} placeholder={t('Enter List Description', 'أدخل وصف القائمة')} /></>);
-    case 'createContact': return simple(t, ['Create a Contact', 'إنشاء جهة اتصال'], ['Create', 'إنشاء'], <><TextInput size="lg" label={t('Full Name', 'الاسم الكامل')} isRequired placeholder={t('Enter Name', 'أدخل الاسم')} /><TextInput size="lg" inputMode="email" label={t('Email', 'البريد الإلكتروني')} isRequired placeholder={t('Enter Email', 'أدخل البريد الإلكتروني')} /><Select size="lg" label={t('Choose List', 'اختر القائمة')} value="m" options={[{ value: 'm', label: t('Marketing Specialists', 'أخصائيو التسويق') }]} /></>);
+    case 'createContact': return simple(t, ['Create a contact', 'إنشاء جهة اتصال'], ['Create', 'إنشاء'], <><TextInput size="lg" label={t('Full Name', 'الاسم الكامل')} isRequired placeholder={t('Enter Name', 'أدخل الاسم')} /><TextInput size="lg" inputMode="email" label={t('Email', 'البريد الإلكتروني')} isRequired placeholder={t('Enter Email', 'أدخل البريد الإلكتروني')} /><Select size="lg" label={t('Choose List', 'اختر القائمة')} value="m" options={[{ value: 'm', label: t('Marketing Specialists', 'أخصائيو التسويق') }]} /></>);
     case 'createScoreScaleRange':
     case 'createScoreScaleFixed': {
       const fixed = form === 'createScoreScaleFixed';
@@ -164,7 +173,7 @@ export function modalFormConfig(form: ModalFormVariantProps['form'], t: T): Form
       return { size: 'xl', split: true, title: t('Create New Strategy', 'إنشاء استراتيجية جديدة'), body: (
         <StrategySplit heading={t('Select Workshop To Continue', 'اختر ورشة للمتابعة')} description={t('Choose your workshop to make the AI build your strategy', 'اختر ورشتك ليبني الذكاء الاصطناعي استراتيجيتك')} footer={stepFooter(t)} details={context(t, ['Marketing', 'التسويق'])} bottom={<>{newWorkshop(t)}{tipAi(t)}</>}>
           <TextInput size="lg" type="iconInside" hasLabel={false} aria-label={t('Search workshops', 'ابحث في الورش')} hasLeadingIcon leadingIcon={Search} placeholder={t('Search workshops...', 'ابحث في الورش...')} />
-          <div className="nl-modal-form__choices" role="radiogroup" aria-label={t('Workshops', 'الورش')}>{ws.map(([en, a, d, da, n, on]) => <ChoiceCard key={en} type="radio" name="ws" checked={on} label={t(en, a)} description={t(`Completed ${d} · ${n} Participants`, `اكتملت ${da}، ${ar(n)} مشاركًا`)} />)}</div>
+          <div className="nl-modal-form__choices" role="radiogroup" aria-label={t('Workshops', 'الورش')}>{ws.map(([en, a, d, da, n, on]) => <ChoiceCard key={en} type="radio" name="ws" checked={on} label={t(en, a)} description={t(`Completed ${d}`, `اكتملت ${da}`)} hasBadge badge={<Badge variant="outline">{t(`${n} Participants`, `${ar(n)} مشاركًا`)}</Badge>} />)}</div>
         </StrategySplit>
       ) };
     }

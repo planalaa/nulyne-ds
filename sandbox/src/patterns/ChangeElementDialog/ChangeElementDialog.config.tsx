@@ -33,26 +33,28 @@ function Raci({ t, level = 'department' }: { t: T; level?: 'department' | 'emplo
     </TableField>
   );
 }
-function Kpis({ t, title, rows, freq = false, year = true, add }: { t: T; title: [string, string]; rows: [string, string, string, string, string, string, string][]; freq?: boolean; year?: boolean; add: [string, string] }) {
-  const cols = 3 + (year ? 1 : 0) + (freq ? 1 : 0) + 2;
+type KpiRow = [string, string, string, string, string, string, string, string?];
+/** One KPI table shape for every element (handoff §7 RecordForm): KPI · Definition · Baseline · Target · Target Year · Measurement Frequency · actions. */
+function Kpis({ t, title, rows, add }: { t: T; title: [string, string]; rows: KpiRow[]; add: [string, string] }) {
   return (
-    <TableField title={t(...title)} count={t(String(rows.length), '٠١٢٣٤٥٦٧٨٩'[rows.length])} addLabel={t(...add)} columnCount={cols}
-      columns={<><H>{t('KPI', 'المؤشر')}</H><H>{t('Definition', 'التعريف')}</H><H>{t('Baseline Value', 'القيمة الأساسية')}</H><H>{t('Target Value', 'القيمة المستهدفة')}</H>{year && <H>{t('Target Year', 'سنة الاستهداف')}</H>}{freq && <H>{t('Measurement Frequency', 'دورية القياس')}</H>}<Blank t={t} /></>}>
-      {rows.map(([en, a, den, dar, base, target, extra]) => (
+    <TableField title={t(...title)} count={t(String(rows.length), '٠١٢٣٤٥٦٧٨٩'[rows.length])} addLabel={t(...add)} columnCount={7}
+      columns={<><H>{t('KPI', 'المؤشر')}</H><H>{t('Definition', 'التعريف')}</H><H>{t('Baseline Value', 'القيمة الأساسية')}</H><H>{t('Target Value', 'القيمة المستهدفة')}</H><H>{t('Target Year', 'سنة الاستهداف')}</H><H>{t('Measurement Frequency', 'دورية القياس')}</H><Blank t={t} /></>}>
+      {rows.map(([en, a, den, dar, base, target, year, freq = 'Quarterly']) => (
         <tr key={en}>
           <TableCell type="twoLine" title={t(en, a)} />
           <TableCell text={t(den, dar)} />
           <TableCell type="input" value={base} suffix="%" fieldLabel={t(`Baseline of ${en}`, `القيمة الأساسية لـ${a}`)} />
           <TableCell type="input" value={target} suffix="%" fieldLabel={t(`Target of ${en}`, `القيمة المستهدفة لـ${a}`)} />
-          {(year || freq) && <TableCell type="input" value={extra} fieldLabel={t(`${freq ? 'Frequency' : 'Target year'} of ${en}`, `${freq ? 'دورية' : 'سنة استهداف'} ${a}`)} />}
+          <TableCell type="input" value={year} fieldLabel={t(`Target year of ${en}`, `سنة استهداف ${a}`)} />
+          <TableCell type="select" value={freq} options={['Live', 'Monthly', 'Quarterly', 'Yearly'].map((f) => ({ value: f, label: t(f, { Live: 'مباشر', Monthly: 'شهري', Quarterly: 'ربع سنوي', Yearly: 'سنوي' }[f] as string) }))} fieldLabel={t(`Measurement frequency of ${en}`, `دورية قياس ${a}`)} />
           <TableCell type="actions" />
         </tr>
       ))}
     </TableField>
   );
 }
-const kpiAdoption: [string, string, string, string, string, string, string] = ['Digital adoption rate', 'معدّل التبنّي الرقمي', 'Share of priority services accessed via digital channels.', 'نسبة الخدمات ذات الأولوية المقدّمة عبر القنوات الرقمية.', '34', '84', '2030'];
-const kpiCsat: [string, string, string, string, string, string, string] = ['Service satisfaction score', 'درجة الرضا عن الخدمات', 'Average CSAT across all beneficiary touchpoints (0–100).', 'متوسط رضا المتعاملين عبر كل نقاط التواصل (0–100).', '34', '84', '2028'];
+const kpiAdoption: KpiRow = ['Digital adoption rate', 'معدّل التبنّي الرقمي', 'Share of priority services accessed via digital channels.', 'نسبة الخدمات ذات الأولوية المقدّمة عبر القنوات الرقمية.', '34', '84', '2030'];
+const kpiCsat: KpiRow = ['Service satisfaction score', 'درجة الرضا عن الخدمات', 'Average CSAT across all beneficiary touchpoints (0–100).', 'متوسط رضا المتعاملين عبر كل نقاط التواصل (0–100).', '34', '84', '2028'];
 
 function Chips({ t, items, label }: { t: T; items: [string, string, boolean][]; label: [string, string] }) {
   const [sel, setSel] = useState(items.filter((i) => i[2]).map((i) => i[0]));
@@ -100,11 +102,11 @@ export function elementFields(p: ChangeElementDialogVariantProps, t: T): ReactNo
         <Textarea label={t('Description', 'الوصف')} defaultValue={t('Adopt frontier digital frameworks across the sports value chain.', 'تبنّي أطر رقمية رائدة عبر سلسلة القيمة الرياضية.')} />
         <TextInput size="lg" label={t('Strategic Objective Statement', 'بيان الهدف الاستراتيجي')} defaultValue={t('Become the digital benchmark for sports authorities in the region by 2030.', 'أن نصبح المرجع الرقمي للجهات الرياضية في المنطقة بحلول 2030.')} />
         <Select size="lg" label={t('Priority Level', 'مستوى الأولوية')} value="high" options={[{ value: 'high', label: t('High', 'عالية') }]} />
-        {add && status(t)}
+        {status(t)}
       </FormSection>
       <FormSection number={2} title={t('Structure and Alignment', 'الهيكل والمواءمة')}>{multi(t, ['Linked Missions', 'الرسالات المرتبطة'], [['M1', 'M1 · ' + t('Distinguished Sports Journeys', 'رحلات رياضية متميزة')], ['M2', 'M2']])}</FormSection>
       <FormSection number={3} title={t('Ownership and Governance', 'الملكية والحوكمة')}><Raci t={t} /></FormSection>
-      <FormSection number={4} title={t('Performance', 'الأداء')}><Kpis t={t} title={['KPIs · from KPI Library', 'المؤشرات، من مكتبة المؤشرات']} add={['Add KPI', 'إضافة مؤشر']} freq rows={[['Digital Channel Adoption', 'تبنّي القنوات الرقمية', '% of services delivered digitally', 'نسبة الخدمات المقدّمة رقميًا', '35', '85', 'Quarterly'], ['e-Service Availability', 'جاهزية الخدمات الإلكترونية', '% uptime of digital service stack', 'نسبة تشغيل منظومة الخدمات الرقمية', '35', '85', 'Live']]} /></FormSection>
+      <FormSection number={4} title={t('Performance', 'الأداء')}><Kpis t={t} title={['KPIs · from KPI Library', 'المؤشرات، من مكتبة المؤشرات']} add={['Add KPI', 'إضافة مؤشر']} rows={[['Digital Channel Adoption', 'تبنّي القنوات الرقمية', '% of services delivered digitally', 'نسبة الخدمات المقدّمة رقميًا', '35', '85', '2030', 'Quarterly'], ['e-Service Availability', 'جاهزية الخدمات الإلكترونية', '% uptime of digital service stack', 'نسبة تشغيل منظومة الخدمات الرقمية', '35', '85', '2028', 'Live']]} /></FormSection>
     </>;
     case 'goal': return <>
       <FormSection number={1} title={t('Core Fields', 'الحقول الأساسية')}>
@@ -140,7 +142,7 @@ export function elementFields(p: ChangeElementDialogVariantProps, t: T): ReactNo
           </TableField>
         )}
       </FormSection>
-      <FormSection number={3} title={t('Performance', 'الأداء')}><Kpis t={t} title={['Enabler KPIs · inherited from linked Goals', 'مؤشرات الممكّن، موروثة من الأهداف المرتبطة']} add={['Add KPI', 'إضافة مؤشر']} year={false} freq rows={[{ ...kpiAdoption }, { ...kpiCsat }].map((r) => [r[0], r[1], r[2], r[3], '34', '74', 'Monthly'] as [string, string, string, string, string, string, string])} /></FormSection>
+      <FormSection number={3} title={t('Performance', 'الأداء')}><Kpis t={t} title={['Enabler KPIs · inherited from linked Goals', 'مؤشرات الممكّن، موروثة من الأهداف المرتبطة']} add={['Add KPI', 'إضافة مؤشر']} rows={[{ ...kpiAdoption }, { ...kpiCsat }].map((r) => [r[0], r[1], r[2], r[3], '34', '74', r[6], 'Monthly'] as KpiRow)} /></FormSection>
     </>;
     case 'initiative': return <>
       <FormSection number={1} title={t('Core Fields', 'الحقول الأساسية')}>
@@ -163,7 +165,7 @@ export function elementFields(p: ChangeElementDialogVariantProps, t: T): ReactNo
         <Textarea label={t('Key Risks', 'المخاطر الرئيسية')} defaultValue={t('• Legacy data quality could delay migration milestones by 2–3 months\n• Talent gap in cloud-native engineering across the Ministry', '• قد تؤخّر جودة البيانات القديمة مراحل النقل ٢–٣ أشهر\n• فجوة مهارات في الهندسة السحابية في الوزارة')} />
         <Textarea label={t('Mitigation Plan', 'خطة التخفيف')} defaultValue={t('• Pre-migration data cleansing sprint (Q2 2026)\n• Strategic partnership with a regional cloud engineering firm', '• دورة تنقية بيانات قبل النقل (الربع الثاني ٢٠٢٦)\n• شراكة استراتيجية مع شركة هندسة سحابية إقليمية')} />
       </FormSection>
-      <FormSection number={6} title={t('Performance', 'الأداء')}><Kpis t={t} title={['KPIs · inherited from linked Goals', 'المؤشرات، موروثة من الأهداف المرتبطة']} add={['Add KPI', 'إضافة مؤشر']} rows={[kpiAdoption, kpiCsat].map((r) => [r[0], r[1], r[2], r[3], '34', '94', r[6]] as [string, string, string, string, string, string, string])} /></FormSection>
+      <FormSection number={6} title={t('Performance', 'الأداء')}><Kpis t={t} title={['KPIs · inherited from linked Goals', 'المؤشرات، موروثة من الأهداف المرتبطة']} add={['Add KPI', 'إضافة مؤشر']} rows={[kpiAdoption, kpiCsat].map((r) => [r[0], r[1], r[2], r[3], '34', '94', r[6]] as KpiRow)} /></FormSection>
       <FormSection number={7} title={t('Ownership & Governance', 'الملكية والحوكمة')}><Raci t={t} /></FormSection>
     </>;
     case 'project': return <>
@@ -193,7 +195,7 @@ export function elementFields(p: ChangeElementDialogVariantProps, t: T): ReactNo
         <Textarea label={t('Risks', 'المخاطر')} defaultValue={t('Legacy data quality may delay migration milestones by 2–3 months. Talent gap in cloud-native engineering.', 'قد تؤخّر جودة البيانات القديمة مراحل النقل ٢–٣ أشهر. فجوة مهارات في الهندسة السحابية.')} />
         <Textarea label={t('Issues', 'المشكلات')} defaultValue={t('Identity Hub vendor delivery slipped 3 weeks (resolution in progress).', 'تأخّر تسليم مورّد مركز الهوية ٣ أسابيع (المعالجة جارية).')} />
       </FormSection>
-      <FormSection number={8} title={t('Performance', 'الأداء')}><Kpis t={t} title={['KPIs · inherited from linked Initiative', 'المؤشرات، موروثة من المبادرة المرتبطة']} add={['Add KPI', 'إضافة مؤشر']} rows={[kpiAdoption, kpiCsat].map((r) => [r[0], r[1], r[2], r[3], '34', '74', r[6]] as [string, string, string, string, string, string, string])} /></FormSection>
+      <FormSection number={8} title={t('Performance', 'الأداء')}><Kpis t={t} title={['KPIs · inherited from linked Initiative', 'المؤشرات، موروثة من المبادرة المرتبطة']} add={['Add KPI', 'إضافة مؤشر']} rows={[kpiAdoption, kpiCsat].map((r) => [r[0], r[1], r[2], r[3], '34', '74', r[6]] as KpiRow)} /></FormSection>
       <FormSection number={9} title={t('Enablers', 'الممكّنات')}>
         <ToggleSection checked title={t('Has Enablers', 'لديه ممكّنات')} description={t('Enabler KPIs · multi-select from related Goal Enablers', 'مؤشرات الممكّنات، اختيار متعدد من ممكّنات الأهداف المرتبطة')}>
           <Kpis t={t} title={['Enabler KPIs', 'مؤشرات الممكّنات']} add={['Add Enabler KPI', 'إضافة مؤشر ممكّن']} rows={[['Employee engagement score', 'درجة ارتباط الموظفين', 'Strategic', 'استراتيجي', '34', '84', '2030'], ['Process automation coverage', 'تغطية أتمتة العمليات', 'Strategic', 'استراتيجي', '34', '84', '2030']]} />

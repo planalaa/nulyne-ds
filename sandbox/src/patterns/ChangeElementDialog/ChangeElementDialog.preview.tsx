@@ -5,7 +5,7 @@ import type { ChangeElementDialogVariantProps } from './ChangeElementDialog.vari
 type T = (en: string, ar: string) => string;
 /** One Figma variant, in place. Arabic our own (Figma's RTL text sits in slots), for the content owner. */
 export function ChangeElementDialogSample({ p, t, open = true, inline = true, onClose = () => {} }: { p: ChangeElementDialogVariantProps; t: T; open?: boolean; inline?: boolean; onClose?: () => void }) {
-  const small = p.element === 'aspiration' || p.element === 'mission';
+  const small = p.element === 'aspiration' || p.element === 'mission' || p.element === 'value'; // Modal md for aspiration, mission, value (handoff §9)
   return (
     <ChangeElementDialog open={open} inline={inline} onClose={onClose} mode={p.mode} size={small ? 'md' : 'lg'} title={dialogTitle(p, t)}
       labels={{ reason: t('Reason for this change', 'سبب هذا التغيير'), reasonPlaceholder: t('Explain the reason…', 'اشرح السبب…'), cancel: t('Cancel', 'إلغاء'), save: p.mode === 'revise' ? t('Save revision & response', 'حفظ المراجعة والرد') : t('Save to package', 'حفظ في الحزمة'), close: t('Close', 'إغلاق'), response: t('How did you address the feedback?', 'كيف عالجت الملاحظات؟'), responsePlaceholder: t('Describe how you addressed the feedback…', 'صف كيف عالجت الملاحظات…') }}
