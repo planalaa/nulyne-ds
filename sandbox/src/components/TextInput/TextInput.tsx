@@ -4,12 +4,15 @@ import { cx } from '../shared/cx';
 import { FieldLabel, FieldMessage } from '../shared/FieldLabel';
 import type { TextInputVariantProps } from './TextInput.variants';
 import './TextInput.css';
+import { IconButton } from '../IconButton';
+import { useReadOnly } from '../shared/readOnly';
 
 export interface TextInputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'size' | 'type'> {
   /** The input element (e.g. to focus it from an action). */
   ref?: Ref<HTMLInputElement>;
-  /** Code only: a button at the end of the field (e.g. the date pattern's "Choose date" IconButton). */
-  trailingAction?: ReactNode;
+  /** Code only: makes Figma's `trailingIcon` a button (an IconButton) with this click handler and name, e.g. the date pattern's "Choose date". Not rendered inside a read-only form. */
+  onTrailingIconClick?: () => void;
+  trailingIconLabel?: string;
   /** Figma `label` / `labelAr`. */
   label?: ReactNode;
   /** Figma `hasLabel`. Without a visible label, pass `aria-label`. */
@@ -59,7 +62,8 @@ export function TextInput({
   size = 'md',
   hasLeadingIcon = true,
   hasAddonIcon = true,
-  trailingAction,
+  onTrailingIconClick,
+  trailingIconLabel,
   leadingIcon: LeadingIcon,
   hasAddonText = false,
   addonText,
@@ -72,6 +76,7 @@ export function TextInput({
   ...rest
 }: TextInputProps) {
   const autoId = useId();
+  const inReadOnlyForm = useReadOnly();
   const inputId = id ?? autoId;
   const messageId = `${inputId}-message`;
   const hasMessage = Boolean(error) || (hasHelperText && helperText != null);
@@ -106,8 +111,10 @@ export function TextInput({
           aria-describedby={hasMessage ? messageId : undefined}
           {...rest}
         />
-        {hasTrailingIcon && TrailingIcon && <TrailingIcon className="nl-text-input__icon" aria-hidden="true" />}
-        {trailingAction && <span className="nl-text-input__action">{trailingAction}</span>}
+        {hasTrailingIcon && TrailingIcon && !onTrailingIconClick && <TrailingIcon className="nl-text-input__icon" aria-hidden="true" />}
+        {hasTrailingIcon && TrailingIcon && onTrailingIconClick && !inReadOnlyForm && (
+          <span className="nl-text-input__action"><IconButton variant="ghost" size="sm" icon={TrailingIcon} aria-label={trailingIconLabel ?? ''} onClick={onTrailingIconClick} /></span>
+        )}
       </div>
       <FieldMessage id={messageId} error={error} hasHelperText={hasHelperText} helperText={helperText} />
     </div>

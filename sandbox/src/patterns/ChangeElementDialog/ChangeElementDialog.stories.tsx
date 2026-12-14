@@ -14,7 +14,8 @@ function Live({ g }: { g: G }) {
   return <><Button onClick={() => setOpen(true)}>{t('Add goal', 'إضافة هدف')}</Button><ChangeElementDialogSample p={{ element: 'goal', mode: 'add', form: 'default' }} t={t} open={open} inline={false} onClose={() => setOpen(false)} /></>;
 }
 const box = { inlineSize: 'var(--sandbox-content-width)', maxInlineSize: '100%' };
-const meta = preview.meta({ title: 'Patterns/Forms and dialogs/ChangeElementDialog', component: ChangeElementDialog, args: { open: true, onClose: () => {}, mode: 'add', title: '', children: null, labels: { reason: '', reasonPlaceholder: '', cancel: '', save: '', close: '' } }, render: (_a, { globals }) => <Live g={globals} /> });
+const meta = preview.meta({
+  parameters: { docs: { description: { component: 'Date fields: TextInput pattern with a "Choose date" button (focuses the field). **Calendar popover: not built.**' } } }, title: 'Patterns/Forms and dialogs/ChangeElementDialog', component: ChangeElementDialog, args: { open: true, onClose: () => {}, mode: 'add', title: '', children: null, labels: { reason: '', reasonPlaceholder: '', cancel: '', save: '', close: '' } }, render: (_a, { globals }) => <Live g={globals} /> });
 /** A trigger that opens the dialog (focus moves in, is trapped, Esc closes, focus returns). */
 export const Default = meta.story({});
 /** All 34 Figma variants (without dir), in place. */

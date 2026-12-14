@@ -10,6 +10,7 @@ import { cx } from '../shared/cx';
 import { useIsRtl } from '../shared/useIsRtl';
 import type { TableCellType, TableCellVariantProps } from './TableCell.variants';
 import './TableCell.css';
+import { useReadOnly } from '../shared/readOnly';
 
 export interface TableCellProps extends Omit<TdHTMLAttributes<HTMLTableCellElement>, 'title' | 'onChange' | 'align'> {
   /** Figma `type`. */
@@ -72,6 +73,7 @@ export function TableCell(props: TableCellProps) {
   const [ref, isRtl] = useIsRtl<HTMLTableCellElement>();
   const l = isRtl ? { view: 'عرض', del: 'حذف', print: 'طباعة', more: 'إجراءات أخرى' } : { view: 'View', del: 'Delete', print: 'Print', more: 'More actions' };
   const cap = caption && <span className={cx('nl-table-cell__caption', `nl-table-cell__caption--${captionTone}`)}>{caption}</span>;
+  const inReadOnlyForm = useReadOnly();
   let content: ReactNode;
   switch (type) {
     case 'avatar':
@@ -99,7 +101,7 @@ export function TableCell(props: TableCellProps) {
       );
       break;
     case 'actions':
-      content = (
+      content = inReadOnlyForm ? null : (
         <span className="nl-table-cell__actions">
           <IconButton variant="brandSubtle" size="sm" icon={Eye} aria-label={l.view} onClick={onView} />
           <IconButton variant="errorSubtle" size="sm" icon={Trash2} aria-label={l.del} onClick={onDelete} />
@@ -108,7 +110,7 @@ export function TableCell(props: TableCellProps) {
       );
       break;
     case 'menu':
-      content = <IconButton variant="brandSubtle" size="sm" icon={EllipsisVertical} aria-label={l.more} aria-haspopup="menu" onClick={onMenu} />;
+      content = inReadOnlyForm ? null : <IconButton variant="brandSubtle" size="sm" icon={EllipsisVertical} aria-label={l.more} aria-haspopup="menu" onClick={onMenu} />;
       break;
     case 'progress':
       content = <ProgressBar className="nl-table-cell__grow" size="sm" value={progress} aria-label={fieldLabel} />;

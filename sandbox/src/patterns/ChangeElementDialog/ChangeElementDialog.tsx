@@ -4,6 +4,7 @@ import { Button } from '../../components/Button';
 import { Modal } from '../../components/Modal';
 import { Textarea } from '../../components/Textarea';
 import type { ChangeMode } from './ChangeElementDialog.variants';
+import { ReadOnlyContext } from '../../components/shared/readOnly';
 import './ChangeElementDialog.css';
 
 export interface ChangeElementDialogProps {
@@ -44,8 +45,9 @@ export function ChangeElementDialog({ open, onClose, inline, mode, title, childr
 }
 
 /**
- * Published = read-only, not disabled (handoff §9): inputs and textareas get `readOnly`; buttons, select triggers and checkboxes
- * get `aria-disabled` and do not act. Everything stays focusable and is read by screen readers.
+ * Published = read-only, not disabled (handoff §9). Inside, components render values only (ReadOnlyContext: no Add, Remove,
+ * Edit, row actions or "Choose date"). Inputs and textareas get `readOnly`; comboboxes, checkboxes, radio groups and switches get
+ * `aria-readonly="true"` (ARIA 1.2) and do not change. Everything stays focusable; screen readers say "read-only", not "dimmed".
  */
 function ReadOnlyFields({ label, children }: { label?: string; children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -53,18 +55,23 @@ function ReadOnlyFields({ label, children }: { label?: string; children: ReactNo
     const root = ref.current;
     if (!root) return;
     root.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input:not([type=checkbox]):not([type=radio]), textarea').forEach((el) => { el.readOnly = true; el.setAttribute('aria-readonly', 'true'); });
-    root.querySelectorAll<HTMLElement>('button, input[type=checkbox], input[type=radio], [role=combobox], [role=tab]').forEach((el) => el.setAttribute('aria-disabled', 'true'));
+    root.querySelectorAll<HTMLElement>(READONLY_ROLES).forEach((el) => { el.setAttribute('aria-readonly', 'true'); el.removeAttribute('aria-disabled'); });
+    // System-managed fields (Status, Duration, Prioritization) are disabled while editing; in a read-only form they read like the rest.
+    root.querySelectorAll<HTMLElement>('[disabled]').forEach((el) => { el.removeAttribute('disabled'); if (el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement) el.readOnly = true; el.setAttribute('aria-readonly', 'true'); el.closest('.nl-field--disabled')?.classList.remove('nl-field--disabled', 'nl-text-input--disabled', 'nl-select--disabled'); });
   });
-  const isAction = (t: EventTarget) => t instanceof HTMLElement && !!t.closest('button, input[type=checkbox], input[type=radio], [role=combobox], [role=tab], label');
-  const block = (e: MouseEvent) => { if (isAction(e.target)) { e.preventDefault(); e.stopPropagation(); } };
+  const isControl = (t: EventTarget) => t instanceof HTMLElement && !!t.closest(`${READONLY_ROLES}, label`);
+  const block = (e: MouseEvent) => { if (isControl(e.target)) { e.preventDefault(); e.stopPropagation(); } };
   const blockKeys = (e: KeyboardEvent) => {
     const t = e.target as HTMLElement;
     if (t.matches('input:not([type=checkbox]):not([type=radio]), textarea')) return;
-    if (isAction(t) && ['Enter', ' ', 'ArrowDown', 'ArrowUp', 'ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) { e.preventDefault(); e.stopPropagation(); }
+    if (isControl(t) && ['Enter', ' ', 'ArrowDown', 'ArrowUp', 'ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) { e.preventDefault(); e.stopPropagation(); }
   };
   return (
-    <div ref={ref} className="nl-change-dialog__readonly" role="group" aria-label={label} onClickCapture={block} onKeyDownCapture={blockKeys}>
-      <div className="nl-change-dialog__fields">{children}</div>
-    </div>
+    <ReadOnlyContext.Provider value={true}>
+      <div ref={ref} className="nl-change-dialog__readonly" role="group" aria-label={label} onClickCapture={block} onKeyDownCapture={blockKeys}>
+        <div className="nl-change-dialog__fields">{children}</div>
+      </div>
+    </ReadOnlyContext.Provider>
   );
 }
+const READONLY_ROLES = '[role=combobox], input[type=checkbox], input[type=radio], [role=radiogroup], [role=switch]';
