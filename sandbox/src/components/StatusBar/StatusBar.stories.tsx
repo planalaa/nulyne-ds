@@ -5,11 +5,11 @@ import { StatusBar } from './StatusBar';
 
 type G = Record<string, unknown>;
 export const statusSample = (g: G) => [
-  { tone: 'completed' as const, value: 6, label: sample(g, 'Completed', 'مكتمل'), text: sample(g, '6', '٦') },
-  { tone: 'success' as const, value: 16, label: sample(g, 'On track', 'على المسار'), text: sample(g, '16', '١٦') },
-  { tone: 'warning' as const, value: 8, label: sample(g, 'At risk', 'معرّض للخطر'), text: sample(g, '8', '٨') },
-  { tone: 'error' as const, value: 4, label: sample(g, 'Off track', 'خارج المسار'), text: sample(g, '4', '٤') },
-  { tone: 'neutral' as const, value: 6, label: sample(g, 'Not started', 'لم يبدأ'), text: sample(g, '6', '٦') },
+  { tone: 'completed' as const, value: 6, label: sample(g, 'Completed', 'مكتمل'), text: sample(g, '6', '6') },
+  { tone: 'success' as const, value: 16, label: sample(g, 'On track', 'على المسار'), text: sample(g, '16', '16') },
+  { tone: 'warning' as const, value: 8, label: sample(g, 'At risk', 'معرّض للخطر'), text: sample(g, '8', '8') },
+  { tone: 'error' as const, value: 4, label: sample(g, 'Off track', 'خارج المسار'), text: sample(g, '4', '4') },
+  { tone: 'neutral' as const, value: 6, label: sample(g, 'Not started', 'لم يبدأ'), text: sample(g, '6', '6') },
 ];
 const bar = (g: G) => (
   <div style={{ inlineSize: 'var(--sandbox-status-bar-width)', display: 'grid', gap: 'var(--nl-space-md)' }}>

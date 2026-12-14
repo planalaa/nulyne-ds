@@ -5,7 +5,7 @@ import { MetricCard } from './MetricCard';
 import { figmaVariants } from './MetricCard.variants';
 
 type G = Record<string, unknown>;
-const copy = (g: G) => ({ label: sample(g, 'Project status', 'حالة المشروع'), value: sample(g, 'At risk', 'معرّض للخطر'), detail: sample(g, '3 KPIs behind target', '٣ مؤشرات متأخرة') });
+const copy = (g: G) => ({ label: sample(g, 'Project status', 'حالة المشروع'), value: sample(g, 'At risk', 'معرّض للخطر'), detail: sample(g, '3 KPIs behind target', '3 مؤشرات متأخرة') });
 const width = { inlineSize: 'var(--nl-filter-bar-search-max-width)' };
 const meta = preview.meta({ title: 'Components/Activity & RACI/MetricCard', component: MetricCard, args: { tone: 'neutral', surface: 'card', hasDetail: true }, render: (args, { globals }) => <div style={width}><MetricCard {...args} {...copy(globals)} /></div> });
 export const Default = meta.story({});

@@ -26,18 +26,18 @@ type Status = 'completed' | 'inProgress' | 'draft' | 'cancelled';
 type Row = { en: string; ar: string; status: Status; score?: string; start?: [string, string]; end?: [string, string]; done?: number };
 
 const D = '10 / 10 / 2026';
-const DAR = '١٠ / ١٠ / ٢٠٢٦';
+const DAR = '10 / 10 / 2026';
 const rows: Row[] = [
-  { en: 'Q2 2026 Organizational Assessment', ar: 'التقييم المؤسسي للربع الثاني ٢٠٢٦', status: 'completed', score: '3.5', start: ['10:34 AM', '١٠:٣٤ ص'], end: ['12:14 AM', '١٢:١٤ ص'], done: 76 },
-  { en: 'Q1 2026 Leadership Assessment', ar: 'تقييم القيادة للربع الأول ٢٠٢٦', status: 'completed', score: '4.2', start: ['10:34 AM', '١٠:٣٤ ص'], end: ['10:34 AM', '١٠:٣٤ ص'], done: 49 },
-  { en: 'Technology & Innovation Deep Dive', ar: 'تحليل معمّق للتقنية والابتكار', status: 'inProgress', start: ['10:34 AM', '١٠:٣٤ ص'], end: ['10:34 AM', '١٠:٣٤ ص'], done: 27 },
-  { en: 'Q4 2025 Annual Assessment', ar: 'التقييم السنوي للربع الرابع ٢٠٢٥', status: 'completed', score: '3.7', start: ['10:34 AM', '١٠:٣٤ ص'], end: ['10:34 AM', '١٠:٣٤ ص'], done: 86 },
-  { en: 'Customer Experience Focus Group', ar: 'مجموعة تركيز تجربة العملاء', status: 'completed', score: '3.8', start: ['10:34 AM', '١٠:٣٤ ص'], end: ['10:34 AM', '١٠:٣٤ ص'], done: 50 },
-  { en: 'Operations Efficiency Review', ar: 'مراجعة كفاءة العمليات', status: 'draft', start: ['10:34 AM', '١٠:٣٤ ص'], end: ['10:34 AM', '١٠:٣٤ ص'], done: 71 },
-  { en: 'Technology & Innovation Deep Dive', ar: 'تحليل معمّق للتقنية والابتكار', status: 'inProgress', start: ['10:34 AM', '١٠:٣٤ ص'], end: ['10:34 AM', '١٠:٣٤ ص'], done: 69 },
-  { en: 'Q4 2025 Annual Assessment', ar: 'التقييم السنوي للربع الرابع ٢٠٢٥', status: 'completed', score: '3.7', start: ['10:34 AM', '١٠:٣٤ ص'], end: ['10:34 AM', '١٠:٣٤ ص'], done: 21 },
+  { en: 'Q2 2026 Organizational Assessment', ar: 'التقييم المؤسسي للربع الثاني 2026', status: 'completed', score: '3.5', start: ['10:34 AM', '10:34 ص'], end: ['12:14 AM', '12:14 ص'], done: 76 },
+  { en: 'Q1 2026 Leadership Assessment', ar: 'تقييم القيادة للربع الأول 2026', status: 'completed', score: '4.2', start: ['10:34 AM', '10:34 ص'], end: ['10:34 AM', '10:34 ص'], done: 49 },
+  { en: 'Technology & Innovation Deep Dive', ar: 'تحليل معمّق للتقنية والابتكار', status: 'inProgress', start: ['10:34 AM', '10:34 ص'], end: ['10:34 AM', '10:34 ص'], done: 27 },
+  { en: 'Q4 2025 Annual Assessment', ar: 'التقييم السنوي للربع الرابع 2025', status: 'completed', score: '3.7', start: ['10:34 AM', '10:34 ص'], end: ['10:34 AM', '10:34 ص'], done: 86 },
+  { en: 'Customer Experience Focus Group', ar: 'مجموعة تركيز تجربة العملاء', status: 'completed', score: '3.8', start: ['10:34 AM', '10:34 ص'], end: ['10:34 AM', '10:34 ص'], done: 50 },
+  { en: 'Operations Efficiency Review', ar: 'مراجعة كفاءة العمليات', status: 'draft', start: ['10:34 AM', '10:34 ص'], end: ['10:34 AM', '10:34 ص'], done: 71 },
+  { en: 'Technology & Innovation Deep Dive', ar: 'تحليل معمّق للتقنية والابتكار', status: 'inProgress', start: ['10:34 AM', '10:34 ص'], end: ['10:34 AM', '10:34 ص'], done: 69 },
+  { en: 'Q4 2025 Annual Assessment', ar: 'التقييم السنوي للربع الرابع 2025', status: 'completed', score: '3.7', start: ['10:34 AM', '10:34 ص'], end: ['10:34 AM', '10:34 ص'], done: 21 },
   { en: 'Customer Experience Focus Group', ar: 'مجموعة تركيز تجربة العملاء', status: 'cancelled' },
-  { en: 'Operations Efficiency Review', ar: 'مراجعة كفاءة العمليات', status: 'draft', start: ['10:34 AM', '١٠:٣٤ ص'], end: ['10:34 AM', '١٠:٣٤ ص'], done: 44 },
+  { en: 'Operations Efficiency Review', ar: 'مراجعة كفاءة العمليات', status: 'draft', start: ['10:34 AM', '10:34 ص'], end: ['10:34 AM', '10:34 ص'], done: 44 },
 ];
 
 const statusBadge = { completed: ['success', 'Completed', 'مكتمل'], inProgress: ['info', 'In Progress', 'قيد التنفيذ'], draft: ['neutral', 'Draft', 'مسودة'], cancelled: ['error', 'Cancelled', 'ملغى'] } as const;
@@ -107,11 +107,11 @@ export function AssessmentHistory({ isRtl }: { isRtl: boolean }) {
           search={{ label: t('Search', 'بحث'), placeholder: t('Enter Text', 'أدخل نصاً'), value: query, onChange: setQuery }}
           onReset={() => { setQuery(''); setStatus('all'); setRange('all'); setSort('name'); }}
         >
-          <Select size="lg" label={t('Date Range', 'النطاق الزمني')} value={range} onChange={(v) => setRange(String(v))} options={[{ value: 'all', label: t('All Time', 'كل الأوقات') }, { value: '30', label: t('Last 30 days', 'آخر ٣٠ يوماً') }, { value: 'year', label: t('This year', 'هذا العام') }]} />
+          <Select size="lg" label={t('Date Range', 'النطاق الزمني')} value={range} onChange={(v) => setRange(String(v))} options={[{ value: 'all', label: t('All Time', 'كل الأوقات') }, { value: '30', label: t('Last 30 days', 'آخر 30 يوماً') }, { value: 'year', label: t('This year', 'هذا العام') }]} />
           <Select size="lg" label={t('Sort By', 'ترتيب حسب')} value={sort} onChange={(v) => setSort(String(v))} options={[{ value: 'name', label: t('Assessment Name', 'اسم التقييم') }, { value: 'start', label: t('Start date', 'تاريخ البدء') }]} />
           <Select size="lg" label={t('Status', 'الحالة')} value={status} onChange={(v) => setStatus(String(v))} options={[{ value: 'all', label: t('All Status', 'جميع الحالات') }, ...(['completed', 'inProgress', 'draft', 'cancelled'] as const).map((s) => ({ value: s, label: t(statusBadge[s][1], statusBadge[s][2]) }))]} />
         </FilterBar>
-        <DataPanel aria-label={t('Assessment history', 'سجل التقييمات')} resultCount={t(`${count} assessments`, `${count.toLocaleString('ar-EG')} تقييمات`)} pagination={<Pagination page={page} pageCount={12} onPageChange={setPage} />}>
+        <DataPanel aria-label={t('Assessment history', 'سجل التقييمات')} resultCount={t(`${count} assessments`, `${count} تقييمات`)} pagination={<Pagination page={page} pageCount={12} onPageChange={setPage} />}>
           <table>
             <caption className="nl-visually-hidden">{t('Assessment history', 'سجل التقييمات')}</caption>
             <thead>

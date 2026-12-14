@@ -327,7 +327,7 @@ Accessibility: arrow "→" / "←" is `aria-hidden`; visually hidden "changed fr
 | Figma property | Kind | Code prop | Type | Default | Notes |
 |---|---|---|---|---|---|
 | label / labelAr | text | `label` | `ReactNode` | — | `font.bodyStrong.xs`. |
-| date / dateAr | text | `date` | `ReactNode` | — | `font.body.2xs`. Dates use Arabic-Indic digits in RTL (content). |
+| date / dateAr | text | `date` | `ReactNode` | — | `font.body.2xs`. Dates in Latin digits in RTL too (Mustafa #23, 13 Dec). |
 | status | variant | `status` | `'published' \| 'due' \| 'missing' \| 'notRequired' \| 'notEnded' \| 'outside'` | `'published'` | Fill / border / text per status (Figma). Width 96 (no token). |
 | hasDraft | boolean | `hasDraft` | `boolean` | `false` | 8 dot `bg.info` in the top end corner, inset `space.2xs`. |
 | hasCount, count / countAr | boolean + text | `hasCount`, `count` | `boolean`, `string` | `false`, — | Pill `bg.info`, `font.label.xs text.inverse`, in the top end corner. |
@@ -410,7 +410,7 @@ Accessibility: `role="tab"`, `aria-selected`, roving `tabIndex` (Tabs owns the t
 ### PaginationItem (147:63, page Pagination) — batch 4
 | Figma property | Kind | Code prop | Type | Default | Notes |
 |---|---|---|---|---|---|
-| label / labelAr | text | `children` | `ReactNode` | — | `font.body.md`. Page numbers as content (Figma RTL uses Arabic-Indic). |
+| label / labelAr | text | `children` | `ReactNode` | — | `font.body.md`. Page numbers as content, Latin digits (Mustafa #23; Figma RTL changed 13 Dec). |
 | position | variant | — | — | — | From `:first-child` / `:last-child` in Pagination (shared borders, `radius.md` outer corners), like ButtonGroupItem. |
 | state | variant | — and `isSelected`, `disabled` | `boolean` | `false` | selected = current page: `bg.brand` + `text.onPrimary`, `aria-current="page"`; disabled native; hover `bg.surfaceSunken`, focus `bg.surface` + ring are CSS. |
 
@@ -783,7 +783,7 @@ Sources: Figma bindings read 12 Dec (every variant's structure; inner parts of t
 ### Pagination (147:94, page Pagination) — batch 8
 | Figma property | Kind | Code prop | Type | Default | Notes |
 |---|---|---|---|---|---|
-| (dir only) | — | `page`, `pageCount`, `onPageChange` | `number` | — | Handoff: `<nav aria-label="Pagination">`, Previous · pages · Next (PaginationItems), `aria-current="page"`; more than 7 pages: 1 … p−1 p p+1 … last; the ellipsis isn't clickable; Previous / Next disabled at the ends. Page numbers are counts (Arabic-Indic in Arabic via `Intl`). |
+| (dir only) | — | `page`, `pageCount`, `onPageChange` | `number` | — | Handoff: `<nav aria-label="Pagination">`, Previous · pages · Next (PaginationItems), `aria-current="page"`; more than 7 pages: 1 … p−1 p p+1 … last; the ellipsis isn't clickable; Previous / Next disabled at the ends. Page numbers in Latin digits in both languages (Mustafa #23, 14 Dec). |
 
 ### Stepper (152:68, page Stepper) — batch 8
 | Figma property | Kind | Code prop | Type | Default | Notes |
@@ -1065,10 +1065,10 @@ Sources: Figma bindings and text read 13 Dec (cx-team connector); handoff §7 Fo
 ## Not in Figma yet
 
 - **Menu `selection="none"`** (13 Dec, code only): an action menu — plain `menuitem`s, no checked state. Used by table row menus and Breadcrumb's hidden levels.
-- **Date field = TextInput pattern** (13 Dec; handoff §5, 12 Nov: not a new component): TextInput `iconInside` without a leading icon + Figma `hasTrailingIcon` + `trailingIcon` (calendar) made a button: `onTrailingIconClick` + `trailingIconLabel` "Choose date" (IconButton ghost sm, inline end; not rendered in read-only forms). Format "dd / mm / yyyy" (as the Strategy reference), shown in the page's digits (Arabic-Indic in RTL, F148); typing accepts either digit set; impossible dates show an error on blur. Behaviour: `useDateField()` in `components/shared/dateField.ts`; helpers in `digits.ts`; preview sample `patterns/FormSection/dateFieldSample.tsx`. "Choose date" focuses and selects the field. **Calendar popover: not built** (front-end meeting list).
+- **Date field = TextInput pattern** (13 Dec; handoff §5, 12 Nov: not a new component): TextInput `iconInside` without a leading icon + Figma `hasTrailingIcon` + `trailingIcon` (calendar) made a button: `onTrailingIconClick` + `trailingIconLabel` "Choose date" (IconButton ghost sm, inline end; not rendered in read-only forms). Format "dd / mm / yyyy" (as the Strategy reference), shown in Latin digits in both languages (Mustafa #23, 14 Dec; replaces F148); typing accepts either digit set; impossible dates show an error on blur. Behaviour: `useDateField()` in `components/shared/dateField.ts`; helpers in `digits.ts`; preview sample `patterns/FormSection/dateFieldSample.tsx`. "Choose date" focuses and selects the field. **Calendar popover: not built** (front-end meeting list).
 - **TextInput `onTrailingIconClick`, `trailingIconLabel`, `ref`** (13 Dec, code only; renamed from `trailingAction` to Figma's `trailingIcon` names): Figma's `trailingIcon` (default `icon/x`, an icon swap) becomes an IconButton when a click handler is given; `ref` reaches the input.
 - **Read-only forms** (13 Dec, code only, `components/shared/readOnly.ts`): inside `ReadOnlyContext` (published ChangeElementDialog) TableCell `actions` / `menu`, TableField Add, TextInput trailing buttons, selectable chips and score Tabs render as values only; controls get `aria-readonly`, not `aria-disabled`.
-- **Panel `number`** (13 Dec): shown in Arabic-Indic in RTL (ordinals, F155).
+- **Panel `number`** (13 Dec): Latin digits in both languages (Mustafa #23, 14 Dec; replaces F155).
 - **TextInput add-on box** (13 Dec, fix): the `default` type draws its add-on only when it has an icon or text (it drew an empty box before).
 - **StatCard `iconTone`** (13 Dec): the tone of the exposed FeaturedIcon (an instance override in Figma).
 | Set | What the handoff asks for | Handoff section | Status |

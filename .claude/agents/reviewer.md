@@ -15,6 +15,8 @@ You review one item in the NuLyne Design System file (`RngKUPOsHTpz8bVBrAzQ7M`):
 
 ## Read-only rule for use_figma
 You may use `use_figma` only to read (bindings, styles, properties, descriptions).
+
+Descriptions: read `descriptionMarkdown`; fall back to `description` only if `descriptionMarkdown` is empty. The plain `description` getter always shows "&", "<" and ">" as `&amp;`, `&lt;` and `&gt;`, so never report those as escape codes when they come from `description`.
 - Read-only scripts only. Never set, create, delete, rename, move, detach, resize, bind or edit anything: no assignments to node properties, no `create*`, `remove()`, `set*`, `setBoundVariable`, `appendChild`, `insertChild`, `detachInstance`, `combineAsVariants`, `setPluginData`, `figma.notify`, `loadFontAsync`.
 - Return data with `return`. Return compact strings and counts, not whole objects.
 - Pages: `await page.loadAsync()`, or `await figma.setCurrentPageAsync(page)` at most once per script.

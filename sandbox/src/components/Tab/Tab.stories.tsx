@@ -19,7 +19,7 @@ const meta = preview.meta({
   args: { value: 'overview', variant: 'segmented', hasLeadingIcon: false, hasCount: false },
   render: (args, { globals }) => (
     <InTabs selected>
-      <Tab {...args} label={sample(globals as G, 'Overview', 'نظرة عامة')} leadingIcon={LayoutDashboard} count={sample(globals as G, '3', '٣')} />
+      <Tab {...args} label={sample(globals as G, 'Overview', 'نظرة عامة')} leadingIcon={LayoutDashboard} count={sample(globals as G, '3', '3')} />
     </InTabs>
   ),
 });

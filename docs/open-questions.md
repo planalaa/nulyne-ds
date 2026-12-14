@@ -1,20 +1,20 @@
 # Open questions
 
 ## Mustafa (review page "Review · v0.6", FigJam section 9)
-- **A · Accessibility (one question, all contrast findings below):** #26 Contrast pack (replaces the separate #1 `border/input`, #2 `text/subtle`, #3 StatCard info items; they are folded in).
-- **B · Changes from the references:** #4 field labels Medium 14 · #5 Button secondary label #005974 · #6 soft Alert buttons · #7 selected card `bg.unread` · #8 Modal sm 560 · #9 Create New Strategy as a split modal · #10 FilterPanel · #11 Toast (reverses "Alert replaces Toast").
+- **A · Accessibility (one question, all contrast findings below):** #26 Contrast pack. Rows 1–3 answered by Mustafa 13 Dec (#1–3: revert to AA-passing tokens, applied); rows 3 (QuestionItem "Q1", F130) and 4–11 still open.
+- ~~**B · Changes from the references:** #4–11~~ — **kept as built (Mustafa, 13 Dec).** #9: include scrolling, keyboard and small screens in final QA.
 - **E · Undecided copy:** #27 date field error text (see below).
-- **C · Sets to approve:** #12 Change Package · #13 Strategy Elements (EntityTag "PR") · #14 Strategy Details, Dashboard, Analysis · #25 library check fixes.
-- **D · Open:** #16 naming convention · #17 phase plan (durations, deliverables, acceptance, milestones) · #23 Arabic digits (A keep our rule / B all Arabic-Indic). Visible case (Alaa, 12 Dec): CountBadge keeps Latin digits in RTL (a 16px badge can't hold a 14px Arabic digit); the Arabic-Indic count is in the button's accessible name (TopBar bell).
+- ~~**C · Sets to approve:**~~ — **#12, #13 (keep `PR`), #25 approved; #14 approved with changes (Campus + Strategy Timeline follow reference 7784:32477 — compared 13 Dec, matches) (Mustafa, 13 Dec).**
+- **D · Open:** #17 phase plan (durations, deliverables, acceptance, milestones) — Alaa. Closed 13 Dec: #16 naming approved · ~~#23 Arabic digits~~ → **Latin 0–9 for all numbers in Arabic and English UI** (rules.md; the CountBadge case and the Arabic count in the bell's name are now plain Latin too).
 
 ### #26 Contrast pack — for Mustafa (collected 13 Dec; measured with axe in the sandbox and by the reviewer in Figma)
 WCAG 2.1 AA: text 4.5:1 (3:1 at 18px / 14px bold), UI parts and graphics 3:1. Light unless noted. Grouped by token pair; each line lists where it shows.
 
 | # | Pair | Ratio | Where (audit) |
 |---|---|---|---|
-| 1 | `border/input` #D9D9D9 on `bg/surface` | 1.41:1 Light · #435369 on `bg/surface` 2.0:1 Dark | every input border (UI, 3:1) — TagInput review 11 Dec |
-| 2 | `text/subtle` #6C7B90 | 4.12:1 on `bg.page` · 4.3:1 on `bg.surface` | CardText subtitle; LibraryItem compact meta |
-| 3 | `text/infoSubtle` on `bg/surface` | 2.95:1 (14px) | QuestionItem "Q1" (F130); StatCard `tone=info` Light colours |
+| 1 ✅ answered 13 Dec: gray/400 Light (3.95:1), primary/400 Dark (3.72:1) | `border/input` #D9D9D9 on `bg/surface` | 1.41:1 Light · #435369 on `bg/surface` 2.0:1 Dark | every input border (UI, 3:1) — TagInput review 11 Dec |
+| 2 ✅ answered 13 Dec: primary/500 Light (7.84:1), Dark unchanged | `text/subtle` #6C7B90 | 4.12:1 on `bg.page` · 4.3:1 on `bg.surface` | CardText subtitle; LibraryItem compact meta |
+| 3 ◐ StatCard half answered 13 Dec (label `text/secondary`, value `text/info`); QuestionItem "Q1" (F130) open | `text/infoSubtle` on `bg/surface` | 2.95:1 (14px) | QuestionItem "Q1" (F130); StatCard `tone=info` Light colours |
 | 4 | `text.link` #0081A1 | 4.32:1 on `bg.page` · 4.13:1 on `bg.surfaceSunken` · 3.68:1 hover / 3.32:1 pressed on `bg.selected` · 3.32:1 on `bg.infoSubtle` | Link default, Button outline / link labels, PageHeader back link, FilterPanel "Clear all", GanttChart "Open Q1–Q3", TableCell score values (F41) |
 | 5 | `text.secondary` on tints | 4.23:1 on `bg.infoSubtle` · 4.4 / 4.23:1 on `bg.primarySubtle` · 3.75:1 on the brand tint | FileUpload dragOver hint, tinted Card / MetricCard labels, MaturityStateCard, DetailItem highlight, ProgressTreeItem, GanttRow labelled meta, Composer note (F68) |
 | 6 | `text.infoStrong` on `bg.infoSubtle` | 3.32:1 (13px) | ChoiceCard `type=tile` selected label (F96) |

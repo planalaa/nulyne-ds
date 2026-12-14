@@ -8,7 +8,7 @@ type T = (en: string, ar: string) => string;
 export function ProgramsField({ t, state = 'filled' }: { t: T; state?: TableFieldVariantProps['state'] }) {
   const rows: [string, string, string][] = [['Vision 2030', 'رؤية 2030', '20'], ['National Digital Transformation Program', 'برنامج التحول الرقمي الوطني', '15'], ['Quality of Life Program', 'برنامج جودة الحياة', '10']];
   return (
-    <TableField title={t('Contributing Programs', 'البرامج المساهمة')} count={state === 'empty' ? t('0', '٠') : t('3', '٣')} addLabel={t('Add Program', 'إضافة برنامج')} columnCount={3}
+    <TableField title={t('Contributing Programs', 'البرامج المساهمة')} count={state === 'empty' ? t('0', '0') : t('3', '3')} addLabel={t('Add Program', 'إضافة برنامج')} columnCount={3}
       columns={<><TableHeaderCell>{t('Program', 'البرنامج')}</TableHeaderCell><TableHeaderCell>{t('Contribution Weight', 'وزن المساهمة')}</TableHeaderCell><TableHeaderCell><span className="nl-visually-hidden">{t('Actions', 'الإجراءات')}</span></TableHeaderCell></>}
       emptyText={t('No programs added yet.', 'لم تُضف أي برامج بعد.')}>
       {state === 'empty' ? undefined : rows.map(([en, ar, w]) => <tr key={en}><TableCell text={t(en, ar)} /><TableCell type="input" value={w} suffix="%" fieldLabel={t(`Weight of ${en}`, `وزن ${ar}`)} /><TableCell type="actions" /></tr>)}

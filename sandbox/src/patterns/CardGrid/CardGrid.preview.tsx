@@ -18,7 +18,7 @@ export function CardGridSample({ columns, t }: { columns: 2 | 3; t: (en: string,
     <Card key={i}>
       <CardHeader title={t('Q2 2026 Organizational Assessment', 'التقييم المؤسسي للربع الثاني 2026')} badge={<Badge tone="info">{t('In Progress', 'قيد التنفيذ')}</Badge>} hasMenu />
       <CardText>{t('NOMA Maturity Model', 'نموذج نضج NOMA')}</CardText>
-      <CardMeta><CardMetaItem icon={Calendar} label={t('Apr 1 – Jun 30, 2026', '١ أبريل – ٣٠ يونيو ٢٠٢٦')} /><CardMetaItem icon={Users} label={t('24 participants', '٢٤ مشاركاً')} /></CardMeta>
+      <CardMeta><CardMetaItem icon={Calendar} label={t('Apr 1 – Jun 30, 2026', '1 أبريل – 30 يونيو 2026')} /><CardMetaItem icon={Users} label={t('24 participants', '24 مشاركاً')} /></CardMeta>
       <CardProgress label={t('Completion', 'نسبة الإنجاز')} value={60} />
       <CardDivider />
       <CardActions><Button variant="secondary" size="lg" hasTrailingIcon trailingIcon={ChevronRight}>{t('View details', 'عرض التفاصيل')}</Button></CardActions>

@@ -8,8 +8,8 @@ import { figmaVariants } from './CardMeta.variants';
 type G = Record<string, unknown>;
 const items = (g: G) => (
   <>
-    <CardMetaItem label={sample(g, '7 Pillars', '٧ محاور')} />
-    <CardMetaItem label={sample(g, '150 Questions', '١٥٠ سؤالاً')} />
+    <CardMetaItem label={sample(g, '7 Pillars', '7 محاور')} />
+    <CardMetaItem label={sample(g, '150 Questions', '150 سؤالاً')} />
   </>
 );
 const meta = preview.meta({ title: 'Components/Card/CardMeta', component: CardMeta, args: { layout: 'row' }, render: (args, { globals }) => <CardMeta {...args}>{items(globals)}</CardMeta> });

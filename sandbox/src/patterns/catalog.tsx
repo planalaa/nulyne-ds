@@ -138,13 +138,13 @@ export const patternCatalog: Record<string, () => ReactNode> = {
           <DetailSection columns={p.columns} title={t('Workshop Overview', 'نظرة عامة على الورشة')}>
             <DetailItem label={t('Assessment', 'التقييم')}>{t('CMMI Development v2.0', 'CMMI للتطوير الإصدار 2.0')}</DetailItem>
             <DetailItem label={t('Facilitator', 'الميسّر')}>{t('Sarah Chen', 'سارة تشين')}</DetailItem>
-            <DetailItem label={t('Date', 'التاريخ')}>{t('Apr 1, 2026', '١ أبريل ٢٠٢٦')}</DetailItem>
+            <DetailItem label={t('Date', 'التاريخ')}>{t('Apr 1, 2026', '1 أبريل 2026')}</DetailItem>
           </DetailSection>
         </div>
       )}
     />
   ),
-  FeedbackNote: () => <div style={w('--sandbox-feedback-width')}><FeedbackNote title={t('Reviewer requested a correction', 'طلب المراجع تصحيحاً')} status={<Badge tone="success">{t('Response recorded', 'تم تسجيل الرد')}</Badge>} message={t('Align the target with the national benchmark.', 'يرجى مواءمة المستهدف مع المعيار الوطني.')} meta={t('Khalid · Strategy Office · 12 Jun', 'خالد، مكتب الاستراتيجية، ١٢ يونيو')} response={{ title: t('Sara’s response', 'رد سارة'), text: t('Added the phased path from 2026 to 2028.', 'أُضيف مسار مرحلي من 2026 إلى 2028.') }} /></div>,
+  FeedbackNote: () => <div style={w('--sandbox-feedback-width')}><FeedbackNote title={t('Reviewer requested a correction', 'طلب المراجع تصحيحاً')} status={<Badge tone="success">{t('Response recorded', 'تم تسجيل الرد')}</Badge>} message={t('Align the target with the national benchmark.', 'يرجى مواءمة المستهدف مع المعيار الوطني.')} meta={t('Khalid · Strategy Office · 12 Jun', 'خالد، مكتب الاستراتيجية، 12 يونيو')} response={{ title: t('Sara’s response', 'رد سارة'), text: t('Added the phased path from 2026 to 2028.', 'أُضيف مسار مرحلي من 2026 إلى 2028.') }} /></div>,
   TipCard: () => <div style={w('--sandbox-tip-width')}><TipCard title={t('Helpful Tip', 'نصيحة مفيدة')} description={t('Continuing your draft saves time: your answers are kept.', 'متابعة المسودة توفّر الوقت: تبقى إجاباتك محفوظة.')} /></div>,
   ListCard: () => <VariantMatrix variants={listCardVariants} render={(p) => <div style={w('--sandbox-list-card-width')}><ListCard {...p} title={t('In Scope', 'ضمن النطاق')}>{[t('Web + mobile beneficiary portal', 'بوابة المستفيدين على الويب والجوال'), t('Single sign-on with the national ID', 'تسجيل دخول موحّد بالهوية الوطنية')].map((x) => <BulletItem key={x} size="sm" tone={p.tone === 'accent' ? 'neutral' : p.tone}>{x}</BulletItem>)}</ListCard></div>} />,
   KpiCard: () => <VariantMatrix variants={kpiCardVariants} render={(p) => <div style={w('--sandbox-kpi-card-width')}><KpiCard isExpanded={p.isExpanded} overline={t('Enabler: Employee Capabilities', 'الممكّن: قدرات الموظفين')} title={t('KPI · Avg. Lead Response Time', 'المؤشر، متوسط زمن الاستجابة')} meta={t('Execution · Direction: Lower is better', 'التنفيذ، الاتجاه: الأقل أفضل')} value="66.67%" valueLabel={t('Performance', 'الأداء')}><p style={{ margin: 0 }} dir="ltr">= Total Response Hours ÷ Leads</p></KpiCard></div>} />,

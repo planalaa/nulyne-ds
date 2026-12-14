@@ -18,10 +18,10 @@ function pages(page: number, count: number): (number | '…')[] {
   return [1, ...(mid[0] > 2 ? ['…' as const] : []), ...mid, ...(mid[mid.length - 1] < count - 1 ? ['…' as const] : []), count];
 }
 
-/** <nav aria-label="Pagination"> of PaginationItems; page numbers follow the locale digits (Arabic-Indic in Arabic). Arabic words are our translation. */
+/** <nav aria-label="Pagination"> of PaginationItems; page numbers in Latin digits (Mustafa #23). Arabic words are our translation. */
 export function Pagination({ page, pageCount, onPageChange, className, ...rest }: PaginationProps) {
   const [ref, isRtl] = useIsRtl<HTMLElement>();
-  const fmt = new Intl.NumberFormat(isRtl ? 'ar-EG' : 'en');
+  const fmt = new Intl.NumberFormat('en');
   const go = (p: number) => onPageChange?.(Math.min(pageCount, Math.max(1, p)));
   return (
     <nav ref={ref} aria-label={isRtl ? 'التنقل بين الصفحات' : 'Pagination'} className={cx('nl-pagination', className)} {...rest}>

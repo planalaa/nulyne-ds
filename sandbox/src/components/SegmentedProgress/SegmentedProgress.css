@@ -30,7 +30,7 @@
 }
 
 .nl-segmented-progress__title { color: var(--nl-text-secondary); }
-.nl-segmented-progress__value { color: var(--nl-text-link); }
+.nl-segmented-progress__value { color: var(--nl-text-primary); } /* F63: not a link (13 Dec) */
 
 .nl-segmented-progress__segments {
   display: flex;

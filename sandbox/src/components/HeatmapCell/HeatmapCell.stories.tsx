@@ -7,7 +7,7 @@ import { figmaVariants } from './HeatmapCell.variants';
 type G = Record<string, unknown>;
 const cell = (g: G, p: (typeof figmaVariants)[number]['props'], isSelected = false) => (
   <div style={{ inlineSize: 'var(--sandbox-heatmap-cell-width)' }}>
-    <HeatmapCell {...p} isSelected={isSelected} count={p.severity === 'none' ? '–' : sample(g, '2', '٢')} aria-label={sample(g, `${p.severity} severity, ${p.intensity} likelihood: 2 risks`, `خطورة ${p.severity}، احتمال ${p.intensity}: ٢ مخاطر`)} />
+    <HeatmapCell {...p} isSelected={isSelected} count={p.severity === 'none' ? '–' : sample(g, '2', '2')} aria-label={sample(g, `${p.severity} severity, ${p.intensity} likelihood: 2 risks`, `خطورة ${p.severity}، احتمال ${p.intensity}: 2 مخاطر`)} />
   </div>
 );
 const meta = preview.meta({ title: 'Components/Data display/HeatmapCell', component: HeatmapCell, args: { count: '' }, render: (_a, { globals }) => cell(globals, { severity: 'severe', intensity: 'high' }) });

@@ -275,7 +275,7 @@ export const catalog: Record<string, () => ReactNode> = {
       variants={fileUploadVariants}
       render={(p) => (
         <div style={wideWidth}>
-          <FileUpload title={t('Drop files here to upload', 'اسحب الملفات وأفلتها هنا للرفع')} hint={t('PDF, PNG, JPG, DOCX — up to 10 files', 'PDF أو PNG أو JPG أو DOCX — حتى ١٠ ملفات')} error={p.hasError ? t('This file type is not supported. Use PDF, PNG, JPG or DOCX.', 'هذا النوع من الملفات غير مدعوم. استخدم PDF أو PNG أو JPG أو DOCX.') : undefined} />
+          <FileUpload title={t('Drop files here to upload', 'اسحب الملفات وأفلتها هنا للرفع')} hint={t('PDF, PNG, JPG, DOCX — up to 10 files', 'PDF أو PNG أو JPG أو DOCX — حتى 10 ملفات')} error={p.hasError ? t('This file type is not supported. Use PDF, PNG, JPG or DOCX.', 'هذا النوع من الملفات غير مدعوم. استخدم PDF أو PNG أو JPG أو DOCX.') : undefined} />
         </div>
       )}
     />
@@ -314,13 +314,13 @@ export const catalog: Record<string, () => ReactNode> = {
     <VariantMatrix
       variants={bulletItemVariants}
       render={(p) => {
-        const item = <BulletItem {...p} number={t('1.', '١.')}>{t('Define a balanced set of KPIs aligned to strategic objectives.', 'حدد مجموعة متوازنة من مؤشرات الأداء المرتبطة بالأهداف الاستراتيجية.')}</BulletItem>;
+        const item = <BulletItem {...p} number={t('1.', '1.')}>{t('Define a balanced set of KPIs aligned to strategic objectives.', 'حدد مجموعة متوازنة من مؤشرات الأداء المرتبطة بالأهداف الاستراتيجية.')}</BulletItem>;
         return p.type === 'numbered' ? <ol style={{ ...wideWidth, margin: 0, padding: 0 }}>{item}</ol> : <ul style={{ ...wideWidth, margin: 0, padding: 0 }}>{item}</ul>;
       }}
     />
   ),
   CardText: () => <VariantMatrix variants={cardTextVariants} render={(p) => <div style={wideWidth}><CardText {...p}>{t('Capability Maturity Model Integration for Development.', 'نموذج تكامل نضج القدرات للتطوير.')}</CardText></div>} />,
-  CardMetaItem: () => <VariantMatrix variants={cardMetaItemVariants} render={(p) => <CardMetaItem {...p} label={t('7 Pillars', '٧ محاور')} />} />,
+  CardMetaItem: () => <VariantMatrix variants={cardMetaItemVariants} render={(p) => <CardMetaItem {...p} label={t('7 Pillars', '7 محاور')} />} />,
   CardDivider: () => <VariantMatrix variants={cardDividerVariants} render={(p) => <div style={{ ...wideWidth, display: 'flex', flexDirection: 'column' }}><CardDivider {...p} /></div>} />,
   TreeNodeIcon: () => <VariantMatrix variants={treeNodeIconVariants} render={(p) => <TreeNodeIcon {...p} />} />,
   FactCard: () => (
@@ -335,9 +335,9 @@ export const catalog: Record<string, () => ReactNode> = {
   ),
   RaciCell: () => <VariantMatrix variants={raciCellVariants} render={(p) => <RaciCell {...p} />} />,
   ChangeLine: () => <VariantMatrix variants={changeLineVariants} render={(p) => <ChangeLine {...p} label={t('Project Status:', 'حالة المشروع:')} oldValue={t('On Track', 'على المسار')} newValue={t('At Risk', 'معرّض للخطر')} />} />,
-  PeriodChip: () => <VariantMatrix variants={periodChipVariants} render={(p) => <PeriodChip {...p} label={t('Jan', 'يناير')} date={t('31 Jan', '٣١ يناير')} />} />,
+  PeriodChip: () => <VariantMatrix variants={periodChipVariants} render={(p) => <PeriodChip {...p} label={t('Jan', 'يناير')} date={t('31 Jan', '31 يناير')} />} />,
   StatusTrendDot: () => <VariantMatrix variants={statusTrendDotVariants} render={(p) => <StatusTrendDot {...p} />} />,
-  MatrixCell: () => <VariantMatrix variants={matrixCellVariants} render={(p) => <MatrixCell {...p} label={t('On track', 'على المسار')} caption={t('3 gaps · 2 recs', '٣ فجوات، ٢ توصيات')} />} />,
+  MatrixCell: () => <VariantMatrix variants={matrixCellVariants} render={(p) => <MatrixCell {...p} label={t('On track', 'على المسار')} caption={t('3 gaps · 2 recs', '3 فجوات، 2 توصيات')} />} />,
   Toast: () => <VariantMatrix variants={toastVariants} render={(p) => <Toast {...p} message={t('Analysis saved.', 'تم حفظ التحليل.')} />} />,
   CountBadge: () => <VariantMatrix variants={countBadgeVariants} render={(p) => <CountBadge {...p} count={4} />} />,
   NotificationItem: () => (
@@ -345,7 +345,7 @@ export const catalog: Record<string, () => ReactNode> = {
       variants={notificationItemVariants}
       render={(p) => (
         <ul style={{ ...wideWidth, margin: 0, padding: 0 }}>
-          <NotificationItem {...p} title={t('New execution assigned', 'تم إسناد تنفيذ جديد')} message={t('You have been assigned to Q2 2026 Organizational Assessment', 'تم إسنادك إلى تقييم المؤسسة للربع الثاني ٢٠٢٦')} time={t('2h ago', 'قبل ساعتين')} dateTime="2026-12-12T09:00" />
+          <NotificationItem {...p} title={t('New execution assigned', 'تم إسناد تنفيذ جديد')} message={t('You have been assigned to Q2 2026 Organizational Assessment', 'تم إسنادك إلى تقييم المؤسسة للربع الثاني 2026')} time={t('2h ago', 'قبل ساعتين')} dateTime="2026-12-12T09:00" />
         </ul>
       )}
     />
@@ -363,8 +363,8 @@ export const catalog: Record<string, () => ReactNode> = {
       )}
     />
   ),
-  PaginationItem: () => <VariantMatrix variants={paginationItemVariants} render={(p, v) => <PaginationItemPreview {...p} state={v.state} label={t('2', '٢')} neighbour={t('3', '٣')} />} />,
-  StepItem: () => <VariantMatrix variants={stepItemVariants} render={(p) => <ol style={{ margin: 0, padding: 0 }}><StepItem {...p} label={t('Questions', 'الأسئلة')} number={t('2', '٢')} description={t('Short description', 'وصف قصير')} /></ol>} />,
+  PaginationItem: () => <VariantMatrix variants={paginationItemVariants} render={(p, v) => <PaginationItemPreview {...p} state={v.state} label={t('2', '2')} neighbour={t('3', '3')} />} />,
+  StepItem: () => <VariantMatrix variants={stepItemVariants} render={(p) => <ol style={{ margin: 0, padding: 0 }}><StepItem {...p} label={t('Questions', 'الأسئلة')} number={t('2', '2')} description={t('Short description', 'وصف قصير')} /></ol>} />,
   TooltipListItem: () => (
     <VariantMatrix
       variants={tooltipListItemVariants}
@@ -412,7 +412,7 @@ export const catalog: Record<string, () => ReactNode> = {
   TagInput: () => <div style={wideWidth}><TagInput label={t('Tags', 'الوسوم')} placeholder={t('Add tag', 'إضافة وسم')} value={['Governance', 'Risk', 'ISO 27001']} /></div>,
   Avatar: () => <VariantMatrix variants={avatarVariants} render={(p) => <Avatar {...p} name={t('Ahmed Hassan', 'أحمد حسن')} initials={t('AH', 'أح')} />} />,
   ProgressSummary: () => <VariantMatrix variants={progressSummaryVariants} render={(p) => <ProgressSummary {...p} value={50} title={t('Assessment Name', 'اسم التقييم')} description={t('Select a pillar to assess or track your progress.', 'اختر محوراً للتقييم أو تابع تقدمك.')} valueLabel={t('Complete', 'مكتمل')} action={<Link href="#components">{t('Save & Exit', 'حفظ وخروج')}</Link>} />} />,
-  BreakdownItem: () => <BreakdownItem title={t('Strategic Direction', 'التوجه الاستراتيجي')} subtitle={t('44 questions', '٤٤ سؤالاً')} score="4.0" progress={80} />,
+  BreakdownItem: () => <BreakdownItem title={t('Strategic Direction', 'التوجه الاستراتيجي')} subtitle={t('44 questions', '44 سؤالاً')} score="4.0" progress={80} />,
   Disclosure: () => (
     <VariantMatrix
       variants={disclosureVariants}
@@ -465,8 +465,8 @@ export const catalog: Record<string, () => ReactNode> = {
     />
   ),
   CardHeader: () => <VariantMatrix variants={cardHeaderVariants} render={(p) => <div style={wideWidth}><CardHeader {...p} hasMenu title={t('CMMI Development v2.0', 'تطوير CMMI الإصدار 2')} badge={<Badge tone="info">{t('Built-in', 'مدمج')}</Badge>} /></div>} />,
-  CardMeta: () => <VariantMatrix variants={cardMetaVariants} render={(p) => <CardMeta {...p}><CardMetaItem label={t('7 Pillars', '٧ محاور')} /><CardMetaItem label={t('150 Questions', '١٥٠ سؤالاً')} /></CardMeta>} />,
-  CardProgress: () => <div style={wideWidth}><CardProgress value={40} label={t('Progress:', 'التقدّم:')} valueText={t('2/5 Submitted', '٢/٥ مُرسلة')} /></div>,
+  CardMeta: () => <VariantMatrix variants={cardMetaVariants} render={(p) => <CardMeta {...p}><CardMetaItem label={t('7 Pillars', '7 محاور')} /><CardMetaItem label={t('150 Questions', '150 سؤالاً')} /></CardMeta>} />,
+  CardProgress: () => <div style={wideWidth}><CardProgress value={40} label={t('Progress:', 'التقدّم:')} valueText={t('2/5 Submitted', '2/5 مُرسلة')} /></div>,
   CardActions: () => (
     <VariantMatrix
       variants={cardActionsVariants}
@@ -496,7 +496,7 @@ export const catalog: Record<string, () => ReactNode> = {
       variants={activityItemVariants}
       render={(p) => (
         <ol style={{ margin: 0, padding: 0, ...wideWidth }}>
-          <ActivityItem {...p} meta={t('Jun 12 · Head of Department', '١٢ يونيو، رئيس القسم')} badge={t('Update', 'تحديث')} changes={<ChangeLine label={t('Project Status:', 'حالة المشروع:')} oldValue={t('On Track', 'على المسار')} newValue={t('At Risk', 'معرّض للخطر')} />}>
+          <ActivityItem {...p} meta={t('Jun 12 · Head of Department', '12 يونيو، رئيس القسم')} badge={t('Update', 'تحديث')} changes={<ChangeLine label={t('Project Status:', 'حالة المشروع:')} oldValue={t('On Track', 'على المسار')} newValue={t('At Risk', 'معرّض للخطر')} />}>
             {t('Please prioritize the vendor contract.', 'يرجى إعطاء الأولوية لعقد المورّد.')}
           </ActivityItem>
         </ol>
@@ -517,7 +517,7 @@ export const catalog: Record<string, () => ReactNode> = {
       )}
     />
   ),
-  StatusTrend: () => <StatusTrend statuses={['success', 'warning', 'success']} label={t('Last 3 periods: on track, delayed, on track', 'آخر ٣ فترات: على المسار، متأخر، على المسار')} />,
+  StatusTrend: () => <StatusTrend statuses={['success', 'warning', 'success']} label={t('Last 3 periods: on track, delayed, on track', 'آخر 3 فترات: على المسار، متأخر، على المسار')} />,
   AnalysisListItem: () => (
     <VariantMatrix
       variants={analysisListItemVariants}
@@ -579,7 +579,7 @@ export const catalog: Record<string, () => ReactNode> = {
       variants={notificationPanelVariants}
       render={(p) => (
         <NotificationPanel {...p}>
-          <NotificationItem tone="info" state="unread" title={t('New execution assigned', 'تم إسناد تنفيذ جديد')} message={t('You were assigned to Q2 Leadership Review.', 'تم إسنادك إلى مراجعة القيادة للربع الثاني.')} time={t('2 min ago', 'قبل ٢ دقيقة')} />
+          <NotificationItem tone="info" state="unread" title={t('New execution assigned', 'تم إسناد تنفيذ جديد')} message={t('You were assigned to Q2 Leadership Review.', 'تم إسنادك إلى مراجعة القيادة للربع الثاني.')} time={t('2 min ago', 'قبل 2 دقيقة')} />
           <NotificationItem tone="success" state="read" title={t('Execution results published', 'تم نشر نتائج التنفيذ')} message={t('Results for Digital Maturity are ready.', 'نتائج النضج الرقمي جاهزة.')} time={t('Yesterday', 'أمس')} />
         </NotificationPanel>
       )}
@@ -614,17 +614,17 @@ export const catalog: Record<string, () => ReactNode> = {
       variants={scoreCardVariants}
       render={(p) => (
         <div style={{ inlineSize: 'var(--sandbox-score-card-width)' }}>
-          <ScoreCard tone={p.tone} isSelected={p.isSelected} score={{ success: '4.2', neutral: '3.1', error: '2.0' }[p.tone]} progress={{ success: 84, neutral: 62, error: 40 }[p.tone]} level={<Badge tone={({ success: 'success', neutral: 'accent', error: 'error' } as const)[p.tone]}>{t({ success: 'L 4', neutral: 'L 3', error: 'L 2' }[p.tone], { success: 'L 4', neutral: 'L 3', error: 'L 2' }[p.tone])}</Badge>} title={t('Leadership & Vision', 'القيادة والرؤية')} meta={[{ icon: CircleQuestionMark, label: t('35 Questions', '٣٥ سؤالاً') }, { icon: Box, label: t('7 Dimensions', '٧ أبعاد') }]} />
+          <ScoreCard tone={p.tone} isSelected={p.isSelected} score={{ success: '4.2', neutral: '3.1', error: '2.0' }[p.tone]} progress={{ success: 84, neutral: 62, error: 40 }[p.tone]} level={<Badge tone={({ success: 'success', neutral: 'accent', error: 'error' } as const)[p.tone]}>{t({ success: 'L 4', neutral: 'L 3', error: 'L 2' }[p.tone], { success: 'L 4', neutral: 'L 3', error: 'L 2' }[p.tone])}</Badge>} title={t('Leadership & Vision', 'القيادة والرؤية')} meta={[{ icon: CircleQuestionMark, label: t('35 Questions', '35 سؤالاً') }, { icon: Box, label: t('7 Dimensions', '7 أبعاد') }]} />
         </div>
       )}
     />
   ),
   RatingDisplay: () => <VariantMatrix variants={ratingDisplayVariants} render={(p) => <RatingDisplay value={p.value} label={t('Priority', 'الأولوية')} />} />,
-  DateRange: () => <div style={wideWidth}><DateRange startLabel={t('Start', 'البداية')} start={t('Apr 1, 2026', '١ أبريل ٢٠٢٦')} endLabel={t('End', 'النهاية')} end={t('Sep 30, 2027', '٣٠ سبتمبر ٢٠٢٧')} duration={t('18 months', '١٨ شهراً')} /></div>,
+  DateRange: () => <div style={wideWidth}><DateRange startLabel={t('Start', 'البداية')} start={t('Apr 1, 2026', '1 أبريل 2026')} endLabel={t('End', 'النهاية')} end={t('Sep 30, 2027', '30 سبتمبر 2027')} duration={t('18 months', '18 شهراً')} /></div>,
   MaturityStateCard: () => <VariantMatrix variants={maturityStateCardVariants} render={(p) => <div style={{ inlineSize: 'var(--sandbox-maturity-card-width)', blockSize: 'var(--sandbox-maturity-card-height)' }}><MaturityStateCard side={p.side} label={p.side === 'current' ? t('Current state', 'الوضع الحالي') : t('Target state', 'الوضع المستهدف')} level={p.side === 'current' ? t('Builder', 'بانٍ') : t('Leader', 'رائد')} levelIndex={p.side === 'current' ? 2 : 4} /></div>} />,
   ChartLegendItem: () => <VariantMatrix variants={chartLegendItemVariants} render={(p) => <ul style={{ margin: 0, padding: 0 }}><ChartLegendItem series={p.series} label={t('Current Level', 'المستوى الحالي')} /></ul>} />,
-  StatusLegendItem: () => <VariantMatrix variants={statusLegendItemVariants} render={(p) => <ul style={{ margin: 0, padding: 0, inlineSize: 'var(--sandbox-legend-width)' }}><StatusLegendItem {...p} label={t('On track', 'على المسار')} value={t('6', '٦')} percent="15%" /></ul>} />,
-  HeatmapCell: () => <VariantMatrix variants={heatmapCellVariants} render={(p) => <div style={{ inlineSize: 'var(--sandbox-heatmap-cell-width)' }}><HeatmapCell {...p} count={p.severity === 'none' ? '–' : t('2', '٢')} aria-label={t(`${p.severity}, ${p.intensity}: 2 risks`, `${p.severity}، ${p.intensity}: ٢ مخاطر`)} /></div>} />,
+  StatusLegendItem: () => <VariantMatrix variants={statusLegendItemVariants} render={(p) => <ul style={{ margin: 0, padding: 0, inlineSize: 'var(--sandbox-legend-width)' }}><StatusLegendItem {...p} label={t('On track', 'على المسار')} value={t('6', '6')} percent="15%" /></ul>} />,
+  HeatmapCell: () => <VariantMatrix variants={heatmapCellVariants} render={(p) => <div style={{ inlineSize: 'var(--sandbox-heatmap-cell-width)' }}><HeatmapCell {...p} count={p.severity === 'none' ? '–' : t('2', '2')} aria-label={t(`${p.severity}, ${p.intensity}: 2 risks`, `${p.severity}، ${p.intensity}: 2 مخاطر`)} /></div>} />,
   RadarLabel: () => <VariantMatrix variants={radarLabelVariants} render={(p) => <RadarLabel tone={p.tone} label={t('Strategy', 'الاستراتيجية')} value="86%" />} />,
   PillarWheelPoint: () => <VariantMatrix variants={pillarWheelPointVariants} render={(p) => <PillarWheelPoint {...p} label={t('Service Modernization', 'تحديث الخدمات')} value="47%" />} />,
   BarChartColumn: () => <VariantMatrix variants={barChartColumnVariants} render={(p) => <div style={{ inlineSize: 'var(--sandbox-bar-column-width)' }}><BarChartColumn {...p} value={p.tone === 'error' ? 47 : p.tone === 'warning' ? 58 : 86} valueLabel={p.tone === 'error' ? '47%' : p.tone === 'warning' ? '58%' : '86%'} label={t('Trusted Infrastructure', 'البنية التحتية الموثوقة')} /></div>} />,
@@ -635,7 +635,7 @@ export const catalog: Record<string, () => ReactNode> = {
   StatusBarSegment: () => <VariantMatrix variants={statusBarSegmentVariants} render={(p) => <div style={{ display: 'flex', inlineSize: 'var(--sandbox-segment-preview-width)', blockSize: 'var(--sandbox-status-bar-height)' }}><StatusBarSegment tone={p.tone} value={1} /></div>} />,
   StatusBar: () => (
     <div style={{ inlineSize: 'var(--sandbox-status-bar-width)', maxInlineSize: '100%' }}>
-      <StatusBar label={t('Project schedule status', 'حالة الجدول الزمني للمشاريع')} valueLabel={t('Projects', 'المشاريع')} segments={[{ tone: 'completed', value: 6, label: t('Completed', 'مكتمل'), text: t('6', '٦') }, { tone: 'success', value: 16, label: t('On track', 'على المسار'), text: t('16', '١٦') }, { tone: 'warning', value: 8, label: t('At risk', 'معرّض للخطر'), text: t('8', '٨') }, { tone: 'error', value: 4, label: t('Off track', 'خارج المسار'), text: t('4', '٤') }, { tone: 'neutral', value: 6, label: t('Not started', 'لم يبدأ'), text: t('6', '٦') }]} />
+      <StatusBar label={t('Project schedule status', 'حالة الجدول الزمني للمشاريع')} valueLabel={t('Projects', 'المشاريع')} segments={[{ tone: 'completed', value: 6, label: t('Completed', 'مكتمل'), text: t('6', '6') }, { tone: 'success', value: 16, label: t('On track', 'على المسار'), text: t('16', '16') }, { tone: 'warning', value: 8, label: t('At risk', 'معرّض للخطر'), text: t('8', '8') }, { tone: 'error', value: 4, label: t('Off track', 'خارج المسار'), text: t('4', '4') }, { tone: 'neutral', value: 6, label: t('Not started', 'لم يبدأ'), text: t('6', '6') }]} />
     </div>
   ),
   ComparisonBarRow: () => <VariantMatrix variants={comparisonBarRowVariants} render={(p) => <table style={{ inlineSize: 'var(--sandbox-comparison-width)', maxInlineSize: '100%', borderCollapse: 'separate', borderSpacing: 'var(--nl-space-md) 0' }}><tbody><ComparisonBarRowSample tone={p.varianceTone} t={t} /></tbody></table>} />,

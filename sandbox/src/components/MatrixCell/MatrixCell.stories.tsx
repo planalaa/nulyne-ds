@@ -5,7 +5,7 @@ import { MatrixCell } from './MatrixCell';
 import { figmaVariants } from './MatrixCell.variants';
 
 type G = Record<string, unknown>;
-const copy = (g: G) => ({ label: sample(g, 'On track', 'على المسار'), caption: sample(g, '3 gaps · 2 recs', '٣ فجوات، ٢ توصيات') });
+const copy = (g: G) => ({ label: sample(g, 'On track', 'على المسار'), caption: sample(g, '3 gaps · 2 recs', '3 فجوات، 2 توصيات') });
 
 const meta = preview.meta({ title: 'Components/Analysis parts/MatrixCell', component: MatrixCell, args: { tone: 'success', state: 'default' }, render: (args, { globals }) => <MatrixCell {...args} {...copy(globals)} /> });
 export const Default = meta.story({});

@@ -17,6 +17,7 @@ Everything in audit group (c) "Needs Ahmed and Hani", plus F113. Each line: the 
 **Appearance vs kind:**
 - F147 GanttRow `barStyle` → `variant=[bar,labelled]`; `rowType` → `type=[initiative,project]`.
 - F101 RaciRow `variant=[header,row,note]` → `type`.
+- F172 SortableItem `variant=[nav,row,item]` → `type` (same as F101; found 14 Dec).
 - F112 PageHeader `type=[default,detail]` vs the handoff's `variant="detail"` → agree one name (A: keep `type` in both).
 - F156 ChangeElementDialog `element` = EntityTag `type` (same 8 values) → `type`.
 - F156 ModalForm `form` mixes form kinds with Create New Strategy wizard steps → split the wizard into its own set (`step=[…]`).
@@ -42,6 +43,17 @@ Everything in audit group (c) "Needs Ahmed and Hani", plus F113. Each line: the 
 - F26 padding token forms (incl. `modal/splitContent/padding*`) → one form `<component>/padding/<inlineStart|inlineEnd|block|inline>[/<size>]`.
 - F30 icon strokes bound to `text/*` → add `icon/onPrimarySubtle`, `icon/onSuccessAction`, … .
 - F71 sizes with no token (list in the audit and `sandbox/src/no-token.css`) → add component size tokens.
+- **F64 role tokens used in the wrong property (22 layers, 13 Dec).** Fills that bind `icon/*`, `border/*` or `text/*`, and strokes that bind `bg/surface`. No existing token has the same Light + Dark value, and the nearest ones differ visibly (ΔE 3.5–16.6), so nothing was rebound. Decide: add same-value tokens (e.g. `bg/statusOffline`, `bg/rail`, `border/surfaceRing`) or accept the nearest:
+
+  | Layer(s) | Now (Light / Dark) | Nearest existing | ΔE |
+  |---|---|---|---|
+  | AvatarStatus offline dot `63:37` fill | `icon/subtle` #6C7B90 / #98A6B9 | `bg/toggleOff` #808080 / #6C7B90 | 16.6 |
+  | AvatarStatus ring `63:37`, EditionTimeline marker ring `1516:11`, `1516:62`, GanttChart cut-off points `1574:120`, `1574:268` strokes | `bg/surface` #FFFFFF / #142236 | `border/subtle` #F0F0F0 / #1B2B40 | 5.2 |
+  | TimelineItem rail lines `1356:7`, `10`, `20`, `23`, GanttChart tick `1574:67` fills | `border/default` #CCCCCC / #435369 | `bg/disabled` #D9D9D9 / #435369 | 4.6 |
+  | TimelineItem dot `1356:9`, `1356:22` fill | `icon/info` #069ABD / #72CBE9 | `bg/primary` #0081A1 / #72CBE9 | 9.8 |
+  | GanttChart Ellipse `1574:309` fill | `text/primary` #212B37 / #F5F5F5 | `bg/brandHover` #142236 / #F2FDFF | 7.4 |
+  | AlertItem dividers `1441:1867`, `1874`, `1881`, `1888`, `1895`, `1902` fills | `border/subtle` #F0F0F0 / #1B2B40 | `bg/hover` #FAFAFA / #1B2B40 | 3.5 |
+  | AlertItem info bar `1441:1891`, `1441:1898` fill | `border/info` #15A3C7 / #72CBE9 | `bg/progress` #4DB7D8 / #72CBE9 | 8.2 |
 
 ## 3. Component API
 - **F113 MenuItem help button inside a `menuitem`:** screen readers in a menu may never reach it and arrow keys skip it → give a disabled item its reason through `aria-describedby` (the Tooltip text); no button inside the item.

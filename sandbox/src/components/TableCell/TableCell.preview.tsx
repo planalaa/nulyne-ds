@@ -29,7 +29,7 @@ export function TableCellSample({ p, t }: { p: TableCellVariantProps; t: (en: st
     case 'select':
       return <TableCell {...common} fieldLabel={t('Role', 'الدور')} value="lead" options={[{ value: 'lead', label: t('Assessment Lead', 'قائد التقييم') }, { value: 'member', label: t('Member', 'عضو') }]} onDelete={() => {}} />;
     case 'input':
-      return <TableCell {...common} fieldLabel={t('Target value', 'القيمة المستهدفة')} value="85" suffix={t('%', '٪')} />;
+      return <TableCell {...common} fieldLabel={t('Target value', 'القيمة المستهدفة')} value="85" suffix={t('%', '%')} />;
     case 'icon':
       return <TableCell {...common} icon={CircleCheck} iconLabel={t('Mapped', 'مرتبط')} />;
     case 'entity':
@@ -37,11 +37,11 @@ export function TableCellSample({ p, t }: { p: TableCellVariantProps; t: (en: st
     case 'link':
       return <TableCell {...common}><Link href="#">{t('Open', 'فتح')}</Link></TableCell>;
     case 'progressDetail':
-      return <TableCell {...common} text="72%" progress={72} fieldLabel={t('KPIs on track', 'المؤشرات على المسار')} caption={t('18 of 25 KPIs on track', '١٨ من ٢٥ مؤشراً على المسار')} />;
+      return <TableCell {...common} text="72%" progress={72} fieldLabel={t('KPIs on track', 'المؤشرات على المسار')} caption={t('18 of 25 KPIs on track', '18 من 25 مؤشراً على المسار')} />;
     case 'button':
       return <TableCell {...common}><Button variant="neutral" size="sm">{t('View', 'عرض')}</Button></TableCell>;
     case 'trend':
-      return <TableCell {...common}><StatusTrend statuses={['success', 'warning', 'success']} label={t('Last 3 periods: on track, delayed, on track', 'آخر ٣ فترات: على المسار، متأخر، على المسار')} /></TableCell>;
+      return <TableCell {...common}><StatusTrend statuses={['success', 'warning', 'success']} label={t('Last 3 periods: on track, delayed, on track', 'آخر 3 فترات: على المسار، متأخر، على المسار')} /></TableCell>;
     case 'labeledText':
       return <TableCell {...common} caption={t('By: Strategy Office · Khalid Nasser', 'بواسطة: مكتب الاستراتيجية، خالد ناصر')} text={t('Human resources', 'الموارد البشرية')} />;
     default:

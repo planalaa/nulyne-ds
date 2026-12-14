@@ -5,7 +5,7 @@ import { PeriodChip } from './PeriodChip';
 import { figmaVariants } from './PeriodChip.variants';
 
 type G = Record<string, unknown>;
-const copy = (g: G) => ({ label: sample(g, 'Jan', 'يناير'), date: sample(g, '31 Jan', '٣١ يناير'), count: sample(g, '3', '٣') });
+const copy = (g: G) => ({ label: sample(g, 'Jan', 'يناير'), date: sample(g, '31 Jan', '31 يناير'), count: sample(g, '3', '3') });
 
 const meta = preview.meta({
   title: 'Components/Analysis parts/PeriodChip',

@@ -62,7 +62,7 @@
    */
   --nl-bg-disabled: var(--nl-color-primary-500);
   /**
-   * Main action (Insights "Secondary" button, #0081A1).
+   * Main action (Insights “Secondary” button, #0081A1).
    * Light: secondary/800 · Dark: secondary/400
    */
   --nl-bg-primary: var(--nl-color-secondary-400);
@@ -122,7 +122,7 @@
    */
   --nl-bg-accent: var(--nl-color-indigo-400);
   /**
-   * "New" badge.
+   * “New” badge.
    * Light: indigo/100 · Dark: indigo/1000
    */
   --nl-bg-accent-subtle: var(--nl-color-indigo-1000);
@@ -173,7 +173,7 @@
   --nl-bg-progress: var(--nl-color-secondary-400);
   /**
    * Progress bar track (Insights #D9D9D9).
-   * Light: gray/150 · Dark: primary/700
+   * Light: gray/100 · Dark: primary/700
    */
   --nl-bg-progress-track: var(--nl-color-primary-700);
   /**
@@ -445,9 +445,9 @@
   --nl-border-focus-inverse: var(--nl-color-gray-0); /** Focus ring on bg.inverse (sidebar). White. */
   --nl-border-accent-subtle: var(--nl-color-indigo-a20); /** Card border (Insights): accent at 20%. */
   --nl-border-info-subtle: var(--nl-color-secondary-a34); /** Soft info border (info StatCard, SettingsLinkCard) */
-  --nl-border-input: var(--nl-color-primary-500); /** Text field outline (TextInput, Textarea, Select, NumberInput): default and filled states, add-on dividers. Matches Insights #D9D9D9. Pending Mustafa sign-off (replaces border/strong #808080 approved 11 Nov). */
-  --nl-chart-series-1: var(--nl-color-primary-200); /** Series 1, navy (Insights "Current level" bars). */
-  --nl-chart-series-2: var(--nl-color-secondary-800); /** Series 2, cyan (Insights "Target level" bars). */
+  --nl-border-input: var(--nl-color-primary-400); /** Text field outline (TextInput, Textarea, Select, NumberInput): default and filled states, add-on dividers. Matches Insights #D9D9D9. Pending Mustafa sign-off (replaces border/strong #808080 approved 11 Nov). */
+  --nl-chart-series-1: var(--nl-color-primary-200); /** Series 1, navy (Insights “Current level” bars). */
+  --nl-chart-series-2: var(--nl-color-secondary-800); /** Series 2, cyan (Insights “Target level” bars). */
   --nl-chart-series-3: var(--nl-color-secondary-500); /** Series 3, light cyan (Insights line chart). */
   --nl-chart-series-4: var(--nl-color-indigo-600); /** Series 4, indigo accent (replaces the Insights radar purple #9884DC). */
   --nl-chart-series-5: var(--nl-color-amber-600); /** Series 5, amber. */

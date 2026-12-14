@@ -9,11 +9,11 @@ function Live(p: ProgressTreeItemProps) {
 }
 import type { ProgressTreeItemVariantProps } from './ProgressTreeItem.variants';
 
-/** Figma sample (money Latin, counts Arabic-Indic, codes Latin). */
+/** Figma sample (money Latin, numbers Latin (Mustafa #23), codes Latin). */
 export function ProgressTreeItemSample({ p, t, live = false }: { p: ProgressTreeItemVariantProps; t: (en: string, ar: string) => string; live?: boolean }) {
   const [open, setOpen] = useState(p.isExpanded);
   const isExpanded = live ? open : p.isExpanded;
-  const title = t('Goal 1 — Reduce licensing time by 40%', 'الهدف ١ — خفض زمن الترخيص بنسبة 40%');
+  const title = t('Goal 1 — Reduce licensing time by 40%', 'الهدف 1 — خفض زمن الترخيص بنسبة 40%');
   const project = <ProgressTreeItem level="project" title={t('Online licence renewal', 'تجديد الترخيص إلكترونياً')} meta={t('Budget AED 2.1M', 'الميزانية 2.1 مليون درهم')} status={<Badge tone="success">{t('On track', 'على المسار')}</Badge>} progress={62} />;
   const child = p.level === 'goal'
     ? <Live level="initiative" title={t('Digital Licensing Platform', 'منصة الترخيص الرقمي')} meta={t('Budget AED 2.1M', 'الميزانية 2.1 مليون درهم')} progress={66}>{project}</Live>

@@ -62,13 +62,13 @@
 }
 
 .nl-analysis-list-item--closing {
-  padding-inline-start: calc(var(--_pad) - var(--sandbox-selected-bar));
-  border-inline-start: var(--sandbox-selected-bar) solid var(--nl-border-warning);
+  padding-inline-start: calc(var(--_pad) - var(--nl-border-width-accent));
+  border-inline-start: var(--nl-border-width-accent) solid var(--nl-border-warning);
 }
 
 .nl-analysis-list-item--selected.nl-analysis-list-item--closing {
   border: none;
-  border-inline-start: var(--sandbox-selected-bar) solid var(--nl-border-warning);
+  border-inline-start: var(--nl-border-width-accent) solid var(--nl-border-warning);
   padding: var(--_pad);
-  padding-inline-start: calc(var(--_pad) - var(--sandbox-selected-bar));
+  padding-inline-start: calc(var(--_pad) - var(--nl-border-width-accent));
 }

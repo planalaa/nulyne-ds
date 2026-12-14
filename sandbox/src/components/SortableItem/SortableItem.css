@@ -95,8 +95,8 @@
 }
 
 .nl-sortable-item--nav.nl-sortable-item--selected {
-  padding-inline-start: calc(var(--nl-space-md) - var(--sandbox-selected-bar));
-  border-inline-start: var(--sandbox-selected-bar) solid var(--nl-border-selected);
+  padding-inline-start: calc(var(--nl-space-md) - var(--nl-border-width-accent));
+  border-inline-start: var(--nl-border-width-accent) solid var(--nl-border-selected);
   background-color: var(--nl-bg-unread);
 }
 

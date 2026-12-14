@@ -18,7 +18,7 @@ function Segmented({ t, label, items, initial }: { t: T; label: string; items: [
 export function WhatGroup({ t }: { t: T }) {
   const [on, setOn] = useState(true);
   return (
-    <FilterGroup icon={Target} title={t('What', 'ماذا')} summary={t('Goal G-02 + 5 related projects', 'الهدف \u200FG-02 و٥ مشاريع مرتبطة')}>
+    <FilterGroup icon={Target} title={t('What', 'ماذا')} summary={t('Goal G-02 + 5 related projects', 'الهدف \u200FG-02 و5 مشاريع مرتبطة')}>
       <Segmented t={t} label={t('Level', 'المستوى')} items={[['Strategy', 'الاستراتيجية'], ['Goals', 'الأهداف'], ['Projects', 'المشاريع']]} initial="Goals" />
       <Select size="sm" hasLabel={false} aria-label={t('Goal', 'الهدف')} value="G-02" options={[opt(t, 'G-02', 'G-02'), opt(t, 'G-04', 'G-04')]} />
       <Toggle label={t('Include related projects', 'تضمين المشاريع المرتبطة')} checked={on} onChange={(e) => setOn(e.currentTarget.checked)} />
@@ -28,13 +28,13 @@ export function WhatGroup({ t }: { t: T }) {
 }
 export function WhenGroup({ t }: { t: T }) {
   return (
-    <FilterGroup icon={CalendarRange} title={t('When', 'متى')} summary={t('3 quarterly editions · all published', '٣ إصدارات ربع سنوية، كلها منشورة')}>
+    <FilterGroup icon={CalendarRange} title={t('When', 'متى')} summary={t('3 quarterly editions · all published', '3 إصدارات ربع سنوية، كلها منشورة')}>
       <Segmented t={t} label={t('Editions', 'الإصدارات')} items={[['Latest', 'الأحدث'], ['One', 'واحد'], ['Range', 'نطاق'], ['All', 'الكل']]} initial="Range" />
       <span className="nl-filter-group__label">{t('Edition type', 'نوع الإصدار')}</span>
       <Segmented t={t} label={t('Edition type', 'نوع الإصدار')} items={[['Monthly', 'شهري'], ['Quarterly', 'ربع سنوي'], ['Year', 'سنوي'], ['All types', 'كل الأنواع']]} initial="Quarterly" />
       <div className="nl-filter-group__pair">
-        <Select size="sm" label={t('From', 'من')} value="Q1 2026" options={[opt(t, 'Q1 2026', 'الربع الأول ٢٠٢٦')]} />
-        <Select size="sm" label={t('To', 'إلى')} value="Q3 2026" options={[opt(t, 'Q3 2026', 'الربع الثالث ٢٠٢٦')]} />
+        <Select size="sm" label={t('From', 'من')} value="Q1 2026" options={[opt(t, 'Q1 2026', 'الربع الأول 2026')]} />
+        <Select size="sm" label={t('To', 'إلى')} value="Q3 2026" options={[opt(t, 'Q3 2026', 'الربع الثالث 2026')]} />
       </div>
     </FilterGroup>
   );

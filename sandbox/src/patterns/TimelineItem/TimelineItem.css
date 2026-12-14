@@ -2,7 +2,7 @@
  * TimelineItem — Figma 1356:29. Row gap space.md, 1px border.subtle below. Time font.label.xs text.secondary (column 64, no token).
  * Rail: 2px border.default lines (borderWidth.strong) around a bg.infoSubtle circle (radius.full, 20, no token) with an icon.info
  * dot (8, no token). Text padding-block space.md, gap space.2xs: title font.title.xs, description font.body.md text.secondary.
- * Actor font.bodyStrong.md. Times of day are Arabic-Indic in RTL, like dates (rules.md, 13 Dec). Tokens only.
+ * Actor font.bodyStrong.md. Times of day are Latin, like every number (Mustafa #23, 13 Dec). Tokens only.
  */
 .nl-timeline-item { display: flex; align-items: stretch; gap: var(--nl-space-md); border-block-end: var(--nl-border-width-default) solid var(--nl-border-subtle); font-family: var(--nl-font-family-poppins); list-style: none; }
 [dir='rtl'] .nl-timeline-item { font-family: var(--nl-font-family-ibm-plex-sans-arabic); }

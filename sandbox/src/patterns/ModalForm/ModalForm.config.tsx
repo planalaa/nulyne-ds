@@ -30,7 +30,7 @@ import type { ModalFormVariantProps } from './ModalForm.variants';
 
 type T = (en: string, ar: string) => string;
 export type FormConfig = { size: 'md' | 'lg' | 'xl'; title: string; body: ReactNode; submit?: string; split?: boolean };
-const ar = (n: number) => String(n).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[+d]);
+const ar = (n: number) => String(n); // Latin digits in Arabic too (Mustafa #23)
 
 /** Fields of a simple one-column form. */
 const simple = (t: T, title: [string, string], submit: [string, string], fields: ReactNode): FormConfig => ({ size: 'md', title: t(...title), submit: t(...submit), body: fields });
@@ -59,7 +59,7 @@ function configuration(t: T, aligned: 'none' | 'goals' | 'programs'): ReactNode 
   return (
     <>
       <ToggleSection checked={aligned === 'goals'} title={t('Align with Organization Strategy', 'المواءمة مع استراتيجية المؤسسة')} description={t('Anchor this Strategy to organization-level Goals. Each picked Goal carries its parent Pillar and Mission so the alignment chain stays visible.', 'اربط هذه الاستراتيجية بأهداف المؤسسة. يحمل كل هدف مختار ركيزته ورسالته الأم لتبقى سلسلة المواءمة ظاهرة.')}>
-        <TableField title={t('Aligned Goals', 'الأهداف المواءمة')} count={t('20', '٢٠')} addLabel={t('Add Goal', 'إضافة هدف')} columnCount={4}
+        <TableField title={t('Aligned Goals', 'الأهداف المواءمة')} count={t('20', '20')} addLabel={t('Add Goal', 'إضافة هدف')} columnCount={4}
           columns={<><TableHeaderCell>{t('Goal', 'الهدف')}</TableHeaderCell><TableHeaderCell>{t('Pillar', 'الركيزة')}</TableHeaderCell><TableHeaderCell>{t('Mission', 'الرسالة')}</TableHeaderCell><TableHeaderCell><span className="nl-visually-hidden">{t('Actions', 'الإجراءات')}</span></TableHeaderCell></>}>
           {([['G3 Modernize Digital Service Channels', '\u200FG3 تحديث قنوات الخدمات الرقمية', 'P3 Digital Innovation', '\u200FP3 الابتكار الرقمي', 'M1 Distinguished Sports Journeys', '\u200FM1 رحلات رياضية متميزة'], ['G8 Deploy Predictive Analytics Platform', '\u200FG8 إطلاق منصة التحليلات التنبؤية', 'P4 Channels & Communications', '\u200FP4 القنوات والاتصال', 'M2 Digital Frameworks', '\u200FM2 الأطر الرقمية']] as const).map(([g, ga, pl, pa, m, ma]) => (
             <tr key={g}><TableCell text={t(g, ga)} /><TableCell type="link"><Link href="#pillar">{t(pl, pa)}</Link></TableCell><TableCell type="link"><Link href="#mission">{t(m, ma)}</Link></TableCell><TableCell type="actions" /></tr>
@@ -161,7 +161,7 @@ export function modalFormConfig(form: ModalFormVariantProps['form'], t: T): Form
     }
     case 'createStrategyDraftExists': return { size: 'xl', split: true, title: t('Create New Strategy', 'إنشاء استراتيجية جديدة'), body: (
       <StrategySplit heading={t('A draft strategy already exists', 'توجد مسودة استراتيجية بالفعل')} description={t('We found an in-progress draft. Choose how you would like to proceed.', 'وجدنا مسودة قيد العمل. اختر طريقة المتابعة.')} footer={stepFooter(t)} details={context(t, ['Marketing', 'التسويق'], draftFound(t))} bottom={tipDraft(t)}>
-        <Card><span className="nl-modal-form__group-title">{t('2025 Organizational Strategy', 'الاستراتيجية المؤسسية 2025')}</span> <Badge tone="warning">{t('Draft', 'مسودة')}</Badge><p className="nl-modal-form__muted">{t('Last edited 3 days ago.', 'آخر تعديل قبل ٣ أيام.')}</p></Card>
+        <Card><span className="nl-modal-form__group-title">{t('2025 Organizational Strategy', 'الاستراتيجية المؤسسية 2025')}</span> <Badge tone="warning">{t('Draft', 'مسودة')}</Badge><p className="nl-modal-form__muted">{t('Last edited 3 days ago.', 'آخر تعديل قبل 3 أيام.')}</p></Card>
         <div className="nl-modal-form__choices" role="radiogroup" aria-label={t('How to proceed', 'طريقة المتابعة')}>
           <ChoiceCard type="radio" name="draft" checked label={t('Continue Draft', 'متابعة المسودة')} description={t('Resume the existing draft. All previous work is preserved, and you will be redirected to the draft.', 'استأنف المسودة القائمة. يُحفظ كل العمل السابق وستنتقل إلى المسودة.')} />
           <ChoiceCard type="radio" name="draft" label={t('Create New Draft', 'إنشاء مسودة جديدة')} description={t('Permanently delete the existing draft and start a new draft from scratch.', 'احذف المسودة القائمة نهائيًا وابدأ مسودة جديدة من البداية.')} />
@@ -169,7 +169,7 @@ export function modalFormConfig(form: ModalFormVariantProps['form'], t: T): Form
       </StrategySplit>
     ) };
     case 'createStrategySelectWorkshop': {
-      const ws: [string, string, string, string, number, boolean][] = [['Q4 Strategy Retreat 2024', 'ملتقى استراتيجية الربع الرابع 2024', 'Dec 12, 2023', '١٢ ديسمبر ٢٠٢٣', 12, true], ['Annual Planning Workshop', 'ورشة التخطيط السنوي', 'Jan 05, 2024', '٥ يناير ٢٠٢٤', 24, false], ['Product Vision Workshop', 'ورشة رؤية المنتج', 'Nov 20, 2023', '٢٠ نوفمبر ٢٠٢٣', 8, false]];
+      const ws: [string, string, string, string, number, boolean][] = [['Q4 Strategy Retreat 2024', 'ملتقى استراتيجية الربع الرابع 2024', 'Dec 12, 2023', '12 ديسمبر 2023', 12, true], ['Annual Planning Workshop', 'ورشة التخطيط السنوي', 'Jan 05, 2024', '5 يناير 2024', 24, false], ['Product Vision Workshop', 'ورشة رؤية المنتج', 'Nov 20, 2023', '20 نوفمبر 2023', 8, false]];
       return { size: 'xl', split: true, title: t('Create New Strategy', 'إنشاء استراتيجية جديدة'), body: (
         <StrategySplit heading={t('Select Workshop To Continue', 'اختر ورشة للمتابعة')} description={t('Choose your workshop to make the AI build your strategy', 'اختر ورشتك ليبني الذكاء الاصطناعي استراتيجيتك')} footer={stepFooter(t)} details={context(t, ['Marketing', 'التسويق'])} bottom={<>{newWorkshop(t)}{tipAi(t)}</>}>
           <TextInput size="lg" type="iconInside" hasLabel={false} aria-label={t('Search workshops', 'ابحث في الورش')} hasLeadingIcon leadingIcon={Search} placeholder={t('Search workshops...', 'ابحث في الورش...')} />
@@ -183,7 +183,7 @@ export function modalFormConfig(form: ModalFormVariantProps['form'], t: T): Form
       </StrategySplit>
     ) };
     case 'createStrategyGenerating': {
-      const steps: [string, string, 'complete' | 'current' | 'upcoming'][] = [['Analyzed workshop participants (24)', 'تحليل المشاركين في الورشة (٢٤)', 'complete'], ['Extracted 8 strategic themes', 'استخراج ٨ محاور استراتيجية', 'complete'], ['Synthesizing pillar structure...', 'تركيب هيكل الركائز...', 'current'], ['Generating goal cascade', 'توليد تسلسل الأهداف', 'upcoming']];
+      const steps: [string, string, 'complete' | 'current' | 'upcoming'][] = [['Analyzed workshop participants (24)', 'تحليل المشاركين في الورشة (24)', 'complete'], ['Extracted 8 strategic themes', 'استخراج 8 محاور استراتيجية', 'complete'], ['Synthesizing pillar structure...', 'تركيب هيكل الركائز...', 'current'], ['Generating goal cascade', 'توليد تسلسل الأهداف', 'upcoming']];
       return { size: 'xl', split: true, title: t('Create New Strategy', 'إنشاء استراتيجية جديدة'), body: (
         <StrategySplit details={context(t, ['Marketing', 'التسويق'], [{ label: t('AI Status', 'حالة الذكاء الاصطناعي'), value: <Badge tone="info">{t('Running', 'قيد التشغيل')}</Badge> }])} bottom={tip(t, 'Generation typically takes 30–60 seconds depending on workshop size.', 'يستغرق التوليد عادة من 30 إلى 60 ثانية حسب حجم الورشة.')}>
           <div className="nl-modal-form__generating" role="status" aria-live="polite">

@@ -74,7 +74,8 @@
   display: none;
 }
 
-.nl-file-upload:focus-within {
+.nl-file-upload:focus-within,
+[data-nl-state='focus'] .nl-file-upload {
   outline: var(--sandbox-focus-gap) solid transparent;
   box-shadow:
     0 0 0 var(--sandbox-focus-gap) var(--nl-bg-surface),

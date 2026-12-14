@@ -23,7 +23,7 @@ export const AllVariants = meta.story({});
 export const WithCountCaptionFilter = meta.story({
   render: (_a, { globals: g }) =>
     card(g, {
-      count: <Badge tone="info">{sample(g, '3 Assessments', '٣ تقييمات')}</Badge>,
+      count: <Badge tone="info">{sample(g, '3 Assessments', '3 تقييمات')}</Badge>,
       caption: sample(g, 'Y axis = Score   X axis = Pillars', 'المحور الصادي = الدرجة   المحور السيني = الركائز'),
       filter: <Select size="sm" hasLabel={false} aria-label={sample(g, 'Period', 'الفترة')} value="q2" options={[{ value: 'q2', label: sample(g, 'Q2 2026', 'الربع الثاني 2026') }, { value: 'q1', label: sample(g, 'Q1 2026', 'الربع الأول 2026') }]} />,
     }),

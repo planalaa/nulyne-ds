@@ -15,3 +15,6 @@
 .nl-change-dialog__request { margin: 0; padding: 0; list-style: none; }
 .nl-change-dialog__readonly { display: flex; flex-direction: column; gap: var(--nl-space-md); border-radius: var(--nl-radius-sm); }
 .nl-change-dialog__readonly:focus-visible { outline: var(--sandbox-focus-gap) solid transparent; box-shadow: 0 0 0 var(--sandbox-focus-gap) var(--nl-bg-surface), 0 0 0 var(--sandbox-focus-ring-outer) var(--nl-border-focus); }
+
+/* KPI tables: header labels wrap to two lines instead of overflowing (Figma F161 follow-up, 14 Dec). */
+.nl-ced-kpis .nl-table-header-cell { white-space: normal; }

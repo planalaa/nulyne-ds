@@ -7,7 +7,7 @@ import './StatusLegendItem.css';
 export interface StatusLegendItemProps extends Omit<LiHTMLAttributes<HTMLLIElement>, 'value'> {
   /** Figma `label` / `labelAr`. */
   label: ReactNode;
-  /** Figma `hasValue` + `value` / `valueAr` (a count: Arabic-Indic in RTL). */
+  /** Figma `hasValue` + `value` / `valueAr` (Latin digits, Mustafa #23). */
   value?: ReactNode;
   /** Figma `hasPercent` + `percent` / `percentAr` (Latin). */
   percent?: ReactNode;

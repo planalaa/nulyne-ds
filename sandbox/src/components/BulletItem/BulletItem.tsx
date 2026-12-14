@@ -12,7 +12,7 @@ export interface BulletItemProps extends LiHTMLAttributes<HTMLLIElement> {
   size?: BulletItemVariantProps['size'];
   /** Figma `type`. */
   type?: BulletItemVariantProps['type'];
-  /** Figma `number` / `numberAr` ("1." / "١."), for `type="numbered"`. */
+  /** Figma `number` / `numberAr` ("1." / "1."), for `type="numbered"`. */
   number?: string;
 }
 
