@@ -341,7 +341,7 @@ F120 decided (Alaa, 13 Dec): **A**, "‏L 4" — apply in Batch 3.
 | new | a | ChangePackage `…;1157:3676` in `I1161:12677`, `I1161:15636`, `I1161:17906`, `I1161:20389`, `I1161:22753`, `I1162:27588`, `I1162:29689`, `I1178:16954`, `I1178:28500`, `I1178:33652`, `I1178:36155`, `I1178:38656` | Goal line "رفع الرضا إلى 90% بحلول 2028 من خلال الت…" wraps to 2 lines | Reference ("Edit Startegy" page, e.g. `5660:5010`, `5891:4985`) shows the same sentence on 2 lines, no ellipsis (auto height) | **Accept as is** — no change |
 | new | — | Detail RoadmapChart "G3. Increase customer satisfaction to 90…" (4×), StrategyAnalysis GanttChart G-02 / P-02 / P-04 / P-06 / P-10 labels, "Satisfaction is 71 / 73 …" sentences (EN + AR `I1600:93366…1584:18614`) | Cut off with ellipsis (before Batch 2 too) | **Record only, as designed:** full text in a tooltip in code. No Figma change. | Record |
 
-### Value order to drag in Figma (F8, F10, F97) — for Alaa
+### Value order to drag in Figma (F8, F10, F97, F171) — for Alaa
 
 The Plugin API cannot reorder variant values. Defaults are already first in the panel's top-left position. Drag the values in each set's Properties panel to this order:
 
@@ -354,6 +354,7 @@ The Plugin API cannot reorder variant values. Defaults are already first in the 
 - [ ] **CircularProgress** (135:917) · `size`: sm, md, lg
 - [ ] **Tabs** (94:133) · `count`: 4, 2, 3, 5, 6, 7, 8
 - [ ] **TableHeaderCell** (170:247) · `align`: start, center, end
+- [ ] **FileUpload** (154:41) · `state`: default, focus, dragOver, error (F171, added 14 Dec)
 - SegmentedProgress (135:679) · `count`: 10, 5 — already default first; no change.
 
 ---
