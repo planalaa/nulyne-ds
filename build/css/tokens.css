@@ -511,7 +511,7 @@
   --nl-text-on-success-action: var(--nl-color-green-1000); /** Label and icon on bg/successAction. */
   --nl-text-on-warning-action: var(--nl-color-amber-900); /** Label and icon on bg/warningAction. */
   --nl-text-on-error-action: var(--nl-color-red-800); /** Label and icon on bg/errorAction. */
-  --nl-text-subtle: var(--nl-color-primary-400); /** Muted, slightly blue meta text (assessment card model name). Insights #6E829F → primary/400 #6C7B90. */
+  --nl-text-subtle: var(--nl-color-primary-500); /** Muted, slightly blue meta text (assessment card model name). Insights #6E829F → primary/400 #6C7B90. */
   /**
    * Default icons.
    * Light: slate/900 · Dark: gray/50
@@ -637,7 +637,7 @@
   --nl-border-focus-inverse: var(--nl-color-gray-0); /** Focus ring on bg.inverse (sidebar). White. */
   --nl-border-accent-subtle: var(--nl-color-indigo-a20); /** Card border (Insights): accent at 20%. */
   --nl-border-info-subtle: var(--nl-color-secondary-400); /** Soft info border (info StatCard, SettingsLinkCard) */
-  --nl-border-input: var(--nl-color-gray-150); /** Text field outline (TextInput, Textarea, Select, NumberInput): default and filled states, add-on dividers. Matches Insights #D9D9D9. Pending Mustafa sign-off (replaces border/strong #808080 approved 11 Nov). */
+  --nl-border-input: var(--nl-color-gray-400); /** Text field outline (TextInput, Textarea, Select, NumberInput): default and filled states, add-on dividers. Matches Insights #D9D9D9. Pending Mustafa sign-off (replaces border/strong #808080 approved 11 Nov). */
   --nl-chart-series-1: var(--nl-color-primary-700); /** Series 1, navy (Insights "Current level" bars). */
   --nl-chart-series-2: var(--nl-color-secondary-800); /** Series 2, cyan (Insights "Target level" bars). */
   --nl-chart-series-3: var(--nl-color-secondary-500); /** Series 3, light cyan (Insights line chart). */
@@ -757,8 +757,8 @@
   --nl-notification-item-icon-bg-warning: var(--nl-bg-category-5); /** Icon circle background, warning notifications Aliases bg/category/5. */
   --nl-notification-item-icon-bg-error: var(--nl-bg-category-6); /** Icon circle background, error notifications Aliases bg/category/6. */
   --nl-notification-item-unread-dot: var(--nl-bg-category-1); /** Unread dot in notification items Aliases bg/category/1. */
-  --nl-stat-card-info-label: var(--nl-text-info-subtle); /** Label colour in info StatCards */
-  --nl-stat-card-info-value: var(--nl-text-info-strong); /** Value colour in info StatCards */
+  --nl-stat-card-info-label: var(--nl-text-secondary); /** Label colour in info StatCards */
+  --nl-stat-card-info-value: var(--nl-text-info); /** Value colour in info StatCards */
   --nl-stat-card-info-border: var(--nl-border-info-subtle); /** Border of info StatCards */
   --nl-stat-card-trend-label: var(--nl-text-secondary); /** Trend label colour in StatCards */
   --nl-tree-node-icon-dimension: var(--nl-bg-category-3); /** Dimension icon colour in trees (purple, as Insights) Aliases bg/category/3. */

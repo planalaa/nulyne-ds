@@ -1865,7 +1865,7 @@
   "statCard": {
     "infoLabel": {
       "$type": "color",
-      "$value": "{text.infoSubtle}",
+      "$value": "{text.secondary}",
       "$description": "Label colour in info StatCards",
       "$extensions": {
         "com.figma": {
@@ -1885,7 +1885,7 @@
     },
     "infoValue": {
       "$type": "color",
-      "$value": "{text.infoStrong}",
+      "$value": "{text.info}",
       "$description": "Value colour in info StatCards",
       "$extensions": {
         "com.figma": {

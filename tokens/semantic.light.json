@@ -1619,7 +1619,7 @@
     },
     "subtle": {
       "$type": "color",
-      "$value": "{color.primary.400}",
+      "$value": "{color.primary.500}",
       "$description": "Muted, slightly blue meta text (assessment card model name). Insights #6E829F → primary/400 #6C7B90.",
       "$extensions": {
         "com.figma": {
@@ -2164,7 +2164,7 @@
     },
     "input": {
       "$type": "color",
-      "$value": "{color.gray.150}",
+      "$value": "{color.gray.400}",
       "$description": "Text field outline (TextInput, Textarea, Select, NumberInput): default and filled states, add-on dividers. Matches Insights #D9D9D9. Pending Mustafa sign-off (replaces border/strong #808080 approved 11 Nov).",
       "$extensions": {
         "com.figma": {
