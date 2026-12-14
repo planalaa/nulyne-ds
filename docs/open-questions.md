@@ -4,6 +4,7 @@
 - **A · Accessibility (one question, all contrast findings below):** #26 Contrast pack. Rows 1–3 answered by Mustafa 13 Dec (#1–3: revert to AA-passing tokens, applied); rows 3 (QuestionItem "Q1", F130) and 4–11 still open.
 - ~~**B · Changes from the references:** #4–11~~ — **kept as built (Mustafa, 13 Dec).** #9: include scrolling, keyboard and small screens in final QA.
 - **E · Undecided copy:** #27 date field error text (see below).
+- **F · Public site (14 Dec, Alaa):** the Netlify sandbox and Storybook are public (free plan; `noindex` is not protection). Until Mustafa / IT answer, nothing on them may show client strategy text (vision, goals, KPIs), real-looking organisation or person names, or real email domains — code uses neutral placeholders ("Organisation A", "Sara Ali", name@example.com). **Question:** may the reference strategy content be shown on a public preview, or must it stay placeholder (or behind a login)?
 - ~~**C · Sets to approve:**~~ — **#12, #13 (keep `PR`), #25 approved; #14 approved with changes (Campus + Strategy Timeline follow reference 7784:32477 — compared 13 Dec, matches) (Mustafa, 13 Dec).**
 - **D · Open:** #17 phase plan (durations, deliverables, acceptance, milestones) — Alaa. Closed 13 Dec: #16 naming approved · ~~#23 Arabic digits~~ → **Latin 0–9 for all numbers in Arabic and English UI** (rules.md; the CountBadge case and the Arabic count in the bell's name are now plain Latin too).
 

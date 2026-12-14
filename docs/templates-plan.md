@@ -2,6 +2,8 @@
 
 Plan only. Nothing is built yet, and nothing in Figma changes. Every figure below was read from the DS file (`RngKUPOsHTpz8bVBrAzQ7M`, cx-team seat, read-only, 14 Dec) and from the code on `main` (`f0aa37c`).
 
+**Status (14 Dec, Alaa's answers on PR #3):** D1–D6 all **A** — see "Decisions" at the end. Order of work: (1) sync batch (14 Dec Figma decisions) and Storybook audit → (2) **Batch A**, placeholder data on the public site → (3) **Batch B**, scripts + CI + Storybook deploy → (4) T1 → T2 → T3. T4 onward waits for Batch 4 (sidebar, still open).
+
 Templates are screens composed from our components and patterns. They live in the sandbox as a **preview**, like everything else there: product screens belong to front-end (Next.js).
 
 ---
@@ -56,6 +58,28 @@ Templates are screens composed from our components and patterns. They live in th
 
 **Variant check:** templates are **not** counted. The 169 sets are 88 components + 22 Data display + 59 patterns (`scripts/check-variants.mjs` reads the three `docs/figma/*.txt` files). Proposal: a fourth snapshot, `docs/figma/template-sets.txt` (17 lines, the same format), with check-variants comparing each template's case list. That makes 186 sets.
 
+### BuilderTemplate: the 14 cases vs the handoff's 12
+The 22 Nov handoff lists 12. Figma has those 12 plus 2 later additions (node ids 814:…):
+
+| builder | case | LTR node | In the 22 Nov handoff |
+|---|---|---|---|
+| pillar | dimension | 623:3400 | yes |
+| pillar | empty | 623:2503 | yes |
+| pillar | validationErrors | 623:3017 | yes |
+| pillar | dimensionWithSubDimensions | 623:4102 | yes |
+| pillar | subDimension | 623:4700 | yes |
+| pillar | questionsOnly | 623:5594 | yes |
+| pillar | **addQuestionOpen** | 814:37037 | **no — extra** |
+| assessment | libraryPillar | 624:4783 | yes |
+| assessment | empty | 624:4374 | yes |
+| assessment | createdPillar | 624:5644 | yes |
+| assessment | dimension | 624:6364 | yes |
+| assessment | subDimension | 624:7188 | yes |
+| assessment | question | 624:8179 | yes |
+| assessment | **libraryPickerOpen** | 814:37158 | **no — extra** |
+
+Code builds all 14 (Figma is the source); the two extras are noted in T3's PR. Nothing changed.
+
 ### Differences from Alaa's list
 1. **ChangeElementDialog is a pattern, not a template.** It's on the Patterns page `1105:2` with 68 variants, already built (P6). Template count: 17, not 18.
 2. **Counts not in your list:** Builder 14 (`builder × case`, not a plain `case`), Dashboard 4, Result 5 (the prop is **`tab`**), Settings 5, SignIn 2, TakeAssessment 10, Library 13, Detail 38, RecordForm 8, StrategyCampus 1, StrategyHouse 1.
@@ -83,7 +107,7 @@ Templates are screens composed from our components and patterns. They live in th
 | **#26 contrast rows 3–11** | All | Known axe findings in Light | Reported, not fixed, as in the component batches |
 | **#27 date error text** | Wizard, RecordForm | Undecided copy | Placeholder text, flagged |
 | **#17**, Data Source column | RecordForm enabler KPI table | Handoff shape kept | Follow the handoff |
-| **Real-looking data in Figma template overrides** (new) | Templates with team and user tables (which ones: to list in the audit row) | `mos.gov.sa` (10 addresses) and `Ahmed.Hassan@noma.com` still sit in template overrides; F150 / F165 fixed only the pattern defaults | Proposed new audit row (group a) for Alaa's OK; code uses example.com (see §7) |
+| **Real-domain emails in Figma template overrides** — **F173** (audit, group a, 14 Dec) | SettingsTemplate, RecordFormTemplate | 84 texts: Settings `profile`, `changePasswordOpen` (4× `Ahmed.Hassan@noma.com`); RecordForm `project` (8), `projectTeamMembersOpen` (40), `enablerOwnerOpen` (32) — 20 different `…@mos.gov.sa` addresses, LTR + RTL. F150 / F165 fixed only the pattern defaults | Code uses example.com. Figma fix later, under its own approval, exact node list first |
 
 **Arabic copy for the content owner**
 - **Already listed in the plan file:** our own Arabic in components and patterns (Tag, Pagination, Sidebar labels, chart names and more), plus the PageHeader meta (F108).
@@ -118,7 +142,7 @@ One batch = one branch + one PR. Every batch starts with its simplest template.
 
 Sizes are a rough guide. **S** means under half a day, **M** a day, **L** two days and **XL** three or more, including checks.
 
-If Batch 4 is still open when T3 is done, option **B** is to build T4 onward with today's `strategy` sidebar and swap the shell when Batch 4 lands. That's one change in AppShell's sidebar prop per template, but every Strategy screenshot comparison would have to be redone. I recommend waiting (A), unless Batch 4 stays open for more than a week.
+**Decided (D4 A, 14 Dec):** T1–T3 go ahead; T4 onward waits for Batch 4, which is still open on Alaa's side. If Batch 4 is still open when T3 is done, I'll stop and report; I won't start T4.
 
 ---
 
@@ -164,7 +188,23 @@ The case files under A can turn into B's fixtures later, so A doesn't block B.
 
 ---
 
-## 6. CI workflow (draft — not added yet)
+## 6. Batch B — scripts, CI and the Storybook deploy (one PR, before T1; not added yet)
+
+**Decided (D6 A, 14 Dec):** CI goes in its own PR before T1, together with the Storybook build and its Netlify deploy. All three touch the same scripts and deploy settings, and the Storybook audit (the next step) feeds into them.
+
+**Planned changes**
+- **npm scripts:**
+  - `build-storybook`: `storybook build -c sandbox/.storybook -o sandbox/dist/storybook`, so Storybook ships inside the sandbox deploy at `/storybook`.
+  - `test:a11y`: Storybook test-runner + axe, Light/LTR and Dark/RTL, comparing against a known-findings file (the #26 rows), so known items don't fail the PR.
+- **`netlify.toml`:**
+  - build command `npm run build && npm run build-storybook`; publish stays `sandbox/dist`, and Storybook appears under `/storybook`.
+  - `X-Robots-Tag: noindex` header, plus `robots.txt`.
+  - **Alternative:** a second Netlify site for Storybook. The free plan allows it, but it's two sites to keep in step.
+- **The CI workflow below** goes in `.github/workflows/`.
+- **Dev dependencies:** `@storybook/test-runner`, `axe-playwright`, `playwright`, pinned and checked for Storybook 11 support first.
+- **Order:** Batch B lands after Batch A, so the Storybook deploy never publishes client data.
+
+### CI workflow (draft)
 
 ```yaml
 # .github/workflows/pr-checks.yml — draft, not committed
@@ -223,7 +263,7 @@ The Netlify site (`sandbox/dist`, the free plan) and its deploy previews are **p
 | Content in Figma templates | Examples (counts in LTR variants) | Risk |
 |---|---|---|
 | Client and organisation names | "Ministry of Sport" (17), "Saudi MoS 2026 Strategy Preview" (8), "Marketing & Media Authority", "PlanA Agency" (35), "Deliver every Ministry service…" | Names a real client and its plans |
-| Real-domain emails | 10 `…@mos.gov.sa` addresses, `Ahmed.Hassan@noma.com` | Look like real staff addresses |
+| Real-domain emails | 20 `…@mos.gov.sa` addresses (RecordForm), `Ahmed.Hassan@noma.com` (Settings) — F173 | Look like real staff addresses |
 | Person names | "Ahmed Hassan" (345), "Sara Ahmed" (79), "Ahmed Saleh", "L. Saeed", "Morhaf Alwassouf", "Dr. K. Al-Faisal", "Emma Dubois", "Mickael Parker" | Some may be real people |
 | Strategy content | Vision and goal statements, KPIs, budgets, program names | The client's strategy, possibly not public |
 | Product copy | Menus, labels, buttons, empty states | Fine to publish |
@@ -238,20 +278,37 @@ The current site already shows a little of this: "Ministry of Sport" and "وزا
 - **B:** keep Figma's text word for word and leave templates out of the public deploy. A build flag would drop the Templates page and stories from `sandbox/dist`; templates would then run only locally (`npm run dev` / Storybook). The copy stays exact, but there's no shareable link for front-end.
 - **C:** Netlify password protection. It needs a paid Netlify plan, and keeps exact copy online.
 
-Whichever option, the 11 real-domain emails also need fixing in Figma (template overrides). That's a proposed group (a) row, for Alaa's OK before any Figma change.
+**Decided (14 Dec): D3 A, and stricter.** `noindex` is not protection, so until Mustafa / IT answer (open-questions, Mustafa F), everything on the public site — sandbox, Storybook, deploy previews — is treated as public:
+- **No client strategy text:** vision, goals, KPIs, programs, budgets → neutral samples of about the same length.
+- **No real-looking organisation or person names:** "Organisation A" / "الجهة أ", people like "Sara Ali" / "سارة علي".
+- **No real email domains:** `name@example.com`.
+- **Product copy** (labels, buttons, menus, empty states) stays word for word.
+- Each template's case file keeps a mapping table (Figma text → placeholder), flagged as test data (rule 7).
+
+The 21 real-domain emails in Figma are **F173** (group a). The Figma fix comes later, under its own approval, with the exact node list first.
+
+### Batch A — placeholder data on what's already public (own branch → PR, before any template batch)
+Scan of `sandbox/src` on 14 Dec:
+- **Organisation names:** "Ministry of Sport", "وزارة …" and "الرياضة", in `components/Sidebar/Sidebar.preview.tsx` and `patterns/ChangeElementDialog/ChangeElementDialog.config.tsx`. "Sport" also appears in `patterns/ModalForm/ModalForm.config.tsx`, and "هيئة" in ModalForm, Sidebar preview and `components/PageHeader/PageHeader.stories.tsx`.
+- **"PlanA" / "Plan A":** LibraryCard, LibraryPicker and LibraryItem previews; BarListItem, MenuItem and Select stories; `components/catalog.tsx`.
+- **Person names:** "Emma Dubois" (`components/TableCell/TableCell.preview.tsx`), plus any other full names from Figma samples. These are checked name by name.
+- **Emails:** all 8 already use `example.com`.
+- **Client strategy text:** vision, goal and KPI statements in the ChangeElementDialog, ModalForm and pattern previews. A full scan is part of Batch A.
+
+Done when a scan for the names list, plus strategy keywords in English and Arabic, finds nothing; the build, axe and the variant check pass; and screenshots show unchanged layouts (placeholders of about the same length).
 
 ---
 
-## Decisions needed (A / B)
-1. **D1 Template API:** A `case` prop per template (recommended) / B data and state props.
-2. **D2 Stories:** A one story per case, direction from the toolbar (recommended) / B one story per case × dir.
-3. **D3 Public site:** A placeholder data + noindex (recommended) / B templates left out of the public deploy / C Netlify password (paid).
-4. **D4 Batch 4 timing:** A wait for Batch 4 before T4 (recommended) / B build T4+ on today's `strategy` sidebar and swap later.
-5. **D5 Variant check:** A add `docs/figma/template-sets.txt` and check template case lists (recommended) / B leave templates out of the check.
-6. **D6 CI:** A add the workflow in its own PR before T1, including `test:a11y` (recommended) / B add it after T1.
+## Decisions (Alaa, 14 Dec, on PR #3)
+1. **D1 Template API → A:** a `case` prop as in the handoff, one sample-data file per template.
+2. **D2 Stories → A:** one story per case, direction from the toolbar.
+3. **D3 Public site → A, for now:** placeholder data + `noindex`. Until Mustafa / IT answer, there's no client strategy text, no real-looking organisation or person names, and no real email domains (§7). That includes what's already public (Batch A).
+4. **D4 Batch 4 → A:** T1–T3 now; T4 onward waits for Batch 4.
+5. **D5 Variant check → A:** add `docs/figma/template-sets.txt`, so the check covers 186 sets. It's done in T1, with the other templates' lines added as their batches land.
+6. **D6 CI → A:** its own PR before T1, planned together with the Storybook build and deploy (Batch B, §6).
 
 ## Open questions
-- **Batch 4:** which Strategy item list is current (Campus reference 7784:32477 or `strategyWorkspace`)? This blocks T4–T10.
-- **Real-domain emails in Figma template overrides:** OK to record them as a group (a) audit row and fix them in Figma (a separate approval)?
-- **Strategy content on the public site:** can vision, goal and KPI text from the reference be published as is, or must it be replaced (D3)?
-- **Builder:** are the 14 `builder × case` pairs the full set, or are some combinations missing on purpose?
+- **Batch 4 (Alaa):** which Strategy item list is current (Campus reference 7784:32477 or `strategyWorkspace`)? This blocks T4–T10.
+- **Public site (Mustafa / IT):** may reference strategy content be shown publicly? It's on the Mustafa list as F; until then it's replaced.
+- ~~Real-domain emails in Figma~~ → recorded as **F173**. The Figma fix comes later, with the node list first.
+- ~~Builder cases~~ → 14 in Figma: the handoff's 12, plus `pillar · addQuestionOpen` and `assessment · libraryPickerOpen` (table in §1). Code builds all 14.
