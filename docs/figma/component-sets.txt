@@ -2,7 +2,7 @@
 # One line per set: page | set | node id | variants | properties | deps (sets its variants contain; @page = on another page) | icon instances
 # Properties: name=[variant values] · name:B=default (boolean) · name:T (text) · name:I (instance swap) · name:S (slot)
 # Re-read a set from Figma before building it if this file is older than the set's last change.
-# 14 Dec: FileUpload (state=focus, F66) and Tooltip (one list slot, F102) updated by hand from Batch 3; Figma access was lost, re-read the snapshot when it is back.
+# Re-checked 14 Dec 2026 against Figma: all 88 sets match (variant counts and properties), incl. FileUpload state=focus (8) and Tooltip one list slot.
 Button|Button|51:980|390|label:T; hasLeadingIcon:B=true; hasTrailingIcon:B=false; isLoading:B=false; leadingIcon:I; trailingIcon:I; labelAr:T; variant=[primary,secondary,outline,neutral,ghost,link,brand,brandSubtle,successSubtle,warningSubtle,errorSubtle,error,errorOutline]; size=[md,sm,lg]; state=[default,hover,focus,pressed,disabled]; dir=[ltr,rtl]|deps:|icons:3
 Button|IconButton|51:1581|135|icon:I; variant=[primary,secondary,outline,neutral,ghost,link,brand,brandSubtle,errorSubtle]; size=[md,sm,lg]; state=[default,hover,focus,pressed,disabled]|deps:|icons:1
 ButtonGroup|ButtonGroupItem|103:291|72|label:T; labelAr:T; hasLabel:B=true; hasIcon:B=false; icon:I; position=[start,middle,end,only]; state=[default,selected,focus]; size=[sm,md,lg]; dir=[ltr,rtl]|deps:|icons:1

@@ -1,5 +1,5 @@
 # Read-only snapshot of the 22 component sets on the "Data display" page (142:85, under "— Patterns —"), read 13 Dec 2026. Batch 10.
-# Same format as component-sets.txt. FeaturedIcon was built before batch 7 as a helper (plan row 0a).
+# Same format as component-sets.txt. Re-checked 14 Dec 2026 against Figma: all 22 sets match. FeaturedIcon was built before batch 7 as a helper (plan row 0a).
 Data display|FeaturedIcon|142:104|6|icon:I; tone=[info,warning,success,brand,accent,error]|deps:|icons:1
 Data display|StatCard|142:135|8|title:T; titleAr:T; value:T; valueAr:T; suffix:T; suffixAr:T; hasSuffix:B=true; hasIcon:B=true; trendLabel:T; trendLabelAr:T; trendValue:T; trendValueAr:T; hasTrend:B=false; hasBadge:B=false; tone=[neutral,info]; trend=[increase,decrease]; dir=[ltr,rtl]|deps:Badge@Badge,FeaturedIcon|icons:0
 Data display|ScoreCard|142:237|12|title:T; titleAr:T; hasMeta:B=true; tone=[neutral,error,success]; state=[default,selected]; dir=[ltr,rtl]|deps:CircularProgress@Progress,Badge@Badge|icons:0
