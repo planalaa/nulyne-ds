@@ -2,6 +2,7 @@
 # One line per set: page | set | node id | variants | properties | deps (sets its variants contain; @page = on another page) | icon instances
 # Properties: name=[variant values] · name:B=default (boolean) · name:T (text) · name:I (instance swap) · name:S (slot)
 # Re-read a set from Figma before building it if this file is older than the set's last change.
+# 14 Dec: FileUpload (state=focus, F66) and Tooltip (one list slot, F102) updated by hand from Batch 3; Figma access was lost, re-read the snapshot when it is back.
 Button|Button|51:980|390|label:T; hasLeadingIcon:B=true; hasTrailingIcon:B=false; isLoading:B=false; leadingIcon:I; trailingIcon:I; labelAr:T; variant=[primary,secondary,outline,neutral,ghost,link,brand,brandSubtle,successSubtle,warningSubtle,errorSubtle,error,errorOutline]; size=[md,sm,lg]; state=[default,hover,focus,pressed,disabled]; dir=[ltr,rtl]|deps:|icons:3
 Button|IconButton|51:1581|135|icon:I; variant=[primary,secondary,outline,neutral,ghost,link,brand,brandSubtle,errorSubtle]; size=[md,sm,lg]; state=[default,hover,focus,pressed,disabled]|deps:|icons:1
 ButtonGroup|ButtonGroupItem|103:291|72|label:T; labelAr:T; hasLabel:B=true; hasIcon:B=false; icon:I; position=[start,middle,end,only]; state=[default,selected,focus]; size=[sm,md,lg]; dir=[ltr,rtl]|deps:|icons:1
@@ -20,7 +21,7 @@ Controls|ChoiceCard|233:323|50|label:T; labelAr:T; description:T; descriptionAr:
 Controls|RatingOption|735:408|8|value:T; label:T; labelAr:T; state=[default,hover,selected,focus]; dir=[ltr,rtl]|deps:|icons:0
 Controls|RatingScale|735:459|2|title:T; titleAr:T; hasSummary:B=true; summary:T; summaryAr:T; dir=[ltr,rtl]|deps:RatingOption|icons:0
 Controls|ColorSwatch|790:565|20|label:T; labelAr:T; hasLabel:B=true; level=[1,2,3,4,5]; state=[default,focus]; dir=[ltr,rtl]|deps:|icons:0
-File upload|FileUpload|154:41|6|title:T; titleAr:T; hint:T; hintAr:T; state=[default,dragOver,error]; dir=[ltr,rtl]|deps:|icons:1
+File upload|FileUpload|154:41|8|title:T; titleAr:T; hint:T; hintAr:T; state=[default,dragOver,error,focus]; dir=[ltr,rtl]|deps:|icons:1
 File upload|FileItem|154:98|6|fileName:T; state=[uploaded,uploading,error]; dir=[ltr,rtl]|deps:ProgressBar@Progress|icons:5
 Formula builder|FormulaBuilder|907:105|4|formula:T; previewLabel:T; previewLabelAr:T; hasPreview:B=true; hasValidation:B=true; expression:S; mode=[edit,readOnly]; dir=[ltr,rtl]|deps:Badge@Badge,Button@Button,Alert@Alert|icons:0
 Badge|Badge|58:260|52|label:T; labelAr:T; hasLeadingIcon:B=false; hasTrailingIcon:B=false; leadingIcon:I; trailingIcon:I; variant=[subtle,outline,solid,selectable]; tone=[neutral,brand,info,success,warning,error,accent]; dir=[ltr,rtl]; state=[default,hover,focus,selected,disabled]|deps:|icons:2
@@ -88,5 +89,5 @@ Stepper|Stepper|152:68|10|steps:S; orientation=[horizontal,vertical]; count=[3,4
 Modal|Modal|199:326|8|body:S; title:T; titleAr:T; hasFooter:B=true; hasSecondaryAction:B=true; hasIcon:B=false; hasOverline:B=false; overline:T; overlineAr:T; hasBadge:B=false; size=[sm,md,lg,xl]; dir=[ltr,rtl]|deps:EntityTag@Badge,Badge@Badge,IconButton@Button,TextInput@TextInput,Textarea@TextInput,Button@Button|icons:0
 Modal|ConfirmDialog|199:433|8|title:T; titleAr:T; message:T; messageAr:T; tone=[success,warning,neutral,error]; dir=[ltr,rtl]|deps:FeaturedIcon@Data display,Button@Button|icons:0
 Modal|Drawer|199:510|2|body:S; title:T; titleAr:T; dir=[ltr,rtl]|deps:IconButton@Button,TextInput@TextInput,Button@Button|icons:0
-Tooltip|Tooltip|1091:37|8|text:T; textAr:T; title:T; titleAr:T; hasTitle:B=false; hasList:B=false; hasText:B=true; list:S; list:S; list:S; list:S; list:S; list:S; list:S; list:S; placement=[top,bottom,start,end]; dir=[ltr,rtl]|deps:TooltipListItem|icons:0
+Tooltip|Tooltip|1091:37|8|text:T; textAr:T; title:T; titleAr:T; hasTitle:B=false; hasList:B=false; hasText:B=true; list:S; placement=[top,bottom,start,end]; dir=[ltr,rtl]|deps:TooltipListItem|icons:0
 Tooltip|TooltipListItem|1686:1327|12|label:T; labelAr:T; tone=[severe,critical,major,moderate,low,neutral]; dir=[ltr,rtl]|deps:|icons:0
