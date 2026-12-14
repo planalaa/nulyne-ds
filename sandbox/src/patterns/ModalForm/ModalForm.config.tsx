@@ -30,7 +30,7 @@ import type { ModalFormVariantProps } from './ModalForm.variants';
 
 type T = (en: string, ar: string) => string;
 export type FormConfig = { size: 'md' | 'lg' | 'xl'; title: string; body: ReactNode; submit?: string; split?: boolean };
-const ar = (n: number) => String(n).replace(/\d/g, (d) => '0123456789'[+d]);
+const ar = (n: number) => String(n); // Latin digits in Arabic too (Mustafa #23)
 
 /** Fields of a simple one-column form. */
 const simple = (t: T, title: [string, string], submit: [string, string], fields: ReactNode): FormConfig => ({ size: 'md', title: t(...title), submit: t(...submit), body: fields });

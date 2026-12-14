@@ -38,7 +38,7 @@ type KpiRow = [string, string, string, string, string, string, string, string?];
 /** One KPI table shape for every element (handoff §7 RecordForm): KPI · Definition · Baseline · Target · Target Year · Measurement Frequency · actions. */
 function Kpis({ t, title, rows, add }: { t: T; title: [string, string]; rows: KpiRow[]; add: [string, string] }) {
   return (
-    <TableField title={t(...title)} count={t(String(rows.length), '0123456789'[rows.length])} addLabel={t(...add)} columnCount={7}
+    <TableField className="nl-ced-kpis" title={t(...title)} count={String(rows.length)} addLabel={t(...add)} columnCount={7}
       columns={<><H>{t('KPI', 'المؤشر')}</H><H>{t('Definition', 'التعريف')}</H><H>{t('Baseline Value', 'القيمة الأساسية')}</H><H>{t('Target Value', 'القيمة المستهدفة')}</H><H>{t('Target Year', 'سنة الاستهداف')}</H><H>{t('Measurement Frequency', 'دورية القياس')}</H><Blank t={t} /></>}>
       {rows.map(([en, a, den, dar, base, target, year, freq = 'Quarterly']) => (
         <tr key={en}>

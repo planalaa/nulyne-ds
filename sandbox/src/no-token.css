@@ -43,7 +43,6 @@
   --sandbox-control-icon: 20px; /* no token: ChoiceCard tile icon 20 (unbound in Figma) */
   --sandbox-elevation-2: 0 2px 4px -2px rgb(1 4 14 / 6%), 0 4px 8px -2px rgb(1 4 14 / 10%); /* no token: elevation/2 effect style (shadow tokens only proposed) */
   --sandbox-settings-icon: 32px; /* no token: SettingsLinkCard icon 32 (unbound in Figma) */
-  --sandbox-selected-bar: 3px; /* no token: SortableItem nav selected start bar 3 (audit F5, C1-1) */
   --sandbox-overline-tracking: 0.6px; /* no token: font/overline letter spacing 0.6 (text styles are not tokens yet) */
   --sandbox-plan-marker-width: 3px; /* no token: BarListItem plan marker 3 wide (unbound in Figma, F6 kind) */
   --sandbox-plan-marker-overhang: 4px; /* no token: BarListItem plan marker reaches 4 above and below the bar (unbound) */

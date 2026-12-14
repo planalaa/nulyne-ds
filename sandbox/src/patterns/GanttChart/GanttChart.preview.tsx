@@ -17,7 +17,7 @@ export function GanttChartSample({ layout, t }: { layout: GanttChartVariantProps
     const q = [t('Q1', 'ر1'), t('Q2', 'ر2'), t('Q3', 'ر3'), t('Q4', 'ر4')];
     return (
       <GanttChart layout="roadmap" label={t('Initiatives roadmap', 'خارطة المبادرات')} labelHeader={t('Initiative · project', 'المبادرة، المشروع')} progressHeader={t('Progress', 'الإنجاز')}
-        years={['2023', '2024', '2025', '2026', '2027'].map((y) => ({ label: t(y, y.replace(/\d/g, (d) => '0123456789'[+d])), quarters: q }))}
+        years={['2023', '2024', '2025', '2026', '2027'].map((y) => ({ label: y, quarters: q }))}
         today={{ at: r(2026, 11.7), label: t('Today · Nov 22, 2026', 'اليوم، 22 نوفمبر 2026') }}>
         <GanttRow status="error" isExpanded={open} onToggle={() => setOpen(!open)} title={t('Mobile Service Adoption', 'تبنّي خدمات الجوال')} caption={t('Initiative · Apr 2024 – Sep 2026', 'مبادرة، أبريل 2024 – سبتمبر 2026')} progress={41} start={r(2024, 4)} end={r(2026, 10)} />
         {open && <GanttRow rowType="project" status="error" title={t('Mobile Case Status Notifications', 'إشعارات حالة الطلب عبر الجوال')} caption={t('Project · Jan 2025 – Sep 2026', 'مشروع، يناير 2025 – سبتمبر 2026')} progress={38} start={r(2025, 1)} end={r(2026, 10)} />}

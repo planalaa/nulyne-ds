@@ -8,7 +8,7 @@ const width = { inlineSize: 'var(--nl-filter-bar-search-max-width)' };
 type G = Record<string, unknown>;
 const copy = (g: G) => ({
   title: sample(g, 'Drop files here to upload', 'اسحب الملفات وأفلتها هنا للرفع'),
-  hint: sample(g, 'PDF, PNG, JPG, DOCX — up to 10 files', 'PDF أو PNG أو JPG أو DOCX — حتى 10 ملفات'),
+  hint: sample(g, 'PDF, PNG, JPG, DOCX — up to 10 files', '\u200FPDF أو PNG أو JPG أو DOCX — حتى 10 ملفات'),
   error: sample(g, 'This file type is not supported. Use PDF, PNG, JPG or DOCX.', 'هذا النوع من الملفات غير مدعوم. استخدم PDF أو PNG أو JPG أو DOCX.'),
 });
 

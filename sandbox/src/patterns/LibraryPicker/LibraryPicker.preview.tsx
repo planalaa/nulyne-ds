@@ -18,8 +18,8 @@ export function LibraryPickerSample({ state, t }: { state: LibraryPickerVariantP
     return (
       <LibraryPicker {...common} title={t('Add KPI', 'إضافة مؤشر أداء')} search={{ label: t('Search KPIs', 'ابحث في المؤشرات'), placeholder: t('Search KPI name, index or definition…', 'ابحث باسم المؤشر أو رقمه أو تعريفه…') }}
         filters={<><Select hasLabel={false} aria-label={t('Goal', 'الهدف')} value="all" options={[{ value: 'all', label: t('All Goals', 'كل الأهداف') }]} /><Select hasLabel={false} aria-label={t('Type', 'النوع')} value="all" options={[{ value: 'all', label: t('All types', 'كل الأنواع') }]} /></>}
-        status={t(`Showing 4 of 4 · ${sel.length} selected`, `عرض 4 من 4، ${'0123456789'[sel.length]} محدّد`)}
-        addLabel={t(`Add ${sel.length} KPIs`, `إضافة ${'0123456789'[sel.length]} مؤشرات`)} addDisabled={!sel.length}>
+        status={t(`Showing 4 of 4 · ${sel.length} selected`, `عرض 4 من 4، ${sel.length} محدّد`)}
+        addLabel={t(`Add ${sel.length} KPIs`, `إضافة ${sel.length} مؤشرات`)} addDisabled={!sel.length}>
         <LibraryGroup code="G3" title={t('Modernize Digital Service Channels', 'تحديث قنوات الخدمات الرقمية')} count={t('· 3 KPIs', '، 3 مؤشرات')}>
           {kpi('1.1', 'Digital adoption rate', 'معدّل التبنّي الرقمي', 'Share of priority services accessed via digital channels.', 'نسبة الخدمات ذات الأولوية المقدّمة عبر القنوات الرقمية.', ['Corporate-Level · Strategic · Percentage', 'مستوى المؤسسة، استراتيجي، نسبة مئوية'])}
           {kpi('1.2', 'Digital channel availability', 'جاهزية القنوات الرقمية', '% uptime of the digital service stack.', 'نسبة تشغيل منظومة الخدمات الرقمية.', ['Corporate-Level · Strategic · Percentage', 'مستوى المؤسسة، استراتيجي، نسبة مئوية'])}
@@ -36,8 +36,8 @@ export function LibraryPickerSample({ state, t }: { state: LibraryPickerVariantP
     return (
       <LibraryPicker {...common} title={t('Add Departments', 'إضافة إدارات')} description={t("Add departments to this Pillar's RACI matrix.", 'أضف إدارات إلى مصفوفة RACI لهذه الركيزة.')}
         search={{ label: t('Search departments', 'ابحث في الإدارات'), placeholder: t('Search department name…', 'ابحث باسم الإدارة…') }}
-        status={t(`Showing 12 of 12 · ${sel.length} selected`, `عرض 12 من 12، ${'0123456789'[sel.length]} محدّد`)}
-        addLabel={t(`Add ${sel.length} Departments`, `إضافة ${'0123456789'[sel.length]} إدارات`)} addDisabled={!sel.length}>
+        status={t(`Showing 12 of 12 · ${sel.length} selected`, `عرض 12 من 12، ${sel.length} محدّد`)}
+        addLabel={t(`Add ${sel.length} Departments`, `إضافة ${sel.length} إدارات`)} addDisabled={!sel.length}>
         <ul>{deps.map(([en, ar]) => <LibraryItem key={en} layout="compact" isSelected={sel.includes(en)} onSelectedChange={flip(en)} title={t(en, ar)} meta={t('Created By: PlanA Agency', 'أنشئ بواسطة: PlanA Agency')} />)}</ul>
       </LibraryPicker>
     );
@@ -47,7 +47,7 @@ export function LibraryPickerSample({ state, t }: { state: LibraryPickerVariantP
     <LibraryPicker {...common} title={t('Add From Pillar Library', 'إضافة من مكتبة الركائز')}
       search={{ label: t('Search pillars', 'ابحث في الركائز'), placeholder: t('Search pillars…', 'ابحث في الركائز…'), value: empty ? t('Finance', 'المالية') : undefined }}
       isEmpty={empty} emptyTitle={t('No pillars found', 'لم يُعثر على ركائز')}
-      addLabel={t(`Add Selected (${sel.length})`, `إضافة المحدّد (${'0123456789'[sel.length]})`)} addDisabled={!sel.length}>
+      addLabel={t(`Add Selected (${sel.length})`, `إضافة المحدّد (${sel.length})`)} addDisabled={!sel.length}>
       <ul>{pillars.map((e) => <Entry key={e.en} e={e} t={t} selected={sel.includes(e.en)} onChange={flip(e.en)} />)}</ul>
     </LibraryPicker>
   );

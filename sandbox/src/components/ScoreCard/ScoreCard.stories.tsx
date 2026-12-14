@@ -7,7 +7,7 @@ import { ScoreCard } from './ScoreCard';
 import { figmaVariants, type ScoreCardVariantProps } from './ScoreCard.variants';
 
 type G = Record<string, unknown>;
-const level = { success: ['success', 'L 4', 'L 4'], neutral: ['accent', 'L 3', 'L 3'], error: ['error', 'L 2', 'L 2'] } as const;
+const level = { success: ['success', 'L 4', '\u200FL 4'], neutral: ['accent', 'L 3', '\u200FL 3'], error: ['error', 'L 2', '\u200FL 2'] } as const;
 const score = { success: ['4.2', 84], neutral: ['3.1', 62], error: ['2.0', 40] } as const;
 const card = (g: G, tone: ScoreCardVariantProps['tone'], isSelected = false) => (
   <div style={{ inlineSize: 'var(--sandbox-score-card-width)' }}>

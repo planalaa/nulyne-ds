@@ -94,6 +94,7 @@
   --_bg-pressed: var(--nl-bg-primary-subtle);
   --_bg-focus: var(--nl-bg-surface);
   --_fg: var(--nl-text-link);
+  --_fg-hover: var(--nl-text-on-primary-subtle); /* F29: hover and pressed label (13 Dec) */
   --_icon: var(--nl-icon-link);
   --_border: var(--nl-border-selected);
 }
