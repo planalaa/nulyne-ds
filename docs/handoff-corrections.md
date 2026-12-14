@@ -10,5 +10,12 @@ The handoff lives in the claude.ai Project (Alaa keeps it). These are places whe
 | 4 | §12 (l.2053): example `meta` address for Yusuf Al-Hamdan at a real ministry domain | `yusuf.alhamdan@example.com` | Test data must not look like a real person's address; the local copy was rewritten on 13 Dec (`docs/history-rewrite.md`) | 13 Dec (step 10) |
 | 5 | §7 LibraryItem (l.1975): `description?` placeholder `name@` at a `.gov` domain | `name@example.com` | Same reason; `.gov` is a real top-level domain | 13 Dec (step 10) |
 | 6 | Pagination (12 Nov fix): PaginationItem outer corners `radius.sm` (4) | `radius.md` (8) | Figma binds `radius/md` and code follows Figma; Figma wins (audit F85) | 13 Dec (Batch 3) |
+| 7 | Digits everywhere: §3 / §7 / §8 / §9 / §12 / §17 / §18 (Arabic-Indic counts, dates "١٠:٣٤ ص", ordinals "١. ٢.", roadmap "ه١.", quarters "ر٣", "٪", "٫"; date inputs `ar-u-nu-arab`) | Latin 0–9 for every number in Arabic and English UI ("10:34 ص", "1. 2.", "ر3 2026", "60%", "3.8"); `Intl` with `nu-latn`; inputs accept typed Arabic-Indic | Mustafa #23 (13 Dec) | 14 Dec (code sync) |
+| 8 | CountBadge (Alaa 12 Dec): Latin in the badge, Arabic-Indic count in the bell's accessible name | Latin in both | Follows #23 | 14 Dec |
+| 9 | §7 tokens: `border/input` #D9D9D9, `text/subtle` #6C7B90, StatCard info `text/infoSubtle` / `text/infoStrong` | `border/input` gray/400 (Dark primary/400), `text/subtle` primary/500 (Dark primary/300), StatCard info label `text/secondary`, value `text/info` | Mustafa #1–3 (13 Dec) | 14 Dec |
+| 10 | Level and goal codes in Arabic: "م ٤", "ه١" | "‏L 4", "‏G1" (codes stay Latin, U+200F first) | F120 (13 Dec) | 14 Dec |
+| 11 | Button `outline` label on hover / pressed: `text.link` | `text.onPrimarySubtle` (as #5 secondary) | F29 (13 Dec) | 14 Dec |
+| 12 | Selected start bars (SortableItem, AnalysisListItem): 3px | `borderWidth.accent` (4) | F5 (13 Dec) | 14 Dec |
+| 13 | SegmentedProgress value: `text.link` | `text.primary` (not a link) | F63 (13 Dec) | 14 Dec |
 
 Sample addresses in code were changed the same way: ChangeElementDialog team (`ahmed.khalil@`, `sarah.binsaud@`), DataPanel rows (`hana@`, `omar@`, `lina@`, `sami@`), FormSection (`ahmed.hassan@`) — all `@example.com`.

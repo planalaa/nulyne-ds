@@ -2,6 +2,7 @@
 
 | Date | Decision |
 |---|---|
+| 13 Dec | **Mustafa v0.6 decisions** (`docs/source/mustafa-decisions-2026-12-13.md`, plan `docs/mustafa-decisions-plan.md`): #1–3 revert to AA-passing tokens (`border/input` gray/400 Light, primary/400 Dark; `text/subtle` primary/500 Light; StatCard info label `text/secondary`, value `text/info`) · #4–11 keep as built · #12, #13 (keep `PR`), #25 approved as sets · #14 / #24 approved with changes: Campus and its Strategy Timeline follow the new reference (compared 13 Dec: matches, sidebar via #15), Strategy House as is · #15 one Insights-style sidebar for every product, Strategy items stay (template swap on hold for the item list) · #16 naming approved · #17 phase plan open (Alaa) · #23 **Latin 0–9 for all numbers in Arabic and English UI** (neither A nor B), RTL kept. Applied in Figma 13 Dec (Batches 1–3) and in code 14 Dec. |
 | 11 Dec | Make the DS agentic, following the "Agentic Design System – Guide 2026". Start: this folder, CLAUDE.md and docs/. |
 | 9 Dec | v0.6 for Mustafa's review (page "Review · v0.6"). |
 | 9 Dec | Sidebar (Mustafa): one design for all products — the Insights sidebar; each product's items are defined with the business; Strategy uses the newer items (workspace switcher, sections) inside it. |
