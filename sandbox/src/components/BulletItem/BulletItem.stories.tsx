@@ -12,14 +12,14 @@ const meta = preview.meta({
   title: 'Components/Result parts/BulletItem',
   component: BulletItem,
   args: { tone: 'neutral', size: 'md', type: 'bullet' },
-  render: (args, { globals }) => <ul style={width}><BulletItem {...args} number={sample(globals, '1.', '١.')}>{text(globals)}</BulletItem></ul>,
+  render: (args, { globals }) => <ul style={width}><BulletItem {...args} number={sample(globals, '1.', '1.')}>{text(globals)}</BulletItem></ul>,
 });
 
 export const Default = meta.story({});
 /** Every Figma variant (without dir): bullet × tone × size; numbered × size. */
 export const AllVariants = meta.story({
   render: (_a, { globals }) => (
-    <VariantMatrix variants={figmaVariants} render={(p) => (p.type === 'numbered' ? <ol style={width}><BulletItem {...p} number={sample(globals, '1.', '١.')}>{text(globals)}</BulletItem></ol> : <ul style={width}><BulletItem {...p}>{text(globals)}</BulletItem></ul>)} />
+    <VariantMatrix variants={figmaVariants} render={(p) => (p.type === 'numbered' ? <ol style={width}><BulletItem {...p} number={sample(globals, '1.', '1.')}>{text(globals)}</BulletItem></ol> : <ul style={width}><BulletItem {...p}>{text(globals)}</BulletItem></ul>)} />
   ),
 });
 export const Small = meta.story({ args: { size: 'sm' } });

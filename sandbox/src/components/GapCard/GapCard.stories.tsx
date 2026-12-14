@@ -19,7 +19,7 @@ const card = (g: G, layout: 'default' | 'compact', tone: 'neutral' | 'error' | '
     <GapCard
       title={sample(g, 'Strategy & Organization', 'الاستراتيجية والتنظيم')}
       priority={<Badge tone="info">{sample(g, 'Medium priority', 'أولوية متوسطة')}</Badge>}
-      tags={<><Badge>{sample(g, 'Dimension: Strategy', 'البعد: الاستراتيجية')}</Badge><Badge>{sample(g, 'Question 1', 'السؤال ١')}</Badge></>}
+      tags={<><Badge>{sample(g, 'Dimension: Strategy', 'البعد: الاستراتيجية')}</Badge><Badge>{sample(g, 'Question 1', 'السؤال 1')}</Badge></>}
       scores={<><Badge tone="info">Current: 3.5</Badge><Badge tone="success">Target: 4.0</Badge><Badge tone="error">Gap: 0.5</Badge></>}
     >
       <GapCardSection heading={sample(g, 'Pillar Gaps Overview', 'نظرة عامة على فجوات المحور')}>

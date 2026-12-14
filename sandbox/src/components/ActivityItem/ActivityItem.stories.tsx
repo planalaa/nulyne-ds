@@ -10,7 +10,7 @@ const item = (g: G, type: 'comment' | 'update' | 'change') => (
   <ol style={{ margin: 0, padding: 0, inlineSize: 'var(--nl-filter-bar-search-max-width)' }}>
     <ActivityItem
       type={type}
-      meta={sample(g, 'Jun 12 · Head of Department', '١٢ يونيو، رئيس القسم')}
+      meta={sample(g, 'Jun 12 · Head of Department', '12 يونيو، رئيس القسم')}
       dateTime="2026-06-12"
       badge={sample(g, 'Update', 'تحديث')}
       changes={<ChangeLine label={sample(g, 'Project Status:', 'حالة المشروع:')} oldValue={sample(g, 'On Track', 'على المسار')} newValue={sample(g, 'At Risk', 'معرّض للخطر')} />}

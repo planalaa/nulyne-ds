@@ -8,7 +8,7 @@ import type { SidebarVariantProps } from './Sidebar.variants';
 /** Navigation samples per product, from Figma (Arabic item labels are our own; footer and section copy is Figma's). */
 export function SidebarSample({ p, t, onCollapsedChange, hasConfiguration = true, selected }: { p: SidebarVariantProps; t: (en: string, ar: string) => string; onCollapsedChange?: SidebarProps['onCollapsedChange']; hasConfiguration?: boolean; selected?: string }) {
   const sel = (en: string, isDefault = false) => (selected ? selected === en : isDefault);
-  const count = (n: number) => <Badge>{t(String(n), n.toLocaleString('ar-EG'))}</Badge>;
+  const count = (n: number) => <Badge>{String(n)}</Badge>;
   const user = p.product === 'strategyWorkspace' ? { name: t('Sarah Chen', 'سارة تشين'), role: t('Strategist', 'استراتيجي'), initials: t('SC', 'ست') } : { name: t('Ahmed Hassan', 'أحمد حسن'), role: t('Admin', 'مدير النظام') };
   let nav;
   if (p.product === 'insights') {

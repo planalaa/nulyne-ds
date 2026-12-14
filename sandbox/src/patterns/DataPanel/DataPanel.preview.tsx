@@ -9,13 +9,13 @@ import { FilterBarSample } from '../FilterBar/FilterBar.preview';
 import { DataPanel } from './DataPanel';
 import type { DataPanelVariantProps } from './DataPanel.variants';
 
-/** Figma sample (members table). Arabic names from Figma; dates Arabic-Indic, counts Arabic-Indic. */
+/** Figma sample (members table). Arabic names from Figma; numbers Latin (Mustafa #23). */
 export function DataPanelSample({ p, t }: { p: DataPanelVariantProps; t: (en: string, ar: string) => string }) {
   const rows: [string, string, string, string, number, string, string][] = [
-    ['Hana Ali', 'هناء علي', 'hana@example.com', 'HA', 8, '09/02/2025', '٠٩/٠٢/٢٠٢٥'],
-    ['Omar Saleh', 'عمر صالح', 'omar@example.com', 'OS', 5, '25/01/2026', '٢٥/٠١/٢٠٢٦'],
-    ['Lina Haddad', 'لينا حداد', 'lina@example.com', 'LH', 12, '15/10/2025', '١٥/١٠/٢٠٢٥'],
-    ['Sami Nour', 'سامي نور', 'sami@example.com', 'SN', 7, '10/03/2026', '١٠/٠٣/٢٠٢٦'],
+    ['Hana Ali', 'هناء علي', 'hana@example.com', 'HA', 8, '09/02/2025', '09/02/2025'],
+    ['Omar Saleh', 'عمر صالح', 'omar@example.com', 'OS', 5, '25/01/2026', '25/01/2026'],
+    ['Lina Haddad', 'لينا حداد', 'lina@example.com', 'LH', 12, '15/10/2025', '15/10/2025'],
+    ['Sami Nour', 'سامي نور', 'sami@example.com', 'SN', 7, '10/03/2026', '10/03/2026'],
   ];
   return (
     <DataPanel
@@ -41,7 +41,7 @@ export function DataPanelSample({ p, t }: { p: DataPanelVariantProps; t: (en: st
             <tr key={i}>
               <TableCell type="checkbox" checkboxLabel={t(`Select ${en}`, `تحديد ${ar}`)} checked={i === 2} isSelected={i === 2} />
               <TableCell type="avatar" title={t(en, ar)} subtitle={email} isSelected={i === 2} />
-              <TableCell align="end" text={t(String(n), n.toLocaleString('ar-EG'))} isSelected={i === 2} />
+              <TableCell align="end" text={String(n)} isSelected={i === 2} />
               <TableCell text={t(d, dAr)} isSelected={i === 2} />
               <TableCell type="badge" badge={<Badge tone="success">{t('Active', 'نشط')}</Badge>} isSelected={i === 2} />
               <TableCell type="menu" align="end" isSelected={i === 2} />

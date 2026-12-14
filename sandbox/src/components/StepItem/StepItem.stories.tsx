@@ -5,7 +5,7 @@ import { StepItem } from './StepItem';
 import { figmaVariants } from './StepItem.variants';
 
 type G = Record<string, unknown>;
-const copy = (g: G) => ({ label: sample(g, 'Questions', 'الأسئلة'), number: sample(g, '2', '٢'), description: sample(g, 'Short description', 'وصف قصير') });
+const copy = (g: G) => ({ label: sample(g, 'Questions', 'الأسئلة'), number: sample(g, '2', '2'), description: sample(g, 'Short description', 'وصف قصير') });
 const ol = { margin: 0, padding: 0 };
 
 const meta = preview.meta({ title: 'Components/Stepper/StepItem', component: StepItem, args: { layout: 'stacked', state: 'current', hasDescription: true }, render: (args, { globals }) => <ol style={ol}><StepItem {...args} {...copy(globals)} /></ol> });

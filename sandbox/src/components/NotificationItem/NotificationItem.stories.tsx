@@ -7,7 +7,7 @@ import { figmaVariants } from './NotificationItem.variants';
 type G = Record<string, unknown>;
 const copy = (g: G) => ({
   title: sample(g, 'New execution assigned', 'تم إسناد تنفيذ جديد'),
-  message: sample(g, 'You have been assigned to Q2 2026 Organizational Assessment', 'تم إسنادك إلى تقييم المؤسسة للربع الثاني ٢٠٢٦'),
+  message: sample(g, 'You have been assigned to Q2 2026 Organizational Assessment', 'تم إسنادك إلى تقييم المؤسسة للربع الثاني 2026'),
   time: sample(g, '2h ago', 'قبل ساعتين'),
 });
 const list = { inlineSize: 'var(--nl-filter-bar-search-max-width)', margin: 0, padding: 0 };

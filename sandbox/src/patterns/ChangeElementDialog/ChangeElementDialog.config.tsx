@@ -28,7 +28,7 @@ function Raci({ t, level = 'department' }: { t: T; level?: 'department' | 'emplo
   const rows: [string, string][] = level === 'department' ? [['Digital Office', 'المكتب الرقمي'], ['Strategy & Planning', 'الاستراتيجية والتخطيط'], ['Beneficiary Experience', 'تجربة المستفيدين']] : [['Layla Mansour', 'ليلى منصور'], ['Sarah Bin Saud', 'سارة بن سعود'], ['Ahmed Khalil', 'أحمد خليل']];
   const r = ['R', 'A', 'C', 'I'];
   return (
-    <TableField title={level === 'department' ? t('RACI · department level', 'RACI، على مستوى الإدارة') : t('RACI · employee level', 'RACI، على مستوى الموظف')} count={t('3', '٣')} addLabel={level === 'department' ? t('Add Department', 'إضافة إدارة') : t('Add Member', 'إضافة عضو')} columnCount={5}
+    <TableField title={level === 'department' ? t('RACI · department level', 'RACI، على مستوى الإدارة') : t('RACI · employee level', 'RACI، على مستوى الموظف')} count={t('3', '3')} addLabel={level === 'department' ? t('Add Department', 'إضافة إدارة') : t('Add Member', 'إضافة عضو')} columnCount={5}
       columns={<><H>{level === 'department' ? t('Department', 'الإدارة') : t('Member', 'العضو')}</H>{r.map((x) => <H key={x}>{x}</H>)}</>}>
       {rows.map(([en, a]) => <tr key={en}><TableCell text={t(en, a)} />{r.map((x) => <TableCell key={x} type="checkbox" checkboxLabel={`${x} · ${t(en, a)}`} checked={x === 'R'} />)}</tr>)}
     </TableField>
@@ -38,7 +38,7 @@ type KpiRow = [string, string, string, string, string, string, string, string?];
 /** One KPI table shape for every element (handoff §7 RecordForm): KPI · Definition · Baseline · Target · Target Year · Measurement Frequency · actions. */
 function Kpis({ t, title, rows, add }: { t: T; title: [string, string]; rows: KpiRow[]; add: [string, string] }) {
   return (
-    <TableField title={t(...title)} count={t(String(rows.length), '٠١٢٣٤٥٦٧٨٩'[rows.length])} addLabel={t(...add)} columnCount={7}
+    <TableField title={t(...title)} count={t(String(rows.length), '0123456789'[rows.length])} addLabel={t(...add)} columnCount={7}
       columns={<><H>{t('KPI', 'المؤشر')}</H><H>{t('Definition', 'التعريف')}</H><H>{t('Baseline Value', 'القيمة الأساسية')}</H><H>{t('Target Value', 'القيمة المستهدفة')}</H><H>{t('Target Year', 'سنة الاستهداف')}</H><H>{t('Measurement Frequency', 'دورية القياس')}</H><Blank t={t} /></>}>
       {rows.map(([en, a, den, dar, base, target, year, freq = 'Quarterly']) => (
         <tr key={en}>
@@ -80,7 +80,7 @@ function Score({ t, manual }: { t: T; manual: boolean }) {
       {readOnly ? <Badge>{tab === 'noma' ? t('From NOMA assessment', 'من تقييم NOMA') : t('Manual entry', 'إدخال يدوي')}</Badge> : <Tabs value={tab} onChange={setTab} variant="segmented"><Tab value="noma" label={t('From NOMA assessment', 'من تقييم NOMA')} /><Tab value="manual" label={t('Manual entry', 'إدخال يدوي')} /></Tabs>}
       {tab === 'noma' ? (
         <>
-          <Select size="lg" label={t('Source', 'المصدر')} value="q2" options={[{ value: 'q2', label: t('Q2 2026 Beneficiary Survey · Apr 2026', 'استبيان المستفيدين للربع الثاني ٢٠٢٦، أبريل ٢٠٢٦') }]} />
+          <Select size="lg" label={t('Source', 'المصدر')} value="q2" options={[{ value: 'q2', label: t('Q2 2026 Beneficiary Survey · Apr 2026', 'استبيان المستفيدين للربع الثاني 2026، أبريل 2026') }]} />
           <div className="nl-change-dialog__pair"><TextInput size="lg" label={t('Score', 'الدرجة')} value="3.5" readOnly /><TextInput size="lg" label={t('Level', 'المستوى')} value={t('Operator', 'مشغّل')} readOnly /></div>
         </>
       ) : <div className="nl-change-dialog__pair"><TextInput size="lg" label={t('Score', 'الدرجة')} placeholder="0.0" inputMode="decimal" /><TextInput size="lg" label={t('Level', 'المستوى')} placeholder={t('e.g. Operator', 'مثال: مشغّل')} /></div>}
@@ -160,14 +160,14 @@ export function elementFields(p: ChangeElementDialogVariantProps, t: T): ReactNo
         {multi(t, ['Linked Goals', 'الأهداف المرتبطة'], [['G3', 'G3 · ' + t('Modernize Digital Service Channels', 'تحديث قنوات الخدمات الرقمية')], ['G8', 'G8']])}
       </FormSection>
       <FormSection number={3} title={t('Execution Details', 'تفاصيل التنفيذ')}>
-        <div className="nl-change-dialog__triple"><DateFieldSample t={t} label={t('Timeline Start', 'بداية الجدول الزمني')} isRequired initial={new Date(2026, 3, 1)} /><DateFieldSample t={t} label={t('Timeline End', 'نهاية الجدول الزمني')} isRequired initial={new Date(2027, 8, 30)} /><TextInput size="lg" label={t('Duration (auto)', 'المدة (تلقائي)')} value={t('18 months', '١٨ شهرًا')} disabled /></div>
+        <div className="nl-change-dialog__triple"><DateFieldSample t={t} label={t('Timeline Start', 'بداية الجدول الزمني')} isRequired initial={new Date(2026, 3, 1)} /><DateFieldSample t={t} label={t('Timeline End', 'نهاية الجدول الزمني')} isRequired initial={new Date(2027, 8, 30)} /><TextInput size="lg" label={t('Duration (auto)', 'المدة (تلقائي)')} value={t('18 months', '18 شهرًا')} disabled /></div>
         <div className="nl-change-dialog__triple"><Select size="lg" label={t('Effort (1–5)', 'الجهد (1–5)')} value="5" options={[{ value: '5', label: '5' }]} /><Select size="lg" label={t('Impact (1–5)', 'الأثر (1–5)')} value="4" options={[{ value: '4', label: '4' }]} /><TextInput size="lg" label={t('Prioritization (auto)', 'الأولوية (تلقائي)')} value={t('4.6 / 5 (High)', '4.6 / 5 (عالية)')} disabled hasHelperText helperText={t('Computed via Priority × Impact weighting equation.', 'تُحسب بمعادلة ترجيح الأولوية × الأثر.')} /></div>
       </FormSection>
       <FormSection number={4} title={t('Financials', 'الماليات')}><TextInput size="lg" label={t('Budget', 'الميزانية')} defaultValue="$ 4,200,000" hasHelperText helperText={t('Total Initiative budget envelope (USD).', 'إجمالي ميزانية المبادرة (بالدولار الأمريكي).')} /></FormSection>
       <FormSection number={5} title={t('Dependencies & Risks', 'الاعتماديات والمخاطر')}>
-        <Textarea label={t('Dependencies', 'الاعتماديات')} defaultValue={t('• Cloud platform procurement (Vendor RFP closed Q1 2026)\n• Identity & Access Management overhaul (parallel track)', '• شراء المنصة السحابية (أُغلق طلب العروض في الربع الأول ٢٠٢٦)\n• تحديث إدارة الهوية والوصول (مسار موازٍ)')} />
-        <Textarea label={t('Key Risks', 'المخاطر الرئيسية')} defaultValue={t('• Legacy data quality could delay migration milestones by 2–3 months\n• Talent gap in cloud-native engineering across the Ministry', '• قد تؤخّر جودة البيانات القديمة مراحل النقل ٢–٣ أشهر\n• فجوة مهارات في الهندسة السحابية في الوزارة')} />
-        <Textarea label={t('Mitigation Plan', 'خطة التخفيف')} defaultValue={t('• Pre-migration data cleansing sprint (Q2 2026)\n• Strategic partnership with a regional cloud engineering firm', '• دورة تنقية بيانات قبل النقل (الربع الثاني ٢٠٢٦)\n• شراكة استراتيجية مع شركة هندسة سحابية إقليمية')} />
+        <Textarea label={t('Dependencies', 'الاعتماديات')} defaultValue={t('• Cloud platform procurement (Vendor RFP closed Q1 2026)\n• Identity & Access Management overhaul (parallel track)', '• شراء المنصة السحابية (أُغلق طلب العروض في الربع الأول 2026)\n• تحديث إدارة الهوية والوصول (مسار موازٍ)')} />
+        <Textarea label={t('Key Risks', 'المخاطر الرئيسية')} defaultValue={t('• Legacy data quality could delay migration milestones by 2–3 months\n• Talent gap in cloud-native engineering across the Ministry', '• قد تؤخّر جودة البيانات القديمة مراحل النقل 2–3 أشهر\n• فجوة مهارات في الهندسة السحابية في الوزارة')} />
+        <Textarea label={t('Mitigation Plan', 'خطة التخفيف')} defaultValue={t('• Pre-migration data cleansing sprint (Q2 2026)\n• Strategic partnership with a regional cloud engineering firm', '• دورة تنقية بيانات قبل النقل (الربع الثاني 2026)\n• شراكة استراتيجية مع شركة هندسة سحابية إقليمية')} />
       </FormSection>
       <FormSection number={6} title={t('Performance', 'الأداء')}><Kpis t={t} title={['KPIs · inherited from linked Goals', 'المؤشرات، موروثة من الأهداف المرتبطة']} add={['Add KPI', 'إضافة مؤشر']} rows={[kpiAdoption, kpiCsat].map((r) => [r[0], r[1], r[2], r[3], '34', '94', r[6]] as KpiRow)} /></FormSection>
       <FormSection number={7} title={t('Ownership & Governance', 'الملكية والحوكمة')}><Raci t={t} /></FormSection>
@@ -183,9 +183,9 @@ export function elementFields(p: ChangeElementDialogVariantProps, t: T): ReactNo
       <FormSection number={3} title={t('Scope', 'النطاق')}>
         <Textarea label={t('In Scope', 'ضمن النطاق')} defaultValue={t('Public services portal · mobile app · authentication & SSO · beneficiary identity hub · service analytics dashboards', 'بوابة الخدمات العامة، تطبيق الجوال، المصادقة والدخول الموحّد، مركز هوية المستفيد، لوحات تحليلات الخدمات')} />
         <Textarea label={t('Out of Scope', 'خارج النطاق')} defaultValue={t('Internal employee portals (separate initiative) · legacy CMS data migration (post-launch phase)', 'بوابات الموظفين الداخلية (مبادرة منفصلة)، نقل بيانات نظام إدارة المحتوى القديم (بعد الإطلاق)')} />
-        <Textarea label={t('Main Activities', 'الأنشطة الرئيسية')} defaultValue={t('• Architecture review and cloud-native target state design\n• Service catalog redesign with beneficiary journey mapping\n• Identity & access management integration with national SSO\n• Phased migration of 18 priority services to the new portal', '• مراجعة البنية وتصميم الوضع المستهدف السحابي\n• إعادة تصميم دليل الخدمات مع رسم رحلة المستفيد\n• تكامل إدارة الهوية مع الدخول الوطني الموحّد\n• نقل ١٨ خدمة ذات أولوية إلى البوابة الجديدة على مراحل')} />
+        <Textarea label={t('Main Activities', 'الأنشطة الرئيسية')} defaultValue={t('• Architecture review and cloud-native target state design\n• Service catalog redesign with beneficiary journey mapping\n• Identity & access management integration with national SSO\n• Phased migration of 18 priority services to the new portal', '• مراجعة البنية وتصميم الوضع المستهدف السحابي\n• إعادة تصميم دليل الخدمات مع رسم رحلة المستفيد\n• تكامل إدارة الهوية مع الدخول الوطني الموحّد\n• نقل 18 خدمة ذات أولوية إلى البوابة الجديدة على مراحل')} />
       </FormSection>
-      <FormSection number={4} title={t('Deliverables', 'المخرجات')}><Textarea label={t('Key Deliverables', 'المخرجات الرئيسية')} defaultValue={t('• Unified service portal (production launch by Q3 2026)\n• Mobile app v2 with biometric authentication\n• Beneficiary analytics dashboard for the CDO Office\n• Decommissioning playbook for legacy portal sunsetting', '• بوابة خدمات موحّدة (إطلاق بحلول الربع الثالث ٢٠٢٦)\n• تطبيق جوال v2 بمصادقة حيوية\n• لوحة تحليلات المستفيدين لمكتب الرئيس الرقمي\n• دليل إيقاف البوابة القديمة')} /></FormSection>
+      <FormSection number={4} title={t('Deliverables', 'المخرجات')}><Textarea label={t('Key Deliverables', 'المخرجات الرئيسية')} defaultValue={t('• Unified service portal (production launch by Q3 2026)\n• Mobile app v2 with biometric authentication\n• Beneficiary analytics dashboard for the CDO Office\n• Decommissioning playbook for legacy portal sunsetting', '• بوابة خدمات موحّدة (إطلاق بحلول الربع الثالث 2026)\n• تطبيق جوال v2 بمصادقة حيوية\n• لوحة تحليلات المستفيدين لمكتب الرئيس الرقمي\n• دليل إيقاف البوابة القديمة')} /></FormSection>
       <FormSection number={5} title={t('Execution Details', 'تفاصيل التنفيذ')}>
         <div className="nl-change-dialog__triple"><DateFieldSample t={t} label={t('Timeline Start', 'بداية الجدول الزمني')} initial={new Date(2026, 3, 15)} /><DateFieldSample t={t} label={t('Timeline End', 'نهاية الجدول الزمني')} initial={new Date(2027, 2, 31)} /><TextInput size="lg" label={t('Duration (auto)', 'المدة (تلقائي)')} value={t('11.5 months', '11.5 شهرًا')} disabled /></div>
         <div className="nl-change-dialog__pair"><Select size="lg" label={t('Project Manager', 'مدير المشروع')} value="lm" options={[{ value: 'lm', label: t('Layla Mansour', 'ليلى منصور') }]} /><Select size="lg" label={t('Delivery Methodology', 'منهجية التنفيذ')} value="agile" options={[{ value: 'agile', label: 'Agile' }]} /></div>
@@ -196,8 +196,8 @@ export function elementFields(p: ChangeElementDialogVariantProps, t: T): ReactNo
       </FormSection>
       <FormSection number={6} title={t('Financials', 'الماليات')}><TextInput size="lg" label={t('Budget', 'الميزانية')} defaultValue="$ 2,800,000" /></FormSection>
       <FormSection number={7} title={t('Risk & Issues', 'المخاطر والمشكلات')}>
-        <Textarea label={t('Risks', 'المخاطر')} defaultValue={t('Legacy data quality may delay migration milestones by 2–3 months. Talent gap in cloud-native engineering.', 'قد تؤخّر جودة البيانات القديمة مراحل النقل ٢–٣ أشهر. فجوة مهارات في الهندسة السحابية.')} />
-        <Textarea label={t('Issues', 'المشكلات')} defaultValue={t('Identity Hub vendor delivery slipped 3 weeks (resolution in progress).', 'تأخّر تسليم مورّد مركز الهوية ٣ أسابيع (المعالجة جارية).')} />
+        <Textarea label={t('Risks', 'المخاطر')} defaultValue={t('Legacy data quality may delay migration milestones by 2–3 months. Talent gap in cloud-native engineering.', 'قد تؤخّر جودة البيانات القديمة مراحل النقل 2–3 أشهر. فجوة مهارات في الهندسة السحابية.')} />
+        <Textarea label={t('Issues', 'المشكلات')} defaultValue={t('Identity Hub vendor delivery slipped 3 weeks (resolution in progress).', 'تأخّر تسليم مورّد مركز الهوية 3 أسابيع (المعالجة جارية).')} />
       </FormSection>
       <FormSection number={8} title={t('Performance', 'الأداء')}><Kpis t={t} title={['KPIs · inherited from linked Initiative · post status updates per KPI', 'المؤشرات، موروثة من المبادرة المرتبطة، انشر تحديثات الحالة لكل مؤشر']} add={['Add KPI', 'إضافة مؤشر']} rows={[kpiAdoption, kpiCsat].map((r) => [r[0], r[1], r[2], r[3], '34', '74', r[6]] as KpiRow)} /></FormSection>
       <FormSection number={9} title={t('Enablers', 'الممكّنات')}>

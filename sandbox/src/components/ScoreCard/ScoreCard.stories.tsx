@@ -18,7 +18,7 @@ const card = (g: G, tone: ScoreCardVariantProps['tone'], isSelected = false) => 
       progress={score[tone][1]}
       level={<Badge tone={level[tone][0]}>{sample(g, level[tone][1], level[tone][2])}</Badge>}
       title={sample(g, 'Leadership & Vision', 'القيادة والرؤية')}
-      meta={[{ icon: CircleQuestionMark, label: sample(g, '35 Questions', '٣٥ سؤالاً') }, { icon: Box, label: sample(g, '7 Dimensions', '٧ أبعاد') }]}
+      meta={[{ icon: CircleQuestionMark, label: sample(g, '35 Questions', '35 سؤالاً') }, { icon: Box, label: sample(g, '7 Dimensions', '7 أبعاد') }]}
     />
   </div>
 );

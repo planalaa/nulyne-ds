@@ -5,7 +5,7 @@ import { CardMetaItem } from './CardMetaItem';
 import { figmaVariants } from './CardMetaItem.variants';
 
 type G = Record<string, unknown>;
-const label = (g: G) => sample(g, '7 Pillars', '٧ محاور');
+const label = (g: G) => sample(g, '7 Pillars', '7 محاور');
 
 const meta = preview.meta({
   title: 'Components/Card/CardMetaItem',

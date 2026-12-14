@@ -14,10 +14,10 @@ export interface StepperProps extends HTMLAttributes<HTMLOListElement> {
   orientation?: StepperVariantProps['orientation'];
 }
 
-/** An <ol>; step numbers are counts (Arabic-Indic in Arabic). */
+/** An <ol>; step numbers in Latin digits (Mustafa #23). */
 export function Stepper({ steps, activeStep = 0, orientation = 'horizontal', className, ...rest }: StepperProps) {
   const [ref, isRtl] = useIsRtl<HTMLOListElement>();
-  const fmt = new Intl.NumberFormat(isRtl ? 'ar-EG' : 'en');
+  const fmt = new Intl.NumberFormat('en');
   return (
     <ol ref={ref} className={cx('nl-stepper', `nl-stepper--${orientation}`, className)} {...rest}>
       {steps.map((s, i) => (

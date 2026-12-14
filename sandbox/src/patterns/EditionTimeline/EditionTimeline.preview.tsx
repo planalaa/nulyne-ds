@@ -11,15 +11,15 @@ export function EditionTimelineSample({ t }: { t: T }) {
     <EditionTimeline
       label={t('Editions', 'الإصدارات')}
       jumpLabel={t('Jump to an edition', 'انتقل إلى إصدار')}
-      year={t('2026', '٢٠٢٦')}
+      year={t('2026', '2026')}
       jumps={[
-        { label: t('Q1', 'ر١'), href: '#q1', status: 'published', statusLabel: st.published },
-        { label: t('Q2', 'ر٢'), href: '#q2', status: 'published', statusLabel: st.published },
-        { label: t('Q3', 'ر٣'), href: '#q3', status: 'published', statusLabel: st.published },
-        { label: t('Q4', 'ر٤'), href: '#q4', status: 'notEnded', statusLabel: st.notEnded },
+        { label: t('Q1', 'ر1'), href: '#q1', status: 'published', statusLabel: st.published },
+        { label: t('Q2', 'ر2'), href: '#q2', status: 'published', statusLabel: st.published },
+        { label: t('Q3', 'ر3'), href: '#q3', status: 'published', statusLabel: st.published },
+        { label: t('Q4', 'ر4'), href: '#q4', status: 'notEnded', statusLabel: st.notEnded },
       ]}
       legend={[{ status: 'published', label: st.published }, { status: 'notPublished', label: st.notPublished }, { status: 'notEnded', label: st.notEnded }]}
-      yearBadge={<Badge variant="solid">{t('2026', '٢٠٢٦')}</Badge>}
+      yearBadge={<Badge variant="solid">{t('2026', '2026')}</Badge>}
     >
       <EditionEntry type="notEnded" q={4} t={t} hasRailTop={false} />
       <EditionEntry type="published" q={3} t={t} content={<AnalysisCardSample t={t} />} />

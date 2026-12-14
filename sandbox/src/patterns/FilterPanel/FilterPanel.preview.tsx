@@ -17,7 +17,7 @@ export function FilterPanelSample({ isExpanded, live = false, t }: { isExpanded:
       toggleLabels={{ show: t('Show filters', 'إظهار عوامل التصفية'), hide: t('Hide filters', 'إخفاء عوامل التصفية') }}
       groups={<><WhatGroup t={t} /><WhenGroup t={t} /><RefineGroup t={t} /></>}
       showingLabel={t('Showing', 'المعروض')}
-      chips={<><Tag isRemovable>{t('Goal: G-02', 'الهدف: \u200FG-02')}</Tag><Tag isRemovable>{t('+ related projects', '+ المشاريع المرتبطة')}</Tag><Tag isRemovable>{t('Q1 2026 → Q3 2026', 'الربع الأول ٢٠٢٦ ← الربع الثالث ٢٠٢٦')}</Tag></>}
+      chips={<><Tag isRemovable>{t('Goal: G-02', 'الهدف: \u200FG-02')}</Tag><Tag isRemovable>{t('+ related projects', '+ المشاريع المرتبطة')}</Tag><Tag isRemovable>{t('Q1 2026 → Q3 2026', 'الربع الأول 2026 ← الربع الثالث 2026')}</Tag></>}
       clearLabel={t('Clear all', 'مسح الكل')}
     />
   );

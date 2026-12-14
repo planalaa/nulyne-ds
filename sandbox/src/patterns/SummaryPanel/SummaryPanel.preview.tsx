@@ -15,6 +15,6 @@ export function SummaryPanelSample({ visual, t }: { visual: SummaryPanelVariantP
     : <ProgressBar size="md" value={60} aria-label={t('Budget utilization', 'استخدام الميزانية')} />;
   return (
     <SummaryPanel title={t('Overall strategy health', 'الصحة العامة للاستراتيجية')} description={t('Composite score across all pillars', 'الدرجة المركّبة لكل الركائز')} badge={<Badge tone="success">{t('On track', 'على المسار')}</Badge>} value="72%" visual={v}
-      footer={<CardMeta><CardMetaItem label={t('8 pillars', '٨ ركائز')} /><CardMetaItem label={t('32 goals', '٣٢ هدفاً')} /></CardMeta>} />
+      footer={<CardMeta><CardMetaItem label={t('8 pillars', '8 ركائز')} /><CardMetaItem label={t('32 goals', '32 هدفاً')} /></CardMeta>} />
   );
 }

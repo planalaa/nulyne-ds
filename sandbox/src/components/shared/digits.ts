@@ -1,29 +1,20 @@
-// Digits rule (rules.md): counts, dates, times, ordinals → Arabic-Indic in Arabic; scores, percentages, money, codes → Latin.
+// Digits rule (rules.md, Mustafa #23, 13 Dec): Latin 0–9 for every number in Arabic and English UI.
+// Typing still accepts Arabic-Indic and Eastern Arabic-Indic digits (toLatinDigits).
 
 const AR = '٠١٢٣٤٥٦٧٨٩';
 const FA = '۰۱۲۳۴۵۶۷۸۹';
-
-/** Arabic-Indic digits for counts and ordinals ("3" → "٣"). */
-export function toArabicDigits(value: string | number): string {
-  return String(value).replace(/\d/g, (d) => AR[Number(d)]);
-}
 
 /** Latin digits from any digit set (Arabic-Indic or Eastern Arabic-Indic): for parsing what people type. */
 export function toLatinDigits(value: string): string {
   return value.replace(/[٠-٩]/g, (d) => String(AR.indexOf(d))).replace(/[۰-۹]/g, (d) => String(FA.indexOf(d)));
 }
 
-/** A count or ordinal in the page's digits. */
-export function localDigits(value: string | number, isRtl: boolean): string {
-  return isRtl ? toArabicDigits(value) : String(value);
-}
-
 /**
- * Formats a date as day-month-year with the given separator. Arabic uses Intl 'ar-u-nu-arab'
- * (Arabic-Indic digits, F148 decided 13 Dec); English keeps Latin digits.
+ * Formats a date as day-month-year with the given separator, in Latin digits in both languages
+ * (Intl 'ar-u-nu-latn' in Arabic; Mustafa #23, 13 Dec — replaces F148's Arabic-Indic display).
  */
 export function formatDate(date: Date, isRtl: boolean, separator = '-'): string {
-  const parts = new Intl.DateTimeFormat(isRtl ? 'ar-u-nu-arab' : 'en-GB', { day: '2-digit', month: '2-digit', year: 'numeric' }).formatToParts(date);
+  const parts = new Intl.DateTimeFormat(isRtl ? 'ar-u-nu-latn' : 'en-GB', { day: '2-digit', month: '2-digit', year: 'numeric' }).formatToParts(date);
   const get = (type: string) => parts.find((p) => p.type === type)?.value ?? '';
   return [get('day'), get('month'), get('year')].join(separator);
 }

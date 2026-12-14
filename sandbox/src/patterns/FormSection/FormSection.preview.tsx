@@ -6,7 +6,7 @@ import { FormSection } from './FormSection';
 import type { FormSectionVariantProps } from './FormSection.variants';
 
 type T = (en: string, ar: string) => string;
-/** Figma samples (Arabic from Figma). Dates use the date field pattern: "dd / mm / yyyy", Arabic-Indic in RTL, either digit set typed (F148). */
+/** Figma samples (Arabic from Figma). Dates use the date field pattern: "dd / mm / yyyy", Latin digits (Mustafa #23), either digit set typed. */
 export function AssessmentInfo({ t }: { t: T }) {
   return (
     <FormSection columns={2} title={t('Assessment Information', 'معلومات التقييم')}>

@@ -31,7 +31,7 @@ export interface TopBarProps extends Omit<HTMLAttributes<HTMLElement>, 'title'> 
 export function TopBar({ title, subtitle, user, hasUnread = true, unreadCount = 4, hasThemeToggle = true, hasLanguageSwitch = true, onNotifications, onThemeToggle, onLanguageSwitch, className, ...rest }: TopBarProps) {
   const [ref, isRtl] = useIsRtl<HTMLElement>();
   const l = isRtl
-    ? { bell: hasUnread ? `الإشعارات، ${unreadCount.toLocaleString('ar-EG')} غير مقروءة` : 'الإشعارات', theme: 'تبديل المظهر', lang: 'تبديل اللغة' }
+    ? { bell: hasUnread ? `الإشعارات، ${unreadCount} غير مقروءة` : 'الإشعارات', theme: 'تبديل المظهر', lang: 'تبديل اللغة' }
     : { bell: hasUnread ? `Notifications, ${unreadCount} unread` : 'Notifications', theme: 'Switch theme', lang: 'Switch language' };
   return (
     <header ref={ref} className={cx('nl-top-bar', className)} {...rest}>

@@ -6,7 +6,7 @@ const meta = preview.meta({
   title: 'Components/Result parts/BreakdownItem',
   component: BreakdownItem,
   args: { score: '4.0', progress: 80, hasSubtitle: true },
-  render: (args, { globals }) => <BreakdownItem {...args} title={sample(globals, 'Strategic Direction', 'التوجه الاستراتيجي')} subtitle={sample(globals, '44 questions', '٤٤ سؤالاً')} />,
+  render: (args, { globals }) => <BreakdownItem {...args} title={sample(globals, 'Strategic Direction', 'التوجه الاستراتيجي')} subtitle={sample(globals, '44 questions', '44 سؤالاً')} />,
 });
 /** Figma has one variant (dir). */
 export const Default = meta.story({});

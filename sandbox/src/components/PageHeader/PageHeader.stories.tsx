@@ -35,7 +35,7 @@ export const DetailWithEverything = meta.story({
     detail(g, {
       backLink: undefined,
       breadcrumb: <Breadcrumb items={[{ label: sample(g, 'Workflows', 'سير العمل'), href: '#' }, { label: sample(g, 'Employee onboarding', 'تهيئة الموظفين') }]} />,
-      meta: [sample(g, 'Process: employeeOnboarding', 'العملية: employeeOnboarding'), sample(g, 'Created 14 May 2026', 'أُنشئ في ١٤ مايو ٢٠٢٦')],
+      meta: [sample(g, 'Process: employeeOnboarding', 'العملية: employeeOnboarding'), sample(g, 'Created 14 May 2026', 'أُنشئ في 14 مايو 2026')],
       statusRow: <><Badge tone="success">{sample(g, 'Active', 'نشط')}</Badge><Badge tone="info">{sample(g, 'Org Strategy', 'استراتيجية المؤسسة')}</Badge></>,
       tertiaryAction: <Button variant="neutral" size="lg">{sample(g, 'Pause workflow', 'إيقاف سير العمل')}</Button>,
       alert: <Alert tone="warning" title={sample(g, 'Version 8 is the only allowed draft.', 'الإصدار 8 هو المسودة الوحيدة المسموح بها.')} />,

@@ -7,7 +7,7 @@ import { figmaVariants } from './StatusLegendItem.variants';
 type G = Record<string, unknown>;
 const item = (g: G, p: (typeof figmaVariants)[number]['props']) => (
   <ul style={{ margin: 0, padding: 0, inlineSize: 'var(--sandbox-legend-width)' }}>
-    <StatusLegendItem {...p} label={sample(g, 'On track', 'على المسار')} value={sample(g, '6', '٦')} percent="15%" />
+    <StatusLegendItem {...p} label={sample(g, 'On track', 'على المسار')} value={sample(g, '6', '6')} percent="15%" />
   </ul>
 );
 const meta = preview.meta({ title: 'Components/Data display/StatusLegendItem', component: StatusLegendItem, args: { label: '' }, render: (_a, { globals }) => item(globals, { tone: 'success', layout: 'inline' }) });

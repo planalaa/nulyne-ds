@@ -8,7 +8,7 @@ export const DATE_SEPARATOR = ' / ';
 /**
  * The date field is a TextInput pattern, not a component (handoff §5, 12 Nov): TextInput `iconInside` without a leading icon,
  * plus an end IconButton "Choose date" (Figma `hasTrailingIcon` + `trailingIcon`, a button through `onTrailingIconClick` + `trailingIconLabel`). This hook holds its behaviour: shows the date in the page's
- * digits (Arabic-Indic in RTL, F148), accepts typing in either digit set, flags impossible dates on blur.
+ * digits (Latin in both languages, Mustafa #23), accepts typing in either digit set, flags impossible dates on blur.
  * Attach `ref` and spread `inputProps` on the TextInput; pass `choose` as `onTrailingIconClick` (calendar popover: not built, v1).
  */
 export function useDateField(value: Date | null, onChange?: (value: Date | null) => void) {

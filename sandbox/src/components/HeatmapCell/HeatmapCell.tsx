@@ -4,7 +4,7 @@ import type { HeatmapCellVariantProps } from './HeatmapCell.variants';
 import './HeatmapCell.css';
 
 export interface HeatmapCellProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  /** Figma `count` / `countAr` (Arabic-Indic in RTL). */
+  /** Figma `count` / `countAr` (Latin digits in RTL too, Mustafa #23). */
   count: ReactNode;
   /** Figma `severity`: chart.level.1–5; none = no tint. */
   severity?: HeatmapCellVariantProps['severity'];

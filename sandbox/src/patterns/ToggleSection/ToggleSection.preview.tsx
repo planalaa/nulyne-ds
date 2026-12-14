@@ -4,7 +4,7 @@ import { ToggleSection } from './ToggleSection';
 import type { ToggleSectionVariantProps } from './ToggleSection.variants';
 
 type T = (en: string, ar: string) => string;
-/** Figma sample (Arabic from Figma, except "١٠٠٪" which becomes "100%" by the digits rule, F149). */
+/** Figma sample (Arabic from Figma, except "100%" which becomes "100%" by the digits rule, F149). */
 export function ProgramsToggle({ t, checked: initial, disabled = false }: { t: T; checked: boolean; disabled?: boolean }) {
   const [on, setOn] = useState(initial);
   return (
