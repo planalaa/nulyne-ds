@@ -4,7 +4,7 @@
 | Collection | Modes | Count (9 Dec) | Notes |
 |---|---|---|---|
 | Primitives | Value | 192 | Raw values; no scopes (hidden from pickers); never bound in components |
-| Semantic | Light, Dark | 152 | Every value aliases a primitive; every token has a usage description |
+| Semantic | Light, Dark | 156 | Every value aliases a primitive; every token has a usage description |
 | Component | single | 119 | Only where Semantic can't do the job; aliases Semantic or Primitive; all described |
 
 Scopes: `bg` = fills, `text` = text fill, `icon` and `border` = strokes, spacing = gap / padding, radius = corner radius. Never ALL_SCOPES.

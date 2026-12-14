@@ -37,6 +37,8 @@ Everything in audit group (c) "Needs Ahmed and Hani", plus F113. Each line: the 
 - F16 Tooltip 8 slots named `list` → one `list` slot.
 
 ## 2. Tokens
+- **New 14 Dec — confirm the names:** `border/successSubtle`, `border/errorSubtle`, `border/warningSubtle`, `border/brandSubtle` (→ `--nl-border-success-subtle` …). Borders for tinted cards (card decision 2B), next to the existing `border/accentSubtle` and `border/infoSubtle`.
+- **Elevation after the card rule (14 Dec):** cards no longer use a shadow. Shadows still used in code (sandbox no-token values; shadow tokens only proposed): `elevation/1` Menu, Select popup, segmented Tab selected · `elevation/2` Drawer, SortableItem dragging · `elevation/3` Toast · `elevation/card` Modal, NotificationPanel (overlays only) · `elevation/header` TopBar. **Unused in code:** `elevation/4` (never used). None of the effect styles was deleted. Question: rename `elevation/card` (now overlays only), and keep `elevation/4`?
 - **F144 opacity token** (GanttChart goal tint 8%, current period 6%, "not started" 45%; also F87 MatrixCell faded 50%): add alpha tokens (e.g. `bg/infoFaint`) and bind them. Code writes them once in `no-token.css`.
 - F24 `chart/grid`, `chart/axis`, `chart/band` and F27 3-part numbered groups → keep (proposed in `naming.md`, 11 Dec).
 - F25 component colour tokens without the property → add it (`entityTag/bg/pillar`, …).
