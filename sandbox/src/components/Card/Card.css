@@ -1,7 +1,7 @@
 /*
- * Card — Figma 193:703. bg.surface, 1px border.accentSubtle, radius.md, elevation/card, content padding-bottom space.xs.
- * hover / focus: border.accent · disabled: border.subtle · selected: bg.unread + border.info · tinted: bg.infoSubtle, no border, no shadow.
- * Tokens only (the shadow is the no-token elevation/card value).
+ * Card — Figma 193:703. bg.surface, 1px border.accentSubtle (inside), radius.md, no shadow (card rule 14 Dec), content padding-bottom space.xs.
+ * hover / focus: border.accent · disabled: border.subtle · selected: bg.unread + border.info · tinted: bg.infoSubtle + border.infoSubtle.
+ * Tokens only.
  */
 .nl-card {
   box-sizing: border-box;
@@ -12,7 +12,6 @@
   border: var(--nl-border-width-default) solid var(--nl-border-accent-subtle);
   border-radius: var(--nl-radius-md);
   background-color: var(--nl-bg-surface);
-  box-shadow: var(--sandbox-elevation-card);
 }
 
 .nl-card--default:not(.nl-card--disabled, .nl-card--selected):hover,
@@ -30,7 +29,6 @@
 }
 
 .nl-card--tinted {
-  border-color: transparent;
+  border-color: var(--nl-border-info-subtle);
   background-color: var(--nl-bg-info-subtle);
-  box-shadow: none;
 }

@@ -1,13 +1,14 @@
 /*
  * FactCard — Figma 251:83. Padding space.sm / space.md, gap space.2xs, radius.md. neutral bg.surface +
- * 1px border.subtle (adds to the box, as Figma); warning / success bg.<tone>Subtle, no border. Label
+ * 1px border.subtle; warning / success bg.<tone>Subtle + border.<tone>Subtle (1px inside, card rule 14 Dec). Label
  * font.title.xs text.primary; subtitle font.body.md text.secondary; text font.body.md text.primary. Tokens only.
  */
 .nl-fact-card {
   display: flex;
   flex-direction: column;
   gap: var(--nl-space-2xs);
-  padding: var(--nl-space-sm) var(--nl-space-md);
+  padding: calc(var(--nl-space-sm) - var(--nl-border-width-default)) calc(var(--nl-space-md) - var(--nl-border-width-default));
+  border: var(--nl-border-width-default) solid var(--nl-border-subtle);
   border-radius: var(--nl-radius-md);
   background-color: var(--nl-bg-surface);
   color: var(--nl-text-primary);
@@ -21,12 +22,8 @@
   font-family: var(--nl-font-family-ibm-plex-sans-arabic);
 }
 
-.nl-fact-card--neutral {
-  border: var(--nl-border-width-default) solid var(--nl-border-subtle);
-}
-
-.nl-fact-card--warning { background-color: var(--nl-bg-warning-subtle); }
-.nl-fact-card--success { background-color: var(--nl-bg-success-subtle); }
+.nl-fact-card--warning { border-color: var(--nl-border-warning-subtle); background-color: var(--nl-bg-warning-subtle); }
+.nl-fact-card--success { border-color: var(--nl-border-success-subtle); background-color: var(--nl-bg-success-subtle); }
 
 .nl-fact-card p {
   margin: 0;

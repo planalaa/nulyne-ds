@@ -1,7 +1,7 @@
 /*
- * MetricCard — Figma 251:74. card: bg.surface, elevation/card (no token), radius.md, padding space.md, gap
+ * MetricCard — Figma 251:74. card: bg.surface + 1px border.subtle (inside, no shadow — card rule 14 Dec), radius.md, padding space.md, gap
  * space.2xs; value font.title.lg in text.<tone> (neutral text.primary). outline: bg.surface + 1px border.info.
- * tinted: horizontal, bg.<tone>Subtle, radius.lg, padding space.md / space.lg, gap space.sm, label fills, value
+ * tinted: horizontal, bg.<tone>Subtle + 1px border.<tone>Subtle, radius.lg, padding space.md / space.lg, gap space.sm, label fills, value
  * font.heading.md text.infoStrong / brand / accent / success. Label font.bodyStrong.md text.secondary; detail
  * font.body.md text.secondary; help icon 16 (input.iconSize) icon.subtle. Tokens only.
  */
@@ -23,7 +23,10 @@
   font-family: var(--nl-font-family-ibm-plex-sans-arabic);
 }
 
-.nl-metric-card--card { box-shadow: var(--sandbox-elevation-card); }
+.nl-metric-card--card {
+  padding: calc(var(--nl-space-md) - var(--nl-border-width-default));
+  border: var(--nl-border-width-default) solid var(--nl-border-subtle);
+}
 
 .nl-metric-card--outline {
   padding: calc(var(--nl-space-md) - var(--nl-border-width-default));
@@ -81,7 +84,8 @@
   flex-direction: row;
   align-items: center;
   gap: var(--nl-space-sm);
-  padding: var(--nl-space-md) var(--nl-space-lg);
+  padding: calc(var(--nl-space-md) - var(--nl-border-width-default)) calc(var(--nl-space-lg) - var(--nl-border-width-default));
+  border: var(--nl-border-width-default) solid transparent;
   border-radius: var(--nl-radius-lg);
 }
 
@@ -92,9 +96,9 @@
   line-height: var(--nl-font-line-height-40);
 }
 
-.nl-metric-card--tinted.nl-metric-card--info { background-color: var(--nl-bg-info-subtle); --_value: var(--nl-text-info-strong); }
-.nl-metric-card--tinted.nl-metric-card--brand { background-color: var(--nl-bg-brand-subtle); --_value: var(--nl-text-brand); }
-.nl-metric-card--tinted.nl-metric-card--accent { background-color: var(--nl-bg-accent-subtle); --_value: var(--nl-text-accent); }
-.nl-metric-card--tinted.nl-metric-card--success { background-color: var(--nl-bg-success-subtle); --_value: var(--nl-text-success); }
+.nl-metric-card--tinted.nl-metric-card--info { border-color: var(--nl-border-info-subtle); background-color: var(--nl-bg-info-subtle); --_value: var(--nl-text-info-strong); }
+.nl-metric-card--tinted.nl-metric-card--brand { border-color: var(--nl-border-brand-subtle); background-color: var(--nl-bg-brand-subtle); --_value: var(--nl-text-brand); }
+.nl-metric-card--tinted.nl-metric-card--accent { border-color: var(--nl-border-accent-subtle); background-color: var(--nl-bg-accent-subtle); --_value: var(--nl-text-accent); }
+.nl-metric-card--tinted.nl-metric-card--success { border-color: var(--nl-border-success-subtle); background-color: var(--nl-bg-success-subtle); --_value: var(--nl-text-success); }
 
 .nl-metric-card__detail { color: var(--nl-text-secondary); }

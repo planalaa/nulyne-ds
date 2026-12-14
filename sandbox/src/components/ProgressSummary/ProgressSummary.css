@@ -1,5 +1,5 @@
 /*
- * ProgressSummary — Figma 244:193. Card bg.surface, elevation/card (no token), radius.md, padding space.lg; gap
+ * ProgressSummary — Figma 244:193. Card bg.surface + 1px border.subtle (inside, no shadow — card rule 14 Dec), radius.md, padding space.lg; gap
  * space.sm (question) / space.lg (summary). Title font.title.lg; description font.body.md text.secondary;
  * title block gap space.xs. question: "Progress:" font.body.sm + value font.bodyStrong.sm (Arabic 14), gap
  * space.2xs. summary: value font.heading.sm text.link over label font.body.xs text.secondary (Arabic 14/20).
@@ -9,10 +9,10 @@
   display: flex;
   flex-direction: column;
   gap: var(--nl-space-sm);
-  padding: var(--nl-space-lg);
+  padding: calc(var(--nl-space-lg) - var(--nl-border-width-default));
+  border: var(--nl-border-width-default) solid var(--nl-border-subtle);
   border-radius: var(--nl-radius-md);
   background-color: var(--nl-bg-surface);
-  box-shadow: var(--sandbox-elevation-card);
   color: var(--nl-text-primary);
   font-family: var(--nl-font-family-poppins);
 }

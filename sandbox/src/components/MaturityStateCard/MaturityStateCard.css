@@ -1,7 +1,7 @@
 /*
  * MaturityStateCard — Figma 1739:1954. Column, centred vertically, gap space.xs, padding space.lg, radius.md; label font.body.md
- * text.secondary; level font.heading.md. current: bg.infoSubtle + text.infoStrong + steps bg.progress; target: bg.successSubtle
- * + text.success + steps bg.progressSuccess (handoff §18). Fills its column. Tokens only.
+ * text.secondary; level font.heading.md. current: bg.infoSubtle + border.infoSubtle (1px inside, card rule 14 Dec) + text.infoStrong + steps bg.progress; target: bg.successSubtle
+ * + border.successSubtle + text.success + steps bg.progressSuccess (handoff §18). Fills its column. Tokens only.
  */
 .nl-maturity-state-card {
   box-sizing: border-box;
@@ -10,15 +10,16 @@
   justify-content: center;
   gap: var(--nl-space-xs);
   block-size: 100%;
-  padding: var(--nl-space-lg);
+  padding: calc(var(--nl-space-lg) - var(--nl-border-width-default));
+  border: var(--nl-border-width-default) solid transparent;
   border-radius: var(--nl-radius-md);
   font-family: var(--nl-font-family-poppins);
 }
 
 [dir='rtl'] .nl-maturity-state-card { font-family: var(--nl-font-family-ibm-plex-sans-arabic); }
 
-.nl-maturity-state-card--current { background-color: var(--nl-bg-info-subtle); }
-.nl-maturity-state-card--target { background-color: var(--nl-bg-success-subtle); }
+.nl-maturity-state-card--current { border-color: var(--nl-border-info-subtle); background-color: var(--nl-bg-info-subtle); }
+.nl-maturity-state-card--target { border-color: var(--nl-border-success-subtle); background-color: var(--nl-bg-success-subtle); }
 
 .nl-maturity-state-card__label {
   color: var(--nl-text-secondary);

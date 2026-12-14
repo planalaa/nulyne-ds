@@ -1,6 +1,6 @@
 /*
- * ListCard — Figma 1386:1102. Padding space.md, gap space.sm, radius.md. card: bg.surface + 1px border.subtle; tinted:
- * neutral bg.surfaceSunken, success bg.successSubtle, error bg.errorSubtle, accent bg.accentSubtle. Title font.title.xs
+ * ListCard — Figma 1386:1102. Padding space.md, gap space.sm, radius.md. card: bg.surface + 1px border.subtle; tinted (border matches the fill, card rule 14 Dec):
+ * neutral bg.surfaceSunken + border.subtle, success / error / accent bg.<tone>Subtle + border.<tone>Subtle. Title font.title.xs
  * text.primary; items gap space.xs. Tokens only.
  */
 .nl-list-card {
@@ -8,7 +8,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--nl-space-sm);
-  padding: var(--nl-space-md);
+  padding: calc(var(--nl-space-md) - var(--nl-border-width-default));
   border: var(--nl-border-width-default) solid transparent;
   border-radius: var(--nl-radius-md);
   font-family: var(--nl-font-family-poppins);
@@ -17,10 +17,10 @@
 [dir='rtl'] .nl-list-card { font-family: var(--nl-font-family-ibm-plex-sans-arabic); }
 
 .nl-list-card--card { border-color: var(--nl-border-subtle); background-color: var(--nl-bg-surface); }
-.nl-list-card--tinted.nl-list-card--neutral { background-color: var(--nl-bg-surface-sunken); }
-.nl-list-card--tinted.nl-list-card--success { background-color: var(--nl-bg-success-subtle); }
-.nl-list-card--tinted.nl-list-card--error { background-color: var(--nl-bg-error-subtle); }
-.nl-list-card--tinted.nl-list-card--accent { background-color: var(--nl-bg-accent-subtle); }
+.nl-list-card--tinted.nl-list-card--neutral { border-color: var(--nl-border-subtle); background-color: var(--nl-bg-surface-sunken); }
+.nl-list-card--tinted.nl-list-card--success { border-color: var(--nl-border-success-subtle); background-color: var(--nl-bg-success-subtle); }
+.nl-list-card--tinted.nl-list-card--error { border-color: var(--nl-border-error-subtle); background-color: var(--nl-bg-error-subtle); }
+.nl-list-card--tinted.nl-list-card--accent { border-color: var(--nl-border-accent-subtle); background-color: var(--nl-bg-accent-subtle); }
 
 .nl-list-card__title { margin: 0; color: var(--nl-text-primary); font-size: var(--nl-font-size-14); font-weight: var(--nl-font-weight-semibold); line-height: var(--nl-font-line-height-20); }
 .nl-list-card__items { display: flex; flex-direction: column; gap: var(--nl-space-xs); margin: 0; padding: 0; list-style: none; }

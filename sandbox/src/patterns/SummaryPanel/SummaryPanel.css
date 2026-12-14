@@ -1,5 +1,5 @@
-/* SummaryPanel — Figma 1690:243. bg.surface, radius.md, elevation/card, padding / gap space.lg; title font.bodyStrong.lg, description font.body.sm text.secondary, Badge on the end; value font.display.md text.primary; body gap space.sm. Tokens only. */
-.nl-summary-panel { box-sizing: border-box; display: flex; flex-direction: column; gap: var(--nl-space-lg); padding: var(--nl-space-lg); border-radius: var(--nl-radius-md); background-color: var(--nl-bg-surface); box-shadow: var(--sandbox-elevation-card); font-family: var(--nl-font-family-poppins); }
+/* SummaryPanel — Figma 1690:243. bg.surface + 1px border.subtle (inside, no shadow — card rule 14 Dec), radius.md, padding / gap space.lg; title font.bodyStrong.lg, description font.body.sm text.secondary, Badge on the end; value font.display.md text.primary; body gap space.sm. Tokens only. */
+.nl-summary-panel { box-sizing: border-box; display: flex; flex-direction: column; gap: var(--nl-space-lg); padding: calc(var(--nl-space-lg) - var(--nl-border-width-default)); border: var(--nl-border-width-default) solid var(--nl-border-subtle); border-radius: var(--nl-radius-md); background-color: var(--nl-bg-surface); font-family: var(--nl-font-family-poppins); }
 [dir='rtl'] .nl-summary-panel { font-family: var(--nl-font-family-ibm-plex-sans-arabic); }
 .nl-summary-panel__header { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--nl-space-md); }
 .nl-summary-panel__title-block { display: flex; flex-direction: column; gap: var(--nl-space-3xs); min-inline-size: 0; }
