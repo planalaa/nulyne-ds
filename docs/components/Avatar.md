@@ -1,11 +1,11 @@
 ---
 # GENERATED from Figma by scripts/figma-docs-to-md.mjs — do not edit. Edit the Figma docs container instead.
 figma: {"file":"RngKUPOsHTpz8bVBrAzQ7M","container":"81:729","name":"Avatar · docs","page":"Avatar","url":"https://www.figma.com/design/RngKUPOsHTpz8bVBrAzQ7M/?node-id=81-729"}
-covers: [{"set":"Avatar","id":"63:543"},{"set":"AvatarStatus","id":"63:38","via":"docs-map"}]
+covers: [{"set":"Avatar","id":"63:543"},{"set":"AvatarStatus","id":"63:38","section":"AvatarStatus · covered here"}]
 status: "stable"
 exported: "2026-12-15"
-source-hash: "sha256:532b592bd31f293c"
-body-hash: "sha256:d2d4036821df0eef"
+source-hash: "sha256:a406dce182cb5b28"
+body-hash: "sha256:63763fac321a75e4"
 lint: []
 ---
 ## Overview
@@ -123,3 +123,8 @@ Use the status dot only when presence is useful (assignees, chat). Pair it with 
 ```
 
 Don't show status on every avatar by default. It adds noise, and a green dot alone isn't readable for colour-blind users.
+
+## AvatarStatus
+
+AvatarStatus: covered by this container (it has no docs container of its own). Presence dot inside Avatar: online = bg.success, offline = icon.subtle; 2px bg.surface ring. Shown only with an Avatar; the status is also in the accessible name.  
+Code: &lt;Avatar initials="SA" status="online" /&gt;

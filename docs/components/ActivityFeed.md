@@ -1,11 +1,11 @@
 ---
 # GENERATED from Figma by scripts/figma-docs-to-md.mjs — do not edit. Edit the Figma docs container instead.
 figma: {"file":"RngKUPOsHTpz8bVBrAzQ7M","container":"1403:499","name":"ActivityFeed · docs","page":"ActivityFeed","url":"https://www.figma.com/design/RngKUPOsHTpz8bVBrAzQ7M/?node-id=1403-499"}
-covers: [{"set":"TimelineItem","id":"1356:29","section":"TimelineItem · covered here"},{"set":"DayGroup","id":"1356:52","via":"docs-map"}]
+covers: [{"set":"TimelineItem","id":"1356:29","section":"TimelineItem · covered here"},{"set":"DayGroup","id":"1356:52","section":"DayGroup · covered here"}]
 status: "stable"
 exported: "2026-12-15"
-source-hash: "sha256:da1a257af4a1b5a9"
-body-hash: "sha256:eedec899d51735f9"
+source-hash: "sha256:2c5548f891d79483"
+body-hash: "sha256:05f215d4ab983c02"
 lint: []
 ---
 
@@ -53,3 +53,8 @@ Don’t use it for comments or chat (use FeedbackNote). Added 1 Dec 2026.
 
 TimelineItem: covered by this container (it has no docs container of its own). One event in ActivityFeed: time · rail (line before, marker, line after — lines join the markers of the rows above and below) · title + description · actor. First row: hasLineBefore off; last row of a day: hasLineAfter off.  
 Code: &lt;TimelineItem time title actor description /&gt;
+
+## DayGroup
+
+DayGroup: covered by this container (it has no docs container of its own). Day heading in ActivityFeed: relative day (Today / Yesterday, optional) + date + event count Badge. Dates follow the date rule; the count uses Latin digits.  
+Code: &lt;DayGroup day date count&gt;{TimelineItems}&lt;/DayGroup&gt;

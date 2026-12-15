@@ -61,21 +61,5 @@
     "1742:1639": [
       "PillarWheelPoint"
     ]
-  },
-  "pending": {
-    "note": "Sets with no docs section of their own yet: the item 9 'covered here' drafts (docs/figma-tidy/covered-here-drafts.md) wait for Alaa's review. They are mapped to their page's container meanwhile; docs:check warns for each.",
-    "sets": [
-      "IconButton",
-      "ButtonGroupItem",
-      "AvatarStatus",
-      "SegmentedProgress",
-      "GoalCell",
-      "DayGroup",
-      "BarChart",
-      "RadarChart",
-      "PieChart",
-      "LineChart",
-      "PillarWheelPoint"
-    ]
   }
 }

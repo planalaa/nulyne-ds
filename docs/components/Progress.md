@@ -1,11 +1,11 @@
 ---
 # GENERATED from Figma by scripts/figma-docs-to-md.mjs — do not edit. Edit the Figma docs container instead.
 figma: {"file":"RngKUPOsHTpz8bVBrAzQ7M","container":"137:3","name":"Progress · docs","page":"Progress","url":"https://www.figma.com/design/RngKUPOsHTpz8bVBrAzQ7M/?node-id=137-3"}
-covers: [{"set":"ProgressSummary","id":"244:193","section":"ProgressSummary · covered here"},{"set":"CircularProgress","id":"135:917","section":"CircularProgress · covered here"},{"set":"ProgressBar","id":"135:333","via":"docs-map"},{"set":"SegmentedProgress","id":"135:679","via":"docs-map"}]
+covers: [{"set":"ProgressSummary","id":"244:193","section":"ProgressSummary · covered here"},{"set":"CircularProgress","id":"135:917","section":"CircularProgress · covered here"},{"set":"SegmentedProgress","id":"135:679","section":"SegmentedProgress · covered here"},{"set":"ProgressBar","id":"135:333","via":"docs-map"}]
 status: "stable"
 exported: "2026-12-15"
-source-hash: "sha256:7c3049774750d041"
-body-hash: "sha256:29b8bc9cbe84339e"
+source-hash: "sha256:e1b170ca5a895f9d"
+body-hash: "sha256:61f20450795120b5"
 lint: []
 ---
 ## Overview
@@ -132,3 +132,8 @@ RTL
 
 CircularProgress: covered by this container (it has no docs container of its own). Circular progress (old kit Circular Progress; Insights mobile charts). size: sm 48 (Insights mobile) · md 64 (Insights score cards) · lg 80 (old kit). tone and value as ProgressBar; starts at 12 o'clock, clockwise. Centre…  
 Code: &lt;CircularProgress value label hasLabel size tone /&gt;
+
+## SegmentedProgress
+
+SegmentedProgress: covered by this container (it has no docs container of its own). Progress in equal steps. Optional header (hasHeader): "Progress:" + value (Latin digits). count: 10 (default; steps of 10) · 5 (steps of 20). tone: neutral (bg.progress) · success (bg.progressSuccess; count=5 only). Remaining segments bg.progressTrack, radius.full.  
+Code: &lt;SegmentedProgress count value tone hasHeader /&gt;

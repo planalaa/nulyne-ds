@@ -1,11 +1,11 @@
 ---
 # GENERATED from Figma by scripts/figma-docs-to-md.mjs — do not edit. Edit the Figma docs container instead.
 figma: {"file":"RngKUPOsHTpz8bVBrAzQ7M","container":"145:119","name":"Data display · docs","page":"Data display","url":"https://www.figma.com/design/RngKUPOsHTpz8bVBrAzQ7M/?node-id=145-119"}
-covers: [{"set":"StatCard","id":"142:135","section":"StatCard · covered here"},{"set":"ScoreCard","id":"142:237","section":"ScoreCard · covered here"},{"set":"ChartLegendItem","id":"144:167","section":"ChartLegendItem · covered here"},{"set":"ChartCard","id":"144:256","section":"ChartCard · covered here"},{"set":"FeaturedIcon","id":"142:104","section":"FeaturedIcon · covered here"},{"set":"BarChart","id":"1682:892","via":"docs-map"},{"set":"RadarChart","id":"1682:969","via":"docs-map"},{"set":"PieChart","id":"144:130","via":"docs-map"},{"set":"LineChart","id":"690:742","via":"docs-map"}]
+covers: [{"set":"StatCard","id":"142:135","section":"StatCard · covered here"},{"set":"ScoreCard","id":"142:237","section":"ScoreCard · covered here"},{"set":"ChartLegendItem","id":"144:167","section":"ChartLegendItem · covered here"},{"set":"ChartCard","id":"144:256","section":"ChartCard · covered here"},{"set":"FeaturedIcon","id":"142:104","section":"FeaturedIcon · covered here"},{"set":"BarChart","id":"1682:892","section":"BarChart · covered here"},{"set":"RadarChart","id":"1682:969","section":"RadarChart · covered here"},{"set":"PieChart","id":"144:130","section":"PieChart · covered here"},{"set":"LineChart","id":"690:742","section":"LineChart · covered here"}]
 status: "stable"
 exported: "2026-12-15"
-source-hash: "sha256:1f381348b302faed"
-body-hash: "sha256:090a891b8dbd3304"
+source-hash: "sha256:ce70f08fa47c9f05"
+body-hash: "sha256:e04d9c9202d57167"
 lint: []
 ---
 ## Overview
@@ -139,3 +139,23 @@ Code: &lt;ChartCard title filter caption /&gt;
 
 FeaturedIcon: covered by this container (it has no docs container of its own). Icon in a tinted square (Insights stat cards). featuredIcon.size 32, radius.sm, icon featuredIcon.iconSize 16. tone: info (cyan) · warning (amber) · success (green) · brand (navy) · accent (indigo) · error (red) —…  
 Code: &lt;FeaturedIcon icon tone /&gt;
+
+## BarChart
+
+BarChart: covered by this container (it has no docs container of its own). Grouped bar chart (Insights "Current vs Target Levels"). Bars 16 wide, top corners radius.sm; series chart.series.1 / .2; bands chart.band, grid chart.grid, axis labels chart.axis. palette=status: vertical columns (BarChartColumn) by status with a dashed threshold line; columns outside the selected status are muted. Horizontal bars: BarListItem or ComparisonBarChart. Give screen readers the same values as a table or a text summary.  
+Code: &lt;BarChart label palette data series threshold /&gt;
+
+## RadarChart
+
+RadarChart: covered by this container (it has no docs container of its own). Radar chart (Insights "Score Visualization"), 5 or 8 axes. Rings and axes chart.grid; series chart.series.4, stroke 2 + 10% fill. Point labels are RadarLabel; for status labels turn the value on and set tone per point. Give screen readers the same values as a table or a text summary.  
+Code: &lt;RadarChart label data showValues /&gt;
+
+## PieChart
+
+PieChart: covered by this container (it has no docs container of its own). Pie / donut. Slices in series order chart.series.1–5 (largest first, clockwise from 12 o'clock), 2px bg.surface gaps; donut inner radius 62% with the total. Name slices in a legend, not on the slices; max 6 slices, group the rest as "Other". palette: series (categories) or status (on track, attention, delayed, completed, other). Give screen readers the same values as a table or a text summary.  
+Code: &lt;PieChart label data type palette /&gt;
+
+## LineChart
+
+LineChart: covered by this container (it has no docs container of its own). Line chart, 5 points (result overview, y 0–5) or 7 (dashboard, y 1–5). hasValueLabels prints the value above each point. Grid chart.grid; line chart.series.3 2px; points 8px chart.series.2 with a bg.surface ring. RTL: mirrored, y axis on the right, first category on the right. Give screen readers the same values as a table or a text summary.  
+Code: &lt;LineChart label data min max hasValueLabels /&gt;
