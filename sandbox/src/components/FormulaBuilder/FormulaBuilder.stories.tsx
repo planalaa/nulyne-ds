@@ -5,7 +5,7 @@ import { FormulaBuilder, type FormulaToken } from './FormulaBuilder';
 import { figmaVariants } from './FormulaBuilder.variants';
 
 /** Parameter names are data (English in both directions in Figma); the expression stays LTR. */
-export const sampleTokens: FormulaToken[] = [
+const sampleTokens: FormulaToken[] = [
   { kind: 'operator', label: '(' }, { kind: 'parameter', label: 'Revenue' }, { kind: 'operator', label: '−' }, { kind: 'parameter', label: 'Cost' },
   { kind: 'operator', label: ')' }, { kind: 'operator', label: '/' }, { kind: 'parameter', label: 'Revenue' }, { kind: 'operator', label: '×' }, { kind: 'number', label: '100' },
 ];

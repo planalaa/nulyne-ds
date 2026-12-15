@@ -4,7 +4,7 @@ import { sample } from '../shared/story';
 import { StatusBar } from './StatusBar';
 
 type G = Record<string, unknown>;
-export const statusSample = (g: G) => [
+const statusSample = (g: G) => [
   { tone: 'completed' as const, value: 6, label: sample(g, 'Completed', 'مكتمل'), text: sample(g, '6', '6') },
   { tone: 'success' as const, value: 16, label: sample(g, 'On track', 'على المسار'), text: sample(g, '16', '16') },
   { tone: 'warning' as const, value: 8, label: sample(g, 'At risk', 'معرّض للخطر'), text: sample(g, '8', '8') },

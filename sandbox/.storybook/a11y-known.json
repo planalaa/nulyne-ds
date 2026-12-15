@@ -1,0 +1,164 @@
+{
+  "note": "Known axe findings (test:a11y). Only these rules are off, only for these components; every other rule and component still fails the test. Source per rule: color-contrast = open-questions #26 rows 4–10 (waiting for Mustafa) + TableCell warning caption on a selected row (added 15 Dec, F179); landmark-unique = the AllVariants matrix pages repeat a region (preview-only, accepted 12 Dec); nested-interactive = MenuItem help button in a menu item (F113, front-end meeting); label-content-name-mismatch = Tab with count, name starts with the visible label (accepted 12 Dec). Remove an entry when its cause is fixed.",
+  "components": {
+    "AIInsightsPanel": [
+      "landmark-unique"
+    ],
+    "AnalysisDetail": [
+      "landmark-unique"
+    ],
+    "BarChart": [
+      "color-contrast"
+    ],
+    "BarChartColumn": [
+      "color-contrast"
+    ],
+    "Button": [
+      "color-contrast"
+    ],
+    "Card": [
+      "color-contrast"
+    ],
+    "CardGrid": [
+      "landmark-unique"
+    ],
+    "ChangeElementDialog": [
+      "landmark-unique"
+    ],
+    "ChoiceCard": [
+      "color-contrast"
+    ],
+    "Composer": [
+      "color-contrast"
+    ],
+    "CoverageGrid": [
+      "color-contrast"
+    ],
+    "DataPanel": [
+      "landmark-unique"
+    ],
+    "DetailItem": [
+      "color-contrast"
+    ],
+    "DetailSection": [
+      "landmark-unique"
+    ],
+    "EditionTimeline": [
+      "color-contrast"
+    ],
+    "EditionTimelineEntry": [
+      "color-contrast"
+    ],
+    "EntityTag": [
+      "color-contrast"
+    ],
+    "FileUpload": [
+      "color-contrast"
+    ],
+    "FilterBar": [
+      "landmark-unique"
+    ],
+    "FilterPanel": [
+      "color-contrast",
+      "landmark-unique"
+    ],
+    "FormulaBuilder": [
+      "color-contrast"
+    ],
+    "GanttChart": [
+      "color-contrast"
+    ],
+    "GanttRow": [
+      "color-contrast"
+    ],
+    "GroupedList": [
+      "color-contrast"
+    ],
+    "GroupedListGroup": [
+      "color-contrast"
+    ],
+    "LibraryItem": [
+      "color-contrast"
+    ],
+    "Link": [
+      "color-contrast"
+    ],
+    "MatrixCell": [
+      "color-contrast"
+    ],
+    "MaturityStateCard": [
+      "color-contrast"
+    ],
+    "MenuItem": [
+      "nested-interactive"
+    ],
+    "MetricCard": [
+      "color-contrast"
+    ],
+    "ModalForm": [
+      "color-contrast",
+      "landmark-unique"
+    ],
+    "NodeEditor": [
+      "landmark-unique"
+    ],
+    "NotificationPanel": [
+      "landmark-unique"
+    ],
+    "PageHeader": [
+      "color-contrast"
+    ],
+    "Panel": [
+      "landmark-unique"
+    ],
+    "PeriodChip": [
+      "color-contrast"
+    ],
+    "PillarWheel": [
+      "color-contrast"
+    ],
+    "PillarWheelPoint": [
+      "color-contrast"
+    ],
+    "ProgressTreeItem": [
+      "color-contrast"
+    ],
+    "QuestionItem": [
+      "color-contrast"
+    ],
+    "RoadmapChart": [
+      "landmark-unique"
+    ],
+    "Sidebar": [
+      "landmark-unique"
+    ],
+    "SplitLayout": [
+      "landmark-unique"
+    ],
+    "StructureTree": [
+      "landmark-unique"
+    ],
+    "SummaryPanel": [
+      "landmark-unique"
+    ],
+    "Tab": [
+      "color-contrast",
+      "label-content-name-mismatch"
+    ],
+    "TableCell": [
+      "color-contrast"
+    ],
+    "TableField": [
+      "color-contrast"
+    ],
+    "Tabs": [
+      "color-contrast"
+    ],
+    "Tag": [
+      "color-contrast"
+    ],
+    "ToggleSection": [
+      "color-contrast"
+    ]
+  }
+}

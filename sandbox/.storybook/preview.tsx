@@ -1,13 +1,17 @@
 import { definePreview } from '@storybook/react-vite';
 import addonA11y from '@storybook/addon-a11y';
+import addonDocs from '@storybook/addon-docs';
+import addonDesigns from '@storybook/addon-designs';
 import addonPseudoStates from 'storybook-addon-pseudo-states';
+import { DocsPage } from './DocsPage';
 import { useLayoutEffect } from 'react';
 
 // Same base as the sandbox app: the generated token CSS, fonts and no-token values.
 import '../src/base';
 
 const preview = definePreview({
-  addons: [addonA11y(), addonPseudoStates()],
+  addons: [addonDocs(), addonA11y(), addonDesigns(), addonPseudoStates()],
+  tags: ['autodocs'],
   globalTypes: {
     theme: {
       description: 'Light or Dark (data-theme on <html>)',
@@ -34,7 +38,8 @@ const preview = definePreview({
       },
     },
   },
-  initialGlobals: { theme: 'light', dir: 'ltr' },
+  // test:a11y runs twice: Light / LTR, then Dark / RTL (VITE_A11Y_MODE=dark-rtl).
+  initialGlobals: import.meta.env.VITE_A11Y_MODE === 'dark-rtl' ? { theme: 'dark', dir: 'rtl' } : { theme: 'light', dir: 'ltr' },
   decorators: [
     (Story, context) => {
       const { theme, dir } = context.globals as { theme: string; dir: string };
@@ -51,6 +56,8 @@ const preview = definePreview({
     // Fail accessibility tests on violations when a test runner is used; the panel shows them meanwhile.
     a11y: { test: 'error' },
     layout: 'padded',
+    // Every component's Docs page: generated Figma docs text, then stories, code and props table.
+    docs: { page: DocsPage },
   },
 });
 
