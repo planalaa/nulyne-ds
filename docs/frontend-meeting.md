@@ -18,6 +18,8 @@ Everything in audit group (c) "Needs Ahmed and Hani", plus F113. Each line: the 
 - F147 GanttRow `barStyle` → `variant=[bar,labelled]`; `rowType` → `type=[initiative,project]`.
 - F101 RaciRow `variant=[header,row,note]` → `type`.
 - F172 SortableItem `variant=[nav,row,item]` → `type` (same as F101; found 14 Dec).
+- **Date field format string (15 Dec, Alaa):** TextInput docs (Figma 157:660) show `<TextInput type="date-text" format="DD-MM-YYYY" />`. The display rule is "dd / mm / yyyy" (13 Dec), and code formats dates that way (`digits.ts`). Decide the API: keep a `format` prop with a pattern string (which syntax: `DD-MM-YYYY`, `dd/MM/yyyy` as in date-fns, …), or no prop (the display rule is fixed). Left unchanged in Figma until then.
+- **F178 / docs naming (15 Dec, held by Alaa — front-end's call):** (1) boolean state props: Button's Figma docs say `disabled`, code uses `isDisabled` (registry rule: booleans start with `is` / `has`) — keep `isDisabled` or use the HTML name `disabled`? (2) Card parts: Figma docs describe a compound API `<Card.Header>`, code uses separate `<CardHeader>` … `<CardActions>` — which one? Until decided, the docs drift check reports both as warnings, not failures.
 - F112 PageHeader `type=[default,detail]` vs the handoff's `variant="detail"` → agree one name (A: keep `type` in both).
 - F156 ChangeElementDialog `element` = EntityTag `type` (same 8 values) → `type`.
 - F156 ModalForm `form` mixes form kinds with Create New Strategy wizard steps → split the wizard into its own set (`step=[…]`).
