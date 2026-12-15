@@ -1,4 +1,16 @@
-# Figma tidy-up, batch (a): items 1–3 — old → new (for Alaa's OK; nothing written yet)
+# Figma tidy-up, batch (a): items 1–3 — old → new
+
+**Status: done 15 Dec** (approved by Alaa, with both extras).
+- **Saved version:** "Before docs tidy-up (a)" (`2433099201386756390`).
+- **Edits:** 61 fragments in 57 text nodes, none skipped; text styles kept.
+- **Changelog:** line under v0.6 › Changed (2133:2).
+- **Screenshots:** before / after of Card › Changes, Panel › Overview, Button › Properties and Modal › Anatomy.
+- **Left as is:** the date field's `format="DD-MM-YYYY"` code example; it's on the front-end meeting list.
+
+**Drift scan after the writes:**
+- Digits and the date format: 0 left.
+- Card-rule shadows: 0 left. The remaining "shadow" mentions are overlays, drag state, TopBar, the segmented Tab and reference cells.
+- New, not in this batch: Page header & footer 858:53137 "Delete = Button dangerOutline (new)"; ListCard 1403:883 "no border" (tinted ListCard now has a border); Toast 1606:216 "elevation/md" (no such style; code uses elevation/3).
 
 Read on 15 Dec from the DS file (cx-team seat, read-only). Each row changes one text node, replacing only the quoted fragment; the rest of the node stays as it is. Text inside instances isn't touched.
 
