@@ -21,13 +21,13 @@ const TOKEN = readToken();
 
 async function get(url, attempt = 0) {
   const res = await fetch(url, { headers: { 'X-Figma-Token': TOKEN } });
-  if (res.status === 429 && attempt < 5) {
-    const wait = Number(res.headers.get('retry-after') || 30) * 1000;
-    console.log(`Rate limited; waiting ${Math.round(wait / 1000)} s`);
+  if ((res.status === 429 || res.status >= 500) && attempt < 5) {
+    const wait = res.status === 429 ? Number(res.headers.get('retry-after') || 30) * 1000 : 5000 * (attempt + 1);
+    console.log(`${res.status === 429 ? 'Rate limited' : `Figma server error ${res.status}`}; retrying in ${Math.round(wait / 1000)} s`);
     await new Promise((r) => setTimeout(r, wait));
     return get(url, attempt + 1);
   }
-  if (!res.ok) throw new Error(`Figma API ${res.status} for ${url.replace(TOKEN, '***')}: ${(await res.text()).slice(0, 200)}`);
+  if (!res.ok) throw new Error(`Figma API ${res.status} for ${url.replace(TOKEN, '***')}: ${(await res.text()).slice(0, 120)}`);
   return res.json();
 }
 
@@ -85,7 +85,7 @@ function blocks(node, out, ctx) {
 
 // 3. Fetch in small batches and write one raw file per container.
 fs.mkdirSync(OUT, { recursive: true });
-const BATCH = 8;
+const BATCH = 1; // one container per request: large batches hit 503 at Figma's gateway (15 Dec)
 let written = 0;
 for (let i = 0; i < containers.length; i += BATCH) {
   const batch = containers.slice(i, i + BATCH);

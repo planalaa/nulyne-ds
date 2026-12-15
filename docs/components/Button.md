@@ -4,8 +4,8 @@ figma: {"file":"RngKUPOsHTpz8bVBrAzQ7M","container":"80:931","name":"Button · d
 covers: [{"set":"Button","id":"51:980"},{"set":"IconButton","id":"51:1581","via":"docs-map"}]
 status: "stable"
 exported: "2026-12-15"
-source-hash: "sha256:16ecd7b3c4a9abb9"
-body-hash: "sha256:c6bbffd7998ba308"
+source-hash: "sha256:cdc79614536a20fe"
+body-hash: "sha256:d664b4eb2d8ace7c"
 lint: ["held: disabled: code uses isDisabled; name held for front-end (F178)"]
 ---
 ## Overview
@@ -70,9 +70,9 @@ Rules
 ## Anatomy
 
 ```jsx
-<Button hasLeadingIcon hasTrailingIcon leadingIcon={Plus} trailingIcon={ChevronDown} variant="primary" size="lg">Button</Button>
-<Button leadingIcon={Plus} hasLeadingIcon hasTrailingIcon={false} variant="primary" size="lg">Button</Button>
-<Button hasLeadingIcon isLoading hasTrailingIcon={false} leadingIcon={Plus} variant="primary" size="lg">Button</Button>
+<Button leadingIcon={Plus} hasTrailingIcon hasLeadingIcon trailingIcon={ChevronDown} variant="primary" size="lg">Button</Button>
+<Button hasLeadingIcon hasTrailingIcon={false} leadingIcon={Plus} variant="primary" size="lg">Button</Button>
+<Button leadingIcon={Plus} hasTrailingIcon={false} hasLeadingIcon isLoading variant="primary" size="lg">Button</Button>
 ```
 
 1  Container: height control.height, padding button.padding.inlineStart / inlineEnd, radius.sm  
@@ -102,8 +102,8 @@ Rules
 ### Do
 
 ```jsx
-<Button leadingIcon={Plus} hasTrailingIcon={false} hasLeadingIcon variant="neutral" size="md">Cancel</Button>
-<Button leadingIcon={Plus} hasTrailingIcon={false} hasLeadingIcon variant="primary" size="md">Save changes</Button>
+<Button hasTrailingIcon={false} hasLeadingIcon leadingIcon={Plus} variant="neutral" size="md">Cancel</Button>
+<Button hasLeadingIcon leadingIcon={Plus} hasTrailingIcon={false} variant="primary" size="md">Save changes</Button>
 ```
 
 Use one primary button per area, paired with a quieter one. Users see the main action at a glance.
@@ -111,8 +111,8 @@ Use one primary button per area, paired with a quieter one. Users see the main a
 ### Don't
 
 ```jsx
-<Button leadingIcon={Plus} hasTrailingIcon={false} hasLeadingIcon variant="primary" size="md">Cancel</Button>
-<Button leadingIcon={Plus} hasTrailingIcon={false} hasLeadingIcon variant="primary" size="md">Save changes</Button>
+<Button hasLeadingIcon leadingIcon={Plus} hasTrailingIcon={false} variant="primary" size="md">Cancel</Button>
+<Button hasLeadingIcon leadingIcon={Plus} hasTrailingIcon={false} variant="primary" size="md">Save changes</Button>
 ```
 
 Don't put two primary buttons side by side. Both compete for attention, so users can't tell which action matters and may pick the wrong one.
@@ -120,7 +120,7 @@ Don't put two primary buttons side by side. Both compete for attention, so users
 ### Do
 
 ```jsx
-<Button leadingIcon={Plus} hasTrailingIcon={false} hasLeadingIcon variant="primary" size="md">Add assessment</Button>
+<Button hasLeadingIcon leadingIcon={Plus} hasTrailingIcon={false} variant="primary" size="md">Add assessment</Button>
 ```
 
 Write a short verb in sentence case that says what will happen. Users know the result before they click.
@@ -128,7 +128,7 @@ Write a short verb in sentence case that says what will happen. Users know the r
 ### Don't
 
 ```jsx
-<Button leadingIcon={Plus} hasTrailingIcon={false} hasLeadingIcon variant="primary" size="md">Click here to submit the form.</Button>
+<Button hasLeadingIcon leadingIcon={Plus} hasTrailingIcon={false} variant="primary" size="md">Click here to submit the form.</Button>
 ```
 
 Don't write vague or long labels with full stops. "Click here" says nothing out of context, and screen-reader users hear a list of identical links.
@@ -136,8 +136,8 @@ Don't write vague or long labels with full stops. "Click here" says nothing out 
 ### Do
 
 ```jsx
-<Button leadingIcon={Plus} hasTrailingIcon={false} hasLeadingIcon variant="neutral" size="sm">Export</Button>
-<Button leadingIcon={Plus} hasTrailingIcon={false} hasLeadingIcon variant="primary" size="sm">Apply</Button>
+<Button leadingIcon={Plus} hasLeadingIcon hasTrailingIcon={false} variant="neutral" size="sm">Export</Button>
+<Button hasTrailingIcon={false} leadingIcon={Plus} hasLeadingIcon variant="primary" size="sm">Apply</Button>
 ```
 
 Use the same size for buttons that sit together, matching inputs on the same row (sm with sm). Heights line up.
@@ -145,8 +145,8 @@ Use the same size for buttons that sit together, matching inputs on the same row
 ### Don't
 
 ```jsx
-<Button leadingIcon={Plus} hasTrailingIcon={false} hasLeadingIcon variant="neutral" size="sm">Export</Button>
-<Button hasLeadingIcon hasTrailingIcon={false} leadingIcon={Plus} variant="primary" size="lg">Apply</Button>
+<Button leadingIcon={Plus} hasLeadingIcon hasTrailingIcon={false} variant="neutral" size="sm">Export</Button>
+<Button leadingIcon={Plus} hasTrailingIcon={false} hasLeadingIcon variant="primary" size="lg">Apply</Button>
 ```
 
 Don't mix sizes in one group. Uneven heights look broken and suggest a hierarchy that isn't there.
@@ -154,8 +154,8 @@ Don't mix sizes in one group. Uneven heights look broken and suggest a hierarchy
 ### Do
 
 ```jsx
-<Button leadingIcon={Plus} hasLeadingIcon hasTrailingIcon={false} variant="outline" size="md">Edit</Button>
-<Button leadingIcon={Plus} hasLeadingIcon hasTrailingIcon={false} variant="secondary" size="md" isDisabled>Publish</Button>
+<Button leadingIcon={Plus} hasTrailingIcon={false} hasLeadingIcon variant="outline" size="md">Edit</Button>
+<Button leadingIcon={Plus} hasTrailingIcon={false} hasLeadingIcon variant="secondary" size="md" isDisabled>Publish</Button>
 ```
 
 Keep disabled buttons in place and explain why in a tooltip, e.g. "Complete all required fields to publish".
@@ -163,7 +163,7 @@ Keep disabled buttons in place and explain why in a tooltip, e.g. "Complete all 
 ### Don't
 
 ```jsx
-<Button leadingIcon={Plus} hasTrailingIcon={false} hasLeadingIcon variant="outline" size="md">Edit</Button>
+<Button hasTrailingIcon={false} hasLeadingIcon leadingIcon={Plus} variant="outline" size="md">Edit</Button>
 ```
 
 Don't hide a button when it can't be used. The layout jumps, and users don't learn the action exists or what unlocks it.
