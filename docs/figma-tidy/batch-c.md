@@ -1,4 +1,17 @@
-# Figma batch (c): F174 border-width binding + F176 descriptions — list only (for Alaa's OK; nothing written)
+# Figma batch (c): F174 border-width binding + F176 descriptions
+
+**Status: done 15 Dec** (approved by Alaa with the full scope, plus the Tooltip headings).
+- **Saved version:** "Before batch (c)" (`2433135880376419089`).
+- **Widths:** 82 / 82 bound to borderWidth/default; still 1, so nothing looks different.
+- **Descriptions:** 5 / 5 fixes read back exactly as written, with no escape codes.
+- **Tooltip headings** 1092:5 / 1092:40 now read "Overview" and "Properties".
+- **Changelog:** line under v0.6 (2142:245258).
+
+**Checks after:**
+- **Raw widths:** a re-scan finds 0 left in the 19 sets (124 strokes, all bound).
+- **Variant counts:** unchanged in Figma; the code variant check passes (169).
+- **Docs drift scan:** 100 containers, 0 stale terms, 0 Update frames; Tooltip's headings match its frame names.
+- **New finding (not fixed):** Sortable list docs 236:81 say the selected bar is "3px"; since F5 it's borderWidth/accent (4).
 
 Read on 15 Dec (read-only).
 
