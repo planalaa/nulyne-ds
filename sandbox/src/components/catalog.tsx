@@ -236,7 +236,7 @@ export const catalog: Record<string, () => ReactNode> = {
             leadingIcon={Search}
             label={t('Label', 'التسمية')}
             placeholder={p.type === 'phone' ? t('Phone number', 'رقم الهاتف') : t('Enter text', 'أدخل النص')}
-            defaultValue={isFilled ? (p.type === 'phone' ? '0955 123 456' : t('Ahmed Hassan', 'أحمد حسن')) : undefined}
+            defaultValue={isFilled ? (p.type === 'phone' ? '0955 123 456' : t('Sara Ali', 'سارة علي')) : undefined}
             error={hasError ? t('Error message', 'رسالة خطأ') : undefined}
           />
         </div>
@@ -410,7 +410,7 @@ export const catalog: Record<string, () => ReactNode> = {
   ),
   FileItem: () => <VariantMatrix variants={fileItemVariants} render={(p) => <div style={wideWidth}><FileItem {...p} fileName="evidence-policy-2026.pdf" progress={60} meta={p.status === 'uploaded' ? '428 KB' : p.status === 'uploading' ? t('Uploading… 60%', 'جارٍ الرفع… 60%') : t('Upload failed. Try again.', 'فشل الرفع. حاول مرة أخرى.')} /></div>} />,
   TagInput: () => <div style={wideWidth}><TagInput label={t('Tags', 'الوسوم')} placeholder={t('Add tag', 'إضافة وسم')} value={['Governance', 'Risk', 'ISO 27001']} /></div>,
-  Avatar: () => <VariantMatrix variants={avatarVariants} render={(p) => <Avatar {...p} name={t('Ahmed Hassan', 'أحمد حسن')} initials={t('AH', 'أح')} />} />,
+  Avatar: () => <VariantMatrix variants={avatarVariants} render={(p) => <Avatar {...p} name={t('Sara Ali', 'سارة علي')} initials={t('SA', 'سع')} />} />,
   ProgressSummary: () => <VariantMatrix variants={progressSummaryVariants} render={(p) => <ProgressSummary {...p} value={50} title={t('Assessment Name', 'اسم التقييم')} description={t('Select a pillar to assess or track your progress.', 'اختر محوراً للتقييم أو تابع تقدمك.')} valueLabel={t('Complete', 'مكتمل')} action={<Link href="#components">{t('Save & Exit', 'حفظ وخروج')}</Link>} />} />,
   BreakdownItem: () => <BreakdownItem title={t('Strategic Direction', 'التوجه الاستراتيجي')} subtitle={t('44 questions', '44 سؤالاً')} score="4.0" progress={80} />,
   Disclosure: () => (
@@ -479,7 +479,7 @@ export const catalog: Record<string, () => ReactNode> = {
       )}
     />
   ),
-  SettingsLinkCard: () => <SettingsLinkCard title={t('Roles and Permissions', 'الأدوار والصلاحيات')} description={t('Manage Noma users roles and permissions', 'إدارة أدوار وصلاحيات مستخدمي نما')} action={<Button variant="primary" size="md">{t('Manage Roles and Permissions', 'إدارة الأدوار والصلاحيات')}</Button>} />,
+  SettingsLinkCard: () => <SettingsLinkCard title={t('Roles and Permissions', 'الأدوار والصلاحيات')} description={t('Manage users roles and permissions', 'إدارة أدوار وصلاحيات المستخدمين')} action={<Button variant="primary" size="md">{t('Manage Roles and Permissions', 'إدارة الأدوار والصلاحيات')}</Button>} />,
   SortableItem: () => (
     <VariantMatrix
       variants={sortableItemVariants}
@@ -573,7 +573,7 @@ export const catalog: Record<string, () => ReactNode> = {
       }}
     />
   ),
-  TopBar: () => <TopBar title={t('Admin Dashboard', 'لوحة تحكم المسؤول')} subtitle={t('Assessment Management System', 'نظام إدارة التقييمات')} user={{ name: t('Ahmed Hassan', 'أحمد حسن'), role: t('Admin', 'مسؤول'), initials: t('AH', 'أح') }} />,
+  TopBar: () => <TopBar title={t('Admin Dashboard', 'لوحة تحكم المسؤول')} subtitle={t('Assessment Management System', 'نظام إدارة التقييمات')} user={{ name: t('Sara Ali', 'سارة علي'), role: t('Admin', 'مسؤول'), initials: t('SA', 'سع') }} />,
   NotificationPanel: () => (
     <VariantMatrix
       variants={notificationPanelVariants}

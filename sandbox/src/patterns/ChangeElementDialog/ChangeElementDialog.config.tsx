@@ -25,7 +25,7 @@ const status = (t: T) => <Select size="lg" label={t('Status (system-managed)', '
 const multi = (t: T, label: [string, string], items: [string, string][]) => <Select size="lg" type="multi" label={t(...label)} isRequired placeholder={t('Select…', 'اختر…')} value={items.map(([v]) => v)} options={items.map(([v, l]) => ({ value: v, label: l }))} />;
 
 function Raci({ t, level = 'department' }: { t: T; level?: 'department' | 'employee' }) {
-  const rows: [string, string][] = level === 'department' ? [['Digital Office', 'المكتب الرقمي'], ['Strategy & Planning', 'الاستراتيجية والتخطيط'], ['Beneficiary Experience', 'تجربة المستفيدين']] : [['Layla Mansour', 'ليلى منصور'], ['Sarah Bin Saud', 'سارة بن سعود'], ['Ahmed Khalil', 'أحمد خليل']];
+  const rows: [string, string][] = level === 'department' ? [['Digital Office', 'المكتب الرقمي'], ['Strategy & Planning', 'الاستراتيجية والتخطيط'], ['Beneficiary Experience', 'تجربة المستفيدين']] : [['Hadi Karim', 'هادي كريم'], ['Dana Kamal', 'دانة كمال'], ['Omar Nabil', 'عمر نبيل']];
   const r = ['R', 'A', 'C', 'I'];
   return (
     <TableField title={level === 'department' ? t('RACI · department level', 'RACI، على مستوى الإدارة') : t('RACI · employee level', 'RACI، على مستوى الموظف')} count={t('3', '3')} addLabel={level === 'department' ? t('Add Department', 'إضافة إدارة') : t('Add Member', 'إضافة عضو')} columnCount={5}
@@ -77,7 +77,7 @@ function Score({ t, manual }: { t: T; manual: boolean }) {
   return (
     <div className="nl-change-dialog__group">
       <span className="nl-change-dialog__label">{t('Achievement Score', 'درجة الإنجاز')}</span>
-      {readOnly ? <Badge>{tab === 'noma' ? t('From NOMA assessment', 'من تقييم NOMA') : t('Manual entry', 'إدخال يدوي')}</Badge> : <Tabs value={tab} onChange={setTab} variant="segmented"><Tab value="noma" label={t('From NOMA assessment', 'من تقييم NOMA')} /><Tab value="manual" label={t('Manual entry', 'إدخال يدوي')} /></Tabs>}
+      {readOnly ? <Badge>{tab === 'noma' ? t('From assessment', 'من التقييم') : t('Manual entry', 'إدخال يدوي')}</Badge> : <Tabs value={tab} onChange={setTab} variant="segmented"><Tab value="noma" label={t('From assessment', 'من التقييم')} /><Tab value="manual" label={t('Manual entry', 'إدخال يدوي')} /></Tabs>}
       {tab === 'noma' ? (
         <>
           <Select size="lg" label={t('Source', 'المصدر')} value="q2" options={[{ value: 'q2', label: t('Q2 2026 Beneficiary Survey · Apr 2026', 'استبيان المستفيدين للربع الثاني 2026، أبريل 2026') }]} />
@@ -93,8 +93,8 @@ export function elementFields(p: ChangeElementDialogVariantProps, t: T): ReactNo
   const add = p.mode === 'add';
   const filled = p.mode !== 'add' || ['pillar', 'goal', 'initiative', 'project'].includes(p.element);
   switch (p.element) {
-    case 'aspiration': return <Textarea label={t('Aspiration', 'التطلّع')} isRequired placeholder={t('e.g. Beacon of athletes, flame of innovation...', 'مثال: منارة للرياضيين وشعلة للابتكار...')} hasHelperText helperText={t('A single inspirational statement at the top of the Strategy House.', 'عبارة ملهمة واحدة في أعلى بيت الاستراتيجية.')} defaultValue={add ? undefined : t('Beacon of athletes, flame of innovation', 'منارة للرياضيين وشعلة للابتكار')} />;
-    case 'mission': return <TextInput size="lg" label={t('Mission', 'الرسالة')} isRequired placeholder={t('e.g. Distinguished Sports Journeys', 'مثال: رحلات رياضية متميزة')} defaultValue={add ? undefined : t('Distinguished Sports Journeys', 'رحلات رياضية متميزة')} />;
+    case 'aspiration': return <Textarea label={t('Aspiration', 'التطلّع')} isRequired placeholder={t('e.g. Beacon of service, flame of innovation...', 'مثال: منارة للخدمة وشعلة للابتكار...')} hasHelperText helperText={t('A single inspirational statement at the top of the Strategy House.', 'عبارة ملهمة واحدة في أعلى بيت الاستراتيجية.')} defaultValue={add ? undefined : t('Beacon of service, flame of innovation', 'منارة للخدمة وشعلة للابتكار')} />;
+    case 'mission': return <TextInput size="lg" label={t('Mission', 'الرسالة')} isRequired placeholder={t('e.g. Distinguished Service Journeys', 'مثال: رحلات خدمة متميزة')} defaultValue={add ? undefined : t('Distinguished Service Journeys', 'رحلات خدمة متميزة')} />;
     case 'value': return <>
       <TextInput size="lg" label={t('Value Name', 'اسم القيمة')} isRequired placeholder={t('e.g. Beneficiary Focus', 'مثال: التركيز على المستفيد')} defaultValue={add ? undefined : t('Beneficiary Focus', 'التركيز على المستفيد')} />
       <Textarea label={t('Description', 'الوصف')} placeholder={p.form === 'manualScore' ? t('Describe the value…', 'صف القيمة…') : undefined} />
@@ -103,20 +103,20 @@ export function elementFields(p: ChangeElementDialogVariantProps, t: T): ReactNo
     case 'pillar': return <>
       <FormSection number={1} title={t('Core Fields', 'الحقول الأساسية')}>
         <TextInput size="lg" label={t('Pillar Name', 'اسم الركيزة')} isRequired defaultValue={t('Digital Innovation', 'الابتكار الرقمي')} />
-        <Textarea label={t('Description', 'الوصف')} defaultValue={t('Adopt frontier digital frameworks across the sports value chain.', 'تبنّي أطر رقمية رائدة عبر سلسلة القيمة الرياضية.')} />
-        <TextInput size="lg" label={t('Strategic Objective Statement', 'بيان الهدف الاستراتيجي')} defaultValue={t('Become the digital benchmark for sports authorities in the region by 2030.', 'أن نصبح المرجع الرقمي للجهات الرياضية في المنطقة بحلول 2030.')} />
+        <Textarea label={t('Description', 'الوصف')} defaultValue={t('Adopt frontier digital frameworks across the service value chain.', 'تبنّي أطر رقمية رائدة عبر سلسلة قيمة الخدمات.')} />
+        <TextInput size="lg" label={t('Strategic Objective Statement', 'بيان الهدف الاستراتيجي')} defaultValue={t('Become the digital benchmark for public service providers by 2030.', 'أن نصبح المرجع الرقمي لمقدّمي الخدمات العامة بحلول 2030.')} />
         <Select size="lg" label={t('Priority Level', 'مستوى الأولوية')} value="high" options={[{ value: 'high', label: t('High', 'عالية') }]} />
         {status(t)}
       </FormSection>
-      <FormSection number={2} title={t('Structure and Alignment', 'الهيكل والمواءمة')}>{multi(t, ['Linked Missions', 'الرسالات المرتبطة'], [['M1', 'M1 · ' + t('Distinguished Sports Journeys', 'رحلات رياضية متميزة')], ['M2', 'M2']])}</FormSection>
+      <FormSection number={2} title={t('Structure and Alignment', 'الهيكل والمواءمة')}>{multi(t, ['Linked Missions', 'الرسالات المرتبطة'], [['M1', 'M1 · ' + t('Distinguished Service Journeys', 'رحلات خدمة متميزة')], ['M2', 'M2']])}</FormSection>
       <FormSection number={3} title={t('Ownership and Governance', 'الملكية والحوكمة')}><Raci t={t} /></FormSection>
       <FormSection number={4} title={t('Performance', 'الأداء')}><Kpis t={t} title={['KPIs · from KPI Library', 'المؤشرات، من مكتبة المؤشرات']} add={['Add KPI', 'إضافة مؤشر']} rows={[['Digital Channel Adoption', 'تبنّي القنوات الرقمية', '% of services delivered digitally', 'نسبة الخدمات المقدّمة رقميًا', '35', '85', '2030', 'Quarterly'], ['e-Service Availability', 'جاهزية الخدمات الإلكترونية', '% uptime of digital service stack', 'نسبة تشغيل منظومة الخدمات الرقمية', '35', '85', '2028', 'Live']]} /></FormSection>
     </>;
     case 'goal': return <>
       <FormSection number={1} title={t('Core Fields', 'الحقول الأساسية')}>
         <TextInput size="lg" label={t('Goal Title', 'عنوان الهدف')} isRequired defaultValue={t('Modernize Digital Service Channels', 'تحديث قنوات الخدمات الرقمية')} />
-        <Textarea label={t('Description', 'الوصف')} defaultValue={t('Migrate the Ministry’s beneficiary-facing services to a unified, cloud-native platform.', 'نقل خدمات الوزارة الموجّهة للمستفيدين إلى منصة سحابية موحّدة.')} />
-        <TextInput size="lg" label={t('Objective Statement', 'بيان الهدف')} defaultValue={t('Deliver every Ministry service through a digital-first channel by end of 2028.', 'تقديم كل خدمات الوزارة عبر قناة رقمية أولًا بحلول نهاية 2028.')} />
+        <Textarea label={t('Description', 'الوصف')} defaultValue={t('Migrate Organisation A’s beneficiary-facing services to a unified, cloud-native platform.', 'نقل خدمات الجهة أ الموجّهة للمستفيدين إلى منصة سحابية موحّدة.')} />
+        <TextInput size="lg" label={t('Objective Statement', 'بيان الهدف')} defaultValue={t('Deliver every Organisation A service through a digital-first channel by end of 2028.', 'تقديم كل خدمات الجهة أ عبر قناة رقمية أولًا بحلول نهاية 2028.')} />
         {add && status(t)}
       </FormSection>
       <FormSection number={2} title={t('Structure and Alignment', 'الهيكل والمواءمة')}>
@@ -151,7 +151,7 @@ export function elementFields(p: ChangeElementDialogVariantProps, t: T): ReactNo
     case 'initiative': return <>
       <FormSection number={1} title={t('Core Fields', 'الحقول الأساسية')}>
         <TextInput size="lg" label={t('Initiative Title', 'عنوان المبادرة')} isRequired defaultValue={t('Digital Service Modernization Initiative', 'مبادرة تحديث الخدمات الرقمية')} />
-        <Textarea label={t('Description', 'الوصف')} defaultValue={t('Re-platform the Ministry’s beneficiary-facing digital services onto a cloud-native, omni-channel stack — replacing legacy portals with unified service journeys.', 'نقل خدمات الوزارة الرقمية الموجّهة للمستفيدين إلى منصة سحابية متعددة القنوات بدلًا من البوابات القديمة.')} />
+        <Textarea label={t('Description', 'الوصف')} defaultValue={t('Re-platform Organisation A’s beneficiary-facing digital services onto a cloud-native, omni-channel stack — replacing legacy portals with unified service journeys.', 'نقل خدمات الجهة أ الرقمية الموجّهة للمستفيدين إلى منصة سحابية متعددة القنوات بدلًا من البوابات القديمة.')} />
         {types(t, ['Initiative Type', 'نوع المبادرة'])}
         {add && status(t)}
       </FormSection>
@@ -166,7 +166,7 @@ export function elementFields(p: ChangeElementDialogVariantProps, t: T): ReactNo
       <FormSection number={4} title={t('Financials', 'الماليات')}><TextInput size="lg" label={t('Budget', 'الميزانية')} defaultValue="$ 4,200,000" hasHelperText helperText={t('Total Initiative budget envelope (USD).', 'إجمالي ميزانية المبادرة (بالدولار الأمريكي).')} /></FormSection>
       <FormSection number={5} title={t('Dependencies & Risks', 'الاعتماديات والمخاطر')}>
         <Textarea label={t('Dependencies', 'الاعتماديات')} defaultValue={t('• Cloud platform procurement (Vendor RFP closed Q1 2026)\n• Identity & Access Management overhaul (parallel track)', '• شراء المنصة السحابية (أُغلق طلب العروض في الربع الأول 2026)\n• تحديث إدارة الهوية والوصول (مسار موازٍ)')} />
-        <Textarea label={t('Key Risks', 'المخاطر الرئيسية')} defaultValue={t('• Legacy data quality could delay migration milestones by 2–3 months\n• Talent gap in cloud-native engineering across the Ministry', '• قد تؤخّر جودة البيانات القديمة مراحل النقل 2–3 أشهر\n• فجوة مهارات في الهندسة السحابية في الوزارة')} />
+        <Textarea label={t('Key Risks', 'المخاطر الرئيسية')} defaultValue={t('• Legacy data quality could delay migration milestones by 2–3 months\n• Talent gap in cloud-native engineering across Organisation A', '• قد تؤخّر جودة البيانات القديمة مراحل النقل 2–3 أشهر\n• فجوة مهارات في الهندسة السحابية في الجهة أ')} />
         <Textarea label={t('Mitigation Plan', 'خطة التخفيف')} defaultValue={t('• Pre-migration data cleansing sprint (Q2 2026)\n• Strategic partnership with a regional cloud engineering firm', '• دورة تنقية بيانات قبل النقل (الربع الثاني 2026)\n• شراكة استراتيجية مع شركة هندسة سحابية إقليمية')} />
       </FormSection>
       <FormSection number={6} title={t('Performance', 'الأداء')}><Kpis t={t} title={['KPIs · inherited from linked Goals', 'المؤشرات، موروثة من الأهداف المرتبطة']} add={['Add KPI', 'إضافة مؤشر']} rows={[kpiAdoption, kpiCsat].map((r) => [r[0], r[1], r[2], r[3], '34', '94', r[6]] as KpiRow)} /></FormSection>
@@ -185,12 +185,12 @@ export function elementFields(p: ChangeElementDialogVariantProps, t: T): ReactNo
         <Textarea label={t('Out of Scope', 'خارج النطاق')} defaultValue={t('Internal employee portals (separate initiative) · legacy CMS data migration (post-launch phase)', 'بوابات الموظفين الداخلية (مبادرة منفصلة)، نقل بيانات نظام إدارة المحتوى القديم (بعد الإطلاق)')} />
         <Textarea label={t('Main Activities', 'الأنشطة الرئيسية')} defaultValue={t('• Architecture review and cloud-native target state design\n• Service catalog redesign with beneficiary journey mapping\n• Identity & access management integration with national SSO\n• Phased migration of 18 priority services to the new portal', '• مراجعة البنية وتصميم الوضع المستهدف السحابي\n• إعادة تصميم دليل الخدمات مع رسم رحلة المستفيد\n• تكامل إدارة الهوية مع الدخول الوطني الموحّد\n• نقل 18 خدمة ذات أولوية إلى البوابة الجديدة على مراحل')} />
       </FormSection>
-      <FormSection number={4} title={t('Deliverables', 'المخرجات')}><Textarea label={t('Key Deliverables', 'المخرجات الرئيسية')} defaultValue={t('• Unified service portal (production launch by Q3 2026)\n• Mobile app v2 with biometric authentication\n• Beneficiary analytics dashboard for the CDO Office\n• Decommissioning playbook for legacy portal sunsetting', '• بوابة خدمات موحّدة (إطلاق بحلول الربع الثالث 2026)\n• تطبيق جوال v2 بمصادقة حيوية\n• لوحة تحليلات المستفيدين لمكتب الرئيس الرقمي\n• دليل إيقاف البوابة القديمة')} /></FormSection>
+      <FormSection number={4} title={t('Deliverables', 'المخرجات')}><Textarea label={t('Key Deliverables', 'المخرجات الرئيسية')} defaultValue={t('• Unified service portal (production launch by Q3 2026)\n• Mobile app v2 with biometric authentication\n• Beneficiary analytics dashboard for the Digital Office\n• Decommissioning playbook for legacy portal sunsetting', '• بوابة خدمات موحّدة (إطلاق بحلول الربع الثالث 2026)\n• تطبيق جوال v2 بمصادقة حيوية\n• لوحة تحليلات المستفيدين لمكتب الرئيس الرقمي\n• دليل إيقاف البوابة القديمة')} /></FormSection>
       <FormSection number={5} title={t('Execution Details', 'تفاصيل التنفيذ')}>
         <div className="nl-change-dialog__triple"><DateFieldSample t={t} label={t('Timeline Start', 'بداية الجدول الزمني')} initial={new Date(2026, 3, 15)} /><DateFieldSample t={t} label={t('Timeline End', 'نهاية الجدول الزمني')} initial={new Date(2027, 2, 31)} /><TextInput size="lg" label={t('Duration (auto)', 'المدة (تلقائي)')} value={t('11.5 months', '11.5 شهرًا')} disabled /></div>
-        <div className="nl-change-dialog__pair"><Select size="lg" label={t('Project Manager', 'مدير المشروع')} value="lm" options={[{ value: 'lm', label: t('Layla Mansour', 'ليلى منصور') }]} /><Select size="lg" label={t('Delivery Methodology', 'منهجية التنفيذ')} value="agile" options={[{ value: 'agile', label: 'Agile' }]} /></div>
+        <div className="nl-change-dialog__pair"><Select size="lg" label={t('Project Manager', 'مدير المشروع')} value="lm" options={[{ value: 'lm', label: t('Hadi Karim', 'هادي كريم') }]} /><Select size="lg" label={t('Delivery Methodology', 'منهجية التنفيذ')} value="agile" options={[{ value: 'agile', label: 'Agile' }]} /></div>
         <TableField title={t('Team Members · from staff directory', 'أعضاء الفريق، من دليل الموظفين')} addLabel={t('Add Member', 'إضافة عضو')} columnCount={4} columns={<><H>{t('Member', 'العضو')}</H><H>{t('Role', 'الدور')}</H><H>{t('Department', 'الإدارة')}</H><Blank t={t} /></>}>
-          {([['Ahmed Khalil', 'أحمد خليل', 'ahmed.khalil@example.com', 'Product Manager', 'مدير المنتج', 'Digital Office', 'المكتب الرقمي'], ['Sarah Bin Saud', 'سارة بن سعود', 'sarah.binsaud@example.com', 'Senior Engineer', 'مهندسة أولى', 'Digital Office', 'المكتب الرقمي']] as const).map(([en, a, mail, r, ra, d, da]) => <tr key={en}><TableCell type="avatar" title={t(en, a)} subtitle={mail} /><TableCell text={t(r, ra)} /><TableCell text={t(d, da)} /><TableCell type="actions" /></tr>)}
+          {([['Omar Nabil', 'عمر نبيل', 'omar.nabil@example.com', 'Product Manager', 'مدير المنتج', 'Digital Office', 'المكتب الرقمي'], ['Dana Kamal', 'دانة كمال', 'dana.kamal@example.com', 'Senior Engineer', 'مهندسة أولى', 'Digital Office', 'المكتب الرقمي']] as const).map(([en, a, mail, r, ra, d, da]) => <tr key={en}><TableCell type="avatar" title={t(en, a)} subtitle={mail} /><TableCell text={t(r, ra)} /><TableCell text={t(d, da)} /><TableCell type="actions" /></tr>)}
         </TableField>
         <div className="nl-change-dialog__triple"><Select size="lg" label={t('Effort (1–5)', 'الجهد (1–5)')} value="5" options={[{ value: '5', label: '5' }]} /><Select size="lg" label={t('Impact (1–5)', 'الأثر (1–5)')} value="4" options={[{ value: '4', label: '4' }]} /><TextInput size="lg" label={t('Prioritization (auto)', 'الأولوية (تلقائي)')} value={t('4.7 / 5 (Critical)', '4.7 / 5 (حرجة)')} disabled /></div>
       </FormSection>

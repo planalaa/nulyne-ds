@@ -91,7 +91,7 @@ export function AssessmentHistory({ isRtl }: { isRtl: boolean }) {
     <div className="nl-screen">
       <AppShell
         sidebar={<SidebarSample p={{ product: 'insights', isCollapsed: false }} t={t} selected="History" />}
-        topBar={<TopBar title={t('Admin Dashboard', 'لوحة تحكم المسؤول')} subtitle={t('Assessment Management System', 'نظام إدارة التقييمات')} user={{ name: t('Ahmed Hassan', 'أحمد حسن'), role: t('Admin', 'مسؤول'), initials: t('AH', 'أح') }} />}
+        topBar={<TopBar title={t('Admin Dashboard', 'لوحة تحكم المسؤول')} subtitle={t('Assessment Management System', 'نظام إدارة التقييمات')} user={{ name: t('Sara Ali', 'سارة علي'), role: t('Admin', 'مسؤول'), initials: t('SA', 'سع') }} />}
       >
         <PageHeader title={t('Assessment History', 'سجل التقييمات')} description={t('Historical assessment executions and results', 'عمليات التقييم السابقة ونتائجها')} />
         {/* Stat values stay Western digits in RTL (handoff §7 Result / Library, §9). */}

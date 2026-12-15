@@ -10,7 +10,7 @@ const section = (g: G, columns: 1 | 2 | 3) => (
   <div style={{ inlineSize: 'var(--sandbox-content-width)' }}>
     <DetailSection columns={columns} title={sample(g, 'Workshop Overview', 'نظرة عامة على الورشة')}>
       <DetailItem label={sample(g, 'Assessment', 'التقييم')}>{sample(g, 'CMMI Development v2.0', 'CMMI للتطوير الإصدار 2.0')}</DetailItem>
-      <DetailItem label={sample(g, 'Facilitator', 'الميسّر')}>{sample(g, 'Sarah Chen', 'سارة تشين')}</DetailItem>
+      <DetailItem label={sample(g, 'Facilitator', 'الميسّر')}>{sample(g, 'Rana Youssef', 'رنا يوسف')}</DetailItem>
       <DetailItem label={sample(g, 'Date', 'التاريخ')}>{sample(g, 'Apr 1, 2026', '1 أبريل 2026')}</DetailItem>
     </DetailSection>
   </div>

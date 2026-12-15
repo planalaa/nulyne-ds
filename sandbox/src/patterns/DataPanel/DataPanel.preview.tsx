@@ -12,10 +12,10 @@ import type { DataPanelVariantProps } from './DataPanel.variants';
 /** Figma sample (members table). Arabic names from Figma; numbers Latin (Mustafa #23). */
 export function DataPanelSample({ p, t }: { p: DataPanelVariantProps; t: (en: string, ar: string) => string }) {
   const rows: [string, string, string, string, number, string, string][] = [
-    ['Hana Ali', 'هناء علي', 'hana@example.com', 'HA', 8, '09/02/2025', '09/02/2025'],
-    ['Omar Saleh', 'عمر صالح', 'omar@example.com', 'OS', 5, '25/01/2026', '25/01/2026'],
-    ['Lina Haddad', 'لينا حداد', 'lina@example.com', 'LH', 12, '15/10/2025', '15/10/2025'],
-    ['Sami Nour', 'سامي نور', 'sami@example.com', 'SN', 7, '10/03/2026', '10/03/2026'],
+    ['Huda Majid', 'هدى ماجد', 'huda@example.com', 'HM', 8, '09/02/2025', '09/02/2025'],
+    ['Nadia Samir', 'نادية سمير', 'nadia@example.com', 'NS', 5, '25/01/2026', '25/01/2026'],
+    ['Rami Sabri', 'رامي صبري', 'rami@example.com', 'RS', 12, '15/10/2025', '15/10/2025'],
+    ['Karim Adel', 'كريم عادل', 'karim@example.com', 'KA', 7, '10/03/2026', '10/03/2026'],
   ];
   return (
     <DataPanel

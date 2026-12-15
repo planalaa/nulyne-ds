@@ -4,7 +4,7 @@ import { sample } from '../shared/story';
 import { SettingsLinkCard } from './SettingsLinkCard';
 
 type G = Record<string, unknown>;
-const copy = (g: G) => ({ title: sample(g, 'Roles and Permissions', 'الأدوار والصلاحيات'), description: sample(g, 'Manage Noma users roles and permissions', 'إدارة أدوار وصلاحيات مستخدمي نما') });
+const copy = (g: G) => ({ title: sample(g, 'Roles and Permissions', 'الأدوار والصلاحيات'), description: sample(g, 'Manage users roles and permissions', 'إدارة أدوار وصلاحيات المستخدمين') });
 const meta = preview.meta({
   title: 'Components/Card/SettingsLinkCard',
   component: SettingsLinkCard,
