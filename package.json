@@ -10,26 +10,39 @@
     "tokens": "node build-tokens.mjs && node scripts/check-tokens.mjs",
     "tokens:export": "node scripts/figma-to-dtcg.mjs",
     "dev": "npm run tokens && vite --config sandbox/vite.config.ts",
-    "storybook": "npm run tokens && storybook dev -c sandbox/.storybook -p 6006 --no-open",
+    "storybook": "npm run tokens && storybook dev -c sandbox/.storybook -p 6006",
     "sandbox:check": "npm run tokens && tsc -p sandbox/tsconfig.json && node scripts/check-sandbox.mjs && node scripts/check-variants.mjs",
-    "build": "npm run sandbox:check && vite build --config sandbox/vite.config.ts"
+    "build": "npm run sandbox:check && npm run docs:check && node scripts/check-storybook.mjs && vite build --config sandbox/vite.config.ts",
+    "build-storybook": "npm run tokens && storybook build -c sandbox/.storybook -o sandbox/dist/storybook --quiet",
+    "test:a11y": "vitest run --project storybook && VITE_A11Y_MODE=dark-rtl vitest run --project storybook",
+    "docs:convert": "node scripts/figma-docs-to-md.mjs docs/figma/docs-raw docs/components",
+    "docs:check": "node scripts/check-docs.mjs",
+    "build:site": "npm run build && npm run build-storybook",
+    "docs:export": "node scripts/figma-docs-export-rest.mjs"
   },
   "devDependencies": {
     "@fontsource/ibm-plex-sans-arabic": "5.3.1",
     "@fontsource/poppins": "5.3.1",
     "@storybook/addon-a11y": "11.0.5",
+    "@storybook/addon-designs": "13.0.0",
+    "@storybook/addon-docs": "11.0.5",
+    "@storybook/addon-vitest": "11.0.5",
     "@storybook/react-vite": "11.0.5",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
     "@typescript/native": "npm:typescript@7.0.2",
     "@vitejs/plugin-react": "6.3.1",
+    "@vitest/browser": "5.1.2",
+    "@vitest/browser-playwright": "5.1.2",
     "lucide-react": "1.90.0",
+    "playwright": "1.66.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "storybook": "11.0.5",
     "storybook-addon-pseudo-states": "11.0.5",
     "style-dictionary": "4.4.0",
     "typescript": "npm:@typescript/typescript6@6.0.2",
-    "vite": "8.4.2"
+    "vite": "8.4.2",
+    "vitest": "5.1.2"
   }
 }

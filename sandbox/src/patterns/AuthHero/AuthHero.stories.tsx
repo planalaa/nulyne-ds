@@ -1,13 +1,9 @@
 import preview from '../../../.storybook/preview';
 import { VariantMatrix } from '../../components/shared/VariantMatrix';
-import { sample } from '../../components/shared/story';
 import { AuthHero } from './AuthHero';
 import { figmaVariants } from './AuthHero.variants';
+import { heroSample } from './AuthHero.preview';
 
-type G = Record<string, unknown>;
-export const heroSample = (g: G, tone: 'brand' | 'secondary') => (
-  <AuthHero tone={tone} headline={sample(g, 'A Unified Hub for Smarter Strategic Assessments', 'منصة موحّدة لتقييمات استراتيجية أذكى')} description={sample(g, 'Nulyne Assessment empowers you to plan, run and analyse assessments in one place.', 'يمكّنك نولاين للتقييم من التخطيط للتقييمات وتنفيذها وتحليلها في مكان واحد.')} />
-);
 const meta = preview.meta({ title: 'Patterns/Layout/AuthHero', component: AuthHero, args: { headline: '' }, render: (_a, { globals }) => <div style={{ inlineSize: 'var(--sandbox-panel-preview-width)' }}>{heroSample(globals, 'brand')}</div> });
 export const Default = meta.story({});
 /** Both Figma variants (without dir). */

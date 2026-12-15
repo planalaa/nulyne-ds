@@ -1,0 +1,164 @@
+{
+  "note": "Known axe findings for test:a11y. Each component maps an axe rule to its reference: an F-number (docs/audit-2026-12-11.md), a #26 row (docs/open-questions.md) or an accepted case ('accepted: … (date)'). Only these rules are off, only for these components. scripts/check-storybook.mjs fails the build on an entry without a reference or for a component that has no stories. This list may only shrink: a fix removes its entry; new entries need Alaa's OK and a reference first.",
+  "components": {
+    "AIInsightsPanel": {
+      "landmark-unique": "accepted: matrix pages repeat a region (12 Dec)"
+    },
+    "AnalysisDetail": {
+      "landmark-unique": "accepted: matrix pages repeat a region (12 Dec)"
+    },
+    "BarChart": {
+      "color-contrast": "#26 row 7"
+    },
+    "BarChartColumn": {
+      "color-contrast": "#26 row 7"
+    },
+    "Button": {
+      "color-contrast": "#26 row 4"
+    },
+    "Card": {
+      "color-contrast": "#26 row 5"
+    },
+    "CardGrid": {
+      "landmark-unique": "accepted: matrix pages repeat a region (12 Dec)"
+    },
+    "ChangeElementDialog": {
+      "landmark-unique": "accepted: matrix pages repeat a region (12 Dec)"
+    },
+    "ChoiceCard": {
+      "color-contrast": "#26 row 6"
+    },
+    "Composer": {
+      "color-contrast": "#26 row 5"
+    },
+    "CoverageGrid": {
+      "color-contrast": "#26 row 7"
+    },
+    "DataPanel": {
+      "landmark-unique": "accepted: matrix pages repeat a region (12 Dec)"
+    },
+    "DetailItem": {
+      "color-contrast": "#26 row 4, #26 row 5"
+    },
+    "DetailSection": {
+      "landmark-unique": "accepted: matrix pages repeat a region (12 Dec)"
+    },
+    "EditionTimeline": {
+      "color-contrast": "#26 row 4, #26 row 7"
+    },
+    "EditionTimelineEntry": {
+      "color-contrast": "#26 row 4, #26 row 7"
+    },
+    "EntityTag": {
+      "color-contrast": "#26 row 9"
+    },
+    "FileUpload": {
+      "color-contrast": "#26 row 5"
+    },
+    "FilterBar": {
+      "landmark-unique": "accepted: matrix pages repeat a region (12 Dec)"
+    },
+    "FilterPanel": {
+      "color-contrast": "#26 row 4",
+      "landmark-unique": "accepted: matrix pages repeat a region (12 Dec)"
+    },
+    "FormulaBuilder": {
+      "color-contrast": "#26 row 4"
+    },
+    "GanttChart": {
+      "color-contrast": "#26 row 4"
+    },
+    "GanttRow": {
+      "color-contrast": "#26 row 5"
+    },
+    "GroupedList": {
+      "color-contrast": "F130"
+    },
+    "GroupedListGroup": {
+      "color-contrast": "F130"
+    },
+    "LibraryItem": {
+      "color-contrast": "#26 row 4"
+    },
+    "Link": {
+      "color-contrast": "#26 row 4"
+    },
+    "MatrixCell": {
+      "color-contrast": "#26 row 8"
+    },
+    "MaturityStateCard": {
+      "color-contrast": "#26 row 5"
+    },
+    "MenuItem": {
+      "nested-interactive": "F113"
+    },
+    "MetricCard": {
+      "color-contrast": "#26 row 5"
+    },
+    "ModalForm": {
+      "color-contrast": "#26 row 6",
+      "landmark-unique": "accepted: matrix pages repeat a region (12 Dec)"
+    },
+    "NodeEditor": {
+      "landmark-unique": "accepted: matrix pages repeat a region (12 Dec)"
+    },
+    "NotificationPanel": {
+      "landmark-unique": "accepted: matrix pages repeat a region (12 Dec)"
+    },
+    "PageHeader": {
+      "color-contrast": "#26 row 4"
+    },
+    "Panel": {
+      "landmark-unique": "accepted: matrix pages repeat a region (12 Dec)"
+    },
+    "PeriodChip": {
+      "color-contrast": "#26 row 7"
+    },
+    "PillarWheel": {
+      "color-contrast": "#26 row 10"
+    },
+    "PillarWheelPoint": {
+      "color-contrast": "#26 row 10"
+    },
+    "ProgressTreeItem": {
+      "color-contrast": "#26 row 5"
+    },
+    "QuestionItem": {
+      "color-contrast": "F130"
+    },
+    "RoadmapChart": {
+      "landmark-unique": "accepted: matrix pages repeat a region (12 Dec)"
+    },
+    "Sidebar": {
+      "landmark-unique": "accepted: matrix pages repeat a region (12 Dec)"
+    },
+    "SplitLayout": {
+      "landmark-unique": "accepted: matrix pages repeat a region (12 Dec)"
+    },
+    "StructureTree": {
+      "landmark-unique": "accepted: matrix pages repeat a region (12 Dec)"
+    },
+    "SummaryPanel": {
+      "landmark-unique": "accepted: matrix pages repeat a region (12 Dec)"
+    },
+    "Tab": {
+      "color-contrast": "#26 row 4",
+      "label-content-name-mismatch": "accepted: Tab name starts with the visible label (12 Dec)"
+    },
+    "TableCell": {
+      "color-contrast": "#26 row 4, F179"
+    },
+    "TableField": {
+      "color-contrast": "#26 row 4"
+    },
+    "Tabs": {
+      "color-contrast": "#26 row 4"
+    },
+    "Tag": {
+      "color-contrast": "accepted: disabled controls are exempt from WCAG 1.4.3 (12 Dec)"
+    },
+    "ToggleSection": {
+      "color-contrast": "#26 row 4"
+    }
+  }
+}

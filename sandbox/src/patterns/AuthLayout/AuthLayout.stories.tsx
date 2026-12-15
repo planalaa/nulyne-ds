@@ -2,7 +2,7 @@ import preview from '../../../.storybook/preview';
 import { Button } from '../../components/Button';
 import { TextInput } from '../../components/TextInput';
 import { sample } from '../../components/shared/story';
-import { heroSample } from '../AuthHero/AuthHero.stories';
+import { heroSample } from '../AuthHero/AuthHero.preview';
 import { AuthLayout } from './AuthLayout';
 
 type G = Record<string, unknown>;
