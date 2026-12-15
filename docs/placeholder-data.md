@@ -9,8 +9,8 @@ This table records every replacement, so screenshot comparisons with Figma can r
 |---|---|
 | Ministry of Sport · وزارة الرياضة (Sidebar workspace) | Organisation A · الجهة أ |
 | "the Ministry" / "the Ministry’s" · الوزارة (ChangeElementDialog samples) | Organisation A / Organisation A’s · الجهة أ |
-| PlanA Agency · وكالة PlanA (LibraryCard, LibraryPicker, LibraryItem "Created By") | Organisation A · الجهة أ |
-| NOMA (CardGrid "NOMA Maturity Model", ChangeElementDialog "From NOMA assessment", SettingsLinkCard "Manage Noma users…", ModalForm helper "from NOMA") | Maturity Model A · نموذج النضج أ; "From assessment" · من التقييم; "Manage users roles and permissions" · إدارة أدوار وصلاحيات المستخدمين; "from Platform A" · من المنصة أ. Internal tab key `noma` → `assessment` |
+| PlanA Agency · وكالة PlanA (LibraryCard, LibraryPicker, LibraryItem "Created By"). PlanA is our own company. | Organisation A · الجهة أ (display text only) |
+| NOMA (CardGrid "NOMA Maturity Model", ChangeElementDialog "From NOMA assessment", SettingsLinkCard "Manage Noma users…", ModalForm helper "from NOMA") | Maturity Model A · نموذج النضج أ; "From assessment" · من التقييم; "Manage users roles and permissions" · إدارة أدوار وصلاحيات المستخدمين; "from Platform A" · من المنصة أ (display text only). NOMA is our own Insights product name. The internal tab key stays `noma`: code names follow Figma, and only display text is replaced (Alaa, 15 Dec) |
 | CDO Office (project deliverables) | Digital Office |
 
 ## Client strategy text (sports sector)
@@ -42,6 +42,9 @@ Generic public-service samples (e.g. "Modernize how services are delivered acros
 | Sami Nour · سامي نور (sami@, SN) | Karim Adel · كريم عادل (karim@, KA) |
 
 Why every name, not only the real-looking ones: we can't tell which reference names are real people, some pair with real-domain emails in Figma (F173), and some share first names with the team. The cast avoids team names (Mustafa, Ahmed, Hani, Mohammed, Alaa).
+
+## Rule (Alaa, 15 Dec)
+Only **display text** is replaced. Code names (keys, prop values, story and test IDs) stay as they are unless Figma uses another value: code names must match Figma.
 
 ## How to keep it clean
 - Templates (T1+) take their sample data through this table; new names and organisations get a row here.

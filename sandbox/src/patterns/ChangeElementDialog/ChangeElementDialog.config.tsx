@@ -72,13 +72,13 @@ function Chips({ t, items, label }: { t: T; items: [string, string, boolean][]; 
 const types = (t: T, label: [string, string]) => <Chips t={t} label={label} items={[['Strategic', 'استراتيجي', true], ['Operational', 'تشغيلي', true], ['Internal', 'داخلي', false], ['Excellency', 'تميّز', false]]} />;
 
 function Score({ t, manual }: { t: T; manual: boolean }) {
-  const [tab, setTab] = useState(manual ? 'manual' : 'assessment');
+  const [tab, setTab] = useState(manual ? 'manual' : 'noma');
   const readOnly = useReadOnly();
   return (
     <div className="nl-change-dialog__group">
       <span className="nl-change-dialog__label">{t('Achievement Score', 'درجة الإنجاز')}</span>
-      {readOnly ? <Badge>{tab === 'assessment' ? t('From assessment', 'من التقييم') : t('Manual entry', 'إدخال يدوي')}</Badge> : <Tabs value={tab} onChange={setTab} variant="segmented"><Tab value="assessment" label={t('From assessment', 'من التقييم')} /><Tab value="manual" label={t('Manual entry', 'إدخال يدوي')} /></Tabs>}
-      {tab === 'assessment' ? (
+      {readOnly ? <Badge>{tab === 'noma' ? t('From assessment', 'من التقييم') : t('Manual entry', 'إدخال يدوي')}</Badge> : <Tabs value={tab} onChange={setTab} variant="segmented"><Tab value="noma" label={t('From assessment', 'من التقييم')} /><Tab value="manual" label={t('Manual entry', 'إدخال يدوي')} /></Tabs>}
+      {tab === 'noma' ? (
         <>
           <Select size="lg" label={t('Source', 'المصدر')} value="q2" options={[{ value: 'q2', label: t('Q2 2026 Beneficiary Survey · Apr 2026', 'استبيان المستفيدين للربع الثاني 2026، أبريل 2026') }]} />
           <div className="nl-change-dialog__pair"><TextInput size="lg" label={t('Score', 'الدرجة')} value="3.5" readOnly /><TextInput size="lg" label={t('Level', 'المستوى')} value={t('Operator', 'مشغّل')} readOnly /></div>

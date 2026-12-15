@@ -18,7 +18,7 @@ export function Entry({ e, t, layout = 'default', selected, onChange }: { e: Lib
     <LibraryItem layout={layout} isSelected={selected} onSelectedChange={onChange} title={t(e.en, e.ar)}
       tags={<>{e.tags.map((tag) => <Badge key={tag} tone="info">{tag}</Badge>)}</>}
       description={t(e.den, e.dar)}
-      meta={layout === 'default' ? <>{t('Created By:', 'أنشئ بواسطة:')} <Link href="#creator">Organisation A</Link></> : t('Created By: Organisation A', 'أنشئ بواسطة: Organisation A')}
+      meta={layout === 'default' ? <>{t('Created By:', 'أنشئ بواسطة:')} <Link href="#creator">Organisation A</Link></> : t('Created By: Organisation A', 'أنشئ بواسطة: الجهة أ')}
       previewLabel={t(`Preview ${e.en}`, `معاينة ${e.ar}`)} />
   );
 }
