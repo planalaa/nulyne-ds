@@ -5,9 +5,9 @@ import { Avatar } from './Avatar';
 import { figmaVariants } from './Avatar.variants';
 
 type G = Record<string, unknown>;
-const person = (g: G) => ({ name: sample(g, 'Ahmed Hassan', 'أحمد حسن'), initials: sample(g, 'AH', 'أح') });
+const person = (g: G) => ({ name: sample(g, 'Sara Ali', 'سارة علي'), initials: sample(g, 'SA', 'سع') });
 
-const meta = preview.meta({ title: 'Components/Avatar/Avatar', component: Avatar, args: { type: 'initials', variant: 'subtle', size: 'md', name: 'Ahmed Hassan' }, render: (args, { globals }) => <Avatar {...args} {...person(globals)} /> });
+const meta = preview.meta({ title: 'Components/Avatar/Avatar', component: Avatar, args: { type: 'initials', variant: 'subtle', size: 'md', name: 'Sara Ali' }, render: (args, { globals }) => <Avatar {...args} {...person(globals)} /> });
 export const Default = meta.story({});
 /** Every Figma variant (without dir): type × variant × size. */
 export const AllVariants = meta.story({ render: (_a, { globals }) => <VariantMatrix variants={figmaVariants} render={(p) => <Avatar {...p} {...person(globals)} />} /> });

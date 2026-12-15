@@ -9,15 +9,15 @@ import type { TableCellVariantProps } from './TableCell.variants';
 
 /** Sample content per type, for stories and the Components page. Arabic samples are our own; scores stay Latin. */
 export function TableCellSample({ p, t }: { p: TableCellVariantProps; t: (en: string, ar: string) => string }) {
-  const name = t('Emma Dubois', 'إيما دوبوا');
+  const name = t('Mona Adly', 'منى عدلي');
   const tone = p.captionTone === 'error' ? 'error' : p.captionTone === 'warning' ? 'warning' : 'success';
   const common = { type: p.type, align: p.align, isSelected: p.isSelected, captionTone: p.captionTone };
   switch (p.type) {
     case 'avatar':
     case 'twoLine':
-      return <TableCell {...common} title={name} subtitle="emma@example.com" />;
+      return <TableCell {...common} title={name} subtitle="mona@example.com" />;
     case 'badge':
-      return <TableCell {...common} badge={<Badge tone={tone}>{t('Approved', 'معتمد')}</Badge>} caption={p.captionTone === 'secondary' ? undefined : t('By: Strategy Office · Khalid Nasser', 'بواسطة: مكتب الاستراتيجية، خالد ناصر')} />;
+      return <TableCell {...common} badge={<Badge tone={tone}>{t('Approved', 'معتمد')}</Badge>} caption={p.captionTone === 'secondary' ? undefined : t('By: Strategy Office · Ziad Amin', 'بواسطة: مكتب الاستراتيجية، زياد أمين')} />;
     case 'progress':
       return <TableCell {...common} progress={75} fieldLabel={t('Completion', 'نسبة الإنجاز')} />;
     case 'checkbox':
@@ -43,7 +43,7 @@ export function TableCellSample({ p, t }: { p: TableCellVariantProps; t: (en: st
     case 'trend':
       return <TableCell {...common}><StatusTrend statuses={['success', 'warning', 'success']} label={t('Last 3 periods: on track, delayed, on track', 'آخر 3 فترات: على المسار، متأخر، على المسار')} /></TableCell>;
     case 'labeledText':
-      return <TableCell {...common} caption={t('By: Strategy Office · Khalid Nasser', 'بواسطة: مكتب الاستراتيجية، خالد ناصر')} text={t('Human resources', 'الموارد البشرية')} />;
+      return <TableCell {...common} caption={t('By: Strategy Office · Ziad Amin', 'بواسطة: مكتب الاستراتيجية، زياد أمين')} text={t('Human resources', 'الموارد البشرية')} />;
     default:
       return <TableCell {...common} text={t('Human resources', 'الموارد البشرية')} />;
   }

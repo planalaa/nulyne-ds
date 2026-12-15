@@ -38,7 +38,7 @@ export function LibraryPickerSample({ state, t }: { state: LibraryPickerVariantP
         search={{ label: t('Search departments', 'ابحث في الإدارات'), placeholder: t('Search department name…', 'ابحث باسم الإدارة…') }}
         status={t(`Showing 12 of 12 · ${sel.length} selected`, `عرض 12 من 12، ${sel.length} محدّد`)}
         addLabel={t(`Add ${sel.length} Departments`, `إضافة ${sel.length} إدارات`)} addDisabled={!sel.length}>
-        <ul>{deps.map(([en, ar]) => <LibraryItem key={en} layout="compact" isSelected={sel.includes(en)} onSelectedChange={flip(en)} title={t(en, ar)} meta={t('Created By: PlanA Agency', 'أنشئ بواسطة: PlanA Agency')} />)}</ul>
+        <ul>{deps.map(([en, ar]) => <LibraryItem key={en} layout="compact" isSelected={sel.includes(en)} onSelectedChange={flip(en)} title={t(en, ar)} meta={t('Created By: Organisation A', 'أنشئ بواسطة: Organisation A')} />)}</ul>
       </LibraryPicker>
     );
   }

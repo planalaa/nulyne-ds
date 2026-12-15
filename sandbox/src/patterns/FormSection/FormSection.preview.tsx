@@ -20,8 +20,8 @@ export function FormSectionSample({ columns, t }: { columns: FormSectionVariantP
   if (columns === 2) return <AssessmentInfo t={t} />;
   return (
     <FormSection columns={1} title={t('My Profile', 'ملفي الشخصي')}>
-      <TextInput size="lg" label={t('User Name', 'اسم المستخدم')} isRequired defaultValue={t('Ahmed Hassan', 'أحمد حسن')} />
-      <TextInput size="lg" label={t('Email', 'البريد الإلكتروني')} isRequired defaultValue="ahmed.hassan@example.com" />
+      <TextInput size="lg" label={t('User Name', 'اسم المستخدم')} isRequired defaultValue={t('Sara Ali', 'سارة علي')} />
+      <TextInput size="lg" label={t('Email', 'البريد الإلكتروني')} isRequired defaultValue="sara.ali@example.com" />
       <div className="nl-form-section__row"><span className="nl-form-section__row-label">{t('Password', 'كلمة المرور')}</span><Button variant="outline">{t('Change password', 'تغيير كلمة المرور')}</Button></div>
     </FormSection>
   );

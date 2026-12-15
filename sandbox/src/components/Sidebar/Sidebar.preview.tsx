@@ -9,7 +9,7 @@ import type { SidebarVariantProps } from './Sidebar.variants';
 export function SidebarSample({ p, t, onCollapsedChange, hasConfiguration = true, selected }: { p: SidebarVariantProps; t: (en: string, ar: string) => string; onCollapsedChange?: SidebarProps['onCollapsedChange']; hasConfiguration?: boolean; selected?: string }) {
   const sel = (en: string, isDefault = false) => (selected ? selected === en : isDefault);
   const count = (n: number) => <Badge>{String(n)}</Badge>;
-  const user = p.product === 'strategyWorkspace' ? { name: t('Sarah Chen', 'سارة تشين'), role: t('Strategist', 'استراتيجي'), initials: t('SC', 'ست') } : { name: t('Ahmed Hassan', 'أحمد حسن'), role: t('Admin', 'مدير النظام') };
+  const user = p.product === 'strategyWorkspace' ? { name: t('Rana Youssef', 'رنا يوسف'), role: t('Strategist', 'استراتيجي'), initials: t('RY', 'ري') } : { name: t('Sara Ali', 'سارة علي'), role: t('Admin', 'مدير النظام') };
   let nav;
   if (p.product === 'insights') {
     nav = (
@@ -79,7 +79,7 @@ export function SidebarSample({ p, t, onCollapsedChange, hasConfiguration = true
     );
   }
   return (
-    <Sidebar product={p.product} isCollapsed={p.isCollapsed} onCollapsedChange={onCollapsedChange ?? (() => {})} user={user} workspace={{ label: t('Ministry of Sport', 'وزارة الرياضة') }} license={t('Organization + AI', 'المؤسسة + الذكاء الاصطناعي')}>
+    <Sidebar product={p.product} isCollapsed={p.isCollapsed} onCollapsedChange={onCollapsedChange ?? (() => {})} user={user} workspace={{ label: t('Organisation A', 'الجهة أ') }} license={t('Organization + AI', 'المؤسسة + الذكاء الاصطناعي')}>
       {nav}
     </Sidebar>
   );

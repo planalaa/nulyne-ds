@@ -111,7 +111,7 @@ const hero = (tone: 'brand' | 'secondary') => <AuthHero tone={tone} headline={t(
 export const patternCatalog: Record<string, () => ReactNode> = {
   AppShell: () => (
     <div style={{ blockSize: 'var(--sandbox-screen-height)', overflow: 'hidden', border: 'var(--nl-border-width-default) solid var(--nl-border-subtle)' }}>
-      <AppShell sidebar={<SidebarSample p={{ product: 'insights', isCollapsed: false }} t={t} />} topBar={<TopBar title={t('Admin Dashboard', 'لوحة تحكم المسؤول')} subtitle={t('Assessment Management System', 'نظام إدارة التقييمات')} user={{ name: t('Ahmed Hassan', 'أحمد حسن'), role: t('Admin', 'مسؤول') }} />}>
+      <AppShell sidebar={<SidebarSample p={{ product: 'insights', isCollapsed: false }} t={t} />} topBar={<TopBar title={t('Admin Dashboard', 'لوحة تحكم المسؤول')} subtitle={t('Assessment Management System', 'نظام إدارة التقييمات')} user={{ name: t('Sara Ali', 'سارة علي'), role: t('Admin', 'مسؤول') }} />}>
         <PageHeader title={t('Assessment Models Library', 'مكتبة نماذج التقييم')} />
         <Panel title={t('Section title', 'عنوان القسم')}><p style={{ margin: 0 }}>{t('Content slot', 'محتوى القسم')}</p></Panel>
       </AppShell>
@@ -137,7 +137,7 @@ export const patternCatalog: Record<string, () => ReactNode> = {
         <div style={w('--sandbox-content-width')}>
           <DetailSection columns={p.columns} title={t('Workshop Overview', 'نظرة عامة على الورشة')}>
             <DetailItem label={t('Assessment', 'التقييم')}>{t('CMMI Development v2.0', 'CMMI للتطوير الإصدار 2.0')}</DetailItem>
-            <DetailItem label={t('Facilitator', 'الميسّر')}>{t('Sarah Chen', 'سارة تشين')}</DetailItem>
+            <DetailItem label={t('Facilitator', 'الميسّر')}>{t('Rana Youssef', 'رنا يوسف')}</DetailItem>
             <DetailItem label={t('Date', 'التاريخ')}>{t('Apr 1, 2026', '1 أبريل 2026')}</DetailItem>
           </DetailSection>
         </div>

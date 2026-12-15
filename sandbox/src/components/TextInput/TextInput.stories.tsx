@@ -10,7 +10,7 @@ type G = Record<string, unknown>;
 const texts = (g: G, type: TextInputVariantProps['type']) => ({
   label: sample(g, 'Label', 'التسمية'),
   placeholder: type === 'phone' ? sample(g, 'Phone number', 'رقم الهاتف') : sample(g, 'Enter text', 'أدخل النص'),
-  value: type === 'phone' ? '0955 123 456' : sample(g, 'Ahmed Hassan', 'أحمد حسن'),
+  value: type === 'phone' ? '0955 123 456' : sample(g, 'Sara Ali', 'سارة علي'),
   error: sample(g, 'Error message', 'رسالة خطأ'),
 });
 
@@ -45,7 +45,7 @@ export const AllVariants = meta.story({
 });
 
 export const FocusVisible = meta.story({ parameters: pseudo.focusVisible, play: async ({ canvasElement }) => canvasElement.querySelector('input')?.focus() });
-export const Filled = meta.story({ args: { defaultValue: 'Ahmed Hassan' } });
+export const Filled = meta.story({ args: { defaultValue: 'Sara Ali' } });
 export const Error = meta.story({ args: { error: 'Error message' } });
 export const Disabled = meta.story({ args: { disabled: true } });
 export const ReadOnly = meta.story({ args: { readOnly: true, defaultValue: '3.5' } });
