@@ -17,7 +17,8 @@
     "test:a11y": "vitest run --project storybook && VITE_A11Y_MODE=dark-rtl vitest run --project storybook",
     "docs:convert": "node scripts/figma-docs-to-md.mjs docs/figma/docs-raw docs/components",
     "docs:check": "node scripts/check-docs.mjs",
-    "build:site": "npm run build && npm run build-storybook"
+    "build:site": "npm run build && npm run build-storybook",
+    "docs:export": "node scripts/figma-docs-export-rest.mjs"
   },
   "devDependencies": {
     "@fontsource/ibm-plex-sans-arabic": "5.3.1",
