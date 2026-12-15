@@ -1,4 +1,19 @@
-# Figma tidy-up, batch (b): items 4–8 — old → new (for Alaa's OK; nothing written yet)
+# Figma tidy-up, batch (b): items 4–8 — old → new
+
+**Status: done 15 Dec** (approved by Alaa, with the 2 frame deletions and the 3 scan findings).
+- **Saved version:** "Before docs tidy-up (b)" (`2433136778033043953`).
+- **Done:** every row below.
+  - AuthLayout sections: Overview 2137:2, Properties 2137:3, AuthHero · covered here 2137:4. I set the sections and their texts to fill the container width after the first screenshot showed them narrow.
+  - Tooltip preview frame: 2137:8.
+  - Both Update frames were empty before deletion.
+- **Changelog:** line under v0.6 › Changed (2137:9).
+
+**Drift scan after:**
+- 100 containers; no nested docs frames, no Update frames, and none without sections.
+- No stale terms: danger, digits, date format, "no border", elevation/md.
+- The only "shadow" mention left is Drawer elevation/2, an overlay, which is correct.
+- 8 named extra sections remain, all agreed (TextInput date field, RACI table, 2 × Tabs, 2 × FilterBar, NodeEditor content, ScalePreview palette).
+- Note: Tooltip's visible headings still read "Overview and rules" and "Properties (Figma ↔ code)". Only the frame names changed, as approved; the generator uses the frame names.
 
 Read on 15 Dec, read-only. This batch moves and renames frames more than it changes wording. Text is moved as it is, never rewritten, except where a row below says so.
 

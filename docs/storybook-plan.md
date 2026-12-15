@@ -138,7 +138,7 @@ Two pages can't be generated yet:
   - (3) a value in a Properties table isn't one of the set's variant values (that would catch `danger`);
   - (4) a "Code prop" name isn't a prop of the component (from the docgen output). Exception (Alaa, 15 Dec): names held for the front-end meeting (`docs/frontend-meeting.md`, F178 — Button `disabled` / `isDisabled`, Card `<Card.Header>` / `<CardHeader>`) are warnings until front-end decides;
   - (5) `body-hash` doesn't match, meaning someone edited the file by hand;
-  - (6) a Batch A name (client or person names, real domains) appears in the docs text.
+  - (6) a client, person or real-domain name appears in the exported docs that `docs/placeholder-data.md` doesn't cover. **Placeholders (Alaa, 15 Dec):** the converter applies the `placeholder-data.md` table to Figma content as it converts it, including example instances (labels, names, emails, sample text) and docs text, so known names become their placeholders automatically. The build fails only on names the table doesn't cover (scanned against the list of reference names and real domains). NOMA and PlanA are our own product and company: replaced in display text, never in code names.
 
   It **warns** on stale terms (the list above, kept in `scripts/docs-lint.json`) and on files older than the last Figma version.
 
