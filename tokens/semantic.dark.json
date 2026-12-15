@@ -2179,6 +2179,78 @@
           ]
         }
       }
+    },
+    "successSubtle": {
+      "$type": "color",
+      "$value": "{color.green.800}",
+      "$description": "Soft success border (tinted success cards).\nLight: green/300 · Dark: green/800\nAdded 14 Dec (Alaa, card decision 2B); confirm with front-end.",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "border/successSubtle",
+          "id": "VariableID:2053:2",
+          "codeSyntax": {
+            "WEB": "var(--nl-border-success-subtle)"
+          },
+          "scopes": [
+            "STROKE_COLOR"
+          ]
+        }
+      }
+    },
+    "errorSubtle": {
+      "$type": "color",
+      "$value": "{color.red.800}",
+      "$description": "Soft error border (tinted error cards).\nLight: red/300 · Dark: red/800\nAdded 14 Dec (Alaa, card decision 2B); confirm with front-end.",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "border/errorSubtle",
+          "id": "VariableID:2053:3",
+          "codeSyntax": {
+            "WEB": "var(--nl-border-error-subtle)"
+          },
+          "scopes": [
+            "STROKE_COLOR"
+          ]
+        }
+      }
+    },
+    "warningSubtle": {
+      "$type": "color",
+      "$value": "{color.amber.800}",
+      "$description": "Soft warning border (tinted warning cards, FeedbackNote).\nLight: amber/400 · Dark: amber/800\nAdded 14 Dec (Alaa, card decision 2B); confirm with front-end.",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "border/warningSubtle",
+          "id": "VariableID:2053:4",
+          "codeSyntax": {
+            "WEB": "var(--nl-border-warning-subtle)"
+          },
+          "scopes": [
+            "STROKE_COLOR"
+          ]
+        }
+      }
+    },
+    "brandSubtle": {
+      "$type": "color",
+      "$value": "{color.primary.600}",
+      "$description": "Soft brand border (tinted brand cards).\nLight: primary/300 · Dark: primary/600\nAdded 14 Dec (Alaa, card decision 2B); confirm with front-end.",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "border/brandSubtle",
+          "id": "VariableID:2053:5",
+          "codeSyntax": {
+            "WEB": "var(--nl-border-brand-subtle)"
+          },
+          "scopes": [
+            "STROKE_COLOR"
+          ]
+        }
+      }
     }
   },
   "space": {

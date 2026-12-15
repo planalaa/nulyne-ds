@@ -1,6 +1,6 @@
 /*
  * FilterBar — Figma 369:44. inline: row, space-between, gap space.md; search fills up to filterBar.searchMaxWidth, Selects lg
- * filterBar.filterWidth. labelled (filter card): bg.surface, radius.md, elevation/card, padding space.md, gap space.lg; labels
+ * filterBar.filterWidth. labelled (filter card): bg.surface, 1px border.subtle (inside, no shadow — card rule 14 Dec), radius.md, padding space.md, gap space.lg; labels
  * above; search and filters fill; reset IconButton outline lg bottom-aligned. Tokens only.
  */
 .nl-filter-bar { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--nl-space-md); }
@@ -10,10 +10,10 @@
 
 .nl-filter-bar--labelled {
   gap: var(--nl-space-lg);
-  padding: var(--nl-space-md);
+  padding: calc(var(--nl-space-md) - var(--nl-border-width-default));
+  border: var(--nl-border-width-default) solid var(--nl-border-subtle);
   border-radius: var(--nl-radius-md);
   background-color: var(--nl-bg-surface);
-  box-shadow: var(--sandbox-elevation-card);
 }
 .nl-filter-bar--labelled .nl-filter-bar__search { max-inline-size: none; }
 .nl-filter-bar--labelled .nl-filter-bar__filters { flex: 2; gap: var(--nl-space-lg); }

@@ -123,6 +123,8 @@
   --sandbox-chart-filter-width: 160px; /* no token: ChartCard filter Select 160 */
   --sandbox-panel-preview-width: 640px; /* preview only: Panel sample width (Figma 640) */
   --sandbox-content-width: 1392px; /* preview only: content width at a 1728 viewport (handoff §7) */
+  --sandbox-grid-library-width: 1358px; /* preview only: LibraryTemplate cards slot width (Figma 780:7359) */
+  --sandbox-grid-workshop-width: 1342px; /* preview only: DetailTemplate workshop cards slot width (Figma 915:5747) */
   --sandbox-auth-height: 866px; /* preview only: AuthLayout sample height */
   --sandbox-auth-form-width: 420px; /* no token: AuthLayout form content 420 (handoff §7) */
   --sandbox-auth-hero-glow: radial-gradient(circle at 70% 20%, rgb(0 163 255 / 15%), transparent 60%); /* no token: AuthHero decorative glow (raw, as Insights) */

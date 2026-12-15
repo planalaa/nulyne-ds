@@ -1,3 +1,4 @@
+import type React from 'react';
 import { ChevronRight, Calendar, Users } from 'lucide-react';
 import { Badge } from '../../components/Badge';
 import { Card } from '../../components/Card';
@@ -13,7 +14,7 @@ import { Pagination } from '../../components/Pagination';
 import { CardGrid } from './CardGrid';
 
 /** Figma sample: "Q2 2026 Organizational Assessment" cards. */
-export function CardGridSample({ columns, t }: { columns: 2 | 3; t: (en: string, ar: string) => string }) {
+export function CardGridSample({ columns, t, count, style }: { columns: 2 | 3; t: (en: string, ar: string) => string; count?: number; style?: React.CSSProperties }) {
   const card = (i: number) => (
     <Card key={i}>
       <CardHeader title={t('Q2 2026 Organizational Assessment', 'التقييم المؤسسي للربع الثاني 2026')} badge={<Badge tone="info">{t('In Progress', 'قيد التنفيذ')}</Badge>} hasMenu />
@@ -24,5 +25,6 @@ export function CardGridSample({ columns, t }: { columns: 2 | 3; t: (en: string,
       <CardActions><Button variant="secondary" size="lg" hasTrailingIcon trailingIcon={ChevronRight}>{t('View details', 'عرض التفاصيل')}</Button></CardActions>
     </Card>
   );
-  return <CardGrid columns={columns} label={t('Assessments', 'التقييمات')} pagination={<Pagination page={1} pageCount={12} />}>{[0, 1, 2, 3].slice(0, columns === 3 ? 3 : 4).map(card)}</CardGrid>;
+  const n = count ?? (columns === 3 ? 3 : 4);
+  return <CardGrid columns={columns} label={t('Assessments', 'التقييمات')} style={style} pagination={<Pagination page={1} pageCount={12} />}>{Array.from({ length: n }, (_, i) => card(i))}</CardGrid>;
 }

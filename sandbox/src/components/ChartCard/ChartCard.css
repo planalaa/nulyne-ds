@@ -1,5 +1,5 @@
 /*
- * ChartCard — Figma 144:256. bg.surface, radius.md, padding space.md, gap space.md, elevation/2 (no token). Header gap space.md:
+ * ChartCard — Figma 144:256. bg.surface, radius.md, padding space.md, gap space.md, 1px border.subtle (inside, no shadow — card rule 14 Dec). Header gap space.md:
  * title font.body.md text.secondary, count Badge, legend (gap space.sm) of ChartLegendItems, trailing caption font.body.xs
  * text.secondary + filter Select sm (160, no token) at the end. Tokens only.
  */
@@ -8,10 +8,10 @@
   display: flex;
   flex-direction: column;
   gap: var(--nl-space-md);
-  padding: var(--nl-space-md);
+  padding: calc(var(--nl-space-md) - var(--nl-border-width-default));
+  border: var(--nl-border-width-default) solid var(--nl-border-subtle);
   border-radius: var(--nl-radius-md);
   background-color: var(--nl-bg-surface);
-  box-shadow: var(--sandbox-elevation-2);
   font-family: var(--nl-font-family-poppins);
 }
 

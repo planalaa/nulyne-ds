@@ -1,6 +1,8 @@
-/* CardGrid — Figma 399:2027. ul grid, gap space.lg both ways; 3 columns or 2; Pagination below on the end (gap space.lg). Tokens only. */
-.nl-card-grid { display: flex; flex-direction: column; gap: var(--nl-space-lg); }
-.nl-card-grid__list { display: grid; gap: var(--nl-space-lg); margin: 0; padding: 0; list-style: none; }
+/* CardGrid — Figma 399:2027. ul grid, gap space.lg both ways (templates may override the cards gap, e.g. Detail workshop space.md:
+   set --_gap on the CardGrid); 3 columns or 2 as fixed fr tracks, so a rounding difference can never drop a column (the Figma
+   14 Dec bug: 437 / 664 wide cards wrapped). Pagination below on the end (gap space.lg). Tokens only. */
+.nl-card-grid { --_gap: var(--nl-space-lg); display: flex; flex-direction: column; gap: var(--nl-space-lg); }
+.nl-card-grid__list { display: grid; gap: var(--_gap); margin: 0; padding: 0; list-style: none; }
 .nl-card-grid__list--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .nl-card-grid__list--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .nl-card-grid__item { display: flex; }

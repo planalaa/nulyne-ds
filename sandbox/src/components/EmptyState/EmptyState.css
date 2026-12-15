@@ -19,8 +19,8 @@
 }
 
 .nl-empty-state--bordered {
-  padding: calc(var(--nl-space-2xl) - var(--nl-border-width-strong)) calc(var(--nl-space-lg) - var(--nl-border-width-strong));
-  border: var(--nl-border-width-strong) dashed var(--nl-border-subtle);
+  padding: calc(var(--nl-space-2xl) - var(--nl-border-width-default)) calc(var(--nl-space-lg) - var(--nl-border-width-default));
+  border: var(--nl-border-width-default) dashed var(--nl-border-subtle); /* 1px (card rule 14 Dec); Figma dash 6 / 4 */
   border-radius: var(--nl-radius-md);
   background-color: var(--nl-bg-surface);
 }

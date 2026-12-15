@@ -1,5 +1,5 @@
 /*
- * Panel — Figma 367:20. bg.surface, radius.md, elevation/card (no-token shadow). compact: padding / gap space.md; comfortable:
+ * Panel — Figma 367:20. bg.surface, 1px border.subtle (inside, no shadow — card rule 14 Dec), radius.md. compact: padding / gap space.md; comfortable:
  * space.lg. Header (space-between, gap space.md): title font.bodyStrong.lg text.primary (h2) + optional number Badge (gap
  * space.sm), description font.body.sm text.secondary (gap space.3xs), actions on the end (gap space.sm). Tokens only.
  */
@@ -9,16 +9,16 @@
   flex-direction: column;
   gap: var(--nl-space-md);
   min-inline-size: 0;
-  padding: var(--nl-space-md);
+  padding: calc(var(--nl-space-md) - var(--nl-border-width-default));
+  border: var(--nl-border-width-default) solid var(--nl-border-subtle);
   border-radius: var(--nl-radius-md);
   background-color: var(--nl-bg-surface);
-  box-shadow: var(--sandbox-elevation-card);
   font-family: var(--nl-font-family-poppins);
 }
 
 [dir='rtl'] .nl-panel { font-family: var(--nl-font-family-ibm-plex-sans-arabic); }
 
-.nl-panel--comfortable { gap: var(--nl-space-lg); padding: var(--nl-space-lg); }
+.nl-panel--comfortable { gap: var(--nl-space-lg); padding: calc(var(--nl-space-lg) - var(--nl-border-width-default)); }
 
 .nl-panel__header {
   display: flex;
