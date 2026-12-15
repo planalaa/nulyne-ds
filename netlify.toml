@@ -1,3 +1,10 @@
+# Public preview: the sandbox at /, Storybook at /storybook (Batch B).
+# noindex is not protection: the content rules in docs/placeholder-data.md apply (D3, 14 Dec).
 [build]
-  command = "npm run build"
+  command = "npm run build:site"
   publish = "sandbox/dist"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"

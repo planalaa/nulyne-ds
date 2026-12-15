@@ -22,6 +22,7 @@ WCAG 2.1 AA: text 4.5:1 (3:1 at 18px / 14px bold), UI parts and graphics 3:1. Li
 | 8 | MatrixCell | `tone=neutral` #666666 on #CCCCCC 3.57:1 (12px, F114) · `faded` (50% opacity) 1.68–2.34:1 for every tone (F84) | Matrix |
 | 9 | `text.inverse` on `entityTag.project` | 4.37:1 (Light + Dark) | EntityTag "PR" letter — decorative, likely accepted (F69) |
 | 10 | Chart values on fills | PillarWheelPoint 2.28:1 (`onPrimary` on `progressSuccess`), 3.76:1 (on `progressError`), 1.97:1 Dark (`primary` on `progressWarning`) (F115) · HeatmapCell count Dark 2.42–4.25:1 (F116) | Charts |
+| 10b | `text.warning` on `bg.selected` | 4.1:1 (12px) | TableCell warning caption on a selected row (F179, found by test:a11y 15 Dec) |
 | 11 | Graphics below 3:1 on `bg/surface` | `chart/series/3, 5, 6` 2.15–2.31:1 · 9 of 14 StatusLegendItem tones (neutral 1.25:1, attention 1.44:1) (F118) · RatingDisplay empty dot 1.61:1 Light / 2.04:1 Dark (F117) | Charts, RatingDisplay |
 
 Decided already (not in this question): `text/inverse` on `bg/brand` (1.46:1 Dark, F133) and on `bg/info` (~1.8:1 Dark, F141) → rebind to `text/onPrimary` (Figma fixes, group a).
