@@ -1,5 +1,6 @@
 // Full docs export through the Figma REST API (read-only), local only — never in CI.
-// Usage: npm run docs:export   (then npm run docs:convert && npm run docs:check)
+// Usage: npm run docs:export [-- <container id> …]   (then npm run docs:convert && npm run docs:check)
+// With ids, only those containers are re-exported; the other raw files stay as they are.
 // Needs FIGMA_TOKEN in the git-ignored .env: a personal access token with the scope
 // "File content: Read-only" (file_content:read) and an expiry. The token is never printed or written anywhere.
 // Writes docs/figma/docs-raw/<container-id>.json in the same raw format as scripts/figma-docs-export.js.
@@ -40,7 +41,13 @@ const containers = [];
 for (const p of pages.slice(from + 1, to)) {
   for (const c of p.children || []) if (c.type === 'FRAME' && / · docs$/.test(c.name)) containers.push({ id: c.id, name: c.name, page: { id: p.id, name: p.name.trim() } });
 }
-console.log(`Found ${containers.length} docs containers.`);
+const only = process.argv.slice(2);
+if (only.length) {
+  const missing = only.filter((id) => !containers.some((c) => c.id === id));
+  if (missing.length) throw new Error(`Not a docs container: ${missing.join(', ')}`);
+  containers.splice(0, containers.length, ...containers.filter((c) => only.includes(c.id)));
+}
+console.log(`Found ${containers.length} docs containers${only.length ? ' (only the ids given)' : ''}.`);
 
 // 2. Same block rules as scripts/figma-docs-export.js, on REST JSON.
 const visible = (n) => n.visible !== false;

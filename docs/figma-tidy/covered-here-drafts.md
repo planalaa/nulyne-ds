@@ -1,4 +1,6 @@
-# Figma tidy-up item 9 — "covered here" drafts (for Alaa's review; nothing written to Figma)
+# Figma tidy-up item 9 — "covered here" drafts
+
+**Done 15 Dec:** all 11 approved with Alaa's edits and written to Figma (version 2433174547466802045 saved first; sections 2152:2–2152:32; changelog 2152:35). Edits: IconButton uses Figma's filled-in Code example; AvatarStatus Code `<Avatar initials="SA" status="online" />`; SegmentedProgress "(Latin digits)"; BarChart without the colour names; all four charts say "Give screen readers the same values as a table or a text summary." (the code charts already render a visually hidden table through ChartFigure). The table below is the draft as reviewed.
 
 The 12 sets that had no docs section of their own (11 drafts left; AuthHero is now covered by AuthLayout). Each draft becomes a new section frame named **"<Set> · covered here"** in the container shown, in the same style as Card's covered-here sections (title, one paragraph, "Code:" line). The text comes from the set's own Figma description (copied, trimmed) and its code props; nothing is new except the first sentence pattern. After approval they're written in one batch, with a saved version first and before / after screenshots.
 

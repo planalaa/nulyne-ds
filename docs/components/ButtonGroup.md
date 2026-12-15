@@ -1,11 +1,11 @@
 ---
 # GENERATED from Figma by scripts/figma-docs-to-md.mjs — do not edit. Edit the Figma docs container instead.
 figma: {"file":"RngKUPOsHTpz8bVBrAzQ7M","container":"106:15","name":"ButtonGroup · docs","page":"ButtonGroup","url":"https://www.figma.com/design/RngKUPOsHTpz8bVBrAzQ7M/?node-id=106-15"}
-covers: [{"set":"ButtonGroup","id":"103:324"},{"set":"ButtonGroupItem","id":"103:291","via":"docs-map"}]
+covers: [{"set":"ButtonGroup","id":"103:324"},{"set":"ButtonGroupItem","id":"103:291","section":"ButtonGroupItem · covered here"}]
 status: "stable"
 exported: "2026-12-15"
-source-hash: "sha256:478ec3795cfb7bb2"
-body-hash: "sha256:4ab5419292336354"
+source-hash: "sha256:0795ee1f78ab18a9"
+body-hash: "sha256:10abbc9cf8f33202"
 lint: []
 ---
 ## Overview
@@ -103,3 +103,8 @@ For a single choice, keep exactly one item selected. Users always see the curren
 ```
 
 Don't select two items in a single-choice group. It is unclear which setting applies; use Checkboxes if several can be on.
+
+## ButtonGroupItem
+
+ButtonGroupItem: covered by this container (it has no docs container of its own). One segment of a ButtonGroup. position: start · middle · end · only (logical: start is on the right in RTL; borders collapse between items, radius.sm on outer corners only). state: default · selected (bg.brand + text.onPrimary) · focus (focus.ring). size sm / md / lg = Button heights, padding and text. Label and / or icon (icon-only for chevrons).  
+Code: &lt;ButtonGroupItem value size hasLabel hasIcon icon&gt;Label&lt;/ButtonGroupItem&gt;

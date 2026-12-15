@@ -1,11 +1,11 @@
 ---
 # GENERATED from Figma by scripts/figma-docs-to-md.mjs — do not edit. Edit the Figma docs container instead.
 figma: {"file":"RngKUPOsHTpz8bVBrAzQ7M","container":"1757:347","name":"StrategyHouse · docs","page":"StrategyHouse","url":"https://www.figma.com/design/RngKUPOsHTpz8bVBrAzQ7M/?node-id=1757-347"}
-covers: [{"set":"StrategyHouse","id":"1756:703"},{"set":"GoalCell","id":"1741:7","via":"docs-map"}]
+covers: [{"set":"StrategyHouse","id":"1756:703"},{"set":"GoalCell","id":"1741:7","section":"GoalCell · covered here"}]
 status: "stable"
 exported: "2026-12-15"
-source-hash: "sha256:efdbbf6777bf5140"
-body-hash: "sha256:3a329ff89fd98dec"
+source-hash: "sha256:70a2cc55f4636716"
+body-hash: "sha256:dea71aae7e2ba47a"
 lint: []
 ---
 
@@ -38,3 +38,8 @@ Figma property → code prop (from the component registry):
 ## Do / Don't
 
 Pillar tiles and goal columns share the same columns (8 × 129, gap 16). RTL: labels on the right, every tier mirrored (first pillar on the right), Arabic copy as the reference AR frame. In code: nested lists (pillar → goals), each tier a &lt;section&gt; with a heading; the drawing is decorative.
+
+## GoalCell
+
+GoalCell: covered by this container (it has no docs container of its own). One goal name in a GoalColumn: body.xs text.primary, centred, padding space.sm, 1px border.subtle on top (the first cell in a column hides it).  
+Code: &lt;GoalCell&gt;Goal name&lt;/GoalCell&gt;

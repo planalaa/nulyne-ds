@@ -1,11 +1,11 @@
 ---
 # GENERATED from Figma by scripts/figma-docs-to-md.mjs — do not edit. Edit the Figma docs container instead.
 figma: {"file":"RngKUPOsHTpz8bVBrAzQ7M","container":"80:931","name":"Button · docs","page":"Button","url":"https://www.figma.com/design/RngKUPOsHTpz8bVBrAzQ7M/?node-id=80-931"}
-covers: [{"set":"Button","id":"51:980"},{"set":"IconButton","id":"51:1581","via":"docs-map"}]
+covers: [{"set":"Button","id":"51:980"},{"set":"IconButton","id":"51:1581","section":"IconButton · covered here"}]
 status: "stable"
 exported: "2026-12-15"
-source-hash: "sha256:cdc79614536a20fe"
-body-hash: "sha256:d664b4eb2d8ace7c"
+source-hash: "sha256:0a291d78dc0869cf"
+body-hash: "sha256:6c5147c430112913"
 lint: ["held: disabled: code uses isDisabled; name held for front-end (F178)"]
 ---
 ## Overview
@@ -185,3 +185,8 @@ Use error only for the action that destroys data, inside the confirm dialog. Red
 ```
 
 Don't use error for a normal action like "Save". Users learn to ignore red, and real warnings stop working.
+
+## IconButton
+
+IconButton: covered by this container (it has no docs container of its own). Icon-only action: row actions ⋮, close, edit, refresh, theme and language toggles. 9 of Button's 13 variants (primary · secondary · outline · neutral · ghost · link · brand · brandSubtle · errorSubtle), same states as Button. Square, sized by control.height: sm 32 · md 36 · lg 40; icon 16 / 20 / 24. Always give it an accessible name (aria-label) and a tooltip on hover. Loading: the icon swaps to loader-circle.  
+Code: &lt;IconButton variant="brandSubtle" size="sm" icon="ellipsis-vertical" aria-label="More actions" /&gt;
