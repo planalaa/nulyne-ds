@@ -136,7 +136,7 @@ Two pages can't be generated yet:
   - (1) a story's set has no docs file or map entry;
   - (2) a `covers` set id doesn't match `docs/figma/*-sets.txt`;
   - (3) a value in a Properties table isn't one of the set's variant values (that would catch `danger`);
-  - (4) a "Code prop" name isn't a prop of the component (from the docgen output; that would catch `disabled`);
+  - (4) a "Code prop" name isn't a prop of the component (from the docgen output). Exception (Alaa, 15 Dec): names held for the front-end meeting (`docs/frontend-meeting.md`, F178 — Button `disabled` / `isDisabled`, Card `<Card.Header>` / `<CardHeader>`) are warnings until front-end decides;
   - (5) `body-hash` doesn't match, meaning someone edited the file by hand;
   - (6) a Batch A name (client or person names, real domains) appears in the docs text.
 
@@ -197,7 +197,22 @@ Options:
 
 **Order:** Batch A (placeholder data) → Batch B (scripts, CI, deploy, docs addon) → S3a → T1 → S3b in groups alongside the template batches. The deploy never publishes before Batch A.
 
-## Decisions needed
+## Decisions (Alaa, 15 Dec)
+- **S2-5 approved as proposed:** the format, the shared page template, the read-only export + converter, the drift check (fail / warn split as listed, with the F178 exception above), a History section for Update frames, and `addon-designs` 13.0.0.
+- **Figma tidy-up:**
+  - **Items 1–8 approved,** with these refinements:
+    - Item 1 replaces F175 and includes a Panel vs Card overview rewrite: the difference is role, not border.
+    - Item 2: Latin digits per #23, dates "dd / mm / yyyy".
+    - Item 3: `danger` → `error` approved; Button `disabled` → `isDisabled` and Card `<Card.Header>` → `<CardHeader>` are **held** (front-end).
+  - **Item 9:** draft texts first (`docs/figma-tidy/covered-here-drafts.md`), with no Figma writes until they're approved.
+  - **Item 10:** later.
+- **Process for Figma writes:**
+  - Save a Figma version first.
+  - Per batch: the exact node list with old → new text, before / after screenshots, and a Changelog line under v0.6.
+  - **Batches:** (a) items 1–3, (b) items 4–8. Batch (a)'s list goes to Alaa before writing: `docs/figma-tidy/batch-a.md`.
+- **Order:** PR #4 (S1) → Batch A (placeholder data, PR #6) → tidy-up (a), (b) → Batch B (Docs addon, prop types, `build-storybook`, deploy, CI) with the docs generator. PRs #3 and #5 stay open.
+
+## Decisions needed (before 15 Dec — answered above)
 1. **S2-1 docgen:** A `react-docgen-typescript` (recommended) / B `react-docgen`.
 2. **S2-2 code:** A a `Usage` story per component (recommended) / B hand-written snippets.
 3. **S2-3 Getting Started:** A an MDX page in Storybook (recommended) / B README only.
