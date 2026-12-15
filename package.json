@@ -12,7 +12,7 @@
     "dev": "npm run tokens && vite --config sandbox/vite.config.ts",
     "storybook": "npm run tokens && storybook dev -c sandbox/.storybook -p 6006",
     "sandbox:check": "npm run tokens && tsc -p sandbox/tsconfig.json && node scripts/check-sandbox.mjs && node scripts/check-variants.mjs",
-    "build": "npm run sandbox:check && npm run docs:check && vite build --config sandbox/vite.config.ts",
+    "build": "npm run sandbox:check && npm run docs:check && node scripts/check-storybook.mjs && vite build --config sandbox/vite.config.ts",
     "build-storybook": "npm run tokens && storybook build -c sandbox/.storybook -o sandbox/dist/storybook --quiet",
     "test:a11y": "vitest run --project storybook && VITE_A11Y_MODE=dark-rtl vitest run --project storybook",
     "docs:convert": "node scripts/figma-docs-to-md.mjs docs/figma/docs-raw docs/components",

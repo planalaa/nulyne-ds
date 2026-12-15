@@ -1,164 +1,164 @@
 {
-  "note": "Known axe findings (test:a11y). Only these rules are off, only for these components; every other rule and component still fails the test. Source per rule: color-contrast = open-questions #26 rows 4–10 (waiting for Mustafa) + TableCell warning caption on a selected row (added 15 Dec, F179); landmark-unique = the AllVariants matrix pages repeat a region (preview-only, accepted 12 Dec); nested-interactive = MenuItem help button in a menu item (F113, front-end meeting); label-content-name-mismatch = Tab with count, name starts with the visible label (accepted 12 Dec). Remove an entry when its cause is fixed.",
+  "note": "Known axe findings for test:a11y. Each component maps an axe rule to its reference: an F-number (docs/audit-2026-12-11.md), a #26 row (docs/open-questions.md) or an accepted case ('accepted: … (date)'). Only these rules are off, only for these components. scripts/check-storybook.mjs fails the build on an entry without a reference or for a component that has no stories. This list may only shrink: a fix removes its entry; new entries need Alaa's OK and a reference first.",
   "components": {
-    "AIInsightsPanel": [
-      "landmark-unique"
-    ],
-    "AnalysisDetail": [
-      "landmark-unique"
-    ],
-    "BarChart": [
-      "color-contrast"
-    ],
-    "BarChartColumn": [
-      "color-contrast"
-    ],
-    "Button": [
-      "color-contrast"
-    ],
-    "Card": [
-      "color-contrast"
-    ],
-    "CardGrid": [
-      "landmark-unique"
-    ],
-    "ChangeElementDialog": [
-      "landmark-unique"
-    ],
-    "ChoiceCard": [
-      "color-contrast"
-    ],
-    "Composer": [
-      "color-contrast"
-    ],
-    "CoverageGrid": [
-      "color-contrast"
-    ],
-    "DataPanel": [
-      "landmark-unique"
-    ],
-    "DetailItem": [
-      "color-contrast"
-    ],
-    "DetailSection": [
-      "landmark-unique"
-    ],
-    "EditionTimeline": [
-      "color-contrast"
-    ],
-    "EditionTimelineEntry": [
-      "color-contrast"
-    ],
-    "EntityTag": [
-      "color-contrast"
-    ],
-    "FileUpload": [
-      "color-contrast"
-    ],
-    "FilterBar": [
-      "landmark-unique"
-    ],
-    "FilterPanel": [
-      "color-contrast",
-      "landmark-unique"
-    ],
-    "FormulaBuilder": [
-      "color-contrast"
-    ],
-    "GanttChart": [
-      "color-contrast"
-    ],
-    "GanttRow": [
-      "color-contrast"
-    ],
-    "GroupedList": [
-      "color-contrast"
-    ],
-    "GroupedListGroup": [
-      "color-contrast"
-    ],
-    "LibraryItem": [
-      "color-contrast"
-    ],
-    "Link": [
-      "color-contrast"
-    ],
-    "MatrixCell": [
-      "color-contrast"
-    ],
-    "MaturityStateCard": [
-      "color-contrast"
-    ],
-    "MenuItem": [
-      "nested-interactive"
-    ],
-    "MetricCard": [
-      "color-contrast"
-    ],
-    "ModalForm": [
-      "color-contrast",
-      "landmark-unique"
-    ],
-    "NodeEditor": [
-      "landmark-unique"
-    ],
-    "NotificationPanel": [
-      "landmark-unique"
-    ],
-    "PageHeader": [
-      "color-contrast"
-    ],
-    "Panel": [
-      "landmark-unique"
-    ],
-    "PeriodChip": [
-      "color-contrast"
-    ],
-    "PillarWheel": [
-      "color-contrast"
-    ],
-    "PillarWheelPoint": [
-      "color-contrast"
-    ],
-    "ProgressTreeItem": [
-      "color-contrast"
-    ],
-    "QuestionItem": [
-      "color-contrast"
-    ],
-    "RoadmapChart": [
-      "landmark-unique"
-    ],
-    "Sidebar": [
-      "landmark-unique"
-    ],
-    "SplitLayout": [
-      "landmark-unique"
-    ],
-    "StructureTree": [
-      "landmark-unique"
-    ],
-    "SummaryPanel": [
-      "landmark-unique"
-    ],
-    "Tab": [
-      "color-contrast",
-      "label-content-name-mismatch"
-    ],
-    "TableCell": [
-      "color-contrast"
-    ],
-    "TableField": [
-      "color-contrast"
-    ],
-    "Tabs": [
-      "color-contrast"
-    ],
-    "Tag": [
-      "color-contrast"
-    ],
-    "ToggleSection": [
-      "color-contrast"
-    ]
+    "AIInsightsPanel": {
+      "landmark-unique": "accepted: matrix pages repeat a region (12 Dec)"
+    },
+    "AnalysisDetail": {
+      "landmark-unique": "accepted: matrix pages repeat a region (12 Dec)"
+    },
+    "BarChart": {
+      "color-contrast": "#26 row 7"
+    },
+    "BarChartColumn": {
+      "color-contrast": "#26 row 7"
+    },
+    "Button": {
+      "color-contrast": "#26 row 4"
+    },
+    "Card": {
+      "color-contrast": "#26 row 5"
+    },
+    "CardGrid": {
+      "landmark-unique": "accepted: matrix pages repeat a region (12 Dec)"
+    },
+    "ChangeElementDialog": {
+      "landmark-unique": "accepted: matrix pages repeat a region (12 Dec)"
+    },
+    "ChoiceCard": {
+      "color-contrast": "#26 row 6"
+    },
+    "Composer": {
+      "color-contrast": "#26 row 5"
+    },
+    "CoverageGrid": {
+      "color-contrast": "#26 row 7"
+    },
+    "DataPanel": {
+      "landmark-unique": "accepted: matrix pages repeat a region (12 Dec)"
+    },
+    "DetailItem": {
+      "color-contrast": "#26 row 4, #26 row 5"
+    },
+    "DetailSection": {
+      "landmark-unique": "accepted: matrix pages repeat a region (12 Dec)"
+    },
+    "EditionTimeline": {
+      "color-contrast": "#26 row 4, #26 row 7"
+    },
+    "EditionTimelineEntry": {
+      "color-contrast": "#26 row 4, #26 row 7"
+    },
+    "EntityTag": {
+      "color-contrast": "#26 row 9"
+    },
+    "FileUpload": {
+      "color-contrast": "#26 row 5"
+    },
+    "FilterBar": {
+      "landmark-unique": "accepted: matrix pages repeat a region (12 Dec)"
+    },
+    "FilterPanel": {
+      "color-contrast": "#26 row 4",
+      "landmark-unique": "accepted: matrix pages repeat a region (12 Dec)"
+    },
+    "FormulaBuilder": {
+      "color-contrast": "#26 row 4"
+    },
+    "GanttChart": {
+      "color-contrast": "#26 row 4"
+    },
+    "GanttRow": {
+      "color-contrast": "#26 row 5"
+    },
+    "GroupedList": {
+      "color-contrast": "F130"
+    },
+    "GroupedListGroup": {
+      "color-contrast": "F130"
+    },
+    "LibraryItem": {
+      "color-contrast": "#26 row 4"
+    },
+    "Link": {
+      "color-contrast": "#26 row 4"
+    },
+    "MatrixCell": {
+      "color-contrast": "#26 row 8"
+    },
+    "MaturityStateCard": {
+      "color-contrast": "#26 row 5"
+    },
+    "MenuItem": {
+      "nested-interactive": "F113"
+    },
+    "MetricCard": {
+      "color-contrast": "#26 row 5"
+    },
+    "ModalForm": {
+      "color-contrast": "#26 row 6",
+      "landmark-unique": "accepted: matrix pages repeat a region (12 Dec)"
+    },
+    "NodeEditor": {
+      "landmark-unique": "accepted: matrix pages repeat a region (12 Dec)"
+    },
+    "NotificationPanel": {
+      "landmark-unique": "accepted: matrix pages repeat a region (12 Dec)"
+    },
+    "PageHeader": {
+      "color-contrast": "#26 row 4"
+    },
+    "Panel": {
+      "landmark-unique": "accepted: matrix pages repeat a region (12 Dec)"
+    },
+    "PeriodChip": {
+      "color-contrast": "#26 row 7"
+    },
+    "PillarWheel": {
+      "color-contrast": "#26 row 10"
+    },
+    "PillarWheelPoint": {
+      "color-contrast": "#26 row 10"
+    },
+    "ProgressTreeItem": {
+      "color-contrast": "#26 row 5"
+    },
+    "QuestionItem": {
+      "color-contrast": "F130"
+    },
+    "RoadmapChart": {
+      "landmark-unique": "accepted: matrix pages repeat a region (12 Dec)"
+    },
+    "Sidebar": {
+      "landmark-unique": "accepted: matrix pages repeat a region (12 Dec)"
+    },
+    "SplitLayout": {
+      "landmark-unique": "accepted: matrix pages repeat a region (12 Dec)"
+    },
+    "StructureTree": {
+      "landmark-unique": "accepted: matrix pages repeat a region (12 Dec)"
+    },
+    "SummaryPanel": {
+      "landmark-unique": "accepted: matrix pages repeat a region (12 Dec)"
+    },
+    "Tab": {
+      "color-contrast": "#26 row 4",
+      "label-content-name-mismatch": "accepted: Tab name starts with the visible label (12 Dec)"
+    },
+    "TableCell": {
+      "color-contrast": "#26 row 4, F179"
+    },
+    "TableField": {
+      "color-contrast": "#26 row 4"
+    },
+    "Tabs": {
+      "color-contrast": "#26 row 4"
+    },
+    "Tag": {
+      "color-contrast": "accepted: disabled controls are exempt from WCAG 1.4.3 (12 Dec)"
+    },
+    "ToggleSection": {
+      "color-contrast": "#26 row 4"
+    }
   }
 }

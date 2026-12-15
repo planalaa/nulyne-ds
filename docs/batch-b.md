@@ -27,6 +27,31 @@ Branch `build/storybook-docs-ci`. This file recaps the plans (`docs/templates-pl
   - **Known findings:** every one is traced to #26 rows 4–10, F113, or the accepted matrix-page landmarks and Tab name.
   - **New:** TableCell's `text.warning` caption on a selected row, 4.1:1 (F179, added to #26).
 
+## How stories get their Figma link and known a11y rules (for front-end)
+Story files stay plain CSF: `const meta = preview.meta({ title, component, … })` and `export const X = meta.story({…})`. Nothing about Figma is written in them. At build time (Storybook and Vitest), a small Vite transform in `sandbox/.storybook/main.ts` appends **one line** to every `*.stories.tsx`:
+
+```ts
+import { __nlApply } from '…/sandbox/.storybook/meta-defaults.ts';
+__nlApply(meta);
+```
+
+**What `__nlApply(meta)` does** (`sandbox/.storybook/meta-defaults.ts`):
+1. It finds the Figma set from the meta's `component` name, or from the last part of its `title` when there's no component.
+2. It adds `parameters.design` (the Design tab's Figma link), using the set's node id from `docs/figma/*.txt`.
+3. If the set is in `sandbox/.storybook/a11y-known.json`, it turns off only the listed axe rules for that component.
+4. The story's own `parameters` still win.
+
+**Why a transform and not a wrapper:** Storybook reads `preview.tsx` and the story files statically, for the tags and the index. A wrapper around `preview.meta` stops it reading `tags: ['autodocs']`. Appending a line after the meta keeps the source exactly as Storybook expects.
+
+**Rules, enforced by `scripts/check-storybook.mjs` in `npm run build`:**
+- **Every story file defines a top-level `const meta = preview.meta(`.** Without it the line can't apply, so the build fails.
+- **Every story file's set is a Figma set in `docs/figma/*.txt`,** so the Design tab has a link. The only exception is the History screen, listed with a reason.
+- **Story files export only stories.** Shared samples go in `*.preview.tsx`, because Storybook's test add-on treats every export as a story.
+
+## Known a11y findings (`sandbox/.storybook/a11y-known.json`)
+- **Format:** `component → { axeRule: reference }`. The reference is an F-number (audit), a `#26 row N` (open-questions), or `accepted: … (date)`. The build fails on an entry without one, or for a component with no stories.
+- **The list may only shrink.** When a token or component fix lands, its entry is removed in the same PR. A new entry needs Alaa's OK and a reference first, as F179 got on 15 Dec.
+
 ## npm scripts (added or changed)
 | Script | Command | Why |
 |---|---|---|
@@ -34,7 +59,7 @@ Branch `build/storybook-docs-ci`. This file recaps the plans (`docs/templates-pl
 | `test:a11y` | `vitest run --project storybook` | Every story as a test; axe via the a11y addon |
 | `docs:convert` | `node scripts/figma-docs-to-md.mjs docs/figma/docs-raw docs/components` | Raw Figma read → generated Markdown + placeholders |
 | `docs:check` | `node scripts/check-docs.mjs` | Drift check (fail / warn split as approved) |
-| `build` (changed) | `npm run sandbox:check && npm run docs:check && vite build --config sandbox/vite.config.ts` | Adds the drift check |
+| `build` (changed) | `npm run sandbox:check && npm run docs:check && node scripts/check-storybook.mjs && vite build --config sandbox/vite.config.ts` | Adds the docs drift check and the Storybook check (meta / Figma link / known list) |
 | `build:site` (new, for Netlify) | `npm run build && npm run build-storybook` | One deploy with the sandbox at `/` and Storybook at `/storybook` |
 
 ## Files

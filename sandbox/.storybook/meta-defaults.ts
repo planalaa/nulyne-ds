@@ -17,7 +17,7 @@ for (const line of [componentSets, dataDisplaySets, patternSets].join('\n').spli
 }
 
 // Known axe findings waiting for Mustafa (#26): only these rules are off, only for these components.
-const known = (a11yKnown as { components: Record<string, string[]> }).components;
+const known = (a11yKnown as { components: Record<string, Record<string, string>> }).components;
 
 type MetaLike = { input: { title?: string; component?: { displayName?: string; name?: string }; parameters?: Record<string, unknown> } };
 
@@ -28,7 +28,7 @@ export function __nlApply(meta: MetaLike): void {
   // The set name: the component's name, or the last part of the title when a meta has no component (e.g. GanttChart).
   const name = input.component?.displayName ?? input.component?.name ?? input.title?.split('/').pop() ?? '';
   const id = setIds.get(name);
-  const rules = known[name];
+  const rules = known[name] ? Object.keys(known[name]) : undefined;
   input.parameters = {
     ...(id ? { design: { type: 'figma', url: `https://www.figma.com/design/${FIGMA_FILE}/?node-id=${id.replace(':', '-')}` } } : {}),
     ...(rules ? { a11y: { test: 'error', config: { rules: rules.map((r) => ({ id: r, enabled: false })) } } } : {}),
