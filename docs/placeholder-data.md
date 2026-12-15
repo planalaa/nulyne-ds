@@ -49,3 +49,39 @@ Only **display text** is replaced. Code names (keys, prop values, story and test
 ## How to keep it clean
 - Templates (T1+) take their sample data through this table; new names and organisations get a row here.
 - From Batch B, the docs drift check fails on the names in the left columns (S2-5, check 6).
+
+## Machine-readable list (used by `scripts/figma-docs-to-md.mjs` and `scripts/check-docs.mjs`)
+The converter applies `replace` (in this order) to everything it exports from Figma, docs text and example content alike. The drift check fails if any `names` entry is still in the exported docs. Update this block together with the tables above.
+
+```json
+{
+  "replace": [
+    ["Ministry of Sport", "Organisation A"], ["وزارة الرياضة", "الجهة أ"],
+    ["the Ministry’s", "Organisation A’s"], ["the Ministry's", "Organisation A's"], ["the Ministry", "Organisation A"], ["الوزارة", "الجهة أ"],
+    ["PlanA Agency", "Organisation A"], ["وكالة PlanA", "الجهة أ"],
+    ["CDO Office", "Digital Office"],
+    ["Distinguished Sports Journeys", "Distinguished Service Journeys"], ["رحلات رياضية متميزة", "رحلات خدمة متميزة"],
+    ["Beacon of athletes, flame of innovation", "Beacon of service, flame of innovation"], ["منارة للرياضيين وشعلة للابتكار", "منارة للخدمة وشعلة للابتكار"],
+    ["sports value chain", "service value chain"], ["سلسلة القيمة الرياضية", "سلسلة قيمة الخدمات"],
+    ["sports authorities in the region", "public service providers"], ["للجهات الرياضية في المنطقة", "لمقدّمي الخدمات العامة"],
+    ["Ahmed Hassan", "Sara Ali"], ["أحمد حسن", "سارة علي"], ["ahmed.hassan@", "sara.ali@"], ["Ahmed.Hassan@", "sara.ali@"],
+    ["Sarah Chen", "Rana Youssef"], ["سارة تشين", "رنا يوسف"],
+    ["Sarah Bin Saud", "Dana Kamal"], ["سارة بن سعود", "دانة كمال"], ["sarah.binsaud@", "dana.kamal@"],
+    ["Layla Mansour", "Hadi Karim"], ["ليلى منصور", "هادي كريم"], ["layla.mansour@", "hadi.karim@"],
+    ["Khalid Nasser", "Ziad Amin"], ["خالد ناصر", "زياد أمين"],
+    ["Ahmed Khalil", "Omar Nabil"], ["أحمد خليل", "عمر نبيل"], ["ahmed.khalil@", "omar.nabil@"],
+    ["Sara Ahmed", "Lina Fares"], ["سارة أحمد", "لينا فارس"],
+    ["Omar Khalid", "Tarek Wael"], ["عمر خالد", "طارق وائل"],
+    ["Maya Khaled", "Yasmin Fouad"], ["مايا خالد", "ياسمين فؤاد"],
+    ["Emma Dubois", "Mona Adly"], ["إيما دوبوا", "منى عدلي"], ["emma@", "mona@"],
+    ["Hana Ali", "Huda Majid"], ["هناء علي", "هدى ماجد"],
+    ["Omar Saleh", "Nadia Samir"], ["عمر صالح", "نادية سمير"],
+    ["Lina Haddad", "Rami Sabri"], ["لينا حداد", "رامي صبري"],
+    ["Sami Nour", "Karim Adel"], ["سامي نور", "كريم عادل"],
+    ["L. Saeed", "R. Youssef"], ["Dr. K. Al-Faisal", "Dr. Z. Amin"], ["Morhaf Alwassouf", "Karim Adel"],
+    ["NOMA", "Platform A"], ["Noma", "Platform A"],
+    ["@mos.gov.sa", "@example.com"], ["@noma.com", "@example.com"]
+  ],
+  "names": ["Ministry", "وزارة", "Sport", "رياضي", "PlanA", "NOMA", "Noma", "mos.gov.sa", "noma.com", "Ahmed Hassan", "أحمد حسن", "Sarah Chen", "Bin Saud", "Layla Mansour", "Ahmed Khalil", "Khalid Nasser", "Emma Dubois", "L. Saeed", "Al-Faisal", "Alwassouf"]
+}
+```
