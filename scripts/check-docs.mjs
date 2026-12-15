@@ -68,6 +68,8 @@ for (const f of fs.readdirSync('sandbox/src', { recursive: true }).filter((f) =>
 }
 const missing = [...storySets].filter((s) => !documented.has(s));
 if (missing.length) warns.push(`${missing.length} of ${storySets.size} sets have no generated docs yet (export pending: docs/batch-b.md)`);
+const pending = JSON.parse(fs.readFileSync('docs/figma/docs-map.json', 'utf8')).pending?.sets ?? [];
+for (const s of pending) warns.push(`${s}: no docs section of its own yet — shows its page's container text (item 9 draft waiting for review)`);
 
 for (const w of warns) console.log(`WARN  ${w}`);
 for (const f of fails) console.log(`FAIL  ${f}`);

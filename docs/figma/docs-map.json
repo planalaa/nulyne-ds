@@ -1,23 +1,81 @@
 {
   "note": "Docs container id → component sets it documents, where Figma's container name doesn't name the set (page-named containers). Sets with a '· covered here' section are found automatically.",
   "containers": {
-    "80:931": ["IconButton"],
-    "106:15": ["ButtonGroupItem"],
-    "83:294": ["Checkbox", "Radio", "Toggle"],
-    "155:26": ["FileUpload"],
-    "81:729": ["AvatarStatus"],
-    "137:3": ["ProgressBar", "SegmentedProgress"],
-    "172:127": ["TableCell"],
-    "236:77": ["SortableItem"],
-    "157:33": ["EmptyState"],
-    "214:23": ["TopBar"],
-    "221:287": ["NotificationPanel"],
-    "240:56": ["PageHeader"],
-    "719:878": ["AuthLayout"],
-    "1757:347": ["GoalCell"],
-    "1403:499": ["DayGroup"],
-    "1463:14": ["AlertItem"],
-    "145:119": ["BarChart", "RadarChart", "PieChart", "LineChart"],
-    "1742:1639": ["PillarWheelPoint"]
+    "80:931": [
+      "IconButton"
+    ],
+    "106:15": [
+      "ButtonGroupItem"
+    ],
+    "83:294": [
+      "Checkbox",
+      "Radio",
+      "Toggle"
+    ],
+    "155:26": [
+      "FileUpload"
+    ],
+    "81:729": [
+      "AvatarStatus"
+    ],
+    "137:3": [
+      "ProgressBar",
+      "SegmentedProgress"
+    ],
+    "172:127": [
+      "TableCell"
+    ],
+    "236:77": [
+      "SortableItem"
+    ],
+    "157:33": [
+      "EmptyState"
+    ],
+    "214:23": [
+      "TopBar"
+    ],
+    "221:287": [
+      "NotificationPanel"
+    ],
+    "240:56": [
+      "PageHeader"
+    ],
+    "719:878": [
+      "AuthLayout"
+    ],
+    "1757:347": [
+      "GoalCell"
+    ],
+    "1403:499": [
+      "DayGroup"
+    ],
+    "1463:14": [
+      "AlertItem"
+    ],
+    "145:119": [
+      "BarChart",
+      "RadarChart",
+      "PieChart",
+      "LineChart"
+    ],
+    "1742:1639": [
+      "PillarWheelPoint"
+    ]
+  },
+  "pending": {
+    "note": "Sets with no docs section of their own yet: the item 9 'covered here' drafts (docs/figma-tidy/covered-here-drafts.md) wait for Alaa's review. They are mapped to their page's container meanwhile; docs:check warns for each.",
+    "sets": [
+      "IconButton",
+      "ButtonGroupItem",
+      "AvatarStatus",
+      "SegmentedProgress",
+      "GoalCell",
+      "DayGroup",
+      "BarChart",
+      "RadarChart",
+      "PieChart",
+      "LineChart",
+      "PillarWheelPoint"
+    ]
   }
 }

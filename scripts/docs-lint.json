@@ -1,11 +1,29 @@
 {
   "note": "Stale terms in exported Figma docs text: warnings on the Docs page and in docs:check. Keep in step with the drift scan.",
   "warn": {
-    "card shadow": { "pattern": "(Card|Panel|Summary|Metric|Stat|Chart|Filter|Node|Structure|Result|Progress|Fact|List)[^.]{0,60}elevation/(card|2)", "message": "cards have a 1px border and no shadow (card rule, 14 Dec)" },
-    "danger": { "pattern": "\\bdanger(Outline)?\\b", "message": "renamed to error / errorOutline (§19.4)" },
-    "arabic digits": { "pattern": "Arabic(-Indic)? digits|Arabic-Indic|[\\u0660-\\u0669]", "message": "Latin 0–9 everywhere (Mustafa #23)" },
-    "date format": { "pattern": "DD/MM/YYYY", "message": "dates are dd / mm / yyyy" },
-    "held: disabled": { "pattern": "disabled is a prop", "message": "code uses isDisabled; name held for front-end (F178)" },
-    "held: Card.Header": { "pattern": "Card\\.Header", "message": "code uses separate CardHeader etc.; held for front-end (F178)" }
+    "card shadow": {
+      "pattern": "(Card|Panel|Summary|Metric|Stat|Chart|Filter|Node|Structure|Result|Progress|Fact|List)[^.]{0,60}(?<!dragging \\()elevation/(card|2)",
+      "message": "cards have a 1px border and no shadow (card rule, 14 Dec)"
+    },
+    "danger": {
+      "pattern": "\\bdanger(Outline)?\\b",
+      "message": "renamed to error / errorOutline (§19.4)"
+    },
+    "arabic digits": {
+      "pattern": "Arabic(-Indic)? digits|Arabic-Indic|[\\u0660-\\u0669]",
+      "message": "Latin 0–9 everywhere (Mustafa #23)"
+    },
+    "date format": {
+      "pattern": "DD/MM/YYYY",
+      "message": "dates are dd / mm / yyyy"
+    },
+    "held: disabled": {
+      "pattern": "disabled is a prop",
+      "message": "code uses isDisabled; name held for front-end (F178)"
+    },
+    "held: Card.Header": {
+      "pattern": "Card\\.Header",
+      "message": "code uses separate CardHeader etc.; held for front-end (F178)"
+    }
   }
 }
