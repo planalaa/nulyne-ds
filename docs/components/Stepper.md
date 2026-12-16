@@ -3,9 +3,9 @@
 figma: {"file":"RngKUPOsHTpz8bVBrAzQ7M","container":"153:24","name":"Stepper · docs","page":"Stepper","url":"https://www.figma.com/design/RngKUPOsHTpz8bVBrAzQ7M/?node-id=153-24"}
 covers: [{"set":"Stepper","id":"152:68"},{"set":"StepItem","id":"152:31","section":"StepItem · covered here"}]
 status: "stable"
-exported: "2026-12-15"
-source-hash: "sha256:251e0b3691ade3b2"
-body-hash: "sha256:2e6715eb3a8e9963"
+exported: "2026-12-16"
+source-hash: "sha256:1c3aae32c1bc96ff"
+body-hash: "sha256:deb0c3cda802eb82"
 lint: []
 ---
 ## Overview
@@ -14,7 +14,7 @@ Stepper · StepItem
 
 Shows progress through a multi-step flow that must be done in order, e.g. creating an assessment: Configuration → Questions → Participants. Not in Insights or the old kit; built from NuLyne tokens (Strategy only shows the need).
 
-StepItem: indicator 32 (radius.full) + label below. complete = bg.primary + check · current = 2px border.info ring, number text.link, label bodyStrong.md · upcoming = border.default, text.secondary. Connectors: border.default, bg.primary after a completed step.
+StepItem: indicator 32 (radius.full) + label below. complete = bg.primary + check · current = filled bg.primary, number text.onPrimary, label bodyStrong.md · upcoming = border.default, text.secondary. Connectors: border.default, bg.primary after a completed step.
 
 Rules: 3–6 steps with short noun labels · only completed steps are clickable (to go back) · the current step is always visible · use Tabs, not a Stepper, when sections can be visited in any order · RTL: first step on the right · code: &lt;ol&gt; with aria-current="step" on the current step.
 
@@ -23,7 +23,7 @@ Rules: 3–6 steps with short noun labels · only completed steps are clickable 
 | Area | Reference | NuLyne v1 | Why |
 |---|---|---|---|
 | Component | not in Insights or the old kit; Strategy has a "Desktop Stepper" (cyan outlined current step) | StepItem + Stepper from NuLyne tokens | Insights + old kit are the reference (Alaa); Strategy only shows the need. |
-| Colours | — | bg.primary (complete) · border.info (current) · border.default (upcoming) | Main action colour for progress; greys for what is next. |
+| Colours | — | bg.primary (complete and current) · border.default (upcoming) | Main action colour for progress; greys for what is next. |
 | Stacked description (7 Dec) | Strategy Analysis reference | label + description: layout=stacked now shows the description under the label (hasDescription), centred under the indicator. Strategy Analysis drafts use stacked steps. | New in v0.5 (Strategy Analysis). |
 
 ## Anatomy
@@ -33,7 +33,7 @@ Rules: 3–6 steps with short noun labels · only completed steps are clickable 
 ```
 
 1  Complete: bg.primary indicator + check (stepper.iconSize 16, icon.onPrimary)  
-2  Current: bg.surface, 2px border.info, number bodyStrong.md text.link  
+2  Current: bg.primary, number bodyStrong.md text.onPrimary  
 3  Upcoming: border.default, number + label text.secondary  
 4  Label: body.md (current bodyStrong.md), gap space.xs  
 5  Connector: 2px, border.default; bg.primary after a completed step
@@ -69,5 +69,5 @@ Don't use a stepper for sections that can be opened in any order, like Overview 
 
 ## StepItem
 
-StepItem: covered by this container (it has no docs container of its own). One step of a Stepper. state: complete (bg.primary + check icon.onPrimary) · current (bg.surface, 2px border.info, number text.link, label bodyStrong.md) · upcoming (bg.surface, border.default, number and label…  
+StepItem: covered by this container (it has no docs container of its own). One step of a Stepper. state: complete (bg.primary + check icon.onPrimary) · current (bg.primary, number text.onPrimary, label bodyStrong.md) · upcoming (bg.surface, border.default, number and label…  
 Code: &lt;StepItem label number description hasDescription layout state /&gt;

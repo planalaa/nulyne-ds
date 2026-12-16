@@ -196,7 +196,6 @@
   --nl-font-line-height-84: 84px;
   --nl-font-line-height-90: 90px;
   --nl-font-line-height-96: 96px;
-  --nl-icon-stroke-width: 1; /** Stroke weight for every icon, at any icon size (16, 20, 24). Code: Lucide strokeWidth with absoluteStrokeWidth. */
   --nl-space-none: var(--nl-space-0); /** 0 — no gap */
   --nl-space-3xs: var(--nl-space-2); /** 2 — hairline gaps (icon to badge) */
   --nl-space-2xs: var(--nl-space-4); /** 4 — tight gaps inside small controls */
@@ -766,6 +765,7 @@
   --nl-modal-split-content-padding-block: var(--nl-space-80); /** Top and bottom padding of the main panel content in a split Modal (size xl), as the Strategy reference (80). */
   --nl-modal-split-content-padding-inline: var(--nl-space-40); /** Start and end padding of the main panel content in a split Modal (size xl), as the Strategy reference (40). */
   --nl-chart-legend-item-swatch-size: var(--nl-size-10); /** ChartLegendItem colour swatch, width and height (10). */
+  --nl-icon-stroke-width: var(--nl-border-width-default); /** Stroke weight for every icon, at any icon size (16, 20, 24). Code: Lucide strokeWidth with absoluteStrokeWidth. */
   --nl-button-padding-inline-start-sm: var(--nl-space-xs); /** Button start padding, sm. Start = left in LTR, right in RTL (CSS padding-inline-start). */
   --nl-button-padding-inline-start-md: var(--nl-space-sm); /** Button start padding, md. Start = left in LTR, right in RTL (CSS padding-inline-start). */
   --nl-button-padding-inline-start-lg: var(--nl-space-sm); /** Button start padding, lg. Start = left in LTR, right in RTL (CSS padding-inline-start). */

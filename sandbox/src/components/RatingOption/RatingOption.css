@@ -5,7 +5,6 @@
  * font.ar.body.md). default bg.surface, hover bg.hover, selected bg.primary + text.onPrimary, focus ring. Tokens only.
  */
 .nl-rating-option {
-  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -48,12 +47,11 @@
   color: var(--nl-text-on-primary);
 }
 
-/* Above the neighbours, so the ring is not covered by the next segment. */
+/* Drawn inside the segment (Figma, F189): the next segment would cover an outer ring. */
 .nl-rating-option:focus-visible,
 [data-nl-state='focus'] .nl-rating-option {
-  z-index: 1;
   outline: var(--sandbox-focus-gap) solid transparent;
   box-shadow:
-    0 0 0 var(--sandbox-focus-gap) var(--nl-bg-surface),
-    0 0 0 var(--sandbox-focus-ring-outer) var(--nl-border-focus);
+    inset 0 0 0 var(--sandbox-focus-gap) var(--nl-border-focus),
+    inset 0 0 0 var(--sandbox-focus-ring-outer) var(--nl-bg-surface);
 }

@@ -3,9 +3,9 @@
 figma: {"file":"RngKUPOsHTpz8bVBrAzQ7M","container":"83:294","name":"Controls · docs","page":"Controls","url":"https://www.figma.com/design/RngKUPOsHTpz8bVBrAzQ7M/?node-id=83-294"}
 covers: [{"set":"RatingOption","id":"735:408","section":"RatingOption · covered here"},{"set":"ColorSwatch","id":"790:565","section":"ColorSwatch · covered here"},{"set":"RatingScale","id":"735:459","section":"RatingScale · covered here"},{"set":"Checkbox","id":"66:107","via":"docs-map"},{"set":"Radio","id":"66:164","via":"docs-map"},{"set":"Toggle","id":"66:229","via":"docs-map"}]
 status: "stable"
-exported: "2026-12-15"
-source-hash: "sha256:127ae3c2bdc7442e"
-body-hash: "sha256:6b23a7ddfd241b42"
+exported: "2026-12-16"
+source-hash: "sha256:5bf172c8789e33ea"
+body-hash: "sha256:31b8841d3b2df68a"
 lint: ["held: disabled: code uses isDisabled; name held for front-end (F178)"]
 ---
 ## Overview
@@ -127,7 +127,7 @@ Don't use negative labels. Checking "Don't send" is a double negative, and users
 
 ## RatingOption
 
-RatingOption: covered by this container (it has no docs container of its own). One choice in a RatingScale: tile 48 (value title.md) + label body.sm. selected = bg.accentSubtle + border.accent + text.accent (same as selected ChoiceCard).  
+RatingOption: covered by this container (it has no docs container of its own). One segment of a RatingScale: value (bodyStrong.md text.primary) + label (body.md text.secondary, Arabic font/ar/body/md) on one line, 48 high, 1px border.default divider on the start side. default bg.surface · hover bg.hover · selected bg.primary + text.onPrimary · focus focus.ring, drawn inside the segment.  
 Code: &lt;RatingOption value label /&gt;
 
 ## ColorSwatch
@@ -137,5 +137,5 @@ Code: &lt;ColorSwatch label hasLabel level /&gt;
 
 ## RatingScale
 
-RatingScale: covered by this container (it has no docs container of its own). Rating question answer (Insights take assessment 951-67213): title, 5 RatingOptions spread across, summary bar (bg.unread, bodyStrong.xs text.onPrimarySubtle). Code: radiogroup; arrow keys move the selection.  
+RatingScale: covered by this container (it has no docs container of its own). Rating question answer (Insights take assessment 951-67213): title, 5 RatingOptions joined in one bordered row (1px border.default, radius.sm outer corners), summary bar (bg.unread, bodyStrong.xs text.onPrimarySubtle). Code: radiogroup; arrow keys move the selection.  
 Code: &lt;RatingScale title hasSummary summary value onChange options /&gt;
