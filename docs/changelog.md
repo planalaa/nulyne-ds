@@ -2,6 +2,10 @@
 
 The design system's own version history is the Figma **Changelog** page (semantic versions; current v0.6). This file records what changed in this repo (tokens, code, docs), newest first. Each entry names its PR.
 
+## 16 Dec 2026 — Table row hover (branch `fix/table-row-hover`)
+- **TableCell:** hover now colours the whole row with `bg.hover`, as the Table docs say; it coloured only the cell under the mouse. A selected row keeps `bg.selected`. Closes F183.
+- **Open:** F185 logged, the progress bar track is hard to see on a hovered row in Light (possible `bg/progressTrack` → gray/150). No change now.
+
 ## 16 Dec 2026 — After Mohamed's review comments (branch `sync/figma-2026-12-16-comments`)
 - **New token:** `icon/strokeWidth` = 1 (`--nl-icon-stroke-width`, Component; 468 variables now). Every Lucide icon draws a 1px stroke at any size, set once in `sandbox/src/IconDefaults.tsx` (app and Storybook). `border/default` has a new description; no other token changed.
 - **RatingOption / RatingScale:** joined segmented scale instead of the 48px tiles (value + label on one line, selected `bg.primary` + `text.onPrimary`). Same API and keyboard.

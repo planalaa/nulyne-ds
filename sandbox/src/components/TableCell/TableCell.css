@@ -1,6 +1,6 @@
 /*
  * TableCell — Figma 171:265. bg.surface, bottom 1px border.default; padding space.sm / space.md (space.xs block for
- * avatar, actions, menu, twoLine, entity), gap space.xs. hover bg.hover, selected bg.selected. Text font.body.md
+ * avatar, actions, menu, twoLine, entity), gap space.xs. Row hover bg.hover (the whole row), selected bg.selected. Text font.body.md
  * text.primary; title font.bodyStrong.md; subtitle / caption font.body.xs text.secondary (caption error / warning tones);
  * score font.bodyStrong.md text.link + "out of 5" font.body.2xs text.secondary; progressDetail value font.title.xs
  * text.link; labeledText overline + one line with an ellipsis; checkbox column table.checkboxColumnWidth. Tokens only.
@@ -32,11 +32,12 @@
   padding-inline: 0;
 }
 
-.nl-table-cell:hover,
+/* Hover is on the row, as in the Table docs (F183). A selected row keeps bg.selected. */
+tr:hover > .nl-table-cell,
 [data-nl-state='hover'] .nl-table-cell { background-color: var(--nl-bg-hover); }
 
 .nl-table-cell--selected,
-.nl-table-cell--selected:hover { background-color: var(--nl-bg-selected); }
+tr:hover > .nl-table-cell--selected { background-color: var(--nl-bg-selected); }
 
 .nl-table-cell__content {
   display: flex;
