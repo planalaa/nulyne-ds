@@ -10,8 +10,8 @@ export function ProgramsField({ t, state = 'filled' }: { t: T; state?: TableFiel
   return (
     <TableField title={t('Contributing Programs', 'البرامج المساهمة')} count={state === 'empty' ? t('0', '0') : t('3', '3')} addLabel={t('Add Program', 'إضافة برنامج')} columnCount={3}
       columns={<><TableHeaderCell>{t('Program', 'البرنامج')}</TableHeaderCell><TableHeaderCell>{t('Contribution Weight', 'وزن المساهمة')}</TableHeaderCell><TableHeaderCell><span className="nl-visually-hidden">{t('Actions', 'الإجراءات')}</span></TableHeaderCell></>}
-      emptyText={t('No programs added yet.', 'لم تُضف أي برامج بعد.')}>
-      {state === 'empty' ? undefined : rows.map(([en, ar, w]) => <tr key={en}><TableCell text={t(en, ar)} /><TableCell type="input" value={w} suffix="%" fieldLabel={t(`Weight of ${en}`, `وزن ${ar}`)} /><TableCell type="actions" /></tr>)}
+      emptyText={t('No programs added yet.', 'لم تتم إضافة برامج بعد.')}>
+      {state === 'empty' ? undefined : rows.map(([en, ar, w]) => <tr key={en}><TableCell text={t(en, ar)} /><TableCell type="input" value={w} suffix="%" fieldLabel={t(`Weight of ${en}`, `وزن ${ar}`)} /><TableCell type="actions" actions={['delete']} deleteLabel={t(`Remove ${en}`, `إزالة ${ar}`)} /></tr>)}
     </TableField>
   );
 }

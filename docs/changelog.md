@@ -2,6 +2,11 @@
 
 The design system's own version history is the Figma **Changelog** page (semantic versions; current v0.6). This file records what changed in this repo (tokens, code, docs), newest first. Each entry names its PR.
 
+## 16 Dec 2026 — TableField as in Figma, F191 (branch `fix/table-field-f191`)
+- **TableField:** the empty text is centred; its Arabic sample text is Figma's. Rows show only the delete button, named "Remove {row name}", here and in the TableFields of ChangeElementDialog and ModalForm.
+- **TableCell `actions`:** new props `actions` (which buttons, default all three) and `deleteLabel`.
+- **Samples:** the actions column header is hidden visually, as in Figma; its style was not loaded in some stories.
+
 ## 16 Dec 2026 — Minimum font size 14px (branch `typography/min-14px`)
 - **158 font sizes** of 10–13px in 94 CSS files are now 14/20. No token changed: text styles are not exported, code writes them from the font primitives.
 - **Build check:** `npm run build` fails on any font size below 14px (tokens, no-token values, CSS, inline styles).

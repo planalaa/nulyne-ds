@@ -48,7 +48,7 @@ function Kpis({ t, title, rows, add }: { t: T; title: [string, string]; rows: Kp
           <TableCell type="input" value={target} suffix="%" fieldLabel={t(`Target of ${en}`, `القيمة المستهدفة لـ${a}`)} />
           <TableCell type="input" value={year} fieldLabel={t(`Target year of ${en}`, `سنة استهداف ${a}`)} />
           <TableCell type="select" value={freq} options={['Live', 'Monthly', 'Quarterly', 'Yearly'].map((f) => ({ value: f, label: t(f, { Live: 'مباشر', Monthly: 'شهري', Quarterly: 'ربع سنوي', Yearly: 'سنوي' }[f] as string) }))} fieldLabel={t(`Measurement frequency of ${en}`, `دورية قياس ${a}`)} />
-          <TableCell type="actions" />
+          <TableCell type="actions" actions={['delete']} deleteLabel={t(`Remove ${en}`, `إزالة ${a}`)} />
         </tr>
       ))}
     </TableField>
@@ -141,8 +141,8 @@ export function elementFields(p: ChangeElementDialogVariantProps, t: T): ReactNo
           </div>
         ) : (
           <TableField title={t('Enabler Owner', 'مالك الممكّن')} addLabel={t('Add Owner', 'إضافة مالك')} columnCount={5} columns={<><H>{t('Owner', 'المالك')}</H><H>{t('Type', 'النوع')}</H><H>{t('Department', 'الإدارة')}</H><H>{t('Responsibility', 'المسؤولية')}</H><Blank t={t} /></>}>
-            <tr><TableCell type="avatar" title={t('User Name', 'اسم المستخدم')} /><TableCell text={t('User', 'مستخدم')} /><TableCell text="HR" /><TableCell text={t('Lead the roadmap', 'قيادة خارطة الطريق')} /><TableCell type="actions" /></tr>
-            <tr><TableCell type="avatar" title={t('Department Name', 'اسم الإدارة')} /><TableCell text={t('Department', 'إدارة')} /><TableCell text="–" /><TableCell text={t('Shared services', 'الخدمات المشتركة')} /><TableCell type="actions" /></tr>
+            <tr><TableCell type="avatar" title={t('User Name', 'اسم المستخدم')} /><TableCell text={t('User', 'مستخدم')} /><TableCell text="HR" /><TableCell text={t('Lead the roadmap', 'قيادة خارطة الطريق')} /><TableCell type="actions" actions={['delete']} deleteLabel={t('Remove User Name', 'إزالة اسم المستخدم')} /></tr>
+            <tr><TableCell type="avatar" title={t('Department Name', 'اسم الإدارة')} /><TableCell text={t('Department', 'إدارة')} /><TableCell text="–" /><TableCell text={t('Shared services', 'الخدمات المشتركة')} /><TableCell type="actions" actions={['delete']} deleteLabel={t('Remove Department Name', 'إزالة اسم الإدارة')} /></tr>
           </TableField>
         )}
       </FormSection>
@@ -190,7 +190,7 @@ export function elementFields(p: ChangeElementDialogVariantProps, t: T): ReactNo
         <div className="nl-change-dialog__triple"><DateFieldSample t={t} label={t('Timeline Start', 'بداية الجدول الزمني')} initial={new Date(2026, 3, 15)} /><DateFieldSample t={t} label={t('Timeline End', 'نهاية الجدول الزمني')} initial={new Date(2027, 2, 31)} /><TextInput size="lg" label={t('Duration (auto)', 'المدة (تلقائي)')} value={t('11.5 months', '11.5 شهرًا')} disabled /></div>
         <div className="nl-change-dialog__pair"><Select size="lg" label={t('Project Manager', 'مدير المشروع')} value="lm" options={[{ value: 'lm', label: t('Hadi Karim', 'هادي كريم') }]} /><Select size="lg" label={t('Delivery Methodology', 'منهجية التنفيذ')} value="agile" options={[{ value: 'agile', label: 'Agile' }]} /></div>
         <TableField title={t('Team Members · from staff directory', 'أعضاء الفريق، من دليل الموظفين')} addLabel={t('Add Member', 'إضافة عضو')} columnCount={4} columns={<><H>{t('Member', 'العضو')}</H><H>{t('Role', 'الدور')}</H><H>{t('Department', 'الإدارة')}</H><Blank t={t} /></>}>
-          {([['Omar Nabil', 'عمر نبيل', 'omar.nabil@example.com', 'Product Manager', 'مدير المنتج', 'Digital Office', 'المكتب الرقمي'], ['Dana Kamal', 'دانة كمال', 'dana.kamal@example.com', 'Senior Engineer', 'مهندسة أولى', 'Digital Office', 'المكتب الرقمي']] as const).map(([en, a, mail, r, ra, d, da]) => <tr key={en}><TableCell type="avatar" title={t(en, a)} subtitle={mail} /><TableCell text={t(r, ra)} /><TableCell text={t(d, da)} /><TableCell type="actions" /></tr>)}
+          {([['Omar Nabil', 'عمر نبيل', 'omar.nabil@example.com', 'Product Manager', 'مدير المنتج', 'Digital Office', 'المكتب الرقمي'], ['Dana Kamal', 'دانة كمال', 'dana.kamal@example.com', 'Senior Engineer', 'مهندسة أولى', 'Digital Office', 'المكتب الرقمي']] as const).map(([en, a, mail, r, ra, d, da]) => <tr key={en}><TableCell type="avatar" title={t(en, a)} subtitle={mail} /><TableCell text={t(r, ra)} /><TableCell text={t(d, da)} /><TableCell type="actions" actions={['delete']} deleteLabel={t(`Remove ${en}`, `إزالة ${a}`)} /></tr>)}
         </TableField>
         <div className="nl-change-dialog__triple"><Select size="lg" label={t('Effort (1–5)', 'الجهد (1–5)')} value="5" options={[{ value: '5', label: '5' }]} /><Select size="lg" label={t('Impact (1–5)', 'الأثر (1–5)')} value="4" options={[{ value: '4', label: '4' }]} /><TextInput size="lg" label={t('Prioritization (auto)', 'الأولوية (تلقائي)')} value={t('4.7 / 5 (Critical)', '4.7 / 5 (حرجة)')} disabled /></div>
       </FormSection>

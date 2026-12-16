@@ -62,7 +62,7 @@ function configuration(t: T, aligned: 'none' | 'goals' | 'programs'): ReactNode 
         <TableField title={t('Aligned Goals', 'الأهداف المواءمة')} count={t('20', '20')} addLabel={t('Add Goal', 'إضافة هدف')} columnCount={4}
           columns={<><TableHeaderCell>{t('Goal', 'الهدف')}</TableHeaderCell><TableHeaderCell>{t('Pillar', 'الركيزة')}</TableHeaderCell><TableHeaderCell>{t('Mission', 'الرسالة')}</TableHeaderCell><TableHeaderCell><span className="nl-visually-hidden">{t('Actions', 'الإجراءات')}</span></TableHeaderCell></>}>
           {([['G3 Modernize Digital Service Channels', '\u200FG3 تحديث قنوات الخدمات الرقمية', 'P3 Digital Innovation', '\u200FP3 الابتكار الرقمي', 'M1 Distinguished Service Journeys', '\u200FM1 رحلات خدمة متميزة'], ['G8 Deploy Predictive Analytics Platform', '\u200FG8 إطلاق منصة التحليلات التنبؤية', 'P4 Channels & Communications', '\u200FP4 القنوات والاتصال', 'M2 Digital Frameworks', '\u200FM2 الأطر الرقمية']] as const).map(([g, ga, pl, pa, m, ma]) => (
-            <tr key={g}><TableCell text={t(g, ga)} /><TableCell type="link"><Link href="#pillar">{t(pl, pa)}</Link></TableCell><TableCell type="link"><Link href="#mission">{t(m, ma)}</Link></TableCell><TableCell type="actions" /></tr>
+            <tr key={g}><TableCell text={t(g, ga)} /><TableCell type="link"><Link href="#pillar">{t(pl, pa)}</Link></TableCell><TableCell type="link"><Link href="#mission">{t(m, ma)}</Link></TableCell><TableCell type="actions" actions={['delete']} deleteLabel={t(`Remove ${g}`, `إزالة ${ga}`)} /></tr>
           ))}
         </TableField>
       </ToggleSection>

@@ -14,3 +14,4 @@ import '@fontsource/ibm-plex-sans-arabic/600.css';
 import '@fontsource/ibm-plex-sans-arabic/700.css';
 import './no-token.css';
 import './base.css';
+import './components/shared/VisuallyHidden.css';
