@@ -2,6 +2,13 @@
 
 The design system's own version history is the Figma **Changelog** page (semantic versions; current v0.6). This file records what changed in this repo (tokens, code, docs), newest first. Each entry names its PR.
 
+## 16 Dec 2026 — F192–F194 and the bell badge (branch `fix/f192-f194`)
+- **Token:** `tab/countSize` size/18 → size/20.
+- **As in Figma:** EntityTag letter box 20 × 20 · TopBar badge centred on the top end corner of the bell button · name and role on one line with an ellipsis (TopBar max 200 wide, Sidebar fills) · EditionTimelineEntry period 100 wide · BarChart series labels 4px under the plot.
+- LineChart value labels, threshold label and the gap between status bars were already right in code.
+- **CardGrid:** its four `cards` slot properties are one in Figma now; snapshot in `docs/figma/pattern-sets.txt` updated.
+- **Open:** F196–F198.
+
 ## 16 Dec 2026 — Docs texts for the 14px minimum (branch `docs/min-14px`)
 - **Figma:** 44 docs texts, 21 text style descriptions and 3 set descriptions now say 14px (version 2433564780654993945, changelog 2229:2). "Reference" columns unchanged.
 - **Re-exported:** Button, Badge, Avatar, Select, Sidebar, Table, Activity & RACI, Top bar, Data display. The Typography page has no exported page.

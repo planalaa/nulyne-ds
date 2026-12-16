@@ -58,6 +58,7 @@
 }
 
 .nl-bar-chart--series :is(.nl-bar-chart__groups, .nl-bar-chart__labels) { column-gap: 0; }
+.nl-bar-chart--series .nl-bar-chart__labels { padding-block-start: var(--nl-space-2xs); }
 
 .nl-bar-chart__groups { position: absolute; inset: 0; }
 

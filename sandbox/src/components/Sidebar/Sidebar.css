@@ -159,6 +159,14 @@
   cursor: pointer;
 }
 
+/* The user's name and role: one line, then an ellipsis. */
+.nl-sidebar__footer > :is(.nl-sidebar__name, .nl-sidebar__role),
+.nl-sidebar__user :is(.nl-sidebar__name, .nl-sidebar__role) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .nl-sidebar__collapse {
   position: absolute;
   inset-block-start: var(--sandbox-sidebar-collapse-top);

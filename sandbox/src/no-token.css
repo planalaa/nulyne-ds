@@ -13,7 +13,7 @@
   --sandbox-rating-segment: 48px; /* no token: RatingOption segment height 48 (unbound in Figma) */
   --sandbox-color-swatch: 40px; /* no token: ColorSwatch square 40 × 40 (unbound in Figma) */
   --sandbox-tag-remove: 16px; /* no token: Tag remove button 16 × 16 (unbound in Figma) */
-  --sandbox-entity-letter-sm: 16px; /* no token: EntityTag sm letter box width 16 (unbound in Figma) */
+  --sandbox-entity-letter-sm: 20px; /* no token: EntityTag sm letter box 20 × 20 (unbound in Figma) */
   --sandbox-entity-letter-lg: 32px; /* no token: EntityTag lg letter box 32 × 32 (unbound in Figma) */
   --sandbox-segment-height-5: 6px; /* no token: SegmentedProgress count=5 segment height 6 (unbound in Figma) */
   --sandbox-visually-hidden-size: 1px; /* no token: visually hidden text box (a11y technique, not design) */
@@ -30,7 +30,7 @@
   --sandbox-faded-opacity: 0.5; /* no token: MatrixCell state=faded opacity 50% (Figma layer opacity) */
   --sandbox-matrix-cell-width: 160px; /* no token: MatrixCell width 160 (unbound in Figma) */
   --sandbox-count-badge-size: 20px; /* no token: CountBadge min size 20 (unbound in Figma) */
-  --sandbox-top-bar-count-top: 3px; /* no token: TopBar CountBadge, 3 from the top of the bell button (Figma 213:20) */
+  --sandbox-top-bar-user-max: 200px; /* no token: TopBar name and role max width 200 (Figma 213:32) */
   --sandbox-count-badge-ring: 1.5px; /* no token: CountBadge bg.surface ring 1.5 (audit C1-4) */
   --sandbox-toast-icon: 20px; /* no token: Toast icons 20 (unbound in Figma) */
   --sandbox-toast-max-width: 480px; /* no token: Toast max width 480 (handoff) */
@@ -158,7 +158,7 @@
   --sandbox-timeline-dot: 8px; /* no token: TimelineItem marker dot */
   --sandbox-coverage-year-width: 48px; /* no token: CoverageGrid year column */
   --sandbox-legend-swatch: 12px; /* no token: CoverageGrid legend swatch 12 (Figma) */
-  --sandbox-edition-period-width: 90px; /* no token: EditionTimelineEntry period column 90 (Figma) */
+  --sandbox-edition-period-width: 100px; /* no token: EditionTimelineEntry period column 100 (Figma) */
   --sandbox-edition-dot: 16px; /* no token: EditionTimelineEntry published dot 16 (Figma) */
   --sandbox-edition-dot-small: 12px; /* no token: EditionTimelineEntry notEnded dot 12 (Figma) */
   --sandbox-jump-dot: 6px; /* no token: EditionTimeline jump chip dot 6 (Figma) */

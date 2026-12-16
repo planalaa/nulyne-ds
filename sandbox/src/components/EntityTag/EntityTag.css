@@ -1,5 +1,5 @@
 /*
- * EntityTag — Figma 941:792. sm: 16 × 20 letter box (no token; 20 = the 14/20 letter, 16 Dec), radius.xs, letter font.label.xs text.inverse,
+ * EntityTag — Figma 941:792. sm: 20 letter box (no token), radius.xs, letter font.label.xs text.inverse,
  * code font.bodyStrong.2xs text.primary, gap space.2xsPlus. lg: 32 letter box (no token), radius.md, letter
  * font.label.md. Colour entityTag.{type}. Codes and letters stay Latin in RTL. Tokens only.
  */
@@ -15,7 +15,7 @@
   display: grid;
   place-items: center;
   inline-size: var(--sandbox-entity-letter-sm);
-  block-size: var(--nl-font-line-height-20);
+  block-size: var(--sandbox-entity-letter-sm);
   border-radius: var(--nl-radius-xs);
   background-color: var(--_color);
   color: var(--nl-text-inverse);

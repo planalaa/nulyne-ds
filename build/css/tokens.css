@@ -727,7 +727,7 @@
   --nl-menu-item-icon-size-sm: var(--nl-size-16); /** Leading icon size in sm menu items */
   --nl-menu-item-dot-size: var(--nl-size-8); /** MenuItem status dot, width and height (8). */
   --nl-tab-icon-size: var(--nl-size-16); /** Leading icon size in tabs */
-  --nl-tab-count-size: var(--nl-size-18); /** Count badge height in tabs */
+  --nl-tab-count-size: var(--nl-size-20); /** Count badge height in tabs */
   --nl-sidebar-item-icon-size: var(--nl-size-20); /** Icon size in sidebar items */
   --nl-sidebar-item-padding-inline-start-nested: var(--nl-size-40); /** Start padding for nested (level 2) sidebar items */
   --nl-sidebar-item-chevron-size: var(--nl-size-16); /** Expand chevron size in sidebar items */

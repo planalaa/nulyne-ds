@@ -1146,7 +1146,7 @@
     },
     "countSize": {
       "$type": "dimension",
-      "$value": "{size.18}",
+      "$value": "{size.20}",
       "$description": "Count badge height in tabs",
       "$extensions": {
         "com.figma": {

@@ -208,7 +208,7 @@ Accessibility: remove button `aria-label` "Remove {label}" / "إزالة {label}
 | type | variant | `type` | `'pillar' \| 'goal' \| 'enabler' \| 'aspiration' \| 'mission' \| 'initiative' \| 'project' \| 'value'` | `'pillar'` | Letter P · G · E · A · M · I · PR · V; colour `entityTag.{type}` (F25 naming open). |
 | size | variant | `size` | `'sm' \| 'lg'` | `'sm'` | `lg` = 32 letter box only, `radius.md`, `font.label.md` (handoff §11). |
 
-Accessibility: the letter is decorative; the tag's accessible name is "{type name} {label}" ("Pillar P3"; Arabic type names are our translation). Letter boxes 16 / 32 have no token.
+Accessibility: the letter is decorative; the tag's accessible name is "{type name} {label}" ("Pillar P3"; Arabic type names are our translation). Letter boxes 20 / 32 have no token (sm was 16 until 16 Dec).
 
 ### AvatarStatus (63:38, page Avatar) — batch 2
 | Figma property | Kind | Code prop | Type | Default | Notes |
@@ -400,7 +400,7 @@ Separator "›" belongs to Breadcrumb (batch 8).
 |---|---|---|---|---|---|
 | label / labelAr | text | `label` | `ReactNode` | — | handoff `label`. |
 | hasLeadingIcon / leadingIcon | boolean + swap | `hasLeadingIcon`, `leadingIcon` | `boolean`, `LucideIcon` | `false`, — | `tab.iconSize` (16), gap `space.2xs`. |
-| hasCount, count / countAr | boolean + text | `hasCount`, `count` | `boolean`, `ReactNode` | `false`, — | 18 pill `tab.countSize`, `bg.primarySubtle`, `font.label.xs text.link` (Arabic 14/20); in the accessible name ("Missions, 3 items"). |
+| hasCount, count / countAr | boolean + text | `hasCount`, `count` | `boolean`, `ReactNode` | `false`, — | 20 pill `tab.countSize`, `bg.primarySubtle`, `font.label.xs text.link` (Arabic 14/20); in the accessible name ("Missions, 3 items"). |
 | variant | variant | `variant` | `'segmented' \| 'underline'` | from Tabs, else `'segmented'` | segmented: 36 high, padding `space.sm`, selected `bg.surface` + `border.subtle` + `elevation/1`. underline: padding `space.md` / `space.sm`, `text.secondary`; selected `font.title.xs text.link` + 2px `border.info` indicator. |
 | state | variant | — | — | — | selected from Tabs context (`value`, batch 8); focus is CSS (`focus/ring`). |
 | — | — | `value` | `string` | — | Handoff `<Tab value>`. |
