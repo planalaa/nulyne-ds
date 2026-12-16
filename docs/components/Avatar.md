@@ -3,9 +3,9 @@
 figma: {"file":"RngKUPOsHTpz8bVBrAzQ7M","container":"81:729","name":"Avatar · docs","page":"Avatar","url":"https://www.figma.com/design/RngKUPOsHTpz8bVBrAzQ7M/?node-id=81-729"}
 covers: [{"set":"Avatar","id":"63:543"},{"set":"AvatarStatus","id":"63:38","section":"AvatarStatus · covered here"}]
 status: "stable"
-exported: "2026-12-15"
-source-hash: "sha256:a406dce182cb5b28"
-body-hash: "sha256:63763fac321a75e4"
+exported: "2026-12-16"
+source-hash: "sha256:74ecad8b328224a2"
+body-hash: "sha256:c2fe6e96e8c3c9e9"
 lint: []
 ---
 ## Overview
@@ -16,10 +16,10 @@ size
 
 | size | px | Initials (EN / AR) | Icon | Status dot | From the screens / old kit |
 |---|---|---|---|---|---|
-| 3xs | 20 | label.xs 10 / ar.label.lg 14 | 12 | 8 | 20px avatars in Strategy rows |
-| 2xs | 24 | label.xs 10 / ar.label.lg 14 | 16 | 8 | Old XSmall |
-| xs | 28 | label.md 12 / ar.label.lg 14 | 16 | 8 | 28px avatars in Strategy rows |
-| sm | 32 | label.md 12 / ar.label.lg 14 | 20 | 10 | Old Small (most used image avatar) |
+| 3xs | 20 | label.xs 14 / ar.label.lg 14 | 12 | 8 | 20px avatars in Strategy rows |
+| 2xs | 24 | label.xs 14 / ar.label.lg 14 | 16 | 8 | Old XSmall |
+| xs | 28 | label.md 14 / ar.label.lg 14 | 16 | 8 | 28px avatars in Strategy rows |
+| sm | 32 | label.md 14 / ar.label.lg 14 | 20 | 10 | Old Small (most used image avatar) |
 | md (default) | 36 | label.lg 14 / ar.label.lg 14 | 20 | 10 | Header and list initials (most used); = control.height.md |
 | lg | 40 | label.lg 14 / ar.label.lg 14 | 24 | 12 | Old Medium 38/40 |
 | xl | 48 | title.sm 16 / ar.title.sm 16 | 24 | 12 | Old Large |

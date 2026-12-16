@@ -3,9 +3,9 @@
 figma: {"file":"RngKUPOsHTpz8bVBrAzQ7M","container":"172:127","name":"Table · docs","page":"Table","url":"https://www.figma.com/design/RngKUPOsHTpz8bVBrAzQ7M/?node-id=172-127"}
 covers: [{"set":"TableHeaderCell","id":"170:247","section":"TableHeaderCell · covered here"},{"set":"TableCell","id":"171:265","via":"docs-map"}]
 status: "stable"
-exported: "2026-12-15"
-source-hash: "sha256:a58f6342d60d73e5"
-body-hash: "sha256:a1a5f8d3c1251b78"
+exported: "2026-12-16"
+source-hash: "sha256:7f092a7e48901b5e"
+body-hash: "sha256:463388a1e4c606ae"
 lint: []
 ---
 ## Overview
@@ -29,7 +29,7 @@ Code: a real &lt;table&gt; with &lt;th scope="col"&gt;; sortable headers are but
 | Header text | 14 SemiBold #212B37 | font/title/xs (new, 14 SemiBold) text.primary | Matches; new style added to the scale (Alaa, 12 Nov). |
 | Header case | Mixed: "NAME", "EMAIL", "Creation Date" | Title Case | Alaa, 12 Nov: one rule for all tables. |
 | Sort icon | chevrons-up-down 20, pushed to the cell end | 16, next to the label; ascending / descending icons added | Shows the current sort; stays with its label in wide columns. |
-| Avatar sub-text | 11 Regular #808080 | body.xs (12) text.secondary | #808080 fails AA; 11 is below the Arabic minimum. |
+| Avatar sub-text | 11 Regular #808080 | body.xs (14) text.secondary | #808080 fails AA; 11 is below the 14px minimum. |
 | Row states | none | hover bg.hover · selected bg.selected (+ checked checkbox) | Needed for row selection. Alaa, 12 Nov. |
 | Actions column | centred | end-aligned, last column, fixed width | Common practice: actions sit where the eye ends a row and never shift with content. |
 | Print button | cyan #D0FFFF | IconButton brandSubtle | Not in our palette; one button style per row. |

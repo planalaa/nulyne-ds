@@ -3,9 +3,9 @@
 figma: {"file":"RngKUPOsHTpz8bVBrAzQ7M","container":"81:397","name":"Badge · docs","page":"Badge","url":"https://www.figma.com/design/RngKUPOsHTpz8bVBrAzQ7M/?node-id=81-397"}
 covers: [{"set":"Badge","id":"58:260"},{"set":"EntityTag","id":"941:792","section":"EntityTag · covered here"},{"set":"TagInput","id":"237:363","section":"TagInput · covered here"}]
 status: "stable"
-exported: "2026-12-15"
-source-hash: "sha256:e5d7db731242232a"
-body-hash: "sha256:0073518911c39039"
+exported: "2026-12-16"
+source-hash: "sha256:35b2f621d82b9ca8"
+body-hash: "sha256:40c019237d330cfd"
 lint: []
 ---
 ## Overview
@@ -30,7 +30,7 @@ Rules
 
 ·  Pick the tone by meaning in its context, not by colour. Status-to-tone mapping for existing screens is approved per context at migration (the screens use the same colour for different meanings today).
 
-·  Height: 24 in every language (badge.height), text centred. English body.xs 12/16 Regular, Arabic font/ar/body/md 14/20. Padding inline 8 (space.xs), radius.sm. Icons 12 (badge.iconSize), gap 4. Old badge was 23px.
+·  Height: 24 in every language (badge.height), text centred. body.xs 14/20 Regular (Arabic font/ar/body/md 14/20). Padding inline 8 (space.xs), radius.sm. Icons 12 (badge.iconSize), gap 4. Old badge was 23px.
 
 ·  Arabic (dir=rtl): labelAr, 14/20 inside the same 24px height (Plex Arabic reads smaller than Poppins, so 14 ≈ the English 12). The same height keeps table rows identical in both languages.
 
@@ -48,7 +48,7 @@ Rules
 
 1  Container: badge.height 24, radius.full, padding space.xs; bg by tone (subtle / solid) or border (outline)  
 2  Leading icon (optional): badge.iconSize, same colour as the text  
-3  Label: body.xs 12/16 (Arabic ar/body/md 14/20, same height)  
+3  Label: body.xs 14/20 (Arabic ar/body/md 14/20)  
 4  Trailing icon (optional)
 
 ## Properties

@@ -2,6 +2,11 @@
 
 The design system's own version history is the Figma **Changelog** page (semantic versions; current v0.6). This file records what changed in this repo (tokens, code, docs), newest first. Each entry names its PR.
 
+## 16 Dec 2026 — Docs texts for the 14px minimum (branch `docs/min-14px`)
+- **Figma:** 44 docs texts, 21 text style descriptions and 3 set descriptions now say 14px (version 2433564780654993945, changelog 2229:2). "Reference" columns unchanged.
+- **Re-exported:** Button, Badge, Avatar, Select, Sidebar, Table, Activity & RACI, Top bar, Data display. The Typography page has no exported page.
+- **Front-end meeting list:** TableCell `actions` / `deleteLabel`, and the unused sizes 10–13 (F195).
+
 ## 16 Dec 2026 — TableField as in Figma, F191 (branch `fix/table-field-f191`)
 - **TableField:** the empty text is centred; its Arabic sample text is Figma's. Rows show only the delete button, named "Remove {row name}", here and in the TableFields of ChangeElementDialog and ModalForm.
 - **TableCell `actions`:** new props `actions` (which buttons, default all three) and `deleteLabel`.

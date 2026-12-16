@@ -3,9 +3,9 @@
 figma: {"file":"RngKUPOsHTpz8bVBrAzQ7M","container":"110:109","name":"Sidebar · docs","page":"Sidebar","url":"https://www.figma.com/design/RngKUPOsHTpz8bVBrAzQ7M/?node-id=110-109"}
 covers: [{"set":"Sidebar","id":"108:214"},{"set":"SidebarItem","id":"107:948","section":"SidebarItem · covered here"}]
 status: "stable"
-exported: "2026-12-15"
-source-hash: "sha256:7d2575ae3065002d"
-body-hash: "sha256:8eb54efe375e260e"
+exported: "2026-12-16"
+source-hash: "sha256:e55746e0ea20508b"
+body-hash: "sha256:30e800b4a7cfe854"
 lint: []
 ---
 ## Overview
@@ -31,7 +31,7 @@ Rules: one selected item = the current page · labels 1–3 words in Title Case,
 | Hover | — | bg.inverseHover (white 8%) on items | Added on items only (Alaa). |
 | Focus | — | focus/ringInverse (white ring, gap in bg.inverse) | The standard navy ring is invisible on the navy sidebar. |
 | Dividers | header white 40%, footer a different white | border.inverse = white 40%, both | One token (Alaa); value changed from 18% to Insights 40%. |
-| Section title | "CONFIGURATION" 12 SemiBold, uppercase, +0.6 letter spacing (Insights and Strategy) | font/overline (new style); Arabic font/ar/overline 14 SemiBold | Exact match; Arabic has no uppercase and 14 is the Arabic minimum. |
+| Section title | "CONFIGURATION" 12 SemiBold, uppercase, +0.6 letter spacing (Insights and Strategy) | font/overline (new style); Arabic font/ar/overline 14 SemiBold | 12 → 14 (minimum size, 16 Dec); Arabic has no uppercase. |
 | Logo | Logo White (old kit), 132 wide, centred; collapsed "N" mark 22 wide | Logo (copied from the old kit, styl=Logo White) · LogoMark tone=inverse for collapsed | LogoMark is not in the old kit set: redrawn from the logo's "N". |
 | Not built | old kit: level 3, disabled | — | Kept to Insights / Strategy (Alaa). |
 | Items and order | Insights Web 1.1: Dashboard, Assessment Models, Pillar Library, My Assessments, History, Lists · Configuration: Score Scales, Level Scales, Settings. Strategy: Strategies, Reports, KPI Library, Workshops (My Workshops, Workshop History), My Projects, Lists, Audit log · Configurations: Roles and Permissions, Users | product=insights / strategy with the same items, order and Title Case | Exact copy of each product. |
@@ -51,7 +51,7 @@ Rules: one selected item = the current page · labels 1–3 words in Title Case,
 1  Panel: bg.inverse, width 256 (collapsed 64)  
 2  Header: Logo White, centred, 132 wide (collapsed: LogoMark inverse, 22 wide), padding space.md / space.lg, bottom border.inverse · collapseButton: bg.surface 32, radius.sm, chevron icon.link 20, half outside the edge (chevron-left open / chevron-right closed; mirrored in RTL)  
 3  Nav: padding space.sm / space.md; sections space.xl apart; items space.2xs apart  
-4  Section title: font/overline 12 SemiBold UPPERCASE +0.6 (Arabic font/ar/overline 14 SemiBold), text.inverse; hidden when collapsed  
+4  Section title: font/overline 14 SemiBold UPPERCASE +0.6 (Arabic font/ar/overline 14 SemiBold), text.inverse; hidden when collapsed  
 5  SidebarItem: control.height.md, radius.md, icon 20 + label body.md; selected bg.inverseSelected + bodyStrong.md; level 2 indented sidebarItem.paddingInlineStart.nested; optional Badge (subtle neutral) + chevron (sidebarItem.chevronSize 16)  
 6  Footer: name bodyStrong.xs + role body.xs, top border.inverse; hidden when collapsed
 
