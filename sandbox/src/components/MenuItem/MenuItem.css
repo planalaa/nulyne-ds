@@ -30,8 +30,8 @@
   gap: var(--nl-space-sm);
   min-block-size: var(--nl-menu-item-min-height-sm);
   border-radius: var(--nl-radius-sm);
-  font-size: var(--nl-font-size-12);
-  line-height: var(--nl-font-line-height-16);
+  font-size: var(--nl-font-size-14);
+  line-height: var(--nl-font-line-height-20);
 }
 
 [dir='rtl'] .nl-menu-item {
@@ -74,9 +74,9 @@
 .nl-menu-item__description,
 .nl-menu-item__trailing-text {
   color: var(--nl-text-secondary);
-  font-size: var(--nl-font-size-12);
+  font-size: var(--nl-font-size-14);
   font-weight: var(--nl-font-weight-regular);
-  line-height: var(--nl-font-line-height-16);
+  line-height: var(--nl-font-line-height-20);
 }
 
 .nl-menu-item--md .nl-menu-item__trailing-text {

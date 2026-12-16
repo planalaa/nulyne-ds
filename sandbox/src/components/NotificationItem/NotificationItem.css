@@ -23,8 +23,8 @@
   background-color: var(--nl-bg-surface);
   color: var(--nl-text-primary);
   font-family: var(--nl-font-family-poppins);
-  font-size: var(--nl-font-size-12);
-  line-height: var(--nl-font-line-height-16);
+  font-size: var(--nl-font-size-14);
+  line-height: var(--nl-font-line-height-20);
   text-decoration: none;
 }
 
@@ -43,7 +43,7 @@
     inset 0 0 0 var(--sandbox-focus-ring-outer) var(--nl-bg-surface);
 }
 
-/* RTL: Arabic text is never below 14px (handoff §3); Figma uses 12/16 (audit F72). */
+/* RTL: Arabic text is never below 14px (handoff §3). */
 [dir='rtl'] .nl-notification-item__link {
   font-family: var(--nl-font-family-ibm-plex-sans-arabic);
   font-size: var(--nl-font-size-14);

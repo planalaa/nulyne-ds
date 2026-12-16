@@ -16,16 +16,18 @@ export interface ChartFigureProps extends HTMLAttributes<HTMLElement> {
   data: ChartData;
   /** The drawing: hidden from screen readers. */
   children: ReactNode;
+  /** The drawing has focusable labels: the chart hides its other parts itself. */
+  isLabelled?: boolean;
 }
 
 /**
  * Charts are reference SVG / CSS; swap for the chosen chart library (front-end has not picked one).
  * A figure: the drawing is aria-hidden and a visually hidden table carries the same data.
  */
-export function ChartFigure({ label, data, children, className, ...rest }: ChartFigureProps) {
+export function ChartFigure({ label, data, children, isLabelled = false, className, ...rest }: ChartFigureProps) {
   return (
     <figure className={cx('nl-chart-figure', className)} aria-label={label} {...rest}>
-      <div className="nl-chart-figure__drawing" aria-hidden="true">{children}</div>
+      <div className="nl-chart-figure__drawing" aria-hidden={isLabelled ? undefined : true}>{children}</div>
       <table className="nl-visually-hidden">
         <caption>{label}</caption>
         <thead>

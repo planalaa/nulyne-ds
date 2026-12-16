@@ -8,8 +8,8 @@
 .nl-edition-entry { display: flex; align-items: stretch; gap: var(--nl-space-sm); font-family: var(--nl-font-family-poppins); list-style: none; }
 [dir='rtl'] .nl-edition-entry { font-family: var(--nl-font-family-ibm-plex-sans-arabic); }
 .nl-edition-entry__period { display: flex; flex-direction: column; flex-shrink: 0; inline-size: var(--sandbox-edition-period-width); }
-.nl-edition-entry__period-label { color: var(--nl-text-primary); font-size: var(--nl-font-size-12); font-weight: var(--nl-font-weight-medium); line-height: var(--nl-font-line-height-16); }
-.nl-edition-entry__period-date, .nl-edition-entry__meta, .nl-edition-entry__summary { color: var(--nl-text-secondary); font-size: var(--nl-font-size-12); line-height: var(--nl-font-line-height-16); }
+.nl-edition-entry__period-label { color: var(--nl-text-primary); font-size: var(--nl-font-size-14); font-weight: var(--nl-font-weight-medium); line-height: var(--nl-font-line-height-20); }
+.nl-edition-entry__period-date, .nl-edition-entry__meta, .nl-edition-entry__summary { color: var(--nl-text-secondary); font-size: var(--nl-font-size-14); line-height: var(--nl-font-line-height-20); }
 [dir='rtl'] .nl-edition-entry__period-label, [dir='rtl'] .nl-edition-entry__period-date, [dir='rtl'] .nl-edition-entry__meta, [dir='rtl'] .nl-edition-entry__summary, [dir='rtl'] .nl-edition-entry__covered-title { font-size: var(--nl-font-size-14); line-height: var(--nl-font-line-height-20); }
 .nl-edition-entry--notEnded .nl-edition-entry__period > * { color: var(--nl-text-disabled); }
 .nl-edition-entry__rail { display: flex; flex-direction: column; align-items: center; flex-shrink: 0; inline-size: var(--sandbox-edition-dot); }
@@ -26,8 +26,8 @@
 .nl-edition-entry__content { display: flex; flex-direction: column; gap: var(--nl-space-sm); }
 .nl-edition-entry__content[hidden] { display: none; }
 .nl-edition-entry__covered { display: flex; flex: 1; align-items: center; gap: var(--nl-space-sm); align-self: flex-start; margin-block-end: var(--nl-space-lg); padding: var(--nl-space-sm) var(--nl-space-md); border: var(--nl-border-width-default) solid var(--nl-border-default); border-radius: var(--nl-radius-md); }
-.nl-edition-entry__covered-title { color: var(--nl-text-secondary); font-size: var(--nl-font-size-12); font-weight: var(--nl-font-weight-medium); line-height: var(--nl-font-line-height-16); }
-.nl-edition-entry__compact { display: flex; align-items: center; gap: var(--nl-space-sm); padding: var(--nl-space-sm) var(--nl-space-md); border: var(--nl-border-width-default) solid var(--nl-border-subtle); border-radius: var(--nl-radius-md); background-color: var(--nl-bg-surface); color: var(--nl-text-primary); font-size: var(--nl-font-size-12); line-height: var(--nl-font-line-height-16); }
+.nl-edition-entry__covered-title { color: var(--nl-text-secondary); font-size: var(--nl-font-size-14); font-weight: var(--nl-font-weight-medium); line-height: var(--nl-font-line-height-20); }
+.nl-edition-entry__compact { display: flex; align-items: center; gap: var(--nl-space-sm); padding: var(--nl-space-sm) var(--nl-space-md); border: var(--nl-border-width-default) solid var(--nl-border-subtle); border-radius: var(--nl-radius-md); background-color: var(--nl-bg-surface); color: var(--nl-text-primary); font-size: var(--nl-font-size-14); line-height: var(--nl-font-line-height-20); }
 [dir='rtl'] .nl-edition-entry__compact { font-size: var(--nl-font-size-14); line-height: var(--nl-font-line-height-20); }
-.nl-edition-entry__overline { color: var(--nl-text-secondary); font-size: var(--nl-font-size-12); font-weight: var(--nl-font-weight-semibold); line-height: var(--nl-font-line-height-16); letter-spacing: var(--sandbox-overline-tracking); text-transform: uppercase; }
+.nl-edition-entry__overline { color: var(--nl-text-secondary); font-size: var(--nl-font-size-14); font-weight: var(--nl-font-weight-semibold); line-height: var(--nl-font-line-height-20); letter-spacing: var(--sandbox-overline-tracking); text-transform: uppercase; }
 [dir='rtl'] .nl-edition-entry__overline { font-size: var(--nl-font-size-14); line-height: var(--nl-font-line-height-20); letter-spacing: normal; text-transform: none; }

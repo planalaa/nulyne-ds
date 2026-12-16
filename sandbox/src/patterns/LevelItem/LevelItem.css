@@ -1,5 +1,5 @@
 /* LevelItem — Figma 528:38. Gap space.xs; dot 10 (no token) chart.level.N; label font.body.sm text.secondary. Tokens only. */
-.nl-level-item { display: flex; align-items: center; gap: var(--nl-space-xs); color: var(--nl-text-secondary); font-family: var(--nl-font-family-poppins); font-size: var(--nl-font-size-13); line-height: var(--nl-font-line-height-20); list-style: none; }
+.nl-level-item { display: flex; align-items: center; gap: var(--nl-space-xs); color: var(--nl-text-secondary); font-family: var(--nl-font-family-poppins); font-size: var(--nl-font-size-14); line-height: var(--nl-font-line-height-20); list-style: none; }
 [dir='rtl'] .nl-level-item { font-family: var(--nl-font-family-ibm-plex-sans-arabic); font-size: var(--nl-font-size-14); }
 .nl-level-item__dot { flex-shrink: 0; inline-size: var(--nl-chart-legend-item-swatch-size); block-size: var(--nl-chart-legend-item-swatch-size); border-radius: var(--nl-radius-full); }
 .nl-level-item--1 .nl-level-item__dot { background-color: var(--nl-chart-level-1); }

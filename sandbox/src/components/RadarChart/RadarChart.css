@@ -5,8 +5,8 @@
  */
 .nl-radar-chart__body {
   --_d: var(--sandbox-radar-size);
-  --_label-offset-x: var(--sandbox-radar-label-offset-x);
-  --_label-offset-y: var(--sandbox-radar-label-offset-y);
+  --_label-gap-x: var(--sandbox-radar-label-gap-x);
+  --_label-gap-y: var(--sandbox-radar-label-gap-y);
   position: relative;
   inline-size: var(--_d);
   block-size: var(--_d);
@@ -14,7 +14,13 @@
   margin-inline: var(--sandbox-radar-margin-inline);
 }
 
-.nl-radar-chart--large .nl-radar-chart__body { --_d: var(--sandbox-radar-size-lg); }
+.nl-radar-chart--large .nl-radar-chart__body {
+  --_d: var(--sandbox-radar-size-lg);
+  --_label-gap-x: var(--sandbox-radar-label-gap-lg);
+  --_label-gap-y: var(--sandbox-radar-label-gap-lg);
+  margin-block: var(--sandbox-radar-margin-lg);
+  margin-inline: var(--sandbox-radar-margin-inline-lg);
+}
 
 .nl-radar-chart__svg { display: block; inline-size: 100%; block-size: 100%; overflow: visible; }
 .nl-radar-chart__ring,
@@ -26,7 +32,7 @@
   position: absolute;
   left: 50%;
   transform: translate(var(--nl-space-2xs), -50%);
-  font-size: var(--nl-font-size-11);
+  font-size: var(--nl-font-size-14);
 }
 
-.nl-radar-chart__label { position: absolute; }
+.nl-radar-chart__label { position: absolute; inline-size: var(--sandbox-radar-label-width-chart); }

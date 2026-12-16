@@ -4,9 +4,9 @@
   padding: var(--nl-space-xs) var(--nl-space-md);
   color: var(--nl-text-secondary);
   font-family: var(--nl-font-family-poppins);
-  font-size: var(--nl-font-size-12);
+  font-size: var(--nl-font-size-14);
   font-weight: var(--nl-font-weight-regular);
-  line-height: var(--nl-font-line-height-16);
+  line-height: var(--nl-font-line-height-20);
 }
 
 .nl-card-text--subtitle {
@@ -14,7 +14,7 @@
   font-weight: var(--nl-font-weight-medium);
 }
 
-/* RTL: Arabic text is never below 14px (handoff §3). Figma uses 12/16 (audit F72). */
+/* RTL: Arabic text is never below 14px (handoff §3). */
 [dir='rtl'] .nl-card-text {
   font-family: var(--nl-font-family-ibm-plex-sans-arabic);
   font-size: var(--nl-font-size-14);

@@ -13,7 +13,7 @@
   --sandbox-rating-segment: 48px; /* no token: RatingOption segment height 48 (unbound in Figma) */
   --sandbox-color-swatch: 40px; /* no token: ColorSwatch square 40 × 40 (unbound in Figma) */
   --sandbox-tag-remove: 16px; /* no token: Tag remove button 16 × 16 (unbound in Figma) */
-  --sandbox-entity-letter-sm: 16px; /* no token: EntityTag sm letter box 16 × 16 (unbound in Figma) */
+  --sandbox-entity-letter-sm: 16px; /* no token: EntityTag sm letter box width 16 (unbound in Figma) */
   --sandbox-entity-letter-lg: 32px; /* no token: EntityTag lg letter box 32 × 32 (unbound in Figma) */
   --sandbox-segment-height-5: 6px; /* no token: SegmentedProgress count=5 segment height 6 (unbound in Figma) */
   --sandbox-visually-hidden-size: 1px; /* no token: visually hidden text box (a11y technique, not design) */
@@ -29,7 +29,8 @@
   --sandbox-status-dot: 8px; /* no token: StatusTrendDot 8, CountBadge dot 8 and StatusLegendItem dot 8 (unbound in Figma) */
   --sandbox-faded-opacity: 0.5; /* no token: MatrixCell state=faded opacity 50% (Figma layer opacity) */
   --sandbox-matrix-cell-width: 160px; /* no token: MatrixCell width 160 (unbound in Figma) */
-  --sandbox-count-badge-size: 16px; /* no token: CountBadge min size 16 (unbound in Figma; handoff "min 16") */
+  --sandbox-count-badge-size: 20px; /* no token: CountBadge min size 20 (unbound in Figma) */
+  --sandbox-top-bar-count-top: 3px; /* no token: TopBar CountBadge, 3 from the top of the bell button (Figma 213:20) */
   --sandbox-count-badge-ring: 1.5px; /* no token: CountBadge bg.surface ring 1.5 (audit C1-4) */
   --sandbox-toast-icon: 20px; /* no token: Toast icons 20 (unbound in Figma) */
   --sandbox-toast-max-width: 480px; /* no token: Toast max width 480 (handoff) */
@@ -96,16 +97,20 @@
   --sandbox-threshold-width: 1.5px; /* no token: BarChart threshold line 1.5, dash 6/4 in Figma (CSS dashed) */
   --sandbox-line-axis-width: 20px; /* no token: LineChart y-axis column 20 */
   --sandbox-line-plot-height: 232px; /* no token: LineChart plot height 232 */
-  --sandbox-line-label-height: 40px; /* no token: LineChart x-label row */
+  --sandbox-line-label-height: 40px; /* no token: LineChart x-label 40 (two lines of 14/20) */
   --sandbox-line-label-width: 120px; /* no token: LineChart x-label width 120 */
   --sandbox-line-point: 8px; /* no token: LineChart point 8 */
   --sandbox-pie-size: 240px; /* no token: PieChart 240 */
   --sandbox-radar-size: 240px; /* no token: RadarChart (5 axes) diameter */
   --sandbox-radar-size-lg: 330px; /* no token: RadarChart (8 axes) diameter 330 */
-  --sandbox-radar-margin: 40px; /* no token: room for the RadarLabels, top and bottom */
-  --sandbox-radar-margin-inline: 140px; /* no token: room for the RadarLabels, sides (offset 72 + half a 120 label) */
-  --sandbox-radar-label-offset-x: 72px; /* no token: RadarLabel distance outside the ring, horizontal */
-  --sandbox-radar-label-offset-y: 24px; /* no token: RadarLabel distance outside the ring, vertical */
+  --sandbox-radar-label-width-chart: 176px; /* no token: RadarLabel width inside RadarChart 176 */
+  --sandbox-radar-margin: 40px; /* no token: room for the labels, top and bottom (5 axes) */
+  --sandbox-radar-margin-lg: 76px; /* no token: the same for 8 axes: 14 gap + a 62 label */
+  --sandbox-radar-margin-inline: 164px; /* no token: room for the labels, sides (5 axes): 176 − 12 */
+  --sandbox-radar-margin-inline-lg: 190px; /* no token: the same for 8 axes: 176 + 14 */
+  --sandbox-radar-label-gap-x: -12px; /* no token: RadarLabel box to the point, 5 axes (Figma 1682:969; the text is centred in the box) */
+  --sandbox-radar-label-gap-y: 2px; /* no token: the same, vertical */
+  --sandbox-radar-label-gap-lg: 14px; /* no token: RadarLabel box to the point, 8 axes */
   --sandbox-radar-fill-opacity: 0.1; /* no token: RadarChart fill 10% (handoff §17) */
   --sandbox-status-bar-height: 12px; /* no token: StatusBar 12 high */
   --sandbox-status-bar-width: 480px; /* preview only: StatusBar sample width */

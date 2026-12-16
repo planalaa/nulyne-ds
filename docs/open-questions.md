@@ -30,6 +30,8 @@ WCAG 2.1 AA: text 4.5:1 (3:1 at 18px / 14px bold), UI parts and graphics 3:1. Li
 | 10d | `text.success` on `bg.surfaceSunken` | 4.4:1 (new 16 Dec) | CardMetaItem success label in the ModalForm split panel (F182) |
 | 11 | Graphics below 3:1 on `bg/surface` | `chart/series/3, 5, 6` 2.15–2.31:1 · 9 of 14 StatusLegendItem tones (neutral 1.25:1, attention 1.44:1) (F118) · RatingDisplay empty dot 1.61:1 Light / 2.04:1 Dark (F117) | Charts, RatingDisplay |
 
+Note (16 Dec): the texts marked 11–13px are now 14px. The limit stays 4.5:1 (14px regular and medium are not "large text"), so every row still stands.
+
 Decided already (not in this question): `text/inverse` on `bg/brand` (1.46:1 Dark, F133) and on `bg/info` (~1.8:1 Dark, F141) → rebind to `text/onPrimary` (Figma fixes, group a).
 
 **Question:** for each row, **A (recommended)** adjust the token or pair to meet AA (rows 1–8, 10–11; e.g. darker `text.link`, `text.secondary` → `text.primary` on tints, `text.secondary` for facts instead of `text.disabled`, a 3:1 `border/input`), or **B** record a documented exception (row 9 decorative letter; any row Mustafa accepts). Rows 7 and 8 also need a design call: is the faded / outside / not-ended state "disabled" (exempt) or readable data (must pass)?

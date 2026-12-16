@@ -18,7 +18,7 @@ Scopes: `bg` = fills, `text` = text fill, `icon` and `border` = strokes, spacing
 
 ## Typography
 - English: Poppins. Arabic: IBM Plex Sans Arabic. 54 text styles (12 Dec): 24 each (`font/*`, `font/ar/*`) + `font/overline`, plus 5 added since: `font/ar/overline`, `font/title/xs`, `font/ar/title/xs`, `font/bodyStrong/xl`, `font/ar/bodyStrong/xl`.
-- Line heights fixed px on a 4px grid. Arabic = English below 24px, +4px from 24px up. Minimum 10px (Arabic 14px).
+- Line heights fixed px on a 4px grid. Arabic = English below 24px, +4px from 24px up. Minimum 14px in every language (management, 16 Dec): the 11 styles that were 10–13px (body / bodyStrong sm, xs, 2xs; label md, sm, xs; caption; overline) are 14/20. `npm run build` fails on any font size below 14px.
 - Single-line components have fixed heights in both languages; Arabic text is larger inside the same height.
 
 ## Export

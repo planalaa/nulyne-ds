@@ -60,8 +60,8 @@
 }
 
 .nl-sortable-item__description {
-  font-size: var(--nl-font-size-12);
-  line-height: var(--nl-font-line-height-16);
+  font-size: var(--nl-font-size-14);
+  line-height: var(--nl-font-line-height-20);
 }
 
 [dir='rtl'] .nl-sortable-item__description {
@@ -134,7 +134,7 @@
 
 .nl-sortable-item__question {
   color: var(--nl-text-primary);
-  font-size: var(--nl-font-size-13);
+  font-size: var(--nl-font-size-14);
 }
 
 [dir='rtl'] .nl-sortable-item__question {

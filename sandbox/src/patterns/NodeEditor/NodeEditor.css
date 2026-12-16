@@ -6,7 +6,7 @@
 .nl-node-editor__body { display: flex; flex-direction: column; gap: var(--nl-space-sm); border-block-start: none; border-radius: 0 0 var(--nl-radius-md) var(--nl-radius-md); }
 .nl-node-editor__titles { display: flex; flex: 1; flex-direction: column; gap: var(--nl-space-2xs); }
 .nl-node-editor__title { margin: 0; color: var(--nl-text-primary); font-size: var(--nl-font-size-18); font-weight: var(--nl-font-weight-semibold); line-height: var(--nl-font-line-height-24); }
-.nl-node-editor__description { margin: 0; color: var(--nl-text-secondary); font-size: var(--nl-font-size-13); line-height: var(--nl-font-line-height-20); }
+.nl-node-editor__description { margin: 0; color: var(--nl-text-secondary); font-size: var(--nl-font-size-14); line-height: var(--nl-font-line-height-20); }
 [dir='rtl'] .nl-node-editor__description { font-size: var(--nl-font-size-14); }
 .nl-node-editor__fields, .nl-node-editor__children, .nl-node-editor__list { display: flex; flex-direction: column; gap: var(--nl-space-sm); }
 .nl-node-editor__children-head { display: flex; align-items: center; justify-content: space-between; gap: var(--nl-space-sm); }

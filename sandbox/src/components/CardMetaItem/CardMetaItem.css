@@ -11,12 +11,12 @@
   gap: var(--nl-space-2xs);
   color: var(--_fg);
   font-family: var(--nl-font-family-poppins);
-  font-size: var(--nl-font-size-12);
+  font-size: var(--nl-font-size-14);
   font-weight: var(--nl-font-weight-medium);
-  line-height: var(--nl-font-line-height-16);
+  line-height: var(--nl-font-line-height-20);
 }
 
-/* RTL: Arabic text is never below 14px (handoff §3). Figma uses font.ar.bodyStrong.xs 12/16 (audit F72). */
+/* RTL: Arabic text is never below 14px (handoff §3). */
 [dir='rtl'] .nl-card-meta-item {
   font-family: var(--nl-font-family-ibm-plex-sans-arabic);
   font-size: var(--nl-font-size-14);

@@ -5,8 +5,8 @@
   gap: var(--nl-space-2xs);
   color: var(--nl-text-secondary);
   font-family: var(--nl-font-family-poppins);
-  font-size: var(--nl-font-size-12);
-  line-height: var(--nl-font-line-height-16);
+  font-size: var(--nl-font-size-14);
+  line-height: var(--nl-font-line-height-20);
   list-style: none;
 }
 

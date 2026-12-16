@@ -11,6 +11,6 @@
 .nl-filter-panel__groups[hidden] { display: none; }
 .nl-filter-panel__groups > * + * { border-inline-start: var(--nl-border-width-default) solid var(--nl-border-subtle); }
 .nl-filter-panel__showing { display: flex; flex-wrap: wrap; align-items: center; gap: var(--nl-space-sm); padding: var(--nl-space-sm) var(--nl-space-md); border-block-start: var(--nl-border-width-default) solid var(--nl-border-subtle); background-color: var(--nl-bg-surface-sunken); }
-.nl-filter-panel__overline { color: var(--nl-text-secondary); font-size: var(--nl-font-size-12); font-weight: var(--nl-font-weight-semibold); line-height: var(--nl-font-line-height-16); letter-spacing: var(--sandbox-overline-tracking); text-transform: uppercase; }
+.nl-filter-panel__overline { color: var(--nl-text-secondary); font-size: var(--nl-font-size-14); font-weight: var(--nl-font-weight-semibold); line-height: var(--nl-font-line-height-20); letter-spacing: var(--sandbox-overline-tracking); text-transform: uppercase; }
 [dir='rtl'] .nl-filter-panel__overline { font-size: var(--nl-font-size-14); line-height: var(--nl-font-line-height-20); letter-spacing: normal; text-transform: none; }
 .nl-filter-panel__chips { display: flex; flex: 1; flex-wrap: wrap; gap: var(--nl-space-xs); }

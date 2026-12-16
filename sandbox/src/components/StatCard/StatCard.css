@@ -94,8 +94,8 @@
 }
 
 .nl-stat-card__trend {
-  font-size: var(--nl-font-size-12);
-  line-height: var(--nl-font-line-height-16);
+  font-size: var(--nl-font-size-14);
+  line-height: var(--nl-font-line-height-20);
 }
 
 .nl-stat-card__trend-label { color: var(--nl-stat-card-trend-label); }

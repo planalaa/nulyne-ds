@@ -51,6 +51,6 @@
   line-height: var(--nl-font-line-height-24);
 }
 
-.nl-status-legend-item__percent { font-family: var(--nl-font-family-poppins); font-size: var(--nl-font-size-13); }
+.nl-status-legend-item__percent { font-family: var(--nl-font-family-poppins); font-size: var(--nl-font-size-14); }
 
 [dir='rtl'] .nl-status-legend-item__percent { font-size: var(--nl-font-size-14); }

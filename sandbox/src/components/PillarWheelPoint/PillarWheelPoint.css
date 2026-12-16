@@ -35,9 +35,9 @@
   border-radius: var(--nl-radius-full);
   color: var(--nl-text-on-primary);
   font-family: var(--nl-font-family-poppins);
-  font-size: var(--nl-font-size-12);
+  font-size: var(--nl-font-size-14);
   font-weight: var(--nl-font-weight-medium);
-  line-height: var(--nl-font-line-height-16);
+  line-height: var(--nl-font-line-height-20);
 }
 
 .nl-pillar-wheel-point--success .nl-pillar-wheel-point__dot { background-color: var(--nl-bg-progress-success); }

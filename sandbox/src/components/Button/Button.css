@@ -51,8 +51,8 @@
   --_pad-end: var(--nl-button-padding-inline-end-sm);
   --_icon-size: var(--nl-button-icon-size-sm);
   block-size: var(--nl-control-height-sm);
-  font-size: var(--nl-font-size-12);
-  line-height: var(--nl-font-line-height-16);
+  font-size: var(--nl-font-size-14);
+  line-height: var(--nl-font-line-height-20);
 }
 
 .nl-button--lg {

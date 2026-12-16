@@ -15,9 +15,9 @@
 .nl-line-chart__plot,
 .nl-line-chart__labels { position: relative; }
 
-.nl-line-chart__labels { grid-column: 2; block-size: var(--sandbox-line-label-height); }
+.nl-line-chart__labels { grid-column: 2; block-size: calc(var(--nl-space-xs) + var(--sandbox-line-label-height)); }
 
-.nl-line-chart .nl-chart-axis-text { font-size: var(--nl-font-size-11); }
+.nl-line-chart .nl-chart-axis-text { font-size: var(--nl-font-size-14); }
 [dir='rtl'] .nl-line-chart .nl-chart-axis-text--label { font-size: var(--nl-font-size-14); }
 
 .nl-line-chart__tick {
@@ -64,9 +64,9 @@
   transform: translateX(-50%);
   color: var(--nl-text-primary);
   font-family: var(--nl-font-family-poppins);
-  font-size: var(--nl-font-size-10);
+  font-size: var(--nl-font-size-14);
   font-weight: var(--nl-font-weight-medium);
-  line-height: var(--nl-font-line-height-16);
+  line-height: var(--nl-font-line-height-20);
   white-space: nowrap;
 }
 

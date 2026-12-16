@@ -1,0 +1,18 @@
+/* Chart category label: 2 lines, then an ellipsis; the full name is in a Tooltip. Tokens only. */
+.nl-clamped-label {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+}
+
+.nl-clamped-label[tabindex] { border-radius: var(--nl-radius-xs); cursor: default; }
+
+.nl-clamped-label:focus-visible {
+  outline: var(--sandbox-focus-gap) solid var(--nl-border-focus);
+  outline-offset: var(--sandbox-focus-gap);
+}

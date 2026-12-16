@@ -12,7 +12,7 @@
 .nl-detail-item__value,
 .nl-detail-item__note { margin: 0; }
 
-.nl-detail-item__label { color: var(--nl-text-secondary); font-size: var(--nl-font-size-12); line-height: var(--nl-font-line-height-16); }
+.nl-detail-item__label { color: var(--nl-text-secondary); font-size: var(--nl-font-size-14); line-height: var(--nl-font-line-height-20); }
 .nl-detail-item__value { color: var(--nl-text-primary); font-size: var(--nl-font-size-14); font-weight: var(--nl-font-weight-medium); line-height: var(--nl-font-line-height-20); }
 
 .nl-detail-item--inline { flex-direction: row; align-items: center; gap: var(--nl-space-lg); padding-block: var(--nl-space-sm); }
@@ -28,13 +28,13 @@
 .nl-detail-item--highlight { padding-inline: var(--nl-space-sm); }
 .nl-detail-item--divided { border-block-end: var(--nl-border-width-default) solid var(--nl-border-subtle); }
 .nl-detail-item--highlight .nl-detail-item__value { flex: 1; font-weight: var(--nl-font-weight-medium); }
-.nl-detail-item__note { color: var(--nl-text-link); font-size: var(--nl-font-size-13); font-weight: var(--nl-font-weight-medium); line-height: var(--nl-font-line-height-20); }
+.nl-detail-item__note { color: var(--nl-text-link); font-size: var(--nl-font-size-14); font-weight: var(--nl-font-weight-medium); line-height: var(--nl-font-line-height-20); }
 
 .nl-detail-item__score-row,
 .nl-detail-item__text-badge { display: flex; flex-wrap: wrap; align-items: center; gap: var(--nl-space-xs); }
 .nl-detail-item__score-row { align-items: baseline; font-family: var(--nl-font-family-poppins); }
 .nl-detail-item__score { font-size: var(--nl-font-size-24); font-weight: var(--nl-font-weight-semibold); line-height: var(--nl-font-line-height-32); }
-.nl-detail-item__score-max { color: var(--nl-text-secondary); font-size: var(--nl-font-size-13); font-weight: var(--nl-font-weight-regular); }
+.nl-detail-item__score-max { color: var(--nl-text-secondary); font-size: var(--nl-font-size-14); font-weight: var(--nl-font-weight-regular); }
 
 /* RTL: Arabic text is never below 14px (handoff §3). */
 [dir='rtl'] .nl-detail-item__label,

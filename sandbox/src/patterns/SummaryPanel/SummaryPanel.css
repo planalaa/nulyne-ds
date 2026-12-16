@@ -4,7 +4,7 @@
 .nl-summary-panel__header { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--nl-space-md); }
 .nl-summary-panel__title-block { display: flex; flex-direction: column; gap: var(--nl-space-3xs); min-inline-size: 0; }
 .nl-summary-panel__title { margin: 0; color: var(--nl-text-primary); font-size: var(--nl-font-size-16); font-weight: var(--nl-font-weight-medium); line-height: var(--nl-font-line-height-24); }
-.nl-summary-panel__description { margin: 0; color: var(--nl-text-secondary); font-size: var(--nl-font-size-13); line-height: var(--nl-font-line-height-20); }
+.nl-summary-panel__description { margin: 0; color: var(--nl-text-secondary); font-size: var(--nl-font-size-14); line-height: var(--nl-font-line-height-20); }
 [dir='rtl'] .nl-summary-panel__description { font-size: var(--nl-font-size-14); }
 .nl-summary-panel__body { display: flex; flex-direction: column; gap: var(--nl-space-sm); }
 .nl-summary-panel__value { margin: 0; color: var(--nl-text-primary); font-family: var(--nl-font-family-poppins); font-size: var(--nl-font-size-48); font-weight: var(--nl-font-weight-semibold); line-height: var(--nl-font-line-height-60); }

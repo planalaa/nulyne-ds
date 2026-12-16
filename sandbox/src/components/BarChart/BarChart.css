@@ -40,7 +40,7 @@
   inset-inline-end: 0;
   color: var(--nl-text-success);
   font-family: var(--nl-font-family-poppins);
-  font-size: var(--nl-font-size-13);
+  font-size: var(--nl-font-size-14);
   line-height: var(--nl-font-line-height-20);
 }
 
@@ -56,6 +56,8 @@
   grid-auto-flow: column;
   column-gap: var(--nl-space-xs);
 }
+
+.nl-bar-chart--series :is(.nl-bar-chart__groups, .nl-bar-chart__labels) { column-gap: 0; }
 
 .nl-bar-chart__groups { position: absolute; inset: 0; }
 
@@ -80,6 +82,8 @@
 .nl-bar-chart__column .nl-bar-chart-column__area { block-size: 100%; }
 
 .nl-bar-chart__labels { grid-column: 2; padding-block-start: var(--nl-space-xs); text-align: center; }
-.nl-bar-chart--status .nl-bar-chart__label { color: var(--nl-text-secondary); font-size: var(--nl-font-size-13); line-height: var(--nl-font-line-height-20); }
+.nl-bar-chart__label-cell { min-inline-size: 0; }
+.nl-bar-chart--status .nl-bar-chart__label { color: var(--nl-text-secondary); font-size: var(--nl-font-size-14); line-height: var(--nl-font-line-height-20); }
 .nl-bar-chart__label--muted { color: var(--nl-text-disabled); }
-[dir='rtl'] .nl-bar-chart--status .nl-bar-chart__label { font-size: var(--nl-font-size-14); }
+[dir='rtl'] .nl-bar-chart__label-cell { min-inline-size: 0; }
+.nl-bar-chart--status .nl-bar-chart__label { font-size: var(--nl-font-size-14); }

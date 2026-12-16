@@ -6,8 +6,8 @@
 .nl-chart-axis-text {
   color: var(--nl-chart-axis);
   font-family: var(--nl-font-family-poppins);
-  font-size: var(--nl-font-size-12);
-  line-height: var(--nl-font-line-height-16);
+  font-size: var(--nl-font-size-14);
+  line-height: var(--nl-font-line-height-20);
 }
 
 [dir='rtl'] .nl-chart-axis-text--label {
