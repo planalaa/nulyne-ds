@@ -222,7 +222,7 @@
    * Page background behind content.
    * Light: gray/25 · Dark: primary/900
    */
-  --nl-bg-page: var(--nl-color-gray-25);
+  --nl-bg-page: var(--nl-color-gray-50);
   /**
    * Cards, panels, inputs, tables.
    * Light: gray/0 · Dark: primary/800
@@ -237,12 +237,12 @@
    * Recessed areas: table headers, wells.
    * Light: gray/50 · Dark: primary/1000
    */
-  --nl-bg-surface-sunken: var(--nl-color-gray-50);
+  --nl-bg-surface-sunken: var(--nl-color-gray-75);
   /**
    * Neutral hover on rows, menu items, outline buttons.
    * Light: gray/25 · Dark: primary/700
    */
-  --nl-bg-hover: var(--nl-color-gray-25);
+  --nl-bg-hover: var(--nl-color-gray-75);
   /**
    * Selected rows, active menu items.
    * Light: secondary/a12 · Dark: secondary/a20
@@ -576,12 +576,12 @@
    * Table and list dividers.
    * Light: gray/75 · Dark: primary/700
    */
-  --nl-border-subtle: var(--nl-color-gray-75);
+  --nl-border-subtle: var(--nl-color-gray-150);
   /**
    * Cards and containers (Insights #CCCCCC).
    * Light: gray/200 · Dark: primary/500
    */
-  --nl-border-default: var(--nl-color-gray-200);
+  --nl-border-default: var(--nl-color-gray-300);
   /**
    * Inputs, checkboxes, radios: 3:1 boundary. Replaces #D9D9D9 (1.4:1) with the nearest grey that passes.
    * Light: gray/400 · Dark: primary/400

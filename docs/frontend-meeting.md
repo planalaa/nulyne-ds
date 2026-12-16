@@ -49,6 +49,8 @@ Everything in audit group (c) "Needs Ahmed and Hani", plus F113. Each line: the 
 - F71 sizes with no token (list in the audit and `sandbox/src/no-token.css`) → add component size tokens.
 - **F64 role tokens used in the wrong property (22 layers, 13 Dec).** Fills that bind `icon/*`, `border/*` or `text/*`, and strokes that bind `bg/surface`. No existing token has the same Light + Dark value, and the nearest ones differ visibly (ΔE 3.5–16.6), so nothing was rebound. Decide: add same-value tokens (e.g. `bg/statusOffline`, `bg/rail`, `border/surfaceRing`) or accept the nearest:
 
+  **Note (16 Dec):** the Light values of `border/subtle`, `border/default` and `bg/hover` changed after this was measured (now #D9D9D9, #B3B3B3, #F0F0F0). Re-measure the ring, rail-line and AlertItem-divider rows before deciding.
+
   | Layer(s) | Now (Light / Dark) | Nearest existing | ΔE |
   |---|---|---|---|
   | AvatarStatus offline dot `63:37` fill | `icon/subtle` #6C7B90 / #98A6B9 | `bg/toggleOff` #808080 / #6C7B90 | 16.6 |
