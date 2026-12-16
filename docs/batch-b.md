@@ -49,7 +49,7 @@ __nlApply(meta);
 - **Story files export only stories.** Shared samples go in `*.preview.tsx`, because Storybook's test add-on treats every export as a story.
 
 ## Known a11y findings (`sandbox/.storybook/a11y-known.json`)
-- **Format:** `component → { axeRule: reference }`. The reference is an F-number (audit), a `#26 row N` (open-questions), or `accepted: … (date)`. The build fails on an entry without one, or for a component with no stories.
+- **Format:** `component → { axeRule: reference }`. The reference is an F-number (audit), a `#26 row N` (open-questions), `F<n>: #26 · introduced <date> by …`, or `accepted: … (date)`; separate several with `;`. The build fails on an entry without one, or for a component with no stories.
 - **The list may only shrink.** When a token or component fix lands, its entry is removed in the same PR. A new entry needs Alaa's OK and a reference first, as F179 got on 15 Dec.
 
 ## npm scripts (added or changed)

@@ -3,9 +3,9 @@
 figma: {"file":"RngKUPOsHTpz8bVBrAzQ7M","container":"148:17","name":"Pagination · docs","page":"Pagination","url":"https://www.figma.com/design/RngKUPOsHTpz8bVBrAzQ7M/?node-id=148-17"}
 covers: [{"set":"Pagination","id":"147:94"},{"set":"PaginationItem","id":"147:63","section":"PaginationItem · covered here"}]
 status: "stable"
-exported: "2026-12-15"
-source-hash: "sha256:e5dfd170c26eb732"
-body-hash: "sha256:23bcc5a25a875389"
+exported: "2026-12-16"
+source-hash: "sha256:9ad9d4c267ce31f0"
+body-hash: "sha256:202fd7f1c471410b"
 lint: []
 ---
 ## Overview
@@ -26,7 +26,7 @@ Rules: always show the current page as selected · disable Previous on page 1 an
 | Hover | — | bg.surfaceSunken | Added (Alaa). |
 | Disabled ends | — | state=disabled (text.disabled) for Previous / Next | Added (Alaa). |
 | Ellipsis | — | "…" middle item | Added for long lists (Alaa). |
-| Border | #ECF3FB | border.subtle #F0F0F0 | Kept light as Insights (Alaa); #ECF3FB was merged into border.subtle. |
+| Border | #ECF3FB | border.subtle #D9D9D9 | Kept light as Insights (Alaa); #ECF3FB was merged into border.subtle. |
 | Height and text | 34, padding 12 / 6, 13 Regular #212B37 | control.height.md 36, padding space.sm, body.md 14, text.primary | Shared height token; nearest text style. |
 | Focus, RTL | — | focus.ring · dir=rtl | Added for keyboard and Arabic. |
 

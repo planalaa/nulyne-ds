@@ -37,7 +37,7 @@ Story files are plain CSF (`const meta = preview.meta({ title, component })`). A
 `npm run build` fails if:
 - a story file has no top-level `const meta = preview.meta(`;
 - its set isn't a Figma set;
-- a known-list entry has no reference (F-number, `#26 row N`, or `accepted: … (date)`).
+- a known-list entry has no reference (F-number, `#26 row N`, `F<n>: #26 · introduced <date> by …`, or `accepted: … (date)`).
 
 The known list only shrinks. Details: `docs/batch-b.md`.
 

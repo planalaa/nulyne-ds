@@ -3,9 +3,9 @@
 figma: {"file":"RngKUPOsHTpz8bVBrAzQ7M","container":"414:4544","name":"AppShell · docs","page":"AppShell","url":"https://www.figma.com/design/RngKUPOsHTpz8bVBrAzQ7M/?node-id=414-4544"}
 covers: [{"set":"AppShell","id":"370:253"}]
 status: "stable"
-exported: "2026-12-15"
-source-hash: "sha256:6bde660c6521a1c2"
-body-hash: "sha256:c77234a7528a5961"
+exported: "2026-12-16"
+source-hash: "sha256:01afbc834241d9c3"
+body-hash: "sha256:a6b818d149cc906d"
 lint: []
 ---
 ## Overview
@@ -28,7 +28,7 @@ Code: &lt;AppShell sidebar={&lt;Sidebar/&gt;} topBar={&lt;TopBar/&gt;}&gt;{page}
 | Content width | 1388 | 1392 | Follows from the 40 padding. |
 | Column layout | Free widths (329, 447, 682, 437/927, 794/570) | 12-column grid spans | Insights widths already sit within 10px of the grid (decided 18 Nov). |
 | TopBar height | 77 | 76 (TopBar component) | Padding space.md + 44 content. |
-| Page background | #FBFCFD | bg.page (#FAFAFA) | Page backgrounds consolidated (approved 11 Nov). |
+| Page background | #FBFCFD | bg.page (#F5F5F5) | Page backgrounds consolidated (approved 11 Nov). |
 | Grid style | — | grid/desktop keeps its 32 margin | The style is for screens without the AppShell; inside it, the content padding applies. |
 
 ## Anatomy
