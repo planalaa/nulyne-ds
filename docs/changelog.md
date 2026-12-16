@@ -2,6 +2,11 @@
 
 The design system's own version history is the Figma **Changelog** page (semantic versions; current v0.6). This file records what changed in this repo (tokens, code, docs), newest first. Each entry names its PR.
 
+## 16 Dec 2026 — Token sync: background option F, Light only (branch `sync/tokens-2026-12-16`)
+- **Tokens (Light):** `bg/page` gray/25 → gray/50 · `bg/surfaceSunken` gray/50 → gray/75 · `bg/hover` gray/25 → gray/75 · `border/subtle` gray/75 → gray/150 · `border/default` gray/200 → gray/300. Dark, Primitives and Component tokens unchanged (467 variables compared).
+- **By decision:** a hovered table row now has the same colour as the table header (`bg/hover` = `bg/surfaceSunken`).
+- **Contrast:** 3 new Light findings (F180–F182), none in Dark; #26 ratios updated. Also recorded: F183 (table hover colours one cell) and F184 (Figma texts with the old values).
+
 ## 15 Dec 2026 — Batch A: placeholder data on the public site (PR #6)
 - About 107 display-text replacements in 22 sandbox files: organisation names (Ministry of Sport, PlanA Agency, NOMA, CDO Office) → "Organisation A" / "Platform A" / "Digital Office"; sports-sector strategy text → neutral service text; 14 person names → an invented cast with matching example.com addresses and initials. Product copy and code names (keys, prop values, story IDs) are unchanged. Table: `docs/placeholder-data.md`.
 

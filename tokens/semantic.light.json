@@ -2,7 +2,7 @@
   "bg": {
     "page": {
       "$type": "color",
-      "$value": "{color.gray.25}",
+      "$value": "{color.gray.50}",
       "$description": "Page background behind content.\nLight: gray/25 · Dark: primary/900",
       "$extensions": {
         "com.figma": {
@@ -59,7 +59,7 @@
     },
     "surfaceSunken": {
       "$type": "color",
-      "$value": "{color.gray.50}",
+      "$value": "{color.gray.75}",
       "$description": "Recessed areas: table headers, wells.\nLight: gray/50 · Dark: primary/1000",
       "$extensions": {
         "com.figma": {
@@ -78,7 +78,7 @@
     },
     "hover": {
       "$type": "color",
-      "$value": "{color.gray.25}",
+      "$value": "{color.gray.75}",
       "$description": "Neutral hover on rows, menu items, outline buttons.\nLight: gray/25 · Dark: primary/700",
       "$extensions": {
         "com.figma": {
@@ -1857,7 +1857,7 @@
   "border": {
     "subtle": {
       "$type": "color",
-      "$value": "{color.gray.75}",
+      "$value": "{color.gray.150}",
       "$description": "Table and list dividers.\nLight: gray/75 · Dark: primary/700",
       "$extensions": {
         "com.figma": {
@@ -1875,7 +1875,7 @@
     },
     "default": {
       "$type": "color",
-      "$value": "{color.gray.200}",
+      "$value": "{color.gray.300}",
       "$description": "Cards and containers (Insights #CCCCCC).\nLight: gray/200 · Dark: primary/500",
       "$extensions": {
         "com.figma": {
