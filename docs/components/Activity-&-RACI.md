@@ -3,9 +3,9 @@
 figma: {"file":"RngKUPOsHTpz8bVBrAzQ7M","container":"252:32","name":"Activity & RACI · docs","page":"Activity & RACI","url":"https://www.figma.com/design/RngKUPOsHTpz8bVBrAzQ7M/?node-id=252-32"}
 covers: [{"set":"FactCard","id":"251:83","section":"FactCard · covered here"},{"set":"RaciCell","id":"251:108","section":"RaciCell · covered here"},{"set":"ActivityItem","id":"251:33","section":"ActivityItem · covered here"},{"set":"MetricCard","id":"251:74","section":"MetricCard · covered here"},{"set":"BarListItem","id":"251:100","section":"BarListItem · covered here"},{"set":"RaciRow","id":"251:169","section":"RaciRow · covered here"}]
 status: "stable"
-exported: "2026-12-15"
-source-hash: "sha256:2add17e7560b1cec"
-body-hash: "sha256:69fe80375175d48c"
+exported: "2026-12-16"
+source-hash: "sha256:ce14444f7d565dcf"
+body-hash: "sha256:fc0c6da2b178c4dd"
 lint: []
 ---
 ## Overview
@@ -25,7 +25,7 @@ Code: activity = &lt;ol&gt; of &lt;li&gt;, time in &lt;time&gt;; RACI = a real &
 | Area | Strategy | NuLyne v1 | Why |
 |---|---|---|---|
 | Borders / radius | #E5E7EB · #E2E2E2, radius 6 / 8 | border.subtle, radius.md (rows radius.sm) | Tokens. |
-| Meta / RACI letters | #069ABD 14 SemiBold · 11 SemiBold | text.link · bodyStrong.md / title.xs | #069ABD is not a text token; 11 is below the Arabic minimum. |
+| Meta / RACI letters | #069ABD 14 SemiBold · 11 SemiBold | text.link · bodyStrong.md / title.xs | #069ABD is not a text token; 11 is below the 14px minimum. |
 | Grey text | #808080 · #6C7B98 | text.secondary | AA. |
 | Metric value | 22 SemiBold #D97706 | title.lg (20 SemiBold), tone text.success · warning · error · info | Type scale; tone tokens. |
 | RACI marks | text "✓" and "—" (the ✓ glyph did not render) | RaciCell: check icon.link · minus icon.disabled | Icons render everywhere and carry hidden text. |

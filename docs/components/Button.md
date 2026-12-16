@@ -3,9 +3,9 @@
 figma: {"file":"RngKUPOsHTpz8bVBrAzQ7M","container":"80:931","name":"Button · docs","page":"Button","url":"https://www.figma.com/design/RngKUPOsHTpz8bVBrAzQ7M/?node-id=80-931"}
 covers: [{"set":"Button","id":"51:980"},{"set":"IconButton","id":"51:1581","section":"IconButton · covered here"}]
 status: "stable"
-exported: "2026-12-15"
-source-hash: "sha256:0a291d78dc0869cf"
-body-hash: "sha256:6c5147c430112913"
+exported: "2026-12-16"
+source-hash: "sha256:ec1877130f29fce3"
+body-hash: "sha256:f8559cdd548f3cb7"
 lint: ["held: disabled: code uses isDisabled; name held for front-end (F178)"]
 ---
 ## Overview
@@ -37,7 +37,7 @@ size
 
 | size | Height (control.height) | Padding start / end | Text style | Icon (Button / IconButton) | Old kit |
 |---|---|---|---|---|---|
-| sm | 32 | 8 · start / end | body.xs 12/16 | 16 / 16 | Small, XSmall (26 → 32) |
+| sm | 32 | 8 · start / end | body.xs 14/20 | 16 / 16 | Small, XSmall (26 → 32) |
 | md (default) | 36 | 12 · start / end | body.md 14/20 | 20 / 20 | Medium (text was 12) |
 | lg | 40 | 12 · start / end | body.lg 16/24 | 20 / 24 | Large |
 

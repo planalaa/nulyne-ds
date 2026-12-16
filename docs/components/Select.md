@@ -4,8 +4,8 @@ figma: {"file":"RngKUPOsHTpz8bVBrAzQ7M","container":"90:155","name":"Select · d
 covers: [{"set":"Select","id":"88:364"},{"set":"MenuItem","id":"89:322","section":"MenuItem · covered here"},{"set":"Menu","id":"89:399","section":"Menu · covered here"}]
 status: "stable"
 exported: "2026-12-16"
-source-hash: "sha256:7fba1f7f7dc51cfc"
-body-hash: "sha256:42feff5b1b3ac55c"
+source-hash: "sha256:4da0625d485922f0"
+body-hash: "sha256:1fafaf6a2d0d2b69"
 lint: []
 ---
 ## Overview
@@ -18,7 +18,7 @@ Select = the TextInput field with chevron-down (the old kit Dropdown also reuses
 
 Menu = the dropdown panel, as the Insights filter menu: bg.surface, border.subtle, radius.md, elevation/1. Sections divided by border.subtle: header (search = TextInput default type with clear) · actions (multi only: Select all / Clear) · list. selection: single · multi. Max height about 320, then the list scrolls.
 
-MenuItem = one option. size sm for select / filter lists (Insights: 12 Medium, min 32, radius.sm; Arabic 14) · size md for action menus (old kit: 16 Medium, min 40, radius.md). type default (optional icon) · dot; isCheckbox for multi-select; states default · hover · selected · disabled. 22 Nov: rows are full width (no inset radius), padding space.sm; single-select selected row = bg.unread + 2px border.info on the start edge + label text.onPrimarySubtle + check (icon.link), as Insights and TreeItem. Checkbox lists keep the checkbox only. Optional leadingText (e.g. language code EN) before the label; Menu hasTitle adds a header (“Select Language”, bodyStrong.xs text.secondary, divider).
+MenuItem = one option. size sm for select / filter lists (Insights 12 Medium, now 14; min 32, radius.sm) · size md for action menus (old kit: 16 Medium, min 40, radius.md). type default (optional icon) · dot; isCheckbox for multi-select; states default · hover · selected · disabled. 22 Nov: rows are full width (no inset radius), padding space.sm; single-select selected row = bg.unread + 2px border.info on the start edge + label text.onPrimarySubtle + check (icon.link), as Insights and TreeItem. Checkbox lists keep the checkbox only. Optional leadingText (e.g. language code EN) before the label; Menu hasTitle adds a header (“Select Language”, bodyStrong.xs text.secondary, divider).
 
 Rules: use Select for 5+ options (Radio for 2–4) · add the search header when the list has more than ~10 options · multi-select adds Select all / Clear · single select closes on pick and shows the value; multi-select stays open and shows "3 selected" · selected = check + text.link, never colour alone · keyboard: ↑ ↓ to move, Enter to pick, Esc to close, type to jump.
 
@@ -30,12 +30,12 @@ Rules: use Select for 5+ options (Radio for 2–4) · add the search header when
 | Field value colour | Insights cyan #069ABD | text.primary | Matches TextInput; cyan is kept for links and the selected item in the list. |
 | Menu border | #E2E8F0 (old kit) / #F0F0F0 (Insights) | border.subtle #D9D9D9 | One token: follows border.subtle (gray/150, #D9D9D9) by decision 16 Dec. |
 | Menu shadow | old kit 2-layer; Insights y4 blur 4 at 5% | elevation/1 | Insights is the live product; elevation/1 is the nearest light shadow. |
-| Item text | Old kit 16 Medium #475569; Insights lists 12 Medium #4D4D4D (34px rows) | size sm: bodyStrong.xs 12, min 32 · size md: bodyStrong.lg 16, min 40 | Insights lists → sm (34 → 32 token); old kit / action menus → md. Arabic stays 14. |
+| Item text | Old kit 16 Medium #475569; Insights lists 12 Medium #4D4D4D (34px rows) | size sm: bodyStrong.xs 14, min 32 · size md: bodyStrong.lg 16, min 40 | Insights lists → sm (34 → 32 token); old kit / action menus → md. 14 in both languages (16 Dec). |
 | Search | Old kit: grey search row with filter icon; Insights: a real Input (grey icon box, clear x) in a header | TextInput (default type) in the Menu header, padding space.sm, divider | Follows Insights; the MenuItem search type was removed. |
 | Trailing text | #94A3B8 14 | text.secondary #666666, body.md 14 | WCAG AA (2.6 → 5.7:1). |
 | Selected item | not in the old kit; Insights shows it in cyan | text.link + check icon (multi: checked checkbox) | Needed for single select; check so it is not colour alone. |
 | Disabled item | — | text.disabled / icon.disabled | Added: some options are unavailable by role. |
-| Description line | Insights menus (12px) | body.xs, text.secondary (Arabic 14) | From Insights. |
+| Description line | Insights menus (12px) | body.xs, text.secondary | From Insights. |
 | Multi-select value | — | "3 selected" text | Added; chips wait for a Tag component. |
 | Arabic / RTL | — | dir=rtl variants for all three | Added for Arabic support. |
 | Select all / Clear | Insights multi-select menus | Button secondary sm + Button neutral sm | "Clear" is grey-filled in Insights; there is no grey Button, so neutral (outline) is used. |
@@ -63,7 +63,7 @@ Menu
 MenuItem  
 8  Container: min height menuItem.minHeight.sm 32 (md 40), padding space.xs, radius.sm (md: radius.md); hover bg.surfaceSunken  
 9  Leading: checkbox (multi) · icon menuItem.iconSize.sm 16 / md 20 · dot 8  
-10 Label bodyStrong.xs 12 (md: bodyStrong.lg 16) + optional description body.xs  
+10 Label bodyStrong.xs 14 (md: bodyStrong.lg 16) + optional description body.xs  
 11 Trailing text (optional) · check icon when selected
 
 ## Properties
@@ -138,7 +138,7 @@ Don't list every selected value in the field. It truncates, so users can't tell 
 
 ## MenuItem
 
-MenuItem: covered by this container (it has no docs container of its own). One option inside a Menu. size: sm = select / filter lists, as Insights (12 Medium, min height 32, radius.sm, gap space.sm; Arabic 14) · md = action menus, as the old kit (16 Medium, min height 40, radius.md). type: default…  
+MenuItem: covered by this container (it has no docs container of its own). One option inside a Menu. size: sm = select / filter lists, as Insights (12 Medium, now 14; min height 32, radius.sm, gap space.sm) · md = action menus, as the old kit (16 Medium, min height 40, radius.md). type: default…  
 Code: &lt;MenuItem label description hasDescription trailingText hasTrailingText leadingIcon hasLeadingIcon leadingText /&gt;  
 RTL: trailingText keeps the English style (font/body/md) because it is Latin only: shortcuts and counts (F2).
 

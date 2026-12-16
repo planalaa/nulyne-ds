@@ -3,9 +3,9 @@
 figma: {"file":"RngKUPOsHTpz8bVBrAzQ7M","container":"214:23","name":"Top bar · docs","page":"Top bar","url":"https://www.figma.com/design/RngKUPOsHTpz8bVBrAzQ7M/?node-id=214-23"}
 covers: [{"set":"CountBadge","id":"213:7","section":"CountBadge · covered here"},{"set":"NotificationItem","id":"219:375","section":"NotificationItem · covered here"},{"set":"TopBar","id":"213:67","via":"docs-map"}]
 status: "stable"
-exported: "2026-12-15"
-source-hash: "sha256:592554b744499f84"
-body-hash: "sha256:b4ba86fbcea059f1"
+exported: "2026-12-16"
+source-hash: "sha256:d19fc04403be0af0"
+body-hash: "sha256:b0bc614a13d803cc"
 lint: []
 ---
 ## Overview
@@ -28,7 +28,7 @@ Code: &lt;header role="banner"&gt;; every icon button has aria-label ("Notificat
 | Shadow | 0 4 16 / 6% | elevation/header (new, same values) | Exact match (Alaa, 12 Nov). |
 | Padding | 16 · 40 end · 32 start | space.md · start space.xl (32) · end topBar.paddingInlineEnd (40, new) | As Insights (Alaa, 12 Nov); 40 is not on the semantic scale, so a component token. |
 | Icon buttons | 36, borders #CDCDCD / #BFBFBF | IconButton neutral md (border.default) | Existing variant; one border colour. |
-| Unread badge | 15 circle #DC2626, count | CountBadge (new): bg.error, label.xs, min 16, white ring | Reusable on any icon; ring keeps it readable on the button. |
+| Unread badge | 15 circle #DC2626, count | CountBadge (new): bg.error, label.xs, min 20 × 20, white ring | Reusable on any icon; ring keeps it readable on the button. |
 | Language switch | on some screens only | hasLanguageSwitch, on by default | Alaa, 12 Nov: keep it. |
 | User name | 14 SemiBold | title.xs (14 SemiBold) | Exact match. |
 | Badge position | inside the bell button, top-end (x16 · y5), 14.5 | CountBadge 16, inside the button, top-end (x16 · y5; RTL x4) | As Insights (Alaa, 12 Nov). |
@@ -77,7 +77,7 @@ Don't use the title for greetings or marketing text. The page name disappears an
 
 ## CountBadge
 
-CountBadge: covered by this container (it has no docs container of its own). Unread count on an icon (notifications). bg.error, label.xs text.onPrimary, min 16, radius.full; shows "9+" above 9; type=dot when there is no number. Code: visually hidden text "4 unread notifications".  
+CountBadge: covered by this container (it has no docs container of its own). Unread count on an icon (notifications). bg.error, label.xs text.onPrimary, min 20 × 20, radius.full; shows "9+" above 9; type=dot when there is no number. Code: visually hidden text "4 unread notifications".  
 Code: &lt;CountBadge count type /&gt;
 
 ## NotificationItem

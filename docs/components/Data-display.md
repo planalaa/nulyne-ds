@@ -3,9 +3,9 @@
 figma: {"file":"RngKUPOsHTpz8bVBrAzQ7M","container":"145:119","name":"Data display · docs","page":"Data display","url":"https://www.figma.com/design/RngKUPOsHTpz8bVBrAzQ7M/?node-id=145-119"}
 covers: [{"set":"StatCard","id":"142:135","section":"StatCard · covered here"},{"set":"ScoreCard","id":"142:237","section":"ScoreCard · covered here"},{"set":"ChartLegendItem","id":"144:167","section":"ChartLegendItem · covered here"},{"set":"ChartCard","id":"144:256","section":"ChartCard · covered here"},{"set":"FeaturedIcon","id":"142:104","section":"FeaturedIcon · covered here"},{"set":"BarChart","id":"1682:892","section":"BarChart · covered here"},{"set":"RadarChart","id":"1682:969","section":"RadarChart · covered here"},{"set":"PieChart","id":"144:130","section":"PieChart · covered here"},{"set":"LineChart","id":"690:742","section":"LineChart · covered here"}]
 status: "stable"
-exported: "2026-12-15"
-source-hash: "sha256:ce70f08fa47c9f05"
-body-hash: "sha256:e04d9c9202d57167"
+exported: "2026-12-16"
+source-hash: "sha256:811af56a1415f9f3"
+body-hash: "sha256:eebaa6f76d7a4d62"
 lint: []
 ---
 ## Overview
@@ -127,7 +127,7 @@ Code: &lt;ScoreCard title tone isSelected score progress level /&gt;
 
 ## ChartLegendItem
 
-ChartLegendItem: covered by this container (it has no docs container of its own). Legend entry: 10px swatch (chart.series.n, radius.xs) + label body.xs text.secondary (Arabic 14). Insights "Current Level / Target Level".  
+ChartLegendItem: covered by this container (it has no docs container of its own). Legend entry: 10px swatch (chart.series.n, radius.xs) + label body.xs text.secondary. Insights "Current Level / Target Level".  
 Code: &lt;ChartLegendItem label series /&gt;
 
 ## ChartCard
