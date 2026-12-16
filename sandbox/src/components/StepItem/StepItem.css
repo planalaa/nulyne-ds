@@ -82,11 +82,11 @@
 
 .nl-step-item__description {
   color: var(--nl-text-secondary);
-  font-size: var(--nl-font-size-12);
-  line-height: var(--nl-font-line-height-16);
+  font-size: var(--nl-font-size-14);
+  line-height: var(--nl-font-line-height-20);
 }
 
-/* RTL: Arabic text is never below 14px (handoff §3); Figma uses 12/16 (audit F72). */
+/* RTL: Arabic text is never below 14px (handoff §3). */
 [dir='rtl'] .nl-step-item__description {
   font-size: var(--nl-font-size-14);
   line-height: var(--nl-font-line-height-20);

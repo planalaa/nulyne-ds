@@ -17,11 +17,11 @@
 }
 
 .nl-bullet-item--sm {
-  --_line: var(--nl-font-line-height-16);
-  font-size: var(--nl-font-size-12);
+  --_line: var(--nl-font-line-height-20);
+  font-size: var(--nl-font-size-14);
 }
 
-/* RTL: Arabic text is never below 14px (handoff §3), so sm is 14/20 too. Figma sm uses 12/16 (audit F72). */
+/* RTL: Arabic text is never below 14px (handoff §3), so sm is 14/20 too. */
 [dir='rtl'] .nl-bullet-item {
   --_line: var(--nl-font-line-height-20);
   font-family: var(--nl-font-family-ibm-plex-sans-arabic);

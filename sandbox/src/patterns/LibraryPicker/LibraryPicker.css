@@ -4,7 +4,7 @@
 .nl-library-picker__description { margin: 0; color: var(--nl-text-secondary); font-size: var(--nl-font-size-14); line-height: var(--nl-font-line-height-20); }
 .nl-library-picker__search { display: flex; flex-wrap: wrap; gap: var(--nl-space-sm); }
 .nl-library-picker__input { flex: 1; min-inline-size: var(--sandbox-library-search-min); }
-.nl-library-picker__status { margin: 0; color: var(--nl-text-secondary); font-size: var(--nl-font-size-13); line-height: var(--nl-font-line-height-20); }
+.nl-library-picker__status { margin: 0; color: var(--nl-text-secondary); font-size: var(--nl-font-size-14); line-height: var(--nl-font-line-height-20); }
 [dir='rtl'] .nl-library-picker__status { font-size: var(--nl-font-size-14); }
 .nl-library-picker__list { display: flex; flex-direction: column; gap: var(--nl-space-md); max-block-size: var(--sandbox-library-list-height); overflow-y: auto; }
 .nl-library-picker__list > ul, .nl-library-picker__items { display: flex; flex-direction: column; gap: var(--nl-space-xs); margin: 0; padding: 0; list-style: none; }

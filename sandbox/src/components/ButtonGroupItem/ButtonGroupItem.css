@@ -49,8 +49,8 @@
   block-size: var(--nl-control-height-sm);
   padding-inline-start: var(--nl-button-padding-inline-start-sm);
   padding-inline-end: var(--nl-button-padding-inline-end-sm);
-  font-size: var(--nl-font-size-12);
-  line-height: var(--nl-font-line-height-16);
+  font-size: var(--nl-font-size-14);
+  line-height: var(--nl-font-line-height-20);
 }
 
 .nl-button-group-item--lg {

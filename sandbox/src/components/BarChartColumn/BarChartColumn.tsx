@@ -1,4 +1,5 @@
 import type { HTMLAttributes, ReactNode } from 'react';
+import { ClampedLabel } from '../shared/ClampedLabel';
 import { cx } from '../shared/cx';
 import type { BarChartColumnVariantProps } from './BarChartColumn.variants';
 import './BarChartColumn.css';
@@ -8,8 +9,8 @@ export interface BarChartColumnProps extends HTMLAttributes<HTMLDivElement> {
   value: number;
   /** Figma `hasValue` + `value` / `valueAr`: the text above the bar, e.g. "86%". */
   valueLabel?: ReactNode;
-  /** Figma `label` / `labelAr`: the category under the bar. */
-  label?: ReactNode;
+  /** Figma `label` / `labelAr`: the category under the bar. Max 2 lines; a cut label shows its full name in a Tooltip (16 Dec). */
+  label?: string;
   /** Figma `tone`. */
   tone?: BarChartColumnVariantProps['tone'];
   /** Figma `state=muted`: not in the selected status (status Tabs filter). */
@@ -25,7 +26,7 @@ export function BarChartColumn({ value, valueLabel, label, tone = 'success', isM
         {valueLabel != null && <span className="nl-bar-chart-column__value">{valueLabel}</span>}
         <span className="nl-bar-chart-column__bar" style={{ blockSize: `${v}%` }} />
       </div>
-      {label != null && <span className="nl-bar-chart-column__label nl-chart-axis-text--label">{label}</span>}
+      {label != null && <ClampedLabel text={label} className="nl-bar-chart-column__label nl-chart-axis-text--label" />}
     </div>
   );
 }

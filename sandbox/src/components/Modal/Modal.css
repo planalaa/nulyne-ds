@@ -51,9 +51,9 @@
 
 .nl-modal__overline {
   color: var(--nl-text-secondary);
-  font-size: var(--nl-font-size-12);
+  font-size: var(--nl-font-size-14);
   font-weight: var(--nl-font-weight-semibold);
-  line-height: var(--nl-font-line-height-16);
+  line-height: var(--nl-font-line-height-20);
   letter-spacing: var(--sandbox-overline-tracking);
   text-transform: uppercase;
 }

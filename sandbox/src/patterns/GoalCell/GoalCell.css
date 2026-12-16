@@ -1,4 +1,4 @@
 /* GoalCell — Figma 1741:7. Padding space.sm, font.body.xs text.primary centred, 1px border.subtle between cells. Tokens only. */
-.nl-goal-cell { padding: var(--nl-space-sm); border-block-end: var(--nl-border-width-default) solid var(--nl-border-subtle); color: var(--nl-text-primary); font-family: var(--nl-font-family-poppins); font-size: var(--nl-font-size-12); line-height: var(--nl-font-line-height-16); list-style: none; text-align: center; }
+.nl-goal-cell { padding: var(--nl-space-sm); border-block-end: var(--nl-border-width-default) solid var(--nl-border-subtle); color: var(--nl-text-primary); font-family: var(--nl-font-family-poppins); font-size: var(--nl-font-size-14); line-height: var(--nl-font-line-height-20); list-style: none; text-align: center; }
 .nl-goal-cell:last-child { border-block-end: none; }
 [dir='rtl'] .nl-goal-cell { font-family: var(--nl-font-family-ibm-plex-sans-arabic); font-size: var(--nl-font-size-14); line-height: var(--nl-font-line-height-20); }

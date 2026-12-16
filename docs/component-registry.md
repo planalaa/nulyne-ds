@@ -369,7 +369,7 @@ Padding `space.sm` / `space.lg`, gap `space.sm`, `radius.md`, `elevation/3` (sha
 | Figma property | Kind | Code prop | Type | Default | Notes |
 |---|---|---|---|---|---|
 | count | text | `count` | `number \| string` | — | Numbers above 9 show "9+"; 0 renders nothing (handoff). |
-| type | variant | `type` | `'count' \| 'dot'` | `'count'` | count: min 16 (no token), padding `space.3xs`, `font.label.xs text.onPrimary`; dot 8. `bg.error`, 1.5px `bg.surface` ring (C1-4, no token). |
+| type | variant | `type` | `'count' \| 'dot'` | `'count'` | count: 20 high, min 20 wide (no token, 16 Dec), padding `space.2xs`, `font.label.xs text.onPrimary`; dot 8. `bg.error`, 1.5px `bg.surface` ring (C1-4, no token). |
 
 Accessibility: decorative inside the bell IconButton, whose `aria-label` says the count ("Notifications, 4 unread").
 
@@ -949,7 +949,7 @@ Charts are reference SVG; swap for the chosen library. Each chart is a `figure` 
 
 | Set | Figma property → code prop |
 |---|---|
-| BarChartColumn (1681:800) | value / valueAr → `valueLabel` (+ `value` 0–100 for the height) · label → `label` · hasValue → whether `valueLabel` is given · tone → `tone` · state=muted → `isMuted` |
+| BarChartColumn (1681:800) | value / valueAr → `valueLabel` (+ `value` 0–100 for the height) · label → `label` · hasValue → whether `valueLabel` is given · tone → `tone` · state=muted → `isMuted` · label (string): max 2 lines, then an ellipsis; a cut label is a tab stop with the full name in a Tooltip (16 Dec; same in BarChart `status`) |
 | BarChart (1682:892) | palette → `palette` · hasThreshold + thresholdLabel → `threshold: { value, label }` · (data) `data: { label, values[], tone?, isMuted? }[]`, `series`, `max`, `step`, `format`, `label` |
 | LineChart (690:742) | points → `data.length` (5 or 7) · hasValueLabels → `hasValueLabels` · (data) `data: { label, value }[]`, `min`, `max`, `label`, `valueLabel` |
 | PieChart (144:130) | type → `type` · palette → `palette` · (data) `data: { label, value, tone? }[]`, `label` |

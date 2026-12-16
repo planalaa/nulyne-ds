@@ -57,9 +57,9 @@
   border-radius: var(--nl-radius-sm);
   background-color: var(--nl-bg-unread);
   color: var(--nl-text-on-primary-subtle);
-  font-size: var(--nl-font-size-12);
+  font-size: var(--nl-font-size-14);
   font-weight: var(--nl-font-weight-medium);
-  line-height: var(--nl-font-line-height-16);
+  line-height: var(--nl-font-line-height-20);
   text-align: center;
 }
 

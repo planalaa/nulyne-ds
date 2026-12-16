@@ -79,8 +79,8 @@
 
 .nl-formula-builder__preview-label {
   color: var(--nl-text-secondary);
-  font-size: var(--nl-font-size-12);
-  line-height: var(--nl-font-line-height-16);
+  font-size: var(--nl-font-size-14);
+  line-height: var(--nl-font-line-height-20);
 }
 
 .nl-formula-builder__formula {

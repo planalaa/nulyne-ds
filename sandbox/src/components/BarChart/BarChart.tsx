@@ -2,6 +2,7 @@ import type { HTMLAttributes } from 'react';
 import { BarChartColumn } from '../BarChartColumn';
 import { ChartFigure } from '../shared/ChartFigure';
 import '../shared/ChartFigure.css';
+import { ClampedLabel } from '../shared/ClampedLabel';
 import { cx } from '../shared/cx';
 import type { BarChartVariantProps } from './BarChart.variants';
 import './BarChart.css';
@@ -35,12 +36,12 @@ export function BarChart({ label, palette = 'status', data, series = [], max = p
   const pct = (v: number) => `${(Math.max(0, Math.min(max, v)) / max) * 100}%`;
   const headers = [categoryLabel ?? label, ...(palette === 'series' ? series : [valueLabel ?? label])];
   return (
-    <ChartFigure className={cx('nl-bar-chart', `nl-bar-chart--${palette}`, className)} label={label} data={{ headers, rows: data.map((d) => [d.label, ...d.values.map(format)]) }} {...rest}>
+    <ChartFigure className={cx('nl-bar-chart', `nl-bar-chart--${palette}`, className)} label={label} data={{ headers, rows: data.map((d) => [d.label, ...d.values.map(format)]) }} isLabelled={palette === 'status'} {...rest}>
       <div className="nl-bar-chart__body">
-        <div className="nl-bar-chart__axis">
+        <div className="nl-bar-chart__axis" aria-hidden="true">
           {ticks.map((t) => <span key={t} className="nl-bar-chart__tick nl-chart-axis-text" style={{ insetBlockEnd: pct(t) }}>{format(t)}</span>)}
         </div>
-        <div className="nl-bar-chart__plot">
+        <div className="nl-bar-chart__plot" aria-hidden="true">
           {palette === 'series' && ticks.slice(0, -1).map((t, i) => (i % 2 === 0 ? <span key={`b${t}`} className="nl-bar-chart__band" style={{ insetBlockEnd: pct(t), blockSize: pct(step) }} /> : null))}
           {ticks.map((t) => <span key={t} className="nl-bar-chart__grid" style={{ insetBlockEnd: pct(t) }} />)}
           {threshold && (
@@ -61,7 +62,15 @@ export function BarChart({ label, palette = 'status', data, series = [], max = p
           </div>
         </div>
         <div className="nl-bar-chart__labels">
-          {data.map((d, i) => <span key={i} className={cx('nl-bar-chart__label nl-chart-axis-text nl-chart-axis-text--label', d.isMuted && 'nl-bar-chart__label--muted')}>{d.label}</span>)}
+          {/* The first and last tooltips open inwards, so they stay on the page. */}
+          {data.map((d, i) => {
+            const cls = cx('nl-bar-chart__label nl-chart-axis-text nl-chart-axis-text--label', d.isMuted && 'nl-bar-chart__label--muted');
+            return (
+              <div key={i} className="nl-bar-chart__label-cell">
+                {palette === 'status' ? <ClampedLabel text={d.label} className={cls} placement={i === 0 ? 'end' : i === data.length - 1 ? 'start' : 'top'} /> : <span className={cls}>{d.label}</span>}
+              </div>
+            );
+          })}
         </div>
       </div>
     </ChartFigure>

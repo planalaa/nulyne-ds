@@ -24,7 +24,7 @@
 
 .nl-bar-chart-column__value {
   color: var(--nl-text-primary);
-  font-size: var(--nl-font-size-13);
+  font-size: var(--nl-font-size-14);
   font-weight: var(--nl-font-weight-medium);
   line-height: var(--nl-font-line-height-20);
 }
@@ -43,7 +43,7 @@
 
 .nl-bar-chart-column__label {
   color: var(--nl-text-secondary);
-  font-size: var(--nl-font-size-13);
+  font-size: var(--nl-font-size-14);
   line-height: var(--nl-font-line-height-20);
   text-align: center;
 }

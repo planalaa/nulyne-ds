@@ -17,15 +17,15 @@
   background-color: var(--_bg);
   color: var(--_fg);
   font-family: var(--nl-font-family-poppins);
-  font-size: var(--nl-font-size-12);
-  line-height: var(--nl-font-line-height-16);
+  font-size: var(--nl-font-size-14);
+  line-height: var(--nl-font-line-height-20);
   text-align: center;
 }
 
 .nl-matrix-cell__label { font-weight: var(--nl-font-weight-medium); }
 .nl-matrix-cell__caption { font-weight: var(--nl-font-weight-regular); }
 
-/* RTL: Arabic text is never below 14px (handoff §3); Figma uses 12/16 (audit F72). */
+/* RTL: Arabic text is never below 14px (handoff §3). */
 [dir='rtl'] .nl-matrix-cell {
   font-family: var(--nl-font-family-ibm-plex-sans-arabic);
   font-size: var(--nl-font-size-14);

@@ -57,8 +57,8 @@
   flex-wrap: wrap;
   gap: var(--nl-space-md);
   color: var(--nl-text-secondary);
-  font-size: var(--nl-font-size-12);
-  line-height: var(--nl-font-line-height-16);
+  font-size: var(--nl-font-size-14);
+  line-height: var(--nl-font-line-height-20);
 }
 
 .nl-score-card__meta-item {

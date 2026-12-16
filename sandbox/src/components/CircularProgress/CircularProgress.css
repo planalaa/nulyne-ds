@@ -38,9 +38,9 @@
   position: relative;
   color: var(--nl-text-primary);
   font-family: var(--nl-font-family-poppins);
-  font-size: var(--nl-font-size-12);
+  font-size: var(--nl-font-size-14);
   font-weight: var(--nl-font-weight-medium);
-  line-height: var(--nl-font-line-height-16);
+  line-height: var(--nl-font-line-height-20);
 }
 
 :is(.nl-circular-progress--md, .nl-circular-progress--lg) .nl-circular-progress__label {

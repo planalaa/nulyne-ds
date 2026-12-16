@@ -35,8 +35,8 @@
 .nl-top-bar__subtitle {
   margin: 0;
   color: var(--nl-text-secondary);
-  font-size: var(--nl-font-size-12);
-  line-height: var(--nl-font-line-height-16);
+  font-size: var(--nl-font-size-14);
+  line-height: var(--nl-font-line-height-20);
 }
 
 .nl-top-bar__actions,
@@ -54,8 +54,8 @@
 
 .nl-top-bar__count {
   position: absolute;
-  inset-block-start: calc(-1 * var(--nl-space-2xs));
-  inset-inline-end: calc(-1 * var(--nl-space-2xs));
+  inset-block-start: var(--sandbox-top-bar-count-top);
+  inset-inline-end: var(--nl-space-3xs);
   pointer-events: none;
 }
 
@@ -74,8 +74,8 @@
 
 .nl-top-bar__user-role {
   color: var(--nl-text-secondary);
-  font-size: var(--nl-font-size-12);
-  line-height: var(--nl-font-line-height-16);
+  font-size: var(--nl-font-size-14);
+  line-height: var(--nl-font-line-height-20);
 }
 
 /* RTL: Arabic text is never below 14px (handoff §3). */

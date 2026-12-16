@@ -41,11 +41,13 @@ export function RadarChart({ label, data, showValues = data.length > 5, rings = 
           const [x, y] = at(i, 100);
           const sx = Math.sin(angle(i));
           const cy = -Math.cos(angle(i));
+          // The label box sits outside the point: half its own size plus a gap (a full step sideways on the diagonals).
+          const side = sx / Math.max(Math.abs(sx), Math.abs(cy));
           return (
             <RadarLabel
               key={i}
               className="nl-radar-chart__label"
-              style={{ left: `${x}%`, top: `${y}%`, transform: `translate(calc(-50% + ${sx} * var(--_label-offset-x)), calc(-50% + ${cy} * var(--_label-offset-y)))` }}
+              style={{ left: `${x}%`, top: `${y}%`, transform: `translate(calc(-50% + ${side} * (50% + var(--_label-gap-x))), calc(-50% + ${cy} * (50% + var(--_label-gap-y))))` }}
               label={d.label}
               value={showValues ? `${d.value}%` : undefined}
               tone={showValues ? d.tone : 'neutral'}

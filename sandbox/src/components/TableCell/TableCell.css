@@ -58,6 +58,16 @@ tr:hover > .nl-table-cell--selected { background-color: var(--nl-bg-selected); }
   min-inline-size: 0;
 }
 
+/* avatar: name and email stay on one line and truncate when the column is narrower (Figma, 16 Dec). */
+.nl-table-cell--avatar .nl-table-cell__stack { flex: 1; }
+.nl-table-cell--avatar .nl-table-cell__title-row { min-inline-size: 0; }
+.nl-table-cell--avatar .nl-table-cell__title,
+.nl-table-cell--avatar .nl-table-cell__subtitle {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .nl-table-cell__stack--badge { gap: var(--nl-space-2xs); align-items: flex-start; }
 .nl-table-cell__stack--entity { gap: var(--nl-space-2xs-plus); }
 .nl-table-cell__stack--detail { flex: 1; gap: var(--nl-space-2xs); }
@@ -91,8 +101,8 @@ tr:hover > .nl-table-cell--selected { background-color: var(--nl-bg-selected); }
 .nl-table-cell__subtitle,
 .nl-table-cell__caption {
   color: var(--nl-text-secondary);
-  font-size: var(--nl-font-size-12);
-  line-height: var(--nl-font-line-height-16);
+  font-size: var(--nl-font-size-14);
+  line-height: var(--nl-font-line-height-20);
 }
 
 .nl-table-cell__caption--error { color: var(--nl-text-error); }
@@ -100,8 +110,8 @@ tr:hover > .nl-table-cell--selected { background-color: var(--nl-bg-selected); }
 
 .nl-table-cell__score-max {
   color: var(--nl-text-secondary);
-  font-size: var(--nl-font-size-10);
-  line-height: var(--nl-font-line-height-16);
+  font-size: var(--nl-font-size-14);
+  line-height: var(--nl-font-line-height-20);
 }
 
 .nl-table-cell__detail-value {
@@ -111,9 +121,9 @@ tr:hover > .nl-table-cell--selected { background-color: var(--nl-bg-selected); }
 
 .nl-table-cell__overline {
   color: var(--nl-text-secondary);
-  font-size: var(--nl-font-size-12);
+  font-size: var(--nl-font-size-14);
   font-weight: var(--nl-font-weight-semibold);
-  line-height: var(--nl-font-line-height-16);
+  line-height: var(--nl-font-line-height-20);
   letter-spacing: var(--sandbox-overline-tracking);
   text-transform: uppercase;
 }

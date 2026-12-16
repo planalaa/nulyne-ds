@@ -2,6 +2,13 @@
 
 The design system's own version history is the Figma **Changelog** page (semantic versions; current v0.6). This file records what changed in this repo (tokens, code, docs), newest first. Each entry names its PR.
 
+## 16 Dec 2026 — Minimum font size 14px (branch `typography/min-14px`)
+- **158 font sizes** of 10–13px in 94 CSS files are now 14/20. No token changed: text styles are not exported, code writes them from the font primitives.
+- **Build check:** `npm run build` fails on any font size below 14px (tokens, no-token values, CSS, inline styles).
+- **As in Figma:** CountBadge 20 × 20 (TopBar badge moved) · TableCell avatar name and email on one line with an ellipsis · LineChart labels 40 high · RadarChart labels 176 wide · EntityTag sm letter box 16 × 20 · Tab count pill 20 high.
+- **BarChartColumn, BarChart status:** category labels max 2 lines with an ellipsis; a cut label shows its full name in a Tooltip on hover and keyboard focus.
+- **Open:** F192–F195.
+
 ## 16 Dec 2026 — Docs for the review-comment changes, F186–F189 (branch `docs/figma-2026-12-16`)
 - **Docs re-exported:** Controls (RatingOption, RatingScale), Stepper, TableField, Pagination, Select. Iconography, ChangePackage and TakeAssessment changed in Figma only (no exported page).
 - **Token:** `icon/strokeWidth` is now an alias of `borderWidth/default` (still 1px).

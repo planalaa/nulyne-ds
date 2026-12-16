@@ -8,5 +8,5 @@
 .nl-alert-item--info { --_bar: var(--nl-border-info); }
 .nl-alert-item__text { display: flex; flex-direction: column; gap: var(--nl-space-2xs); min-inline-size: 0; }
 .nl-alert-item__title { color: var(--nl-text-primary); font-size: var(--nl-font-size-14); font-weight: var(--nl-font-weight-medium); line-height: var(--nl-font-line-height-20); }
-.nl-alert-item__description { color: var(--nl-text-secondary); font-size: var(--nl-font-size-12); line-height: var(--nl-font-line-height-16); }
+.nl-alert-item__description { color: var(--nl-text-secondary); font-size: var(--nl-font-size-14); line-height: var(--nl-font-line-height-20); }
 [dir='rtl'] .nl-alert-item__description { font-size: var(--nl-font-size-14); line-height: var(--nl-font-line-height-20); }

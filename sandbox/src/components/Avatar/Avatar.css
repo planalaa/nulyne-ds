@@ -62,13 +62,13 @@
 }
 
 .nl-avatar--3xs { --_size: var(--nl-avatar-size-3xs); --_icon: var(--nl-avatar-icon-size-3xs); --_status: var(--nl-avatar-status-size-3xs); }
-.nl-avatar--3xs .nl-avatar__initials { font-size: var(--nl-font-size-10); line-height: var(--nl-font-line-height-16); font-weight: var(--nl-font-weight-medium); }
+.nl-avatar--3xs .nl-avatar__initials { font-size: var(--nl-font-size-14); line-height: var(--nl-font-line-height-20); font-weight: var(--nl-font-weight-medium); }
 .nl-avatar--2xs { --_size: var(--nl-avatar-size-2xs); --_icon: var(--nl-avatar-icon-size-2xs); --_status: var(--nl-avatar-status-size-2xs); }
-.nl-avatar--2xs .nl-avatar__initials { font-size: var(--nl-font-size-10); line-height: var(--nl-font-line-height-16); font-weight: var(--nl-font-weight-medium); }
+.nl-avatar--2xs .nl-avatar__initials { font-size: var(--nl-font-size-14); line-height: var(--nl-font-line-height-20); font-weight: var(--nl-font-weight-medium); }
 .nl-avatar--xs { --_size: var(--nl-avatar-size-xs); --_icon: var(--nl-avatar-icon-size-xs); --_status: var(--nl-avatar-status-size-xs); }
-.nl-avatar--xs .nl-avatar__initials { font-size: var(--nl-font-size-12); line-height: var(--nl-font-line-height-16); font-weight: var(--nl-font-weight-medium); }
+.nl-avatar--xs .nl-avatar__initials { font-size: var(--nl-font-size-14); line-height: var(--nl-font-line-height-20); font-weight: var(--nl-font-weight-medium); }
 .nl-avatar--sm { --_size: var(--nl-avatar-size-sm); --_icon: var(--nl-avatar-icon-size-sm); --_status: var(--nl-avatar-status-size-sm); }
-.nl-avatar--sm .nl-avatar__initials { font-size: var(--nl-font-size-12); line-height: var(--nl-font-line-height-16); font-weight: var(--nl-font-weight-medium); }
+.nl-avatar--sm .nl-avatar__initials { font-size: var(--nl-font-size-14); line-height: var(--nl-font-line-height-20); font-weight: var(--nl-font-weight-medium); }
 .nl-avatar--md { --_size: var(--nl-avatar-size-md); --_icon: var(--nl-avatar-icon-size-md); --_status: var(--nl-avatar-status-size-md); }
 .nl-avatar--md .nl-avatar__initials { font-size: var(--nl-font-size-14); line-height: var(--nl-font-line-height-20); font-weight: var(--nl-font-weight-medium); }
 .nl-avatar--lg { --_size: var(--nl-avatar-size-lg); --_icon: var(--nl-avatar-icon-size-lg); --_status: var(--nl-avatar-status-size-lg); }
@@ -80,7 +80,7 @@
 .nl-avatar--3xl { --_size: var(--nl-avatar-size-3xl); --_icon: var(--nl-avatar-icon-size-3xl); --_status: var(--nl-avatar-status-size-3xl); }
 .nl-avatar--3xl .nl-avatar__initials { font-size: var(--nl-font-size-36); line-height: var(--nl-font-line-height-44); font-weight: var(--nl-font-weight-semibold); }
 
-/* RTL: Arabic initials are never below 14px (handoff §3); Figma uses label.xs / label.md for the small sizes (F72). */
+/* RTL: Arabic initials are never below 14px (handoff §3). */
 [dir='rtl'] :is(.nl-avatar--3xs, .nl-avatar--2xs, .nl-avatar--xs, .nl-avatar--sm) .nl-avatar__initials {
   font-size: var(--nl-font-size-14);
   line-height: var(--nl-font-line-height-20);

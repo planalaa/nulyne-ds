@@ -103,8 +103,8 @@
 .note {
   margin: 0;
   color: var(--nl-text-secondary);
-  font-size: var(--nl-font-size-12);
-  line-height: var(--nl-font-line-height-16);
+  font-size: var(--nl-font-size-14);
+  line-height: var(--nl-font-line-height-20);
 }
 
 /* Colour swatches */
@@ -155,8 +155,8 @@
   direction: ltr;
   unicode-bidi: isolate;
   font-family: var(--sandbox-font-mono);
-  font-size: var(--nl-font-size-12);
-  line-height: var(--nl-font-line-height-16);
+  font-size: var(--nl-font-size-14);
+  line-height: var(--nl-font-line-height-20);
   overflow-wrap: anywhere;
 }
 
@@ -277,6 +277,6 @@
   border-radius: var(--nl-radius-full);
   background-color: var(--nl-bg-warning-subtle);
   color: var(--nl-text-warning);
-  font-size: var(--nl-font-size-12);
-  line-height: var(--nl-font-line-height-16);
+  font-size: var(--nl-font-size-14);
+  line-height: var(--nl-font-line-height-20);
 }

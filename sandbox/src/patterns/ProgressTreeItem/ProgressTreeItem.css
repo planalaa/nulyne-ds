@@ -16,11 +16,11 @@ span.nl-progress-tree-item__toggle { cursor: default; }
 .nl-progress-tree-item__title-block { display: flex; flex-direction: column; gap: var(--nl-space-3xs); min-inline-size: 0; }
 .nl-progress-tree-item__title-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--nl-space-sm); }
 .nl-progress-tree-item__title { color: var(--nl-text-primary); font-size: var(--nl-font-size-14); line-height: var(--nl-font-line-height-20); }
-.nl-progress-tree-item__meta, .nl-progress-tree-item__description { color: var(--nl-text-secondary); font-size: var(--nl-font-size-13); line-height: var(--nl-font-line-height-20); }
+.nl-progress-tree-item__meta, .nl-progress-tree-item__description { color: var(--nl-text-secondary); font-size: var(--nl-font-size-14); line-height: var(--nl-font-line-height-20); }
 [dir='rtl'] .nl-progress-tree-item__meta, [dir='rtl'] .nl-progress-tree-item__description { font-size: var(--nl-font-size-14); }
 .nl-progress-tree-item__progress { display: flex; flex-shrink: 0; align-items: center; gap: var(--nl-space-sm); inline-size: var(--sandbox-tree-progress-width); }
 .nl-progress-tree-item__progress > :first-child { flex: 1; }
-.nl-progress-tree-item__value { color: var(--nl-text-primary); font-family: var(--nl-font-family-poppins); font-size: var(--nl-font-size-13); font-weight: var(--nl-font-weight-medium); line-height: var(--nl-font-line-height-20); }
+.nl-progress-tree-item__value { color: var(--nl-text-primary); font-family: var(--nl-font-family-poppins); font-size: var(--nl-font-size-14); font-weight: var(--nl-font-weight-medium); line-height: var(--nl-font-line-height-20); }
 .nl-progress-tree-item__children { display: flex; flex-direction: column; gap: var(--nl-space-sm); margin: var(--nl-space-md) 0 0; padding: 0; }
 .nl-progress-tree-item__children[hidden] { display: none; }
 

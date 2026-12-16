@@ -2,6 +2,6 @@
 .nl-library-card__badges { display: flex; flex-wrap: wrap; gap: var(--nl-space-xs); }
 .nl-library-card__row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--nl-space-xs); padding: var(--nl-space-xs) var(--nl-space-md); }
 .nl-library-card__row > ul { display: flex; flex-direction: column; gap: var(--nl-space-2xs); margin: 0; padding: 0; }
-.nl-library-card__footer { display: flex; justify-content: space-between; gap: var(--nl-space-sm); padding: var(--nl-space-xs) var(--nl-space-md); color: var(--nl-text-secondary); font-family: var(--nl-font-family-poppins); font-size: var(--nl-font-size-12); line-height: var(--nl-font-line-height-16); }
+.nl-library-card__footer { display: flex; justify-content: space-between; gap: var(--nl-space-sm); padding: var(--nl-space-xs) var(--nl-space-md); color: var(--nl-text-secondary); font-family: var(--nl-font-family-poppins); font-size: var(--nl-font-size-14); line-height: var(--nl-font-line-height-20); }
 [dir='rtl'] .nl-library-card__footer { font-family: var(--nl-font-family-ibm-plex-sans-arabic); font-size: var(--nl-font-size-14); line-height: var(--nl-font-line-height-20); }
 .nl-library-card .nl-card-actions .nl-button { inline-size: 100%; }

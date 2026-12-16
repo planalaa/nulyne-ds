@@ -20,7 +20,7 @@
 [dir='rtl'] .nl-gantt-row:not(.nl-gantt-row--expanded) .nl-gantt-row__toggle[aria-expanded='false'] .nl-gantt-row__chevron { transform: scaleX(-1); }
 .nl-gantt-row__text { display: flex; flex-direction: column; min-inline-size: 0; }
 .nl-gantt-row__title { color: var(--nl-text-primary); font-size: var(--nl-font-size-14); line-height: var(--nl-font-line-height-20); }
-.nl-gantt-row__caption, .nl-gantt-row__meta { color: var(--nl-text-secondary); font-size: var(--nl-font-size-13); line-height: var(--nl-font-line-height-20); }
+.nl-gantt-row__caption, .nl-gantt-row__meta { color: var(--nl-text-secondary); font-size: var(--nl-font-size-14); line-height: var(--nl-font-line-height-20); }
 [dir='rtl'] .nl-gantt-row__caption, [dir='rtl'] .nl-gantt-row__meta, [dir='rtl'] .nl-gantt-row--labelled .nl-gantt-row__title { font-size: var(--nl-font-size-14); }
 .nl-gantt-row__value { flex-shrink: 0; inline-size: var(--sandbox-gantt-value-width); color: var(--_fg); font-family: var(--nl-font-family-poppins); font-size: var(--nl-font-size-14); line-height: var(--nl-font-line-height-20); }
 .nl-gantt-row__track { position: relative; flex: 1; align-self: stretch; }
@@ -29,7 +29,7 @@
 .nl-gantt-row--labelled .nl-gantt-row__track { min-block-size: var(--sandbox-gantt-row-height); }
 .nl-gantt-row__bar { position: absolute; inset-block: 0; display: flex; flex-direction: column; overflow: hidden; border-radius: var(--nl-radius-sm); background-color: var(--_tint); }
 .nl-gantt-row__content { display: flex; flex: 1; align-items: center; gap: var(--nl-space-xs); min-inline-size: 0; padding-inline: var(--nl-space-sm); }
-.nl-gantt-row--labelled .nl-gantt-row__title { overflow: hidden; font-size: var(--nl-font-size-13); font-weight: var(--nl-font-weight-medium); text-overflow: ellipsis; white-space: nowrap; }
+.nl-gantt-row--labelled .nl-gantt-row__title { overflow: hidden; font-size: var(--nl-font-size-14); font-weight: var(--nl-font-weight-medium); text-overflow: ellipsis; white-space: nowrap; }
 .nl-gantt-row--labelled .nl-gantt-row__value { inline-size: auto; margin-inline-start: auto; font-weight: var(--nl-font-weight-semibold); }
 .nl-gantt-row__line { block-size: var(--nl-border-width-accent); }
 .nl-gantt-row__line > span { display: block; block-size: 100%; background-color: var(--_fill); }

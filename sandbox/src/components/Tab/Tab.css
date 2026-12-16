@@ -39,18 +39,17 @@
   place-items: center;
   box-sizing: border-box;
   min-inline-size: var(--nl-tab-count-size);
-  block-size: var(--nl-tab-count-size);
   margin-inline-start: var(--nl-space-2xs);
   padding-inline: var(--nl-space-2xs);
   border-radius: var(--nl-radius-full);
   background-color: var(--nl-bg-primary-subtle);
   color: var(--nl-text-link);
-  font-size: var(--nl-font-size-10);
+  font-size: var(--nl-font-size-14);
   font-weight: var(--nl-font-weight-medium);
-  line-height: var(--nl-font-line-height-16);
+  line-height: var(--nl-font-line-height-20);
 }
 
-/* RTL: Arabic text is never below 14px (handoff §3); the pill grows to 20. Figma uses 10/16 (audit F72). */
+/* RTL: Arabic text is never below 14px (handoff §3); the pill grows to 20. */
 [dir='rtl'] .nl-tab__count {
   block-size: auto;
   font-size: var(--nl-font-size-14);

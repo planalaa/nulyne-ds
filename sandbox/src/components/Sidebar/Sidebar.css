@@ -41,14 +41,14 @@
 
 .nl-sidebar__product,
 .nl-sidebar__role {
-  font-size: var(--nl-font-size-12);
-  line-height: var(--nl-font-line-height-16);
+  font-size: var(--nl-font-size-14);
+  line-height: var(--nl-font-line-height-20);
 }
 
 .nl-sidebar__name {
-  font-size: var(--nl-font-size-12);
+  font-size: var(--nl-font-size-14);
   font-weight: var(--nl-font-weight-medium);
-  line-height: var(--nl-font-line-height-16);
+  line-height: var(--nl-font-line-height-20);
 }
 
 .nl-sidebar__workspace { padding: var(--nl-space-sm); }
@@ -86,9 +86,9 @@
 }
 
 .nl-sidebar__overline {
-  font-size: var(--nl-font-size-12);
+  font-size: var(--nl-font-size-14);
   font-weight: var(--nl-font-weight-semibold);
-  line-height: var(--nl-font-line-height-16);
+  line-height: var(--nl-font-line-height-20);
   letter-spacing: var(--sandbox-overline-tracking);
   text-transform: uppercase;
 }

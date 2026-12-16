@@ -7,7 +7,7 @@
 .nl-coverage-grid { display: flex; flex-direction: column; gap: var(--nl-space-md); padding: var(--nl-space-md); border: var(--nl-border-width-default) solid var(--nl-border-subtle); border-radius: var(--nl-radius-md); background-color: var(--nl-bg-surface); font-family: var(--nl-font-family-poppins); }
 [dir='rtl'] .nl-coverage-grid { font-family: var(--nl-font-family-ibm-plex-sans-arabic); }
 .nl-coverage-grid__summary { display: flex; flex-wrap: wrap; align-items: center; gap: var(--nl-space-lg); }
-.nl-coverage-grid__range { color: var(--nl-text-secondary); font-size: var(--nl-font-size-12); line-height: var(--nl-font-line-height-16); }
+.nl-coverage-grid__range { color: var(--nl-text-secondary); font-size: var(--nl-font-size-14); line-height: var(--nl-font-line-height-20); }
 .nl-coverage-grid__count { display: inline-flex; align-items: baseline; gap: var(--nl-space-2xs); }
 .nl-coverage-grid__value { font-size: var(--nl-font-size-18); font-weight: var(--nl-font-weight-semibold); line-height: var(--nl-font-line-height-24); }
 .nl-coverage-grid__value--primary { color: var(--nl-text-primary); }
@@ -20,7 +20,7 @@
 .nl-coverage-grid__year { flex-shrink: 0; inline-size: var(--sandbox-coverage-year-width); margin: 0; color: var(--nl-text-primary); font-size: var(--nl-font-size-14); font-weight: var(--nl-font-weight-medium); line-height: var(--nl-font-line-height-20); }
 .nl-coverage-grid__chips { display: flex; flex-wrap: wrap; gap: var(--nl-space-xs); margin: 0; padding: 0; list-style: none; }
 .nl-coverage-grid__legend { display: flex; flex-wrap: wrap; gap: var(--nl-space-md); margin: 0; padding: 0; list-style: none; }
-.nl-coverage-grid__legend > li { display: flex; align-items: center; gap: var(--nl-space-2xs); color: var(--nl-text-secondary); font-size: var(--nl-font-size-12); line-height: var(--nl-font-line-height-16); }
+.nl-coverage-grid__legend > li { display: flex; align-items: center; gap: var(--nl-space-2xs); color: var(--nl-text-secondary); font-size: var(--nl-font-size-14); line-height: var(--nl-font-line-height-20); }
 [dir='rtl'] .nl-coverage-grid__range, [dir='rtl'] .nl-coverage-grid__legend > li { font-size: var(--nl-font-size-14); line-height: var(--nl-font-line-height-20); }
 .nl-coverage-grid__swatch { box-sizing: border-box; inline-size: var(--sandbox-legend-swatch); block-size: var(--sandbox-legend-swatch); border-radius: var(--nl-radius-xs); }
 .nl-coverage-grid__swatch--published { background-color: var(--nl-bg-success-subtle); }
