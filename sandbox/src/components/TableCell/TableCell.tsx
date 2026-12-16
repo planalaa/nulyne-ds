@@ -57,6 +57,10 @@ export interface TableCellProps extends Omit<TdHTMLAttributes<HTMLTableCellEleme
   suffix?: ReactNode;
   fieldLabel?: string;
   onValueChange?: (value: string) => void;
+  /** actions: the buttons shown (view, delete, print order). Rows in a TableField have only `delete`. */
+  actions?: ('view' | 'delete' | 'print')[];
+  /** actions: names the delete button, e.g. "Remove {row name}" (TableField docs). Default "Delete". */
+  deleteLabel?: string;
   /** actions (view · delete · print) and select (Figma `hasDeleteAction`). */
   onView?: () => void;
   onDelete?: () => void;
@@ -69,7 +73,7 @@ export interface TableCellProps extends Omit<TdHTMLAttributes<HTMLTableCellEleme
 
 /** Handoff §5 Table: one body cell (td). Long select / input values truncate (25 Nov). */
 export function TableCell(props: TableCellProps) {
-  const { type = 'text', align = 'start', isSelected = false, text, title, subtitle, badge, secondaryBadge, caption, captionTone = 'secondary', link, score, scoreMax, level, progress = 0, icon: Icon, iconLabel, tags, checked = false, checkboxLabel, onCheckedChange, value, options = [], suffix, fieldLabel, onValueChange, onView, onDelete, onPrint, onMenu, children, className, ...rest } = props;
+  const { type = 'text', align = 'start', isSelected = false, text, title, subtitle, badge, secondaryBadge, caption, captionTone = 'secondary', link, score, scoreMax, level, progress = 0, icon: Icon, iconLabel, tags, checked = false, checkboxLabel, onCheckedChange, value, options = [], suffix, fieldLabel, onValueChange, actions = ['view', 'delete', 'print'], deleteLabel, onView, onDelete, onPrint, onMenu, children, className, ...rest } = props;
   const [ref, isRtl] = useIsRtl<HTMLTableCellElement>();
   const l = isRtl ? { view: 'عرض', del: 'حذف', print: 'طباعة', more: 'إجراءات أخرى' } : { view: 'View', del: 'Delete', print: 'Print', more: 'More actions' };
   const cap = caption && <span className={cx('nl-table-cell__caption', `nl-table-cell__caption--${captionTone}`)}>{caption}</span>;
@@ -103,9 +107,9 @@ export function TableCell(props: TableCellProps) {
     case 'actions':
       content = inReadOnlyForm ? null : (
         <span className="nl-table-cell__actions">
-          <IconButton variant="brandSubtle" size="sm" icon={Eye} aria-label={l.view} onClick={onView} />
-          <IconButton variant="errorSubtle" size="sm" icon={Trash2} aria-label={l.del} onClick={onDelete} />
-          <IconButton variant="brandSubtle" size="sm" icon={Printer} aria-label={l.print} onClick={onPrint} />
+          {actions.includes('view') && <IconButton variant="brandSubtle" size="sm" icon={Eye} aria-label={l.view} onClick={onView} />}
+          {actions.includes('delete') && <IconButton variant="errorSubtle" size="sm" icon={Trash2} aria-label={deleteLabel ?? l.del} onClick={onDelete} />}
+          {actions.includes('print') && <IconButton variant="brandSubtle" size="sm" icon={Printer} aria-label={l.print} onClick={onPrint} />}
         </span>
       );
       break;

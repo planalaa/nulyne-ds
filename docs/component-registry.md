@@ -875,6 +875,7 @@ Sources: Figma bindings read 12 Dec (every type of TableCell; Sidebar per produc
 | score / scoreAr, scoreMax / scoreMaxAr, level / levelAr | text | `score`, `scoreMax`, `level` | `string`, `string`, `ReactNode` | — | Scores Latin in both directions (digits rule). |
 | hasBadge, hasSecondaryBadge, hasCaption + caption / captionAr, hasLink | booleans | `badge`, `secondaryBadge`, `caption`, `link` | `ReactNode` | — | Exposed instances. |
 | hasDeleteAction | boolean | `onDelete` | function | — | Also the delete action of `actions`. |
+| — (in Figma the other buttons are removed from the cell) | — | `actions`, `deleteLabel` | `('view' \| 'delete' \| 'print')[]`, `string` | all three, "Delete" | TableField rows: only `delete`, named "Remove {row name}" (Figma docs 890:94; F191). |
 | icon | instance swap | `icon`, `iconLabel` | `LucideIcon`, `string` | — | |
 | hasSuffix, suffix / suffixAr | boolean + text | `suffix` | `ReactNode` | — | input type. |
 | tags (slot) | slot | `tags` | `ReactNode` | — | EntityTags. |
