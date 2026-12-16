@@ -8,6 +8,8 @@
 - **D · Open:** #17 phase plan (durations, deliverables, acceptance, milestones) — Alaa. Closed 13 Dec: #16 naming approved · ~~#23 Arabic digits~~ → **Latin 0–9 for all numbers in Arabic and English UI** (rules.md; the CountBadge case and the Arabic count in the bell's name are now plain Latin too).
 
 ### #26 Contrast pack — for Mustafa (collected 13 Dec; measured with axe in the sandbox and by the reviewer in Figma)
+**➡ Send to Mustafa now (Alaa, 16 Dec).** New since 13 Dec, all from background option F: F180 Alert action 4.45:1 (row 10c), F181 TableCell warning caption on hover 4.4:1 (row 10b), F182 CardMetaItem success on `bg.surfaceSunken` 4.4:1 (row 10d), and `text.link` now 4.13:1 on `bg.page` and 3.95:1 on `bg.hover` (row 4).
+
 **Updated 16 Dec** (background option F, Light: `bg.page` gray/50, `bg.surfaceSunken` and `bg.hover` gray/75). Light ratios that moved are given as old → new in rows 4–7 and 10b; rows 10c and 10d are new. Dark is unchanged.
 WCAG 2.1 AA: text 4.5:1 (3:1 at 18px / 14px bold), UI parts and graphics 3:1. Light unless noted. Grouped by token pair; each line lists where it shows.
 

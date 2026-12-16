@@ -4,6 +4,9 @@
     "AIInsightsPanel": {
       "landmark-unique": "accepted: matrix pages repeat a region (12 Dec)"
     },
+    "Alert": {
+      "color-contrast": "F180: #26 · introduced 16 Dec by background option F (bg/hover, bg/surfaceSunken = gray/75)"
+    },
     "AnalysisDetail": {
       "landmark-unique": "accepted: matrix pages repeat a region (12 Dec)"
     },
@@ -96,7 +99,7 @@
       "color-contrast": "#26 row 5"
     },
     "ModalForm": {
-      "color-contrast": "#26 row 6",
+      "color-contrast": "#26 row 6; F182: #26 · introduced 16 Dec by background option F (bg/hover, bg/surfaceSunken = gray/75)",
       "landmark-unique": "accepted: matrix pages repeat a region (12 Dec)"
     },
     "NodeEditor": {
@@ -146,7 +149,7 @@
       "label-content-name-mismatch": "accepted: Tab name starts with the visible label (12 Dec)"
     },
     "TableCell": {
-      "color-contrast": "#26 row 4, F179"
+      "color-contrast": "#26 row 4, F179; F181: #26 · introduced 16 Dec by background option F (bg/hover, bg/surfaceSunken = gray/75)"
     },
     "TableField": {
       "color-contrast": "#26 row 4"

@@ -2,6 +2,10 @@
 
 The design system's own version history is the Figma **Changelog** page (semantic versions; current v0.6). This file records what changed in this repo (tokens, code, docs), newest first. Each entry names its PR.
 
+## 16 Dec 2026 — Follow-up to the token sync (branch `fix/contrast-follow-up-2026-12-16`)
+- **Known a11y list:** F180 (Alert), F181 (TableCell) and F182 (CardMetaItem in ModalForm) added with a #26 reference (Alaa, 16 Dec). #26 is marked "send to Mustafa now".
+- **F184:** 5 variable descriptions and the AppShell, Pagination and Select docs now give the new Light values in Figma; `tokens/` descriptions and the 3 docs pages re-exported.
+
 ## 16 Dec 2026 — Token sync: background option F, Light only (branch `sync/tokens-2026-12-16`)
 - **Tokens (Light):** `bg/page` gray/25 → gray/50 · `bg/surfaceSunken` gray/50 → gray/75 · `bg/hover` gray/25 → gray/75 · `border/subtle` gray/75 → gray/150 · `border/default` gray/200 → gray/300. Dark, Primitives and Component tokens unchanged (467 variables compared).
 - **By decision:** a hovered table row now has the same colour as the table header (`bg/hover` = `bg/surfaceSunken`).

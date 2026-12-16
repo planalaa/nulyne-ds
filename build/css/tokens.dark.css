@@ -28,7 +28,7 @@
   --nl-border-width-accent: var(--nl-border-width-4); /** Start accent bar on grouped rows and open sections (Disclosure section, ProgressTree goal / initiative). */
   /**
    * Page background behind content.
-   * Light: gray/25 · Dark: primary/900
+   * Light: gray/50 · Dark: primary/900
    */
   --nl-bg-page: var(--nl-color-primary-900);
   /**
@@ -43,12 +43,12 @@
   --nl-bg-surface-raised: var(--nl-color-primary-700);
   /**
    * Recessed areas: table headers, wells.
-   * Light: gray/50 · Dark: primary/1000
+   * Light: gray/75 · Dark: primary/1000
    */
   --nl-bg-surface-sunken: var(--nl-color-primary-1000);
   /**
    * Neutral hover on rows, menu items, outline buttons.
-   * Light: gray/25 · Dark: primary/700
+   * Light: gray/75 · Dark: primary/700
    */
   --nl-bg-hover: var(--nl-color-primary-700);
   /**
@@ -382,12 +382,12 @@
   --nl-icon-info: var(--nl-color-secondary-400);
   /**
    * Table and list dividers.
-   * Light: gray/75 · Dark: primary/700
+   * Light: gray/150 · Dark: primary/700
    */
   --nl-border-subtle: var(--nl-color-primary-700);
   /**
    * Cards and containers (Insights #CCCCCC).
-   * Light: gray/200 · Dark: primary/500
+   * Light: gray/300 · Dark: primary/500
    */
   --nl-border-default: var(--nl-color-primary-500);
   /**

@@ -3,9 +3,9 @@
 figma: {"file":"RngKUPOsHTpz8bVBrAzQ7M","container":"90:155","name":"Select · docs","page":"Select","url":"https://www.figma.com/design/RngKUPOsHTpz8bVBrAzQ7M/?node-id=90-155"}
 covers: [{"set":"Select","id":"88:364"},{"set":"MenuItem","id":"89:322","section":"MenuItem · covered here"},{"set":"Menu","id":"89:399","section":"Menu · covered here"}]
 status: "stable"
-exported: "2026-12-15"
-source-hash: "sha256:7c5bb659fb401098"
-body-hash: "sha256:06a5de78d9aef717"
+exported: "2026-12-16"
+source-hash: "sha256:6152d856c737f894"
+body-hash: "sha256:544935327064cea0"
 lint: []
 ---
 ## Overview
@@ -28,7 +28,7 @@ Rules: use Select for 5+ options (Radio for 2–4) · add the search header when
 |---|---|---|---|
 | Field | Old kit reuses Input; Insights 40px, border #D9D9D9, radius 5, text 12 | TextInput field: border.input, radius.sm, body.md 14, sizes sm/md/lg | Same component as TextInput so forms line up; border for AA (approved). |
 | Field value colour | Insights cyan #069ABD | text.primary | Matches TextInput; cyan is kept for links and the selected item in the list. |
-| Menu border | #E2E8F0 (old kit) / #F0F0F0 (Insights) | border.subtle #F0F0F0 | One token; Insights value. |
+| Menu border | #E2E8F0 (old kit) / #F0F0F0 (Insights) | border.subtle #D9D9D9 | One token; Insights value. |
 | Menu shadow | old kit 2-layer; Insights y4 blur 4 at 5% | elevation/1 | Insights is the live product; elevation/1 is the nearest light shadow. |
 | Item text | Old kit 16 Medium #475569; Insights lists 12 Medium #4D4D4D (34px rows) | size sm: bodyStrong.xs 12, min 32 · size md: bodyStrong.lg 16, min 40 | Insights lists → sm (34 → 32 token); old kit / action menus → md. Arabic stays 14. |
 | Search | Old kit: grey search row with filter icon; Insights: a real Input (grey icon box, clear x) in a header | TextInput (default type) in the Menu header, padding space.sm, divider | Follows Insights; the MenuItem search type was removed. |

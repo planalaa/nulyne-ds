@@ -32,11 +32,11 @@ for (const rel of storyFiles) {
 }
 
 const known = JSON.parse(fs.readFileSync('sandbox/.storybook/a11y-known.json', 'utf8')).components;
-const REF = /^(F\d+|#26 row \d+[a-z]?|accepted: .+ \(\d{1,2} [A-Z][a-z]{2}\))$/;
+const REF = /^(F\d+|#26 row \d+[a-z]?|F\d+: #26 · introduced \d{1,2} [A-Z][a-z]{2} by .+|accepted: .+ \(\d{1,2} [A-Z][a-z]{2}\))$/;
 for (const [comp, rules] of Object.entries(known)) {
   if (!storySets.has(comp)) fails.push(`a11y-known.json: ${comp} has no stories — remove the entry`);
   for (const [rule, ref] of Object.entries(rules)) {
-    const refs = String(ref).split(/,\s*/);
+    const refs = String(ref).split(/;\s*|,\s*(?=F\d|#26 row|accepted:)/);
     if (!refs.length || refs.some((r) => !REF.test(r))) fails.push(`a11y-known.json: ${comp} › ${rule}: "${ref}" is not an F-number, a #26 row or "accepted: … (date)"`);
   }
 }
