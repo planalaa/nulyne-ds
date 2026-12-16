@@ -39,7 +39,7 @@ The date field is a TextInput pattern (handoff §5; no new component). Its error
 
 ## Front-end (Ahmed, Hani, Mohammed Bash)
 - **Meeting list (13 Dec):** `docs/frontend-meeting.md` — every group (c) naming, token and API item in one place (incl. F112, F113, F132, F144, F147, F156).
-- Grid breakpoints; lucide-react version, stroke scaling, RTL icon flip; forced dark opt-out; chart library; date input approach.
+- Grid breakpoints; lucide-react version, RTL icon flip (stroke scaling answered 16 Dec: 1px at every size, `icon/strokeWidth`); forced dark opt-out; chart library; date input approach.
 - Names: `control.*` group, `space.2xsPlus` / `xsPlus`, `bg/category/N`, split-modal component tokens.
 - Token build: where the JSON lives, Style Dictionary setup, CSS output.
 - Typography as CSS classes (`.nl-font-body-md`, keeps letter spacing) instead of `font:` shorthand variables (proposed 12 Dec, `docs/tokens.md`).

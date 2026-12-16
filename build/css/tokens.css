@@ -196,6 +196,7 @@
   --nl-font-line-height-84: 84px;
   --nl-font-line-height-90: 90px;
   --nl-font-line-height-96: 96px;
+  --nl-icon-stroke-width: 1; /** Stroke weight for every icon, at any icon size (16, 20, 24). Code: Lucide strokeWidth with absoluteStrokeWidth. */
   --nl-space-none: var(--nl-space-0); /** 0 — no gap */
   --nl-space-3xs: var(--nl-space-2); /** 2 — hairline gaps (icon to badge) */
   --nl-space-2xs: var(--nl-space-4); /** 4 — tight gaps inside small controls */
@@ -578,7 +579,7 @@
    */
   --nl-border-subtle: var(--nl-color-gray-150);
   /**
-   * Cards and containers (Insights #CCCCCC).
+   * Neutral border one step stronger than border.subtle. Cards and containers use border.subtle.
    * Light: gray/300 · Dark: primary/500
    */
   --nl-border-default: var(--nl-color-gray-300);

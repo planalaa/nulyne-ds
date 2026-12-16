@@ -2272,5 +2272,25 @@
         }
       }
     }
+  },
+  "icon": {
+    "strokeWidth": {
+      "$type": "number",
+      "$value": 1,
+      "$description": "Stroke weight for every icon, at any icon size (16, 20, 24). Code: Lucide strokeWidth with absoluteStrokeWidth.",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Component",
+          "name": "icon/strokeWidth",
+          "id": "VariableID:2190:41030",
+          "codeSyntax": {
+            "WEB": "var(--nl-icon-stroke-width)"
+          },
+          "scopes": [
+            "STROKE_FLOAT"
+          ]
+        }
+      }
+    }
   }
 }

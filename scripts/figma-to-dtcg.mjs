@@ -37,6 +37,8 @@ const report = { counts: {}, webMismatch: [], noWeb: [], unknownType: [], entity
 
 function typeOf(t, name) {
   if (t === 'COLOR') return 'color';
+  // Lucide's strokeWidth is a unitless number.
+  if (name === 'icon/strokeWidth') return 'number';
   if (t === 'FLOAT') return name.startsWith('font/weight/') ? 'fontWeight' : 'dimension';
   if (t === 'STRING') return name.startsWith('font/family/') ? 'fontFamily' : 'string';
   report.unknownType.push(`${name} (${t})`);

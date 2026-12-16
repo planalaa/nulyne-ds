@@ -5,9 +5,12 @@ import './base';
 import './sandbox.css';
 import './button.css';
 import { App } from './App';
+import { IconDefaults } from './IconDefaults';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <App />
+    <IconDefaults>
+      <App />
+    </IconDefaults>
   </StrictMode>,
 );

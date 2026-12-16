@@ -1,4 +1,4 @@
-/* TableField — Figma 888:44. Gap space.sm; header: title font.bodyStrong.md + count Badge (gap space.xs), Add Button outline sm at the end. Table: bg.surface, 1px border.default, radius.md; empty row padding space.lg / space.md, font.body.md text.secondary. Tokens only. */
+/* TableField — Figma 888:44. Gap space.sm; header: title font.bodyStrong.md + count Badge (gap space.xs), Add Button outline md at the end. Table: bg.surface, 1px border.default, radius.md; empty row padding space.lg / space.md, font.body.md text.secondary. Tokens only. */
 .nl-table-field { display: flex; flex-direction: column; gap: var(--nl-space-sm); font-family: var(--nl-font-family-poppins); }
 [dir='rtl'] .nl-table-field { font-family: var(--nl-font-family-ibm-plex-sans-arabic); }
 .nl-table-field__header { display: flex; align-items: center; justify-content: space-between; gap: var(--nl-space-sm); }

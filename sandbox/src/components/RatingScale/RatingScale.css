@@ -1,6 +1,6 @@
 /*
  * RatingScale — Figma 735:459. bg.surface + 1px border.subtle, radius.md, padding space.md, gap space.md. Title
- * font.label.lg; options spread with space-between; summary bar bg.unread, radius.sm, padding space.sm, centred
+ * font.label.lg; choices = one 1px border.default row, radius.sm outer corners, equal segments; summary bar bg.unread, radius.sm, padding space.sm, centred
  * font.bodyStrong.xs text.onPrimarySubtle (Arabic 14/20). Tokens only.
  */
 .nl-rating-scale {
@@ -31,8 +31,25 @@
 
 .nl-rating-scale__choices {
   display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
+  border: var(--nl-border-width-default) solid var(--nl-border-default);
+  border-radius: var(--nl-radius-sm);
+}
+
+.nl-rating-scale__choices > .nl-rating-option {
+  flex: 1 1 0;
+  min-inline-size: 0;
+}
+
+/* Outer corners sit inside the 1px border. No overflow: hidden, it would cut the focus ring. */
+.nl-rating-scale__choices > .nl-rating-option:first-child {
+  border-inline-start: none;
+  border-start-start-radius: calc(var(--nl-radius-sm) - var(--nl-border-width-default));
+  border-end-start-radius: calc(var(--nl-radius-sm) - var(--nl-border-width-default));
+}
+
+.nl-rating-scale__choices > .nl-rating-option:last-child {
+  border-start-end-radius: calc(var(--nl-radius-sm) - var(--nl-border-width-default));
+  border-end-end-radius: calc(var(--nl-radius-sm) - var(--nl-border-width-default));
 }
 
 .nl-rating-scale__summary {

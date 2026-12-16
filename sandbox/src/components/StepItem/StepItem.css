@@ -1,6 +1,6 @@
 /*
  * StepItem — Figma 152:31. Indicator stepper.indicatorSize, radius.full: complete bg.primary + check
- * stepper.iconSize icon.onPrimary; current bg.surface + 2px border.info, number font.bodyStrong.md text.link;
+ * stepper.iconSize icon.onPrimary; current bg.primary + 2px bg.primary ring, number font.bodyStrong.md text.onPrimary;
  * upcoming bg.surface + 1px border.default, number text.secondary. Label font.body.md text.primary (current
  * font.bodyStrong.md, upcoming text.secondary); description font.body.xs text.secondary (Arabic 14/20).
  * stacked: column, gap space.xs. inline: row, gap space.sm; text padding-top space.2xsPlus, gap space.3xs.
@@ -57,8 +57,9 @@
 }
 
 .nl-step-item--current .nl-step-item__indicator {
-  border: var(--nl-border-width-strong) solid var(--nl-border-info);
-  color: var(--nl-text-link);
+  border: var(--nl-border-width-strong) solid var(--nl-bg-primary);
+  background-color: var(--nl-bg-primary);
+  color: var(--nl-text-on-primary);
 }
 
 .nl-step-item__text {

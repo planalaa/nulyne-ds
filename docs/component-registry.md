@@ -155,11 +155,11 @@ Sources: Figma bindings read 12 Dec (LTR, every variant; ProgressBar values 0/50
 ### RatingOption (735:408, page Controls) — batch 2
 | Figma property | Kind | Code prop | Type | Default | Notes |
 |---|---|---|---|---|---|
-| value | text | `value` | `string \| number` | — | Shown in the tile (`font.title.md`); identifies the option. Scores stay Latin. |
-| label / labelAr | text | `label` | `ReactNode` | — | Under the tile (`font.body.sm`). |
+| value | text | `value` | `string \| number` | — | Before the label on one line (`font.bodyStrong.md`); identifies the option. Scores stay Latin. |
+| label / labelAr | text | `label` | `ReactNode` | — | `font.body.md text.secondary` (Arabic `font.ar.body.md`); selected `text.onPrimary`. |
 | state | variant | — | — | — | `selected` comes from RatingScale (`value`, batch 5) through context; hover / focus are CSS. |
 
-Accessibility: `role="radio"` + `aria-checked` inside RatingScale's `role="radiogroup"` (handoff §7); arrow keys belong to RatingScale. Tile 48 has no token.
+Accessibility: `role="radio"` + `aria-checked` inside RatingScale's `role="radiogroup"` (handoff §7); arrow keys belong to RatingScale. Segment of RatingScale (16 Dec): 48 high (no token), 1px `border.default` divider on the start side, default `bg.surface`, hover `bg.hover`, selected `bg.primary` + `text.onPrimary`, focus ring.
 
 ### ColorSwatch (790:565, page Controls) — batch 2
 | Figma property | Kind | Code prop | Type | Default | Notes |
@@ -423,7 +423,7 @@ Accessibility: a `<button>` (Pagination, batch 8, wraps them in `<nav aria-label
 | number / numberAr | text | `number` | `ReactNode` | — | In the 32 indicator (`stepper.indicatorSize`), `font.bodyStrong.md`. |
 | description / descriptionAr, hasDescription | text + boolean | `description`, `hasDescription` | `ReactNode`, `boolean` | —, `true` | `font.body.xs text.secondary` (Arabic 14/20). |
 | layout | variant | `layout` | `'stacked' \| 'inline'` | `'stacked'` | stacked: column, gap `space.xs`; inline: row, gap `space.sm`, text padding-top `space.2xsPlus`, gap `space.3xs`. |
-| state | variant | `state` | `'complete' \| 'current' \| 'upcoming'` | `'upcoming'` | complete `bg.primary` + `check` (`stepper.iconSize`) `icon.onPrimary`; current `bg.surface` + 2px `border.info`, number `text.link`; upcoming 1px `border.default`, `text.secondary`. Data state (handoff `state`). |
+| state | variant | `state` | `'complete' \| 'current' \| 'upcoming'` | `'upcoming'` | complete `bg.primary` + `check` (`stepper.iconSize`) `icon.onPrimary`; current `bg.primary` + 2px `bg.primary` ring, number `text.onPrimary` (16 Dec); upcoming 1px `border.default`, `text.secondary`. Data state (handoff `state`). |
 
 Accessibility: an `<li>` in Stepper's `<ol>`; current has `aria-current="step"`; complete adds hidden "Completed" ("مكتمل", our translation) because the check replaces the number.
 
@@ -498,7 +498,7 @@ Accessibility: a `<label>` around a real radio / checkbox input (radio, checkbox
 | hasSummary, summary / summaryAr | boolean + text | `hasSummary`, `summary` | | `true`, — | Bar `bg.unread`, `font.bodyStrong.xs text.onPrimarySubtle` (Arabic 14/20), `radius.sm`, padding `space.sm`. |
 | — | — | `value`, `onChange`, `options` | `number \| string`, `(v) => void`, `{ value, label }[]` | | Handoff. |
 
-Box `bg.surface` + `border.subtle`, `radius.md`, padding `space.md`, gap `space.md`; options spread (space-between). Accessibility: `role="radiogroup"` `aria-labelledby` the title; arrow keys move the selection (roving tabindex, reversed in RTL).
+Box `bg.surface` + `border.subtle`, `radius.md`, padding `space.md`, gap `space.md`; options = one joined row (1px `border.default`, `radius.sm` outer corners, equal segments; 16 Dec). Accessibility: `role="radiogroup"` `aria-labelledby` the title; arrow keys move the selection (roving tabindex, reversed in RTL).
 
 ### FileItem (154:98, page File upload) — batch 5
 | Figma property | Kind | Code prop | Type | Default | Notes |
@@ -1061,6 +1061,8 @@ Sources: Figma bindings and text read 13 Dec (cx-team connector); handoff §7 Fo
 | Composer (1623:52085) | hasLabel + label → `label` · hasNote + note → `note` · (code) `placeholder`, `value`, `onValueChange`, `submitLabel`, `onPost` (a form; Enter posts) |
 | ModalForm (523:2068) | form → one configuration per form in `ModalForm.config.tsx` (size, title, body, submit); shell props `open`, `onClose`, `inline`, `size`, `title`, `secondaryAction`, `primaryAction`, `footer`; helpers `ModalFormColumns`, `StrategySplit`, `FormGroup` |
 | ChangeElementDialog (1138:38968) | element + form → fields from `elementFields()` in `ChangeElementDialog.config.tsx` · mode → `mode` (add / edit: reason; revise: `request` + response; published: banner, read-only, Close) · (code) `labels`, `published`, `size` |
+
+**Change types (16 Dec, for the ChangePackage template):** values `add | edit | delete`; labels Added · Edited · Deleted (AR مُضاف · مُعدَّل · محذوف) in badges, filter tabs and counters. The dialog titles and buttons keep the verb ("Add", "Edit change"): they are actions, not types.
 
 ## Not in Figma yet
 
