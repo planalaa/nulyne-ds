@@ -2,6 +2,12 @@
 
 The design system's own version history is the Figma **Changelog** page (semantic versions; current v0.6). This file records what changed in this repo (tokens, code, docs), newest first. Each entry names its PR.
 
+## 16 Dec 2026 — Docs for the review-comment changes, F186–F189 (branch `docs/figma-2026-12-16`)
+- **Docs re-exported:** Controls (RatingOption, RatingScale), Stepper, TableField, Pagination, Select. Iconography, ChangePackage and TakeAssessment changed in Figma only (no exported page).
+- **Token:** `icon/strokeWidth` is now an alias of `borderWidth/default` (still 1px).
+- **RatingOption:** the focus ring is drawn inside the segment, as in Figma. F187 and F188 are Figma-only fixes; code was already right.
+- **Handoff corrections** 18–21.
+
 ## 16 Dec 2026 — Table row hover (branch `fix/table-row-hover`)
 - **TableCell:** hover now colours the whole row with `bg.hover`, as the Table docs say; it coloured only the cell under the mouse. A selected row keeps `bg.selected`. Closes F183.
 - **Open:** F185 logged, the progress bar track is hard to see on a hovered row in Light (possible `bg/progressTrack` → gray/150). No change now.

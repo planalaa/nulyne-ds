@@ -40,7 +40,7 @@
   min-inline-size: 0;
 }
 
-/* Outer corners sit inside the 1px border. No overflow: hidden, it would cut the focus ring. */
+/* Outer corners sit inside the 1px border. */
 .nl-rating-scale__choices > .nl-rating-option:first-child {
   border-inline-start: none;
   border-start-start-radius: calc(var(--nl-radius-sm) - var(--nl-border-width-default));

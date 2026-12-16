@@ -97,10 +97,8 @@ check('Links kept as var() → var(), raw values unchanged', [
   ...valueProblems(allLight, css.light, 'Light'),
   ...valueProblems(files.dark, css.dark, 'Dark'),
 ]);
-// icon/strokeWidth is a typed 1 in Figma: no primitive holds an icon stroke (F186).
-const RAW_OK = new Set(['icon.strokeWidth']);
-const copied = [...files.light, ...files.dark, ...files.components].filter((x) => !/^\{.+\}$/.test(x.token.$value) && !RAW_OK.has(x.path));
-check('Semantic and Component tokens are all links (no copied values; exception: icon.strokeWidth)', copied.map((x) => x.path));
+const copied = [...files.light, ...files.dark, ...files.components].filter((x) => !/^\{.+\}$/.test(x.token.$value));
+check('Semantic and Component tokens are all links (no copied values)', copied.map((x) => x.path));
 
 // 6. Every var() used in either file is defined
 const defined = new Set([...css.light.map.keys(), ...css.dark.map.keys()]);

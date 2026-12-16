@@ -3,9 +3,9 @@
 figma: {"file":"RngKUPOsHTpz8bVBrAzQ7M","container":"890:87","name":"TableField · docs","page":"TableField","url":"https://www.figma.com/design/RngKUPOsHTpz8bVBrAzQ7M/?node-id=890-87"}
 covers: [{"set":"TableField","id":"888:44"}]
 status: "stable"
-exported: "2026-12-15"
-source-hash: "sha256:f90cf644c784856d"
-body-hash: "sha256:d508cd701cff4ba3"
+exported: "2026-12-16"
+source-hash: "sha256:c2f710d1cd051062"
+body-hash: "sha256:72631baa09cc28df"
 lint: []
 ---
 ## Overview
@@ -24,7 +24,7 @@ Code: &lt;section aria-labelledby&gt; with the title as its label; a real &lt;ta
 
 | Area | Strategy reference | NuLyne v1 | Why |
 |---|---|---|---|
-| Header | Grey header bar + title + “Add Goal” (workshop 435:23024); title + “Add Parameter” outline (Create KPI 703:27194); “+ Add KPI” link under the table (Add Project 172:10353) | Title + count Badge on the start, Button outline sm + plus on the end, table below | Alaa, 25 Nov: option B; same as the builders’ Structure heading |
+| Header | Grey header bar + title + “Add Goal” (workshop 435:23024); title + “Add Parameter” outline (Create KPI 703:27194); “+ Add KPI” link under the table (Add Project 172:10353) | Title + count Badge on the start, Button outline md + plus on the end, table below | Alaa, 25 Nov: option B; same as the builders’ Structure heading |
 | Weight cell | Plain input + “%” | TableCell type=input: TextInput sm + suffix | Existing NumberInput (keeps steppers); new TableCell type approved 25 Nov |
 | Remove | Grey square icon button | TableCell actions, delete only (IconButton dangerSubtle) | Existing cell |
 | Table | 1px border, radius 4–8, grey header | TableHeaderCell + TableCell, border.default, radius.md | Same table as DataPanel |
@@ -35,7 +35,7 @@ Code: &lt;section aria-labelledby&gt; with the title as its label; a real &lt;ta
 *Example (TableField): see [the Figma frame](https://www.figma.com/design/RngKUPOsHTpz8bVBrAzQ7M/?node-id=890-389).*
 
 1  header: title bodyStrong.md text.primary + count (Badge subtle info, exposed, hasCount), gap space.xs  
-2  addAction: Button outline sm + plus (exposed, hasAddAction) on the end  
+2  addAction: Button outline md + plus (exposed, hasAddAction) on the end  
 3  table (slot): border.default, radius.md, bg.surface; TableHeaderCell row + TableCell rows  
 4  header → table gap space.sm
 
