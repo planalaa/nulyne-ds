@@ -10,7 +10,7 @@ export interface RatingScaleContextValue {
 export const RatingScaleContext = createContext<RatingScaleContextValue | null>(null);
 
 export interface RatingOptionProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'value'> {
-  /** Figma `value`: shown in the tile; identifies the option. */
+  /** Figma `value`: shown before the label; identifies the option. */
   value: string | number;
   /** Figma `label` / `labelAr`. */
   label?: ReactNode;
@@ -31,10 +31,8 @@ export function RatingOption({ value, label, className, onClick, type = 'button'
       }}
       {...rest}
     >
-      <span className="nl-rating-option__tile">
-        <span className="nl-rating-option__value" dir="ltr">
-          {value}
-        </span>
+      <span className="nl-rating-option__value" dir="ltr">
+        {value}
       </span>
       {/* The space keeps the accessible name readable ("5 Excellent", keyboard test 12 Dec); flex ignores it. */}
       {label != null && ' '}

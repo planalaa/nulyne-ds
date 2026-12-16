@@ -37,9 +37,9 @@ const kebab = (seg) => seg.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase();
 
 // 1. Counts
 const counts = Object.fromEntries(Object.entries(files).map(([k, v]) => [k, v.length]));
-const want = { primitives: 192, light: 156, dark: 156, components: 119 };
+const want = { primitives: 192, light: 156, dark: 156, components: 120 };
 check(
-  'Token counts (192 / 156 / 156 / 119)',
+  'Token counts (192 / 156 / 156 / 120)',
   Object.entries(want).filter(([k, n]) => counts[k] !== n).map(([k, n]) => `${k}: ${counts[k]}, expected ${n}`),
 );
 
@@ -63,8 +63,8 @@ check('No two tokens share a CSS name', [...byCss].filter(([, p]) => p.length > 
 
 // 4. Generated CSS: one declaration per token, named from the WEB code syntax, no duplicates
 const dupes = (decls) => decls.map(([n]) => n).filter((n, i, a) => a.indexOf(n) !== i);
-check('tokens.css: 467 declarations, no duplicates', [
-  ...(css.light.decls.length !== 467 ? [`${css.light.decls.length} declarations`] : []),
+check('tokens.css: 468 declarations, no duplicates', [
+  ...(css.light.decls.length !== 468 ? [`${css.light.decls.length} declarations`] : []),
   ...dupes(css.light.decls).map((n) => `duplicate --${n}`),
 ]);
 check('tokens.dark.css: 156 declarations, no duplicates', [
@@ -97,8 +97,10 @@ check('Links kept as var() → var(), raw values unchanged', [
   ...valueProblems(allLight, css.light, 'Light'),
   ...valueProblems(files.dark, css.dark, 'Dark'),
 ]);
-const copied = [...files.light, ...files.dark, ...files.components].filter((x) => !/^\{.+\}$/.test(x.token.$value));
-check('Semantic and Component tokens are all links (no copied values)', copied.map((x) => x.path));
+// icon/strokeWidth is a typed 1 in Figma: no primitive holds an icon stroke (F186).
+const RAW_OK = new Set(['icon.strokeWidth']);
+const copied = [...files.light, ...files.dark, ...files.components].filter((x) => !/^\{.+\}$/.test(x.token.$value) && !RAW_OK.has(x.path));
+check('Semantic and Component tokens are all links (no copied values; exception: icon.strokeWidth)', copied.map((x) => x.path));
 
 // 6. Every var() used in either file is defined
 const defined = new Set([...css.light.map.keys(), ...css.dark.map.keys()]);

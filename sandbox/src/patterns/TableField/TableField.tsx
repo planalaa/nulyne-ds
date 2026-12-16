@@ -30,7 +30,7 @@ export function TableField({ title, count, addLabel, onAdd, columns, children, e
     <div className={cx('nl-table-field', className)} {...rest}>
       <div className="nl-table-field__header">
         <span className="nl-table-field__title-block"><span id={id} className="nl-table-field__title">{title}</span>{count != null && <Badge tone="info">{count}</Badge>}</span>
-        {addLabel && !readOnly && <Button variant="outline" size="sm" leadingIcon={Plus} onClick={onAdd}>{addLabel}</Button>}
+        {addLabel && !readOnly && <Button variant="outline" size="md" leadingIcon={Plus} onClick={onAdd}>{addLabel}</Button>}
       </div>
       <div className="nl-table-field__table">
         <table aria-labelledby={id}>

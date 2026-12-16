@@ -1,75 +1,57 @@
 /*
- * RatingOption — Figma 735:408. Tile 48 (no token), radius.md, bg.surfaceSunken; hover bg.hover; selected
- * bg.accentSubtle + border.accent + value text.accent; focus border.focus + focus ring. Value font.title.md
- * text.secondary (scores stay Latin); label font.body.sm text.primary; gap space.sm. Tokens only.
+ * RatingOption — Figma 735:408. One segment of RatingScale: 48 high (no token), value + label on one line,
+ * gap space.xs, padding space.sm / space.md; 1px border.default divider on the start side (RatingScale removes the
+ * first one). Value font.bodyStrong.md text.primary (scores stay Latin); label font.body.md text.secondary (Arabic
+ * font.ar.body.md). default bg.surface, hover bg.hover, selected bg.primary + text.onPrimary, focus ring. Tokens only.
  */
 .nl-rating-option {
+  position: relative;
   display: inline-flex;
-  flex-direction: column;
   align-items: center;
-  gap: var(--nl-space-sm);
-  padding: 0;
+  justify-content: center;
+  gap: var(--nl-space-xs);
+  box-sizing: border-box;
+  min-block-size: var(--sandbox-rating-segment);
+  padding: var(--nl-space-sm) var(--nl-space-md);
   border: none;
-  background: transparent;
-  color: var(--nl-text-primary);
+  border-inline-start: var(--nl-border-width-default) solid var(--nl-border-default);
+  background-color: var(--nl-bg-surface);
+  color: var(--nl-text-secondary);
+  font-family: var(--nl-font-family-poppins);
+  font-size: var(--nl-font-size-14);
+  font-weight: var(--nl-font-weight-regular);
+  line-height: var(--nl-font-line-height-20);
   cursor: pointer;
 }
 
-.nl-rating-option__tile {
-  display: grid;
-  place-items: center;
-  box-sizing: border-box;
-  inline-size: var(--sandbox-rating-tile);
-  block-size: var(--sandbox-rating-tile);
-  border: var(--nl-border-width-default) solid transparent;
-  border-radius: var(--nl-radius-md);
-  background-color: var(--nl-bg-surface-sunken);
-}
-
 .nl-rating-option__value {
-  color: var(--nl-text-secondary);
-  font-family: var(--nl-font-family-poppins);
-  font-size: var(--nl-font-size-18);
-  font-weight: var(--nl-font-weight-semibold);
-  line-height: var(--nl-font-line-height-24);
+  color: var(--nl-text-primary);
+  font-weight: var(--nl-font-weight-medium);
 }
 
-.nl-rating-option__label {
-  font-family: var(--nl-font-family-poppins);
-  font-size: var(--nl-font-size-13);
-  font-weight: var(--nl-font-weight-regular);
-  line-height: var(--nl-font-line-height-20);
-}
-
-/* RTL: Arabic text is never below 14px (handoff §3). Figma uses font.ar.body.sm 13/20 (audit F72). */
 [dir='rtl'] .nl-rating-option__label {
   font-family: var(--nl-font-family-ibm-plex-sans-arabic);
-  font-size: var(--nl-font-size-14);
 }
 
-.nl-rating-option:hover .nl-rating-option__tile,
-[data-nl-state='hover'] .nl-rating-option .nl-rating-option__tile {
+.nl-rating-option:hover,
+[data-nl-state='hover'] .nl-rating-option {
   background-color: var(--nl-bg-hover);
 }
 
-.nl-rating-option--selected .nl-rating-option__tile,
-.nl-rating-option--selected:hover .nl-rating-option__tile {
-  border-color: var(--nl-border-accent);
-  background-color: var(--nl-bg-accent-subtle);
+.nl-rating-option--selected,
+.nl-rating-option--selected:hover {
+  background-color: var(--nl-bg-primary);
+  color: var(--nl-text-on-primary);
 }
 
 .nl-rating-option--selected .nl-rating-option__value {
-  color: var(--nl-text-accent);
+  color: var(--nl-text-on-primary);
 }
 
+/* Above the neighbours, so the ring is not covered by the next segment. */
 .nl-rating-option:focus-visible,
 [data-nl-state='focus'] .nl-rating-option {
-  outline: none;
-}
-
-.nl-rating-option:focus-visible .nl-rating-option__tile,
-[data-nl-state='focus'] .nl-rating-option .nl-rating-option__tile {
-  border-color: var(--nl-border-focus);
+  z-index: 1;
   outline: var(--sandbox-focus-gap) solid transparent;
   box-shadow:
     0 0 0 var(--sandbox-focus-gap) var(--nl-bg-surface),

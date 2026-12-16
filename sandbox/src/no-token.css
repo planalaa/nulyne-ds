@@ -6,12 +6,11 @@
   --sandbox-focus-gap: 2px; /* no token: focus ring gap (focus/ring effect style; shadow tokens are only proposed) */
   --sandbox-focus-ring-outer: 4px; /* no token: focus ring outer edge, 4px from the control (2px gap + 2px visible ring; focus/ring effect style) */
   --sandbox-line-height-72: 1.2; /* no token: line height for font/size/72, which no text style uses */
-  --sandbox-icon-stroke: 2; /* no token: Lucide icon stroke width (icons are drawn at stroke 2) */
   --sandbox-disabled-opacity: 0.5; /* no token: disabled errorOutline Button is the red look at 50% (Figma opacity 50, handoff 26 Nov) */
   --sandbox-spin-duration: 1s; /* no token: loader-circle rotation in loading Buttons */
   --sandbox-focus-halo: 4px; /* no token: focus/ringInput halo spread on fields (effect style; shadow tokens only proposed) */
   --sandbox-number-input-value-min: 32px; /* no token: NumberInput value min width 32 (handoff §5) */
-  --sandbox-rating-tile: 48px; /* no token: RatingOption tile 48 × 48 (unbound in Figma) */
+  --sandbox-rating-segment: 48px; /* no token: RatingOption segment height 48 (unbound in Figma) */
   --sandbox-color-swatch: 40px; /* no token: ColorSwatch square 40 × 40 (unbound in Figma) */
   --sandbox-tag-remove: 16px; /* no token: Tag remove button 16 × 16 (unbound in Figma) */
   --sandbox-entity-letter-sm: 16px; /* no token: EntityTag sm letter box 16 × 16 (unbound in Figma) */

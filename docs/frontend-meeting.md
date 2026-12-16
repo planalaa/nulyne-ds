@@ -39,6 +39,7 @@ Everything in audit group (c) "Needs Ahmed and Hani", plus F113. Each line: the 
 - F16 Tooltip 8 slots named `list` → one `list` slot.
 
 ## 2. Tokens
+- **New 16 Dec — confirm the name:** `icon/strokeWidth` (Component, → `--nl-icon-stroke-width`, value 1). Every icon draws a 1px stroke at any size (Mohamed's review comment). Code: Lucide `strokeWidth` from the token + `absoluteStrokeWidth`; where the icon size comes from CSS and not the `size` prop, add `nonScalingStroke` (sandbox: one `LucideProvider`). It is the only Component token with a typed value (F186), exported as a unitless number.
 - **New 14 Dec — confirm the names:** `border/successSubtle`, `border/errorSubtle`, `border/warningSubtle`, `border/brandSubtle` (→ `--nl-border-success-subtle` …). Borders for tinted cards (card decision 2B), next to the existing `border/accentSubtle` and `border/infoSubtle`.
 - **Elevation after the card rule (14 Dec):** cards no longer use a shadow. Shadows still used in code (sandbox no-token values; shadow tokens only proposed): `elevation/1` Menu, Select popup, segmented Tab selected · `elevation/2` Drawer, SortableItem dragging · `elevation/3` Toast · `elevation/card` Modal, NotificationPanel (overlays only) · `elevation/header` TopBar. **Unused in code:** `elevation/4` (never used). None of the effect styles was deleted. Question: rename `elevation/card` (now overlays only), and keep `elevation/4`?
 - **F144 opacity token** (GanttChart goal tint 8%, current period 6%, "not started" 45%; also F87 MatrixCell faded 50%): add alpha tokens (e.g. `bg/infoFaint`) and bind them. Code writes them once in `no-token.css`.
@@ -73,6 +74,6 @@ Everything in audit group (c) "Needs Ahmed and Hani", plus F113. Each line: the 
 - F126 muted BarChartColumn text 2:1 → part of Mustafa's contrast pack (#26); listed here because the fix is an API call (`isMuted` + `text.secondary`).
 
 ## 4. Other front-end items (from open-questions.md)
-- Grid breakpoints; lucide-react version, stroke scaling, RTL icon flip; forced dark opt-out; chart library (sandbox charts are reference SVG/CSS); date field approach (TextInput pattern + "Choose date" button, "dd / mm / yyyy", Arabic-Indic display, parses both digit sets, F148; masked input or not is still yours).
+- Grid breakpoints; lucide-react version, RTL icon flip (stroke scaling answered 16 Dec: 1px at every size); forced dark opt-out; chart library (sandbox charts are reference SVG/CSS); date field approach (TextInput pattern + "Choose date" button, "dd / mm / yyyy", Arabic-Indic display, parses both digit sets, F148; masked input or not is still yours).
 - Names: `control.*` group, `space.2xsPlus` / `xsPlus`, `bg/category/N`, split-modal component tokens.
 - Token build (Mohammed Bash): where the JSON lives, Style Dictionary setup, CSS output.

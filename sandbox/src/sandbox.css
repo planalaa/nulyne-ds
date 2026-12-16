@@ -137,7 +137,6 @@
 .chip-icon {
   inline-size: var(--nl-size-24);
   block-size: var(--nl-size-24);
-  stroke-width: var(--sandbox-icon-stroke);
 }
 
 .chip-border {

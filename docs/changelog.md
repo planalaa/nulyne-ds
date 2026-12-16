@@ -2,6 +2,13 @@
 
 The design system's own version history is the Figma **Changelog** page (semantic versions; current v0.6). This file records what changed in this repo (tokens, code, docs), newest first. Each entry names its PR.
 
+## 16 Dec 2026 — After Mohamed's review comments (branch `sync/figma-2026-12-16-comments`)
+- **New token:** `icon/strokeWidth` = 1 (`--nl-icon-stroke-width`, Component; 468 variables now). Every Lucide icon draws a 1px stroke at any size, set once in `sandbox/src/IconDefaults.tsx` (app and Storybook). `border/default` has a new description; no other token changed.
+- **RatingOption / RatingScale:** joined segmented scale instead of the 48px tiles (value + label on one line, selected `bg.primary` + `text.onPrimary`). Same API and keyboard.
+- **StepItem:** the current step is filled (`bg.primary`, `text.onPrimary`). **TableField:** the header action is Button md.
+- **Change types:** shown as Added · Edited · Deleted (مُضاف · مُعدَّل · محذوف); values stay `add | edit | delete`. No story or sample in code shows a change-type label yet, so nothing to replace; recorded in `component-registry.md` for the ChangePackage template.
+- Before / after: `docs/screenshots/figma-2026-12-16-comments/`.
+
 ## 16 Dec 2026 — Follow-up to the token sync (branch `fix/contrast-follow-up-2026-12-16`)
 - **Known a11y list:** F180 (Alert), F181 (TableCell) and F182 (CardMetaItem in ModalForm) added with a #26 reference (Alaa, 16 Dec). #26 is marked "send to Mustafa now".
 - **F184:** 5 variable descriptions and the AppShell, Pagination and Select docs now give the new Light values in Figma; `tokens/` descriptions and the 3 docs pages re-exported.

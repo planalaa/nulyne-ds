@@ -8,6 +8,7 @@ import { useLayoutEffect } from 'react';
 
 // Same base as the sandbox app: the generated token CSS, fonts and no-token values.
 import '../src/base';
+import { IconDefaults } from '../src/IconDefaults';
 
 const preview = definePreview({
   addons: [addonDocs(), addonA11y(), addonDesigns(), addonPseudoStates()],
@@ -49,7 +50,11 @@ const preview = definePreview({
         html.dir = dir;
         html.lang = dir === 'rtl' ? 'ar' : 'en';
       }, [theme, dir]);
-      return <Story />;
+      return (
+        <IconDefaults>
+          <Story />
+        </IconDefaults>
+      );
     },
   ],
   parameters: {
