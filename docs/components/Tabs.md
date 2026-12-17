@@ -3,9 +3,9 @@
 figma: {"file":"RngKUPOsHTpz8bVBrAzQ7M","container":"96:19","name":"Tabs · docs","page":"Tabs","url":"https://www.figma.com/design/RngKUPOsHTpz8bVBrAzQ7M/?node-id=96-19"}
 covers: [{"set":"Tabs","id":"94:133"},{"set":"Tab","id":"94:94","section":"Tab · covered here"}]
 status: "stable"
-exported: "2026-12-15"
-source-hash: "sha256:8f68c0b9690ba271"
-body-hash: "sha256:7f5f99c7c5ca2341"
+exported: "2026-12-16"
+source-hash: "sha256:6e03b1ce1937ec6a"
+body-hash: "sha256:6f1a2a3197a4e8a3"
 lint: []
 ---
 ## Overview
@@ -20,7 +20,7 @@ States (as the reference): default · selected, plus focus for keyboard users. N
 
 Rules: 2–6 tabs · labels of 1–2 words in sentence case · one tab is always selected · keep the order fixed · RTL reverses the order (first tab on the right) · keyboard: Tab moves into the list, ← → move between tabs (reversed in RTL), Enter / Space selects. · icons (optional, as in Insights): all tabs in a group or none · 16px, gap space.2xs · the icon never replaces the label.
 
-Two levels (from Strategy Builder): variant=underline for page sections (level 1: Overview · Strategy Elements), variant=segmented for views inside a section (level 2). Never stack two rows of the same variant. Optional count on any tab (hasCount + count): an 18px pill (tab/countSize), bg.primarySubtle, label.xs text.link, e.g. how many items each view holds.
+Two levels (from Strategy Builder): variant=underline for page sections (level 1: Overview · Strategy Elements), variant=segmented for views inside a section (level 2). Never stack two rows of the same variant. Optional count on any tab (hasCount + count): a 20px pill (tab/countSize), bg.primarySubtle, label.xs text.link, e.g. how many items each view holds.
 
 Underline: no track fill, 1px border.subtle under the row, gap space.2xs. Tab padding space.md / space.sm (44 high); default bodyStrong.md text.secondary; selected title.xs text.link with a 2px border.info indicator; focus adds focus.ring.
 
@@ -42,7 +42,7 @@ Underline: no track fill, 1px border.subtle under the row, gap space.2xs. Tab pa
 | Icon | 16, optional, same colour in every state | hasLeadingIcon · leadingIcon, tab.iconSize 16, colour kept | As the reference. |
 | Level-1 tabs | Strategy Builder underline tabs: 14 Medium #6C7B98, selected 14 SemiBold #0E7490, 2px #15A3C7 line, 1px #E2E8F0 row border | variant=underline: text.secondary / title.xs text.link, 2px border.info, border.subtle | Strategy-only pattern built from our tokens; #0E7490 → text.link (nearest token). |
 | Underline indicator contrast | #15A3C7 on white ≈ 2.9:1 | kept (border.info) | Exact Strategy colour; selection is also shown by text colour and weight, so colour is not the only cue. |
-| Tab count | Strategy: 18px pill #CCE6EC, 10 Medium #069ABD | hasCount + count: tab/countSize 18, bg.primarySubtle, label.xs text.link | #069ABD fails AA on the tint; text.link passes. New tokens size/18 and tab/countSize. |
+| Tab count | Strategy: 18px pill #CCE6EC, 10 Medium #069ABD | hasCount + count: tab/countSize 20, bg.primarySubtle, label.xs text.link | #069ABD fails AA on the tint; text.link passes. New token tab/countSize (size/20 since 16 Dec). |
 | Tabs count=2 / 3 (7 Dec) | Strategy Analysis reference | new variants: The Tabs container now has 2- and 3-tab variants (segmented and underline). Use the container, not loose Tab instances, so the sunken track and selected shadow match. | New in v0.5 (Strategy Analysis). |
 
 ## Anatomy
