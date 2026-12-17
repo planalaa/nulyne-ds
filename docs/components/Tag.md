@@ -3,9 +3,9 @@
 figma: {"file":"RngKUPOsHTpz8bVBrAzQ7M","container":"238:288","name":"Tag · docs","page":"Badge","url":"https://www.figma.com/design/RngKUPOsHTpz8bVBrAzQ7M/?node-id=238-288"}
 covers: [{"set":"Tag","id":"237:272"}]
 status: "stable"
-exported: "2026-12-15"
-source-hash: "sha256:394a3ac40fa08787"
-body-hash: "sha256:69eae5b13217b840"
+exported: "2026-12-16"
+source-hash: "sha256:5e231bbf853ace4b"
+body-hash: "sha256:4ee209ba3c52bf41"
 lint: []
 ---
 ## Overview
@@ -13,7 +13,7 @@ lint: []
 Tag · TagInput
 
 Tag: a keyword the user added, with a remove button. TagInput: a field to add tags (TextInput + Add) with the added tags below. From the Insights New Pillar "Tags" field (951-14078).  
-EntityTag · 30 Nov: size = sm (default: 16 letter box + code) | lg (32 letter box only, radius.md, letter label.md) — the entity icon in the Modal header (hasIcon).
+EntityTag · 30 Nov: size = sm (default: 20 letter box + code) | lg (32 letter box only, radius.md, letter label.md) — the entity icon in the Modal header (hasIcon).
 
 Tag uses the Badge subtle info look (bg.infoSubtle, body.xs text.info, radius.sm, 24 high) plus a 16 remove button with a 12 ✕. States: default · hover (on ✕) · focus (on ✕) · disabled.
 

@@ -2,6 +2,10 @@
 
 The design system's own version history is the Figma **Changelog** page (semantic versions; current v0.6). This file records what changed in this repo (tokens, code, docs), newest first. Each entry names its PR.
 
+## 16 Dec 2026 — F196–F198 (branch `docs/f196-f198`)
+- **Figma only:** RadarChart top label 270 wide; small BulletItem dot centred on its line. Code was already right.
+- **Docs re-exported:** Tabs and Tag (count pill 20, letter box 20).
+
 ## 16 Dec 2026 — F192–F194 and the bell badge (branch `fix/f192-f194`)
 - **Token:** `tab/countSize` size/18 → size/20.
 - **As in Figma:** EntityTag letter box 20 × 20 · TopBar badge centred on the top end corner of the bell button · name and role on one line with an ellipsis (TopBar max 200 wide, Sidebar fills) · EditionTimelineEntry period 100 wide · BarChart series labels 4px under the plot.
