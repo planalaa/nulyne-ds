@@ -815,8 +815,8 @@ An `<ol>` with `aria-label`; the current step has `aria-current="step"`.
 |---|---|---|---|---|---|
 | title / titleAr | text | `title` | `ReactNode` | — | `font.title.lg`. |
 | message / messageAr | text | `message` | `ReactNode` | — | `font.body.sm text.secondary` (Arabic 14); `aria-describedby`. |
-| tone | variant | `tone` | `'success' \| 'warning' \| 'neutral' \| 'error'` | `'neutral'` | FeaturedIcon in the tone (neutral → brand); confirm Button `error` for error (§19.4), else `primary`. |
-| — | — | `confirmLabel`, `cancelLabel`, `onConfirm`, `onCancel`, `open`, `icon` | | | Cancel `neutral` md + confirm, both fill, gap `space.lg`. |
+| tone | variant | `tone` | `'success' \| 'warning' \| 'neutral' \| 'error'` | `'neutral'` | FeaturedIcon in the tone (neutral → warning, as Figma; Alaa 21 Dec, F209); confirm Button `error` for error (§19.4), else `primary`. |
+| — | — | `confirmLabel`, `cancelLabel`, `onConfirm`, `onCancel`, `open`, `icon` | | | Cancel `neutral` md + confirm, both fill, gap `space.lg`. `icon` is chosen per use; default per tone as the Figma variants: neutral circle-alert, success check, warning save, error user-x. |
 
 448 (no token), padding `space.lg`, gap `space.md`, centred, `radius.lg`, no shadow. `role="alertdialog"`; focus on Cancel for error / warning (destructive), else on confirm; Esc closes; backdrop does not.
 
