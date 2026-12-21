@@ -159,10 +159,6 @@
   --nl-font-weight-semibold: 600;
   --nl-font-weight-light: 300;
   --nl-font-weight-bold: 700;
-  --nl-font-size-10: 10px;
-  --nl-font-size-11: 11px;
-  --nl-font-size-12: 12px;
-  --nl-font-size-13: 13px;
   --nl-font-size-14: 14px;
   --nl-font-size-16: 16px;
   --nl-font-size-18: 18px;
@@ -783,8 +779,6 @@
   --nl-notification-item-icon-bg-warning: var(--nl-bg-category-5); /** Icon circle background, warning notifications Aliases bg/category/5. */
   --nl-notification-item-icon-bg-error: var(--nl-bg-category-6); /** Icon circle background, error notifications Aliases bg/category/6. */
   --nl-notification-item-unread-dot: var(--nl-bg-category-1); /** Unread dot in notification items Aliases bg/category/1. */
-  --nl-stat-card-info-label: var(--nl-text-info); /** StatCard tone=info label. Light + Dark alias text/info (17 Dec, Alaa: match the Insights cyan label within AA; was text/secondary per 13 Dec). Same value as statCard/infoValue now — merge candidate for the front-end meeting. */
-  --nl-stat-card-info-value: var(--nl-text-info); /** Value colour in info StatCards */
   --nl-stat-card-info-border: var(--nl-border-info-subtle); /** Border of info StatCards */
   --nl-stat-card-trend-label: var(--nl-text-secondary); /** Trend label colour in StatCards */
   --nl-tree-node-icon-dimension: var(--nl-bg-category-3); /** Dimension icon colour in trees (purple, as Insights) Aliases bg/category/3. */

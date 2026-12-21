@@ -2,7 +2,7 @@
  * StatCard — Figma 142:135. neutral: bg.surface + 1px border.subtle (inside, no shadow — card rule 14 Dec), radius.md, padding space.md, gap space.xs; title font.bodyStrong.md
  * text.secondary; value font.heading.sm text.primary + suffix font.bodyStrong.md (gap space.2xs, baseline); trend font.body.xs:
  * label statCard.trendLabel, value text.success / text.error. FeaturedIcon info at the top end.
- * info: bg.unread + 1px statCard.infoBorder, icon (default chevron) icon.info + title font.body.md statCard.infoLabel (= text.info, 17 Dec), value font.title.sm statCard.infoValue.
+ * info: bg.unread + 1px statCard.infoBorder, icon (default chevron) icon.info + title font.body.md text.info, value + suffix font.title.sm text.info (21 Dec: statCard/infoLabel and infoValue removed, T5).
  * Tokens only.
  */
 .nl-stat-card {
@@ -49,7 +49,7 @@
 }
 
 .nl-stat-card--info .nl-stat-card__title {
-  color: var(--nl-stat-card-info-label);
+  color: var(--nl-text-info);
   font-weight: var(--nl-font-weight-regular);
 }
 
@@ -75,13 +75,13 @@
 }
 
 .nl-stat-card--info .nl-stat-card__value {
-  color: var(--nl-stat-card-info-value);
+  color: var(--nl-text-info);
   font-size: var(--nl-font-size-16);
   line-height: var(--nl-font-line-height-24);
 }
 
 .nl-stat-card--info .nl-stat-card__suffix {
-  color: var(--nl-stat-card-info-value);
+  color: var(--nl-text-info);
   font-size: var(--nl-font-size-16);
   font-weight: var(--nl-font-weight-semibold);
   line-height: var(--nl-font-line-height-24);

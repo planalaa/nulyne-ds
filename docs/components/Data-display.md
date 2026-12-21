@@ -4,8 +4,8 @@ figma: {"file":"RngKUPOsHTpz8bVBrAzQ7M","container":"145:119","name":"Data displ
 covers: [{"set":"StatCard","id":"142:135","section":"StatCard · covered here"},{"set":"ScoreCard","id":"142:237","section":"ScoreCard · covered here"},{"set":"ChartLegendItem","id":"144:167","section":"ChartLegendItem · covered here"},{"set":"ChartCard","id":"144:256","section":"ChartCard · covered here"},{"set":"FeaturedIcon","id":"142:104","section":"FeaturedIcon · covered here"},{"set":"BarChart","id":"1682:892","section":"BarChart · covered here"},{"set":"RadarChart","id":"1682:969","section":"RadarChart · covered here"},{"set":"PieChart","id":"144:130","section":"PieChart · covered here"},{"set":"LineChart","id":"690:742","section":"LineChart · covered here"}]
 status: "stable"
 exported: "2026-12-21"
-source-hash: "sha256:63f8c4363bdf5675"
-body-hash: "sha256:b491fbeaaa69951c"
+source-hash: "sha256:9dccd2e4f472a56f"
+body-hash: "sha256:764d428b4d85634f"
 lint: []
 ---
 ## Overview
@@ -70,7 +70,7 @@ ChartCard
 |---|---|---|
 | StatCard · title / value / suffix (+Ar) | label, value, unit | string |
 | StatCard · hasSuffix / hasIcon | unit?, icon? | boolean |
-| StatCard · tone | neutral \| info | variant · info = tinted Insights card (Pillar Library): bg.unread, statCard.infoBorder, label statCard.infoLabel (= text.info, cyan, AA 7.56:1), icon icon.info (#069ABD, 3.18:1), value title.sm statCard.infoValue, no FeaturedIcon; hasIcon shows the icon (swap it per stat; default chevron). 17 Dec: label and icon cyan as the Insights reference, within AA (the reference #15A3C7 is 2.86:1 on bg.unread). |
+| StatCard · tone | neutral \| info | variant · info = tinted Insights card (Pillar Library): bg.unread, statCard.infoBorder, label text.info (cyan, AA 7.56:1), icon icon.info (#069ABD, 3.18:1), value title.sm text.info, no FeaturedIcon; hasIcon shows the icon (swap it per stat; default chevron). 17 Dec: label and icon cyan as the Insights reference, within AA (the reference #15A3C7 is 2.86:1 on bg.unread). |
 | StatCard · hasTrend · trend | trend line?, increase \| decrease | boolean (default off) + variant · value text.success / text.error |
 | StatCard · trendLabel / trendValue (+Ar) | “Increased By” / “2.56%” | text |
 | FeaturedIcon · tone / icon | tone, icon | info · warning · success · brand · accent · error |
