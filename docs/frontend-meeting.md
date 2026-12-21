@@ -52,7 +52,7 @@ Everything in audit group (c) "Needs Ahmed and Hani", plus F113. Each line: the 
 - F26 padding token forms (incl. `modal/splitContent/padding*`) → one form `<component>/padding/<inlineStart|inlineEnd|block|inline>[/<size>]`.
 - F30 icon strokes bound to `text/*` → add `icon/onPrimarySubtle`, `icon/onSuccessAction`, … .
 - F71 sizes with no token (list in the audit and `sandbox/src/no-token.css`) → add component size tokens.
-- **F64 role tokens used in the wrong property (22 layers, 13 Dec).** Fills that bind `icon/*`, `border/*` or `text/*`, and strokes that bind `bg/surface`. No existing token has the same Light + Dark value, and the nearest ones differ visibly (ΔE 3.5–16.6), so nothing was rebound. Decide: add same-value tokens (e.g. `bg/statusOffline`, `bg/rail`, `border/surfaceRing`) or accept the nearest:
+- **T9 — ✅ decided 21 Dec: keep as is (F64 closed).** The 22 layers keep their current tokens; no new same-value tokens. Was: **F64 role tokens used in the wrong property (22 layers, 13 Dec).** Fills that bind `icon/*`, `border/*` or `text/*`, and strokes that bind `bg/surface`. No existing token has the same Light + Dark value, and the nearest ones differ visibly (ΔE 3.5–16.6), so nothing was rebound. Decide: add same-value tokens (e.g. `bg/statusOffline`, `bg/rail`, `border/surfaceRing`) or accept the nearest:
 
   **Note (16 Dec):** the Light values of `border/subtle`, `border/default` and `bg/hover` changed after this was measured (now #D9D9D9, #B3B3B3, #F0F0F0). Re-measure the ring, rail-line and AlertItem-divider rows before deciding.
 

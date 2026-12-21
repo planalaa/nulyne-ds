@@ -8,6 +8,7 @@ The design system's own version history is the Figma **Changelog** page (semanti
 - **Docs re-exported:** Data display (StatCard row). Modal, Button, NodeEditor, Panel and ChoiceCard were already current (#22); Settings, TakeAssessment, ChangePackage are template pages, outside the docs export.
 - **Front-end meeting:** T5 and T6 decided by design (removed); C10 was logged in #22.
 - **Reviewer:** StatCard bindings and description match code; new F215 (stale Data display Anatomy line 145:321), F216 (262 board texts bound to the deleted font sizes); F214 still open.
+- **Follow-up:** Data display re-exported after the Anatomy fix (F215 closed). Front-end meeting T9 = keep as is (F64 closed).
 
 ## 21 Dec 2026 — Last docs fixes re-exported (branch `sync/docs-2026-12-21b`, PR #22)
 - **Re-exported:** Modal (200:265 `tone=error`, 200:329 neutral uses warning), Button (211:1235 `tone=error`), NodeEditor (`tone=error`), Panel (Code line with `number`), ChoiceCard (Code line covers `type="button"`). Settings, TakeAssessment and ChangePackage are template pages, outside the docs export.
