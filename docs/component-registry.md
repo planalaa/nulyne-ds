@@ -818,7 +818,7 @@ An `<ol>` with `aria-label`; the current step has `aria-current="step"`.
 | tone | variant | `tone` | `'success' \| 'warning' \| 'neutral' \| 'error'` | `'neutral'` | FeaturedIcon in the tone (neutral → warning, as Figma; Alaa 21 Dec, F209); confirm Button `error` for error (§19.4), else `primary`. |
 | — | — | `confirmLabel`, `cancelLabel`, `onConfirm`, `onCancel`, `open`, `icon` | | | Cancel `neutral` md + confirm, both fill, gap `space.lg`. `icon` is chosen per use; default per tone as the Figma variants: neutral circle-alert, success check, warning save, error user-x. |
 
-448 (no token), padding `space.lg`, gap `space.md`, centred, `radius.lg`, no shadow. `role="alertdialog"`; focus on Cancel for error / warning (destructive), else on confirm; Esc closes; backdrop does not.
+448 (no token), padding `space.lg`, gap `space.md`, centred, `radius.lg`, no shadow. `role="alertdialog"`; focus on Cancel for `tone=error` only (destructive; F211, 21 Dec), else on confirm; Esc closes; backdrop does not.
 
 ### Drawer (199:510, page Modal) — batch 8
 | Figma property | Kind | Code prop | Type | Default | Notes |

@@ -31,14 +31,14 @@ export interface ConfirmDialogProps {
   inline?: boolean;
 }
 
-/** role="alertdialog". Focus starts on Cancel for error / warning (destructive), else on the confirm button. */
+/** role="alertdialog". Focus starts on Cancel for tone=error (the only destructive tone, F211 21 Dec), else on the confirm button. */
 export function ConfirmDialog({ open, title, message, tone = 'neutral', icon, confirmLabel, cancelLabel, onConfirm, onCancel, inline = false }: ConfirmDialogProps) {
   const ref = useRef<HTMLDivElement>(null);
   const cancelRef = useRef<HTMLButtonElement>(null);
   const confirmRef = useRef<HTMLButtonElement>(null);
   const titleId = useId();
   const messageId = useId();
-  const destructive = tone === 'error' || tone === 'warning';
+  const destructive = tone === 'error';
   useDialog(open && !inline, ref, onCancel, destructive ? cancelRef : confirmRef);
   if (!open) return null;
   const dialog = (

@@ -3,9 +3,9 @@
 figma: {"file":"RngKUPOsHTpz8bVBrAzQ7M","container":"408:2088","name":"Panel · docs","page":"Panel","url":"https://www.figma.com/design/RngKUPOsHTpz8bVBrAzQ7M/?node-id=408-2088"}
 covers: [{"set":"Panel","id":"367:20"}]
 status: "stable"
-exported: "2026-12-15"
-source-hash: "sha256:b2d4a49b53fc8710"
-body-hash: "sha256:2a59a7556617aa5a"
+exported: "2026-12-21"
+source-hash: "sha256:77b82c709b3cd6eb"
+body-hash: "sha256:891de95c25370dfd"
 lint: []
 ---
 ## Overview
@@ -20,7 +20,7 @@ Panel vs Card: the difference is role, not border. Both are white, radius.md, wi
 
 Rules: turn the header off (hasHeader) when the PageHeader already names what the panel holds, e.g. Roles and Permissions. Header actions are secondary (Button secondary / link sm, Link “View all”); the page’s primary action stays in the PageHeader. Panels stack with space.lg and sit on the 12-column grid.
 
-Code: &lt;Panel density="compact|comfortable" title description actions&gt;…&lt;/Panel&gt; renders &lt;section aria-labelledby={titleId}&gt; with the title as &lt;h2&gt;. Padding, gap and radius come from tokens; layout uses padding-inline so RTL mirrors without extra code.
+Code: &lt;Panel density="compact|comfortable" title description actions number icon tone&gt;…&lt;/Panel&gt; renders &lt;section aria-labelledby={titleId}&gt; with the title as &lt;h2&gt;. Padding, gap and radius come from tokens; layout uses padding-inline so RTL mirrors without extra code.
 
 ## Changes from the reference
 
@@ -53,6 +53,8 @@ Code: &lt;Panel density="compact|comfortable" title description actions&gt;…&l
 | title / titleAr | title | text; one prop in code |
 | hasDescription · description / descriptionAr | description | text, optional |
 | hasActions · actions (slot) | actions | ReactNode: Button sm, Link |
+| hasNumber · number (exposed Badge) | number | number; before the title |
+| hasIcon · icon (exposed FeaturedIcon) | icon, tone | icon component; tone default info |
 | content (slot) | children | ReactNode |
 
 ## Do / Don't

@@ -4,8 +4,8 @@ figma: {"file":"RngKUPOsHTpz8bVBrAzQ7M","container":"234:223","name":"ChoiceCard
 covers: [{"set":"ChoiceCard","id":"233:323"}]
 status: "stable"
 exported: "2026-12-21"
-source-hash: "sha256:fb8d9e01a6abd161"
-body-hash: "sha256:3d5220234de967f6"
+source-hash: "sha256:9a75e5031dc72ae0"
+body-hash: "sha256:2f1b75b205aee9c7"
 lint: []
 ---
 ## Overview
@@ -17,7 +17,7 @@ States: default · hover (bg.hover) · focus (focus ring) · selected (bg.accent
 Rules: use ChoiceCard for questions with 2–7 answers; more than 7 → Select · options stack vertically with gap space.sm, full width · labels are short and parallel ("Never · Annually · Monthly") · keep the order meaningful (low → high) · RTL: control on the right.  
 ChoiceCard · 30 Nov: hasBadge (boolean, default off) + exposed Badge (outline neutral, e.g. “12 Participants”) on the end of radio / checkbox variants; RTL badge at the start. Used in Create New Strategy (workshop list, draft choice). Code: &lt;ChoiceCard badge={&lt;Badge/&gt;}&gt;.
 
-Code: &lt;fieldset&gt; with &lt;legend&gt; = the question; each card is a &lt;label&gt; wrapping &lt;input type="radio|checkbox"&gt;; arrow keys move between radios; focus ring on the card.
+Code: &lt;fieldset&gt; with &lt;legend&gt; = the question; each card is a &lt;label&gt; wrapping &lt;input type="radio|checkbox"&gt;; arrow keys move between radios; type="button" renders a &lt;button&gt; with aria-pressed for the selected state; focus ring on the card.
 
 ## Changes from the reference
 
@@ -48,10 +48,14 @@ Code: &lt;fieldset&gt; with &lt;legend&gt; = the question; each card is a &lt;la
 
 | Figma property | Code prop | Values |
 |---|---|---|
-| type | type | radio · checkbox |
+| type | type | radio · checkbox · button · tile |
 | state | — (hover / focus from the browser) · checked · disabled | default · hover · focus · selected · disabled |
 | label / labelAr | label | string |
 | description / descriptionAr · hasDescription | description | string · boolean |
+| hasIcon · icon (type=button) | icon | icon component, 16px, label colour |
+| hasBadge · badge (exposed Badge) | badge | Badge element · boolean |
+| hasStatus · status / statusAr | status | string · boolean |
+| size | size | md · compact |
 | dir | — (follows page dir) | ltr · rtl |
 
 ## Do / Don't

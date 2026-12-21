@@ -3,9 +3,9 @@
 figma: {"file":"RngKUPOsHTpz8bVBrAzQ7M","container":"200:259","name":"Modal · docs","page":"Modal","url":"https://www.figma.com/design/RngKUPOsHTpz8bVBrAzQ7M/?node-id=200-259"}
 covers: [{"set":"Modal","id":"199:326"},{"set":"ConfirmDialog","id":"199:433","section":"ConfirmDialog · covered here"},{"set":"Drawer","id":"199:510","section":"Drawer · covered here"}]
 status: "stable"
-exported: "2026-12-15"
-source-hash: "sha256:5e47ce2933307274"
-body-hash: "sha256:89d091da3e8d50a5"
+exported: "2026-12-21"
+source-hash: "sha256:064730d48859275d"
+body-hash: "sha256:07ff268a0fa1afa4"
 lint: []
 ---
 ## Overview
@@ -14,13 +14,13 @@ Modal · ConfirmDialog · Drawer · Backdrop
 
 Modal: a focused task without leaving the page (add / edit a short form). ConfirmDialog: asks users to confirm one action, e.g. delete. Drawer: a side panel for longer edits next to the page content. All sit on a Backdrop. Rebuilt from Insights: Add Dimension (951-46391), Delete User (951-73556), Edit Recommendation (2092-18747).
 
-Modal: size sm 560 · md 784 · lg 960 · xl 1440 (split modal, body padding none); header (title.lg + close) · body slot (form fields) · footer (Cancel ghost + primary, on the end side, hugging their labels; changed 19 Nov to match Insights). ConfirmDialog: 448, centred FeaturedIcon · title · message · two full-width buttons; intent=destructive uses Button error; intent=success (FeaturedIcon success + check) confirms a finished task, e.g. “Assessment Saved Successfully” with “Back To Library” + “Continue Building”. Drawer: 440, full height, from the inline end; header · body slot · two full-width buttons pinned to the bottom.  
+Modal: size sm 560 · md 784 · lg 960 · xl 1440 (split modal, body padding none); header (title.lg + close) · body slot (form fields) · footer (Cancel ghost + primary, on the end side, hugging their labels; changed 19 Nov to match Insights). ConfirmDialog: 448, centred FeaturedIcon · title · message · two full-width buttons; tone=error uses Button error; tone=success (FeaturedIcon success + check) confirms a finished task, e.g. “Assessment Saved Successfully” with “Back To Library” + “Continue Building”. Drawer: 440, full height, from the inline end; header · body slot · two full-width buttons pinned to the bottom.  
 Header options (30 Nov, Alaa G3 B): hasIcon (exposed EntityTag size=lg, 32 letter box in the entity colour) and hasOverline (overline / overlineAr, font.overline text.secondary) above the title — entity quick view (Strategy 337:6551: “MISSION / M1 · Distinguished Service Journeys”). Both off by default; RTL icon on the right.
 
-Rules: one modal at a time, never a modal on a modal · title says the task ("Add Dimension"), the primary button says the result ("Save", "Delete User") · destructive actions always use ConfirmDialog intent=destructive with Button error and say what is lost · Esc and ✕ close; clicking the backdrop closes Modal and Drawer but not ConfirmDialog · long forms (more than ~6 fields) use Drawer or a page · RTL: Drawer opens from the left, buttons mirror.  
+Rules: one modal at a time, never a modal on a modal · title says the task ("Add Dimension"), the primary button says the result ("Save", "Delete User") · destructive actions always use ConfirmDialog tone=error with Button error and say what is lost · Esc and ✕ close; clicking the backdrop closes Modal and Drawer but not ConfirmDialog · long forms (more than ~6 fields) use Drawer or a page · RTL: Drawer opens from the left, buttons mirror.  
 Split modal (size xl, 30 Nov, Alaa option A): body = main panel + context panel (317, bg.page, start border). Main panel content padding: modal/splitContent/paddingBlock (80, → space/80) top and bottom, modal/splitContent/paddingInline (40, → space/40) start and end — as the Strategy reference. hasFooter is off; the footer row lives inside the main panel (padding space.lg): Cancel at the start, Back + Continue at the end. Height 800 when the content fits (as the reference); taller steps show at their full height (Alaa, 30 Nov), with the footer at the bottom of the main panel and the context panel running the full height. Used by ModalForm createStrategy* steps.
 
-Code: role="dialog" (Modal, Drawer) or role="alertdialog" (ConfirmDialog), aria-modal="true", aria-labelledby on the title; focus moves into the dialog (first field, or Cancel for destructive), is trapped while open and returns to the trigger on close.
+Code: role="dialog" (Modal, Drawer) or role="alertdialog" (ConfirmDialog), aria-modal="true", aria-labelledby on the title; focus moves into the dialog (first field, or Cancel for tone=error), is trapped while open and returns to the trigger on close.
 
 ## Changes from the reference
 
@@ -31,7 +31,7 @@ Code: role="dialog" (Modal, Drawer) or role="alertdialog" (ConfirmDialog), aria-
 | Delete button | primary cyan "Delete User" | Button error (new: bg.error, hover bg.errorHover, pressed bg.errorPressed) | A destructive action must not look like Save (Alaa, 12 Nov). |
 | Close ✕ | 20, #B3B3B3 | IconButton ghost sm, icon.subtle | #B3B3B3 fails 3:1; a real button for keyboard users. |
 | Message | 12 #4D4D4D at 90% | body.sm text.secondary | Tokens; readable size. |
-| Confirm icon | 56 round yellow circle | FeaturedIcon (tone warning · error) | Reuses FeaturedIcon; tone follows the dialog tone. |
+| Confirm icon | 56 round yellow circle | FeaturedIcon (tone follows the dialog; neutral uses warning) | Reuses FeaturedIcon; tone follows the dialog tone; neutral uses warning. |
 | Shadow | form 0 6 16 / 5% · confirm none · drawer 2 layers | Modal elevation/card · ConfirmDialog none · Drawer elevation/2 | As Insights (Alaa, 12 Nov); drawer uses the nearest style. |
 | Backdrop | black at 20% | bg.backdrop (new: black/a20; dark black/a50) | Alaa, 12 Nov. |
 | Spacing | 24 / 32 / 16 / 19 / 12 | space.lg · space.xl · space.md · space.sm | Spacing tokens. |
@@ -54,7 +54,7 @@ Modal
 4  Footer: border.subtle on top, Cancel neutral + primary, full width, gap space.md  
   
 ConfirmDialog  
-5  FeaturedIcon (warning / error) · title.lg centred · body.sm text.secondary  
+5  FeaturedIcon (success / warning / error; neutral uses warning) · title.lg centred · body.sm text.secondary  
 6  Cancel neutral + primary or error, full width, gap space.lg
 
 ## Properties
@@ -65,7 +65,7 @@ ConfirmDialog
 | Modal / Drawer · title (+Ar) | title | string |
 | Modal / Drawer · body (slot) | children | form fields, text |
 | Modal · hasFooter · hasSecondaryAction | footer / secondaryAction | boolean |
-| ConfirmDialog · tone | tone | default · destructive · success |
+| ConfirmDialog · tone | tone | neutral · success · warning · error |
 | ConfirmDialog · title · message (+Ar) | title · message | string |
 | ConfirmDialog · icon (exposed FeaturedIcon) | icon | Lucide icon |
 | all · dir | — (follows page dir) | ltr · rtl |
@@ -90,8 +90,8 @@ Don't confirm a delete with a cyan "OK". It looks like Save, so users click it w
 
 ## ConfirmDialog
 
-ConfirmDialog: covered by this container (it has no docs container of its own). Confirm dialog. role="alertdialog"; initial focus on Cancel for destructive actions. intent=destructive uses Button error.  
-Code: &lt;ConfirmDialog title message tone confirmLabel cancelLabel onConfirm onCancel open /&gt;
+ConfirmDialog: covered by this container (it has no docs container of its own). Confirm dialog. role="alertdialog"; initial focus on Cancel for tone=error (destructive); on the confirm action for neutral, success and warning. tone=error uses Button error.  
+Code: &lt;ConfirmDialog title message tone icon confirmLabel cancelLabel onConfirm onCancel open /&gt;
 
 ## Drawer
 

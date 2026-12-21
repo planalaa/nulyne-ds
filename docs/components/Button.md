@@ -3,9 +3,9 @@
 figma: {"file":"RngKUPOsHTpz8bVBrAzQ7M","container":"80:931","name":"Button · docs","page":"Button","url":"https://www.figma.com/design/RngKUPOsHTpz8bVBrAzQ7M/?node-id=80-931"}
 covers: [{"set":"Button","id":"51:980"},{"set":"IconButton","id":"51:1581","section":"IconButton · covered here"}]
 status: "stable"
-exported: "2026-12-16"
-source-hash: "sha256:ec1877130f29fce3"
-body-hash: "sha256:f8559cdd548f3cb7"
+exported: "2026-12-21"
+source-hash: "sha256:e87cf943d4f9422a"
+body-hash: "sha256:a6f2605a58257e1f"
 lint: ["held: disabled: code uses isDisabled; name held for front-end (F178)"]
 ---
 ## Overview
@@ -57,14 +57,14 @@ Rules
 
 ·  Focus: focus.ring on :focus-visible — a 2px gap in bg.surface, then a solid 2px ring in border.focus (7.8:1). Outline, ghost and link get a bg.surface fill in the focus state so the ring can render. States: default, hover, focus, pressed, disabled. Loading: isLoading on Button (turn the leading icon off); swap the icon to loader-circle on IconButton.
 
-·  Destructive actions: Button error only inside ConfirmDialog (intent=destructive), and IconButton errorSubtle for delete in table rows. Never use red for actions that are not destructive, and never confirm a delete with primary.
+·  Destructive actions: Button error only inside ConfirmDialog (tone=error), and IconButton errorSubtle for delete in table rows. Never use red for actions that are not destructive, and never confirm a delete with primary.
 
 ## Changes from the reference
 
 | Area | Reference (old kit · Insights) | NuLyne v1 | Why |
 |---|---|---|---|
 | Delete confirm | primary cyan "Delete User" (Insights 951-73556) | Button error: bg.error · hover bg.errorHover · pressed bg.errorPressed · text.onPrimary | Destructive must not look like Save (Alaa, 12 Nov). AA 4.8:1 light, 7.4:1 dark. |
-| Row delete | #FFE6E6 square, red icon (old kit Table) | IconButton errorSubtle: bg.errorSubtle · hover bg.errorSubtleHover · icon.error<br>Button secondary label + icon: text.onPrimarySubtle (Light secondary/900 #005974, 6.0:1 on white; Dark secondary/400). Changed 22 Nov from text.link (3.45:1).<br>Button successSubtle / warningSubtle / errorSubtle (Alert actions only): bg.&lt;tone&gt;Action · hover / pressed bg.&lt;tone&gt;ActionHover · label + icon text.on&lt;Tone&gt;Action · disabled as secondary. All ≥ 4.5:1 in Light and Dark. errorSubtle is for fixing a problem, not for deleting (use error in ConfirmDialog).<br>Button errorOutline (24 Nov, from Strategy Workshop Details): bg.surface + border.default like neutral; label text.error, icons icon.error; hover bg.errorSubtle; disabled as neutral. A destructive action beside neutral actions (Delete in a detail header). Confirm with ConfirmDialog destructive. | Same look as the reference, on tokens (Alaa, 12 Nov). |
+| Row delete | #FFE6E6 square, red icon (old kit Table) | IconButton errorSubtle: bg.errorSubtle · hover bg.errorSubtleHover · icon.error<br>Button secondary label + icon: text.onPrimarySubtle (Light secondary/900 #005974, 6.0:1 on white; Dark secondary/400). Changed 22 Nov from text.link (3.45:1).<br>Button successSubtle / warningSubtle / errorSubtle (Alert actions only): bg.&lt;tone&gt;Action · hover / pressed bg.&lt;tone&gt;ActionHover · label + icon text.on&lt;Tone&gt;Action · disabled as secondary. All ≥ 4.5:1 in Light and Dark. errorSubtle is for fixing a problem, not for deleting (use error in ConfirmDialog).<br>Button errorOutline (24 Nov, from Strategy Workshop Details): bg.surface + border.default like neutral; label text.error, icons icon.error; hover bg.errorSubtle; disabled as neutral. A destructive action beside neutral actions (Delete in a detail header). Confirm with ConfirmDialog tone=error. | Same look as the reference, on tokens (Alaa, 12 Nov). |
 | Dialog Cancel | white, grey border #BFBFBF, black text (951-72324) | Button neutral | Existing variant, exact match. |
 
 ## Anatomy
