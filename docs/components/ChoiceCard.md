@@ -3,9 +3,9 @@
 figma: {"file":"RngKUPOsHTpz8bVBrAzQ7M","container":"234:223","name":"ChoiceCard · docs","page":"Controls","url":"https://www.figma.com/design/RngKUPOsHTpz8bVBrAzQ7M/?node-id=234-223"}
 covers: [{"set":"ChoiceCard","id":"233:323"}]
 status: "stable"
-exported: "2026-12-15"
-source-hash: "sha256:c7ece0fb77130455"
-body-hash: "sha256:b8d111ef231d76ba"
+exported: "2026-12-21"
+source-hash: "sha256:fb8d9e01a6abd161"
+body-hash: "sha256:3d5220234de967f6"
 lint: []
 ---
 ## Overview
@@ -35,7 +35,7 @@ Code: &lt;fieldset&gt; with &lt;legend&gt; = the question; each card is a &lt;la
 ## Anatomy
 
 ```jsx
-<ChoiceCard hasStatus={false} hasBadge={false} hasDescription description="Once every year" icon="20:1609" type="radio" size="md">Annually</ChoiceCard>
+<ChoiceCard hasStatus={false} hasBadge={false} hasIcon={false} hasDescription description="Once every year" type="radio" size="md">Annually</ChoiceCard>
 ```
 
 1  Card: bg.surface, border.default 1px, radius.sm, padding space.md, gap space.md  
@@ -61,11 +61,11 @@ Code: &lt;fieldset&gt; with &lt;legend&gt; = the question; each card is a &lt;la
 Are all network connections encrypted?
 
 ```jsx
-<ChoiceCard hasStatus={false} icon="20:1609" hasBadge={false} hasDescription={false} type="radio" size="md">Never</ChoiceCard>
-<ChoiceCard hasStatus={false} hasBadge={false} hasDescription={false} icon="20:1609" type="radio" size="md">Annually</ChoiceCard>
-<ChoiceCard hasStatus={false} icon="20:1609" hasBadge={false} hasDescription={false} type="radio" size="md">Semi-annually</ChoiceCard>
-<ChoiceCard hasStatus={false} icon="20:1609" hasBadge={false} hasDescription={false} type="radio" size="md">Quarterly</ChoiceCard>
-<ChoiceCard hasStatus={false} icon="20:1609" hasBadge={false} hasDescription={false} type="radio" size="md">Monthly</ChoiceCard>
+<ChoiceCard hasStatus={false} hasIcon={false} hasBadge={false} hasDescription={false} type="radio" size="md">Never</ChoiceCard>
+<ChoiceCard hasStatus={false} hasBadge={false} hasIcon={false} hasDescription={false} type="radio" size="md">Annually</ChoiceCard>
+<ChoiceCard hasStatus={false} hasIcon={false} hasBadge={false} hasDescription={false} type="radio" size="md">Semi-annually</ChoiceCard>
+<ChoiceCard hasStatus={false} hasIcon={false} hasBadge={false} hasDescription={false} type="radio" size="md">Quarterly</ChoiceCard>
+<ChoiceCard hasStatus={false} hasIcon={false} hasBadge={false} hasDescription={false} type="radio" size="md">Monthly</ChoiceCard>
 ```
 
 Stack the options full width in a logical order. Users compare them at a glance and click anywhere on the card.
@@ -73,9 +73,9 @@ Stack the options full width in a logical order. Users compare them at a glance 
 ### Don't
 
 ```jsx
-<ChoiceCard hasStatus={false} icon="20:1609" hasBadge={false} hasDescription={false} type="radio" size="md">Never</ChoiceCard>
-<ChoiceCard hasStatus={false} hasBadge={false} hasDescription={false} icon="20:1609" type="radio" size="md">Annually</ChoiceCard>
-<ChoiceCard hasStatus={false} icon="20:1609" hasBadge={false} hasDescription={false} type="radio" size="md">Semi-annually</ChoiceCard>
+<ChoiceCard hasStatus={false} hasIcon={false} hasBadge={false} hasDescription={false} type="radio" size="md">Never</ChoiceCard>
+<ChoiceCard hasStatus={false} hasBadge={false} hasIcon={false} hasDescription={false} type="radio" size="md">Annually</ChoiceCard>
+<ChoiceCard hasStatus={false} hasIcon={false} hasBadge={false} hasDescription={false} type="radio" size="md">Semi-annually</ChoiceCard>
 ```
 
 Don't squeeze options side by side. Labels wrap, the order is unclear, and it breaks on small screens.

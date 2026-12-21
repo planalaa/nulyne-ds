@@ -3,9 +3,9 @@
 figma: {"file":"RngKUPOsHTpz8bVBrAzQ7M","container":"75:482","name":"TextInput · docs","page":"TextInput","url":"https://www.figma.com/design/RngKUPOsHTpz8bVBrAzQ7M/?node-id=75-482"}
 covers: [{"set":"TextInput","id":"71:1644"}]
 status: "stable"
-exported: "2026-12-15"
-source-hash: "sha256:81708bf0e7557d69"
-body-hash: "sha256:ca2ce05dd810c8de"
+exported: "2026-12-21"
+source-hash: "sha256:cce4d63513d6ce9e"
+body-hash: "sha256:a83efd8e62b4d2b0"
 lint: []
 ---
 ## Overview
@@ -71,7 +71,7 @@ TextInput follows the old kit Input. Hover was removed to stay strict (not in th
 | isRequired | isRequired | boolean → "*" + aria-required |
 | placeholder / Ar | placeholder | string — format example only |
 | value / Ar | value / defaultValue | string |
-| helperText / Ar + hasHelperText | helperText | string |
+| helperText / Ar + hasHelperText — also the error message in state=error | helperText | string |
 | error state | error | string → message + aria-describedby |
 | hasLeadingIcon + leadingIcon | leadingIcon | ReactNode (lucide) |
 | hasTrailingIcon + trailingIcon | trailingIcon / onClear | ReactNode |
@@ -98,7 +98,7 @@ Don't use the placeholder as the only label. It disappears as soon as the user t
 ### Do
 
 ```jsx
-<TextInput flag="Name=Saudi Arabia" hasHelperText={false} value="Sara Ali" hasLabel leadingIcon={Search} hasTrailingIcon={false} hasAddonText={false} hasLabelMeta={false} hasLeadingIcon placeholder="Enter text" hasAddonIcon type="default" size="lg">Label</TextInput>
+<TextInput flag="Name=Saudi Arabia" hasHelperText={false} value="Sara Ali" hasAddonIcon hasLabel leadingIcon={Search} hasAddonText={false} hasTrailingIcon={false} hasLeadingIcon hasLabelMeta={false} placeholder="Enter text" type="default" size="lg">Label</TextInput>
 ```
 
 Say what went wrong and how to fix it, e.g. "Enter a 10-digit number". Users fix it on the first try.
@@ -106,7 +106,7 @@ Say what went wrong and how to fix it, e.g. "Enter a 10-digit number". Users fix
 ### Don't
 
 ```jsx
-<TextInput flag="Name=Saudi Arabia" hasHelperText={false} value="Sara Ali" hasLabel leadingIcon={Search} hasTrailingIcon={false} hasAddonText={false} hasLabelMeta={false} hasLeadingIcon placeholder="Enter text" hasAddonIcon type="default" size="lg">Label</TextInput>
+<TextInput flag="Name=Saudi Arabia" hasHelperText={false} value="Sara Ali" hasAddonIcon hasLabel leadingIcon={Search} hasAddonText={false} hasTrailingIcon={false} hasLeadingIcon hasLabelMeta={false} placeholder="Enter text" type="default" size="lg">Label</TextInput>
 ```
 
 Don't write vague errors like "Invalid". The user has to guess what's wrong, which leads to repeated failures and support requests.

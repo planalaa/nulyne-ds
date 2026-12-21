@@ -2251,6 +2251,24 @@
           ]
         }
       }
+    },
+    "divider": {
+      "$type": "color",
+      "$value": "{color.gray.100}",
+      "$description": "Separator lines inside cards (LibraryCard sections). Light gray/100 #E6E6E6 (Insights #E5E7EB / #F0F0F0), Dark primary/700. Lighter than border.subtle; decorative, no contrast requirement. Added 17 Dec (Insights migration).",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Semantic",
+          "name": "border/divider",
+          "id": "VariableID:2282:2",
+          "codeSyntax": {
+            "WEB": "var(--nl-border-divider)"
+          },
+          "scopes": [
+            "STROKE_COLOR"
+          ]
+        }
+      }
     }
   },
   "space": {
