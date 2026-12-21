@@ -2,6 +2,14 @@
 
 The design system's own version history is the Figma **Changelog** page (semantic versions; current v0.6). This file records what changed in this repo (tokens, code, docs), newest first. Each entry names its PR.
 
+## 21 Dec 2026 — Token removals T5 / T6 (branch `sync/docs-2026-12-21c`)
+- **Tokens re-exported** (all collections compared with Figma: the only differences are these removals): `statCard/infoLabel`, `statCard/infoValue` (T5) and `font/size/10`–`13` (T6) deleted → 463 variables (Primitives 188, Semantic 157, Component 118). CSS: 6 declarations fewer.
+- **StatCard** info label, value and suffix use `--nl-text-info` directly. No code used `--nl-font-size-10`–`13`.
+- **Docs re-exported:** Data display (StatCard row). Modal, Button, NodeEditor, Panel and ChoiceCard were already current (#22); Settings, TakeAssessment, ChangePackage are template pages, outside the docs export.
+- **Front-end meeting:** T5 and T6 decided by design (removed); C10 was logged in #22.
+- **Reviewer:** StatCard bindings and description match code; new F215 (stale Data display Anatomy line 145:321), F216 (262 board texts bound to the deleted font sizes); F214 still open.
+- **Follow-up:** Data display re-exported after the Anatomy fix (F215 closed). Front-end meeting T9 = keep as is (F64 closed).
+
 ## 21 Dec 2026 — Last docs fixes re-exported (branch `sync/docs-2026-12-21b`, PR #22)
 - **Re-exported:** Modal (200:265 `tone=error`, 200:329 neutral uses warning), Button (211:1235 `tone=error`), NodeEditor (`tone=error`), Panel (Code line with `number`), ChoiceCard (Code line covers `type="button"`). Settings, TakeAssessment and ChangePackage are template pages, outside the docs export.
 - **Audit:** F210, F212 fixed in Figma; new F213 (the reviewer's three Code-line items), fixed; new F214 (4 "danger" texts on the Settings and ChangePackage template pages, open).

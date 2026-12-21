@@ -4,8 +4,8 @@ figma: {"file":"RngKUPOsHTpz8bVBrAzQ7M","container":"145:119","name":"Data displ
 covers: [{"set":"StatCard","id":"142:135","section":"StatCard · covered here"},{"set":"ScoreCard","id":"142:237","section":"ScoreCard · covered here"},{"set":"ChartLegendItem","id":"144:167","section":"ChartLegendItem · covered here"},{"set":"ChartCard","id":"144:256","section":"ChartCard · covered here"},{"set":"FeaturedIcon","id":"142:104","section":"FeaturedIcon · covered here"},{"set":"BarChart","id":"1682:892","section":"BarChart · covered here"},{"set":"RadarChart","id":"1682:969","section":"RadarChart · covered here"},{"set":"PieChart","id":"144:130","section":"PieChart · covered here"},{"set":"LineChart","id":"690:742","section":"LineChart · covered here"}]
 status: "stable"
 exported: "2026-12-21"
-source-hash: "sha256:63f8c4363bdf5675"
-body-hash: "sha256:b491fbeaaa69951c"
+source-hash: "sha256:fc104b689466aab6"
+body-hash: "sha256:fee68fa282590485"
 lint: []
 ---
 ## Overview
@@ -53,7 +53,7 @@ StatCard
 3  Value heading.sm + suffix bodyStrong.md  
 4  FeaturedIcon (32, radius.sm, tone)  
 5  Trend (hasTrend): trendLabel body.xs statCard.trendLabel (→ text.secondary) + trendValue body.xs text.success / text.error  
-   tone=info: bg.unread, border statCard.infoBorder, chevron 16 + label body.md statCard.infoLabel, value title.sm statCard.infoValue (Light = exact Insights colours via text.infoMuted, text.infoEmphasis, border.infoSubtle; label 2.86:1 and value 4.35:1 fail WCAG AA, accepted 19 Nov. Dark: label 6.1:1, value 9.7:1)  
+   tone=info: bg.unread, border statCard.infoBorder, icon 16 icon.info + label body.md text.info, value title.sm text.info (label 7.56:1 on bg.unread, passes AA)  
   
 ScoreCard  
 6  CircularProgress md 64, score in the centre  
@@ -70,7 +70,7 @@ ChartCard
 |---|---|---|
 | StatCard · title / value / suffix (+Ar) | label, value, unit | string |
 | StatCard · hasSuffix / hasIcon | unit?, icon? | boolean |
-| StatCard · tone | neutral \| info | variant · info = tinted Insights card (Pillar Library): bg.unread, statCard.infoBorder, label statCard.infoLabel (= text.info, cyan, AA 7.56:1), icon icon.info (#069ABD, 3.18:1), value title.sm statCard.infoValue, no FeaturedIcon; hasIcon shows the icon (swap it per stat; default chevron). 17 Dec: label and icon cyan as the Insights reference, within AA (the reference #15A3C7 is 2.86:1 on bg.unread). |
+| StatCard · tone | neutral \| info | variant · info = tinted Insights card (Pillar Library): bg.unread, statCard.infoBorder, label text.info (cyan, AA 7.56:1), icon icon.info (#069ABD, 3.18:1), value title.sm text.info, no FeaturedIcon; hasIcon shows the icon (swap it per stat; default chevron). 17 Dec: label and icon cyan as the Insights reference, within AA (the reference #15A3C7 is 2.86:1 on bg.unread). |
 | StatCard · hasTrend · trend | trend line?, increase \| decrease | boolean (default off) + variant · value text.success / text.error |
 | StatCard · trendLabel / trendValue (+Ar) | “Increased By” / “2.56%” | text |
 | FeaturedIcon · tone / icon | tone, icon | info · warning · success · brand · accent · error |

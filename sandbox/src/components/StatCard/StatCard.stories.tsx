@@ -17,5 +17,5 @@ export const Default = meta.story({});
 export const WithBadge = meta.story({ render: (_a, { globals }) => <div style={{ inlineSize: 'var(--sandbox-stat-card-width)' }}><StatCard title={sample(globals, 'Budget', 'الميزانية')} value="16.2M" badge={<Badge tone="warning">{sample(globals, 'Draft', 'مسودة')}</Badge>} /></div> });
 /** All 4 Figma variants (without dir), with the trend shown. */
 export const AllVariants = meta.story({ render: (_a, { globals }) => <VariantMatrix variants={figmaVariants} render={(p) => card(globals, p.tone, p.trend)} /> });
-/** tone=info with the icon swapped per stat (17 Dec, LibraryTemplate): icon.info, label statCard.infoLabel (= text.info). */
+/** tone=info with the icon swapped per stat (17 Dec, LibraryTemplate): icon.info, label, value and suffix text.info. */
 export const InfoWithIcon = meta.story({ render: (_a, { globals }) => <div style={{ inlineSize: 'var(--sandbox-stat-card-width)' }}><StatCard tone="info" icon={GalleryVerticalEnd} title={sample(globals, 'Dimensions', 'الأبعاد')} value="4" /></div> });
