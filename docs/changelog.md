@@ -2,6 +2,11 @@
 
 The design system's own version history is the Figma **Changelog** page (semantic versions; current v0.6). This file records what changed in this repo (tokens, code, docs), newest first. Each entry names its PR.
 
+## 21 Dec 2026 — Docs follow-up to #21 (branch `sync/docs-2026-12-21b`)
+- **Docs re-exported:** Modal and Button (`tone=error`, not `intent=destructive`; focus rule), Panel and ChoiceCard (`hasIcon` rows).
+- **ConfirmDialog (F211, A):** only `tone=error` is destructive and starts focus on Cancel; neutral, success and warning start on the confirm button. New story `NonDestructiveFocus` (warning).
+- **Audit:** F199 fixed in Figma (12 / 12 separators bound) · F204 and F210 mostly fixed, with a few Modal / Panel docs texts still stale (listed in the rows) · F211 decided (A) · F205 closed by design · F201 open (narrowed to 2270:960, "36px" in 2270:962 unclear) · new F212 (incomplete ChoiceCard / Panel property tables, Low).
+
 ## 21 Dec 2026 — Docs follow-up to #20 (branch `sync/docs-2026-12-21`)
 - **Docs re-exported** (REST, all 100 containers): no content change — the 21 Dec Figma edits were to set descriptions and bindings, which the docs export doesn't carry. Descriptions checked directly: the 7 rewritten ones have no escape codes.
 - **ConfirmDialog:** default icon and FeaturedIcon tone per `tone` as the Figma variants (neutral circle-alert on warning, success check, warning save, error user-x); `icon` stays a prop, chosen per use (F209, Alaa).

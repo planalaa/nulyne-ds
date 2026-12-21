@@ -4,8 +4,8 @@ figma: {"file":"RngKUPOsHTpz8bVBrAzQ7M","container":"234:223","name":"ChoiceCard
 covers: [{"set":"ChoiceCard","id":"233:323"}]
 status: "stable"
 exported: "2026-12-21"
-source-hash: "sha256:fb8d9e01a6abd161"
-body-hash: "sha256:3d5220234de967f6"
+source-hash: "sha256:34634aa70c3f6615"
+body-hash: "sha256:de85753a2c0f7efd"
 lint: []
 ---
 ## Overview
@@ -52,6 +52,7 @@ Code: &lt;fieldset&gt; with &lt;legend&gt; = the question; each card is a &lt;la
 | state | — (hover / focus from the browser) · checked · disabled | default · hover · focus · selected · disabled |
 | label / labelAr | label | string |
 | description / descriptionAr · hasDescription | description | string · boolean |
+| hasIcon · icon (type=button) | icon | icon component, 16px, label colour |
 | dir | — (follows page dir) | ltr · rtl |
 
 ## Do / Don't

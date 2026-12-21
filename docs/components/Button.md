@@ -3,9 +3,9 @@
 figma: {"file":"RngKUPOsHTpz8bVBrAzQ7M","container":"80:931","name":"Button · docs","page":"Button","url":"https://www.figma.com/design/RngKUPOsHTpz8bVBrAzQ7M/?node-id=80-931"}
 covers: [{"set":"Button","id":"51:980"},{"set":"IconButton","id":"51:1581","section":"IconButton · covered here"}]
 status: "stable"
-exported: "2026-12-16"
-source-hash: "sha256:ec1877130f29fce3"
-body-hash: "sha256:f8559cdd548f3cb7"
+exported: "2026-12-21"
+source-hash: "sha256:8bd70a3142c9b425"
+body-hash: "sha256:6404fc14add6ec06"
 lint: ["held: disabled: code uses isDisabled; name held for front-end (F178)"]
 ---
 ## Overview
@@ -57,7 +57,7 @@ Rules
 
 ·  Focus: focus.ring on :focus-visible — a 2px gap in bg.surface, then a solid 2px ring in border.focus (7.8:1). Outline, ghost and link get a bg.surface fill in the focus state so the ring can render. States: default, hover, focus, pressed, disabled. Loading: isLoading on Button (turn the leading icon off); swap the icon to loader-circle on IconButton.
 
-·  Destructive actions: Button error only inside ConfirmDialog (intent=destructive), and IconButton errorSubtle for delete in table rows. Never use red for actions that are not destructive, and never confirm a delete with primary.
+·  Destructive actions: Button error only inside ConfirmDialog (tone=error), and IconButton errorSubtle for delete in table rows. Never use red for actions that are not destructive, and never confirm a delete with primary.
 
 ## Changes from the reference
 
