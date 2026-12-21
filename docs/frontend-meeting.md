@@ -32,6 +32,7 @@ Everything in audit group (c) "Needs Ahmed and Hani", plus F113. Each line: the 
 **Same idea, different names:**
 - F142 `hasLineBefore/After` vs `hasRailTop/Bottom`; `hasRelatedProjects` + `relatedProjectsList` vs `hasRelated` + `relatedProjects`; `recommendations` vs `recommendationsList`; EditionTimelineEntry `type` vs PeriodChip `status`.
 - F21 one value list per idea: empty content, severity / status scales, entity kind, `side`.
+  - F202 (21 Dec): LibraryCard `kind=[pillar,model,scoreScale,levelScale,template]` — no other set uses `kind`; item kind is `type` elsewhere. Rename both sides together if agreed.
 - F20 one surface list (e.g. `surface=[default,tinted,outline]`).
 - F19 RatingDisplay `showValue` → `hasValue`.
 - F14 MenuItem `isCheckbox` → `type=[default,dot,error,checkbox]`.

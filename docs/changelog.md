@@ -2,6 +2,12 @@
 
 The design system's own version history is the Figma **Changelog** page (semantic versions; current v0.6). This file records what changed in this repo (tokens, code, docs), newest first. Each entry names its PR.
 
+## 21 Dec 2026 — Docs follow-up to #20 (branch `sync/docs-2026-12-21`)
+- **Docs re-exported** (REST, all 100 containers): no content change — the 21 Dec Figma edits were to set descriptions and bindings, which the docs export doesn't carry. Descriptions checked directly: the 7 rewritten ones have no escape codes.
+- **ConfirmDialog:** default icon and FeaturedIcon tone per `tone` as the Figma variants (neutral circle-alert on warning, success check, warning save, error user-x); `icon` stays a prop, chosen per use (F209, Alaa).
+- **LibraryCard:** CSS already used `--nl-border-width-default`; no change.
+- **Audit F199–F209:** fixed in Figma F200, F203, F206, F207 · closed by decision F208, F209 · moved to the meeting list F202 · still open F199 (6 CardActions separator widths), F201, F204, F205. New from the reviewer: F210 (stale Modal / Button docs texts), F211 (focus in a `warning` dialog, Alaa decides).
+
 ## 21 Dec 2026 — Insights migration DS sync (branch `sync/insights-migration-2026-12`)
 - **Tokens re-exported** (all 469 variables compared with Figma): new Semantic `border/divider` (→ `--nl-border-divider`; Light gray/100, Dark primary/700); `statCard/infoLabel` aliases `text/info`.
 - **Docs re-exported** (REST): ChoiceCard, LibraryCard, TextInput, Select, Textarea, Data display; drift check clean.

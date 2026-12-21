@@ -1,4 +1,4 @@
-import { Check, Info, Trash2, TriangleAlert, type LucideIcon } from 'lucide-react';
+import { Check, CircleAlert, Save, UserX, type LucideIcon } from 'lucide-react';
 import { useId, useRef, type ReactNode } from 'react';
 import { Button } from '../Button';
 import { FeaturedIcon } from '../FeaturedIcon';
@@ -8,8 +8,9 @@ import type { ConfirmDialogVariantProps } from './ConfirmDialog.variants';
 import '../shared/Overlay.css';
 import './ConfirmDialog.css';
 
-const ICON: Record<ConfirmDialogVariantProps['tone'], LucideIcon> = { success: Check, warning: TriangleAlert, neutral: Info, error: Trash2 };
-const FEATURED = { success: 'success', warning: 'warning', neutral: 'brand', error: 'error' } as const;
+/** Default icon and FeaturedIcon tone per tone, as the Figma variants (Insights reference icons; Alaa 21 Dec, F209). Choose `icon` per use. */
+const ICON: Record<ConfirmDialogVariantProps['tone'], LucideIcon> = { success: Check, warning: Save, neutral: CircleAlert, error: UserX };
+const FEATURED = { success: 'success', warning: 'warning', neutral: 'warning', error: 'error' } as const;
 
 export interface ConfirmDialogProps {
   open: boolean;
@@ -19,7 +20,7 @@ export interface ConfirmDialogProps {
   message?: ReactNode;
   /** Figma `tone`: icon colour and confirm button (error → Button error). */
   tone?: ConfirmDialogVariantProps['tone'];
-  /** Swap the FeaturedIcon's icon. */
+  /** The FeaturedIcon's icon, chosen per use. Defaults per tone as Figma: neutral circle-alert (warning-coloured), success check, warning save, error user-x. */
   icon?: LucideIcon;
   confirmLabel: ReactNode;
   cancelLabel: ReactNode;
