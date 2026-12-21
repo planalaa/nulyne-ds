@@ -27,7 +27,7 @@
 
 ## Accessibility
 - WCAG 2.1 AA: text 4.5:1, UI 3:1. Never colour alone.
-- Decided by Mustafa 13 Dec (#1–3, applied in Figma and code): `border/input` → gray/400 Light (3.95:1), primary/400 Dark (3.72:1) · `text/subtle` → primary/500 Light (7.84:1), Dark unchanged · StatCard `tone=info` label `text/secondary`, value `text/info` (5.54 / 7.56:1 Light). No open token exceptions from #1–3.
+- Decided by Mustafa 13 Dec (#1–3, applied in Figma and code): `border/input` → gray/400 Light (3.95:1), primary/400 Dark (3.72:1) · `text/subtle` → primary/500 Light (7.84:1), Dark unchanged · StatCard `tone=info` label `text/secondary`, value `text/info` (5.54 / 7.56:1 Light); since 17 Dec (Alaa, Insights cyan) the label is `text/info` too (7.56:1) and the icon `icon/info`. No open token exceptions from #1–3.
 - C1 / C2 exceptions (raw values allowed, recorded 13 Dec, Batch 3): radius 1 on BarListItem `planMarker` and ComparisonBarRow `target` / `actual` (data geometry, no radius token of 1; F6) · BarChart line stroke 1.5 (chart art; F7) · Logo, LogoMark and Flag art (fixed brand colours; F109, F22).
 - Button borders don't need 3:1 when the label identifies the button (WCAG 1.4.11).
 - Focus: `focus/ring` (2px gap + 2px `border.focus`); fields use `focus/ringInput`; dark surfaces `focus/ringInverse`.

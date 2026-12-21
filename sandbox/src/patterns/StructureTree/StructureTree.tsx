@@ -4,11 +4,13 @@ import { Badge } from '../../components/Badge';
 import { Button } from '../../components/Button';
 import { EmptyState } from '../../components/EmptyState';
 import { TreeItem } from '../../components/TreeItem';
+import type { TreeNodeIconProps } from '../../components/TreeNodeIcon';
 import { cx } from '../../components/shared/cx';
 import { useIsRtl } from '../../components/shared/useIsRtl';
 import './StructureTree.css';
 
-export type StructureNode = { id: string; title: string; description?: string; children?: StructureNode[] };
+/** `type` picks the TreeNodeIcon: the node's type (pillar, dimension, subDimension, question), never its depth (decision 20 Dec). */
+export type StructureNode = { id: string; title: string; description?: string; type?: TreeNodeIconProps['type']; children?: StructureNode[] };
 
 export interface StructureTreeProps extends Omit<HTMLAttributes<HTMLElement>, 'title' | 'onSelect'> {
   /** Figma `title` / `titleAr` (h3; names the tree). */
@@ -73,6 +75,7 @@ export function StructureTree({ title, treeLabel, count, nodes, selectedId, onSe
               data-id={f.node.id}
               variant="builder"
               level={f.level}
+              icon={f.node.type}
               title={f.node.title}
               description={f.node.description}
               hasChildren={!!f.node.children?.length}

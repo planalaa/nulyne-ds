@@ -3,9 +3,9 @@
 figma: {"file":"RngKUPOsHTpz8bVBrAzQ7M","container":"210:795","name":"Textarea · docs","page":"TextInput","url":"https://www.figma.com/design/RngKUPOsHTpz8bVBrAzQ7M/?node-id=210-795"}
 covers: [{"set":"Textarea","id":"207:585"}]
 status: "stable"
-exported: "2026-12-15"
-source-hash: "sha256:c0dcd2e5e3c5a98d"
-body-hash: "sha256:ad872893178c6d85"
+exported: "2026-12-21"
+source-hash: "sha256:930f3fdcde19cc88"
+body-hash: "sha256:ef2ffc181ba08514"
 lint: []
 ---
 ## Overview
@@ -54,7 +54,7 @@ Code: &lt;textarea rows="3"&gt; with a &lt;label for&gt;; resize: vertical only;
 | isRequired | required | boolean |
 | placeholder / placeholderAr | placeholder | string |
 | value / valueAr | value | string |
-| helperText / helperTextAr · hasHelperText | helperText / error | string · boolean |
+| helperText / helperTextAr · hasHelperText — also the error message in state=error | helperText / error | string · boolean |
 | hasCounter | maxLength (shows the counter) | boolean / number |
 | dir | — (follows page dir) | ltr · rtl |
 

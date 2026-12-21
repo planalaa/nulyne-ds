@@ -37,13 +37,13 @@ const kebab = (seg) => seg.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase();
 
 // 1. Counts
 const counts = Object.fromEntries(Object.entries(files).map(([k, v]) => [k, v.length]));
-const want = { primitives: 192, light: 156, dark: 156, components: 120 };
+const want = { primitives: 192, light: 157, dark: 157, components: 120 };
 check(
-  'Token counts (192 / 156 / 156 / 120)',
+  'Token counts (192 / 157 / 157 / 120)',
   Object.entries(want).filter(([k, n]) => counts[k] !== n).map(([k, n]) => `${k}: ${counts[k]}, expected ${n}`),
 );
 
-// 2. Light and Dark have the same 156 names
+// 2. Light and Dark have the same 157 names
 const lightNames = new Set(files.light.map((x) => x.path));
 const darkNames = new Set(files.dark.map((x) => x.path));
 check('semantic.light.json and semantic.dark.json have the same names', [
@@ -63,12 +63,12 @@ check('No two tokens share a CSS name', [...byCss].filter(([, p]) => p.length > 
 
 // 4. Generated CSS: one declaration per token, named from the WEB code syntax, no duplicates
 const dupes = (decls) => decls.map(([n]) => n).filter((n, i, a) => a.indexOf(n) !== i);
-check('tokens.css: 468 declarations, no duplicates', [
-  ...(css.light.decls.length !== 468 ? [`${css.light.decls.length} declarations`] : []),
+check('tokens.css: 469 declarations, no duplicates', [
+  ...(css.light.decls.length !== 469 ? [`${css.light.decls.length} declarations`] : []),
   ...dupes(css.light.decls).map((n) => `duplicate --${n}`),
 ]);
-check('tokens.dark.css: 156 declarations, no duplicates', [
-  ...(css.dark.decls.length !== 156 ? [`${css.dark.decls.length} declarations`] : []),
+check('tokens.dark.css: 157 declarations, no duplicates', [
+  ...(css.dark.decls.length !== 157 ? [`${css.dark.decls.length} declarations`] : []),
   ...dupes(css.dark.decls).map((n) => `duplicate --${n}`),
 ]);
 check('CSS names equal the WEB code syntax', [

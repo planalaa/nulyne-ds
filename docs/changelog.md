@@ -2,6 +2,14 @@
 
 The design system's own version history is the Figma **Changelog** page (semantic versions; current v0.6). This file records what changed in this repo (tokens, code, docs), newest first. Each entry names its PR.
 
+## 21 Dec 2026 — Insights migration DS sync (branch `sync/insights-migration-2026-12`)
+- **Tokens re-exported** (all 469 variables compared with Figma): new Semantic `border/divider` (→ `--nl-border-divider`; Light gray/100, Dark primary/700); `statCard/infoLabel` aliases `text/info`.
+- **Docs re-exported** (REST): ChoiceCard, LibraryCard, TextInput, Select, Textarea, Data display; drift check clean.
+- **Components:** CardDivider `border.divider` · LibraryCard section separators, paddings and `kind="template"` · ChoiceCard `type="button"` `icon` · Panel `icon` + `tone` · StatCard info icon `icon.info` (swappable) · `error={true}` shows `helperText` as the error (TextInput, Select, Textarea) · StructureTree node `type` picks the tree icon.
+- **After the reviewer (vs Figma):** StatCard info default chevron mirrors in RTL (Figma chevron-right) · ConfirmDialog success glyph `Check` (was CircleCheck) · `fieldError` ignores an empty helper text. Figma-only findings in the audit: F199–F209.
+- **Not in code yet:** the five template rows (Builder, Result, TakeAssessment, Library, Dashboard) — no template code exists; they go to the template batches.
+- **Front-end meeting list:** `border/divider`, `statCard.infoLabel` = `infoValue` merge candidate, Panel `icon` / `tone`, ChoiceCard `icon`, `error={true}`, StructureTree node `type`.
+
 ## 16 Dec 2026 — F196–F198 (branch `docs/f196-f198`)
 - **Figma only:** RadarChart top label 270 wide; small BulletItem dot centred on its line. Code was already right.
 - **Docs re-exported:** Tabs and Tag (count pill 20, letter box 20).

@@ -1,6 +1,6 @@
 import { useId, useState, type ChangeEvent, type ReactNode, type TextareaHTMLAttributes } from 'react';
 import { cx } from '../shared/cx';
-import { FieldLabel, FieldMessage } from '../shared/FieldLabel';
+import { FieldLabel, FieldMessage, fieldError } from '../shared/FieldLabel';
 import './Textarea.css';
 
 export interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
@@ -20,8 +20,8 @@ export interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElemen
   hasHelperText?: boolean;
   /** Figma `hasCounter`: "n/max" at the bottom end, with native `maxLength` (handoff §5). */
   hasCounter?: boolean;
-  /** Figma `state=error`: the message. */
-  error?: string;
+  /** Figma `state=error`: the message, or `true` to show `helperText` as the error message (even without `hasHelperText`). Replaces the helper and sets aria-invalid. */
+  error?: string | boolean;
 }
 
 export function Textarea({ label, hasLabel = true, isRequired = false, hasLabelMeta = false, labelMeta, helperText, hasHelperText = false, hasCounter = false, error, id, disabled, maxLength, value, defaultValue, onChange, className, rows = 3, ...rest }: TextareaProps) {
@@ -30,7 +30,8 @@ export function Textarea({ label, hasLabel = true, isRequired = false, hasLabelM
   const messageId = `${fieldId}-message`;
   const counterId = `${fieldId}-counter`;
   const [length, setLength] = useState(String(value ?? defaultValue ?? '').length);
-  const hasMessage = Boolean(error) || (hasHelperText && helperText != null);
+  const errorMessage = fieldError(error, helperText);
+  const hasMessage = errorMessage != null || (hasHelperText && helperText != null);
   const describedBy = [hasMessage && messageId, hasCounter && counterId].filter(Boolean).join(' ') || undefined;
   return (
     <div className={cx('nl-field', 'nl-textarea', error && 'nl-textarea--error', disabled && 'nl-field--disabled nl-textarea--disabled', className)}>
@@ -59,7 +60,7 @@ export function Textarea({ label, hasLabel = true, isRequired = false, hasLabelM
           </span>
         )}
       </div>
-      <FieldMessage id={messageId} error={error} hasHelperText={hasHelperText} helperText={helperText} />
+      <FieldMessage id={messageId} error={errorMessage} hasHelperText={hasHelperText} helperText={helperText} />
     </div>
   );
 }

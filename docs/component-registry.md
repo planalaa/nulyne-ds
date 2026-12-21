@@ -88,7 +88,7 @@ Accessibility: native `<a href>`. Inherits the surrounding font size (handoff). 
 | labelMeta / labelMetaAr, hasLabelMeta | text + boolean | `labelMeta`, `hasLabelMeta` | `string`, `boolean` | —, `false` | After the label (handoff §15): `font.label.lg` in `text.secondary` (Figma StrategyAnalysis `editAnalysis`, read 12 Dec). |
 | placeholder / placeholderAr | text | `placeholder` | `string` | — | |
 | value / valueAr | text | `value` | `string` | — | Native controlled value (with `onChange`) or `defaultValue`. |
-| helperText / helperTextAr, hasHelperText | text + boolean | `helperText`, `hasHelperText` | `string`, `boolean` | —, `false` | Linked with `aria-describedby`. |
+| helperText / helperTextAr, hasHelperText | text + boolean | `helperText`, `hasHelperText` | `string`, `boolean` | —, `false` | Linked with `aria-describedby`. In `state=error` it is the error message (Figma 20 Dec): `error={true}` shows `helperText` in `text.error`, even when `hasHelperText` is false. Same in Select and Textarea. |
 | type | variant | `type` | `'default' \| 'iconInside' \| 'phone'` | `'default'` | `default` = add-on box at the start; `phone` renders `<input type="tel" dir="ltr">`. |
 | size | variant | `size` | `'md' \| 'sm' \| 'lg'` | `'md'` | Text 14/20 at every size. |
 | state | variant | — and `error`, `disabled`, `readOnly` | `string`, `boolean`, `boolean` | — | focus is CSS; `filled` = has a value; `error` = message (handoff), sets `aria-invalid` and replaces the helper; `disabled` and `readOnly` are native (handoff §5, §12). |
@@ -287,7 +287,7 @@ Accessibility: an `<li>`; the list (`<ul>` / `<ol>`) belongs to the parent. The 
 ### CardDivider (193:561, page Card) — batch 3
 | Figma property | Kind | Code prop | Type | Default | Notes |
 |---|---|---|---|---|---|
-| variant | variant | `variant` | `'solid' \| 'dashed'` | `'solid'` | §19.4 (`style` → `variant`). 1px `border.subtle`; Figma dash 4/4, CSS `dashed`. |
+| variant | variant | `variant` | `'solid' \| 'dashed'` | `'solid'` | §19.4 (`style` → `variant`). 1px `border.divider` (20 Dec; was `border.subtle`); Figma dash 4/4, CSS `dashed`. |
 
 Accessibility: `<hr>`.
 
@@ -482,7 +482,8 @@ Accessibility: `role="option"` in a listbox (Select) or `role="menuitem"` / `men
 |---|---|---|---|---|---|
 | label / labelAr | text | `label` | `ReactNode` | — | `font.body.md` (compact `font.bodyStrong.sm`; tile `font.body.sm`). |
 | description / descriptionAr, hasDescription | text + boolean | `description`, `hasDescription` | | —, `false` | `font.body.xs text.secondary` (compact inline `font.body.sm`). |
-| icon | instance swap | `icon` | `LucideIcon` | `Layers` | `type="tile"` only, 20, `icon.subtle` / selected `icon.info`. |
+| icon | instance swap | `icon` | `LucideIcon` | `Layers` (tile) | `type="tile"`: 20, `icon.subtle` / selected `icon.info`. `type="button"`: shown only when given. |
+| hasIcon | boolean | `icon` (given) | | `false` | 20 Dec: `type="button"` leading icon 16 (no token), `currentColor` = the label colour (`text.primary`, `text.onPrimary` selected, `text.disabled`); icon + label centred, gap `space.xs`. |
 | hasBadge | boolean | `hasBadge`, `badge` | `boolean`, `ReactNode` | `false` | Exposed Badge (radio / checkbox, handoff). |
 | hasStatus, status / statusAr | boolean + text | `hasStatus`, `status` | | `false`, — | compact only, end side, `font.bodyStrong.xs text.warning`. |
 | type | variant | `type` | `'radio' \| 'checkbox' \| 'button' \| 'tile'` | `'radio'` | radio / checkbox: control + text, padding `space.md`, gap `space.md`; button: centred label, selected `bg.primary` + `text.onPrimary`; tile: icon over label, selected `bg.infoSubtle` + `border.info` + `text.infoStrong`. |
@@ -647,7 +648,7 @@ Sources: Figma bindings read 12 Dec (key variants of every set; TreeItem outline
 | title / titleAr | text | `title` | `ReactNode` | — | `font.body.md text.primary`. |
 | description / descriptionAr, hasDescription | text + boolean | `description`, `hasDescription` | | —, `true` | `font.body.xs text.secondary` (Arabic 14/20). |
 | hasChildren | boolean | `hasChildren` | `boolean` | `true` | Chevron 16 `icon.subtle`; the 16 toggle space stays without children. |
-| hasLeadingIcon | boolean | `icon` | TreeNodeIcon type | — | Handoff `icon={<TreeNodeIcon…/>}`. |
+| hasLeadingIcon | boolean | `icon` | TreeNodeIcon type | — | Handoff `icon={<TreeNodeIcon…/>}`. The node's type, never its level (decision 20 Dec); StructureTree passes `node.type`. |
 | hasDragHandle | boolean | `hasDragHandle` | `boolean` | `false` | builder level 1. |
 | hasCount | boolean | `count` | `ReactNode` | — | Badge subtle info on the end. |
 | variant | variant | `variant` | `'outline' \| 'builder'` | `'outline'` | outline: chevron at the start (right / down), indent 0 / 16 / 32 / 48; builder: chevron at the end (down / up), level 1 boxed `bg.surfaceSunken` padding `space.sm`, indent 0 / 32 / 48 / 64. |
@@ -933,7 +934,7 @@ Sources: Figma bindings read 13 Dec; handoff §5 / §7 (StatCard 19 Nov, ScoreCa
 
 | Set | Figma property → code prop |
 |---|---|
-| StatCard (142:135) | title / titleAr → `title` · value → `value` · hasSuffix + suffix → `suffix` · hasIcon → `hasIcon` (+ `icon`) · hasBadge → `badge` · tone → `tone` · hasTrend + trend + trendLabel / trendValue → `trend: { direction, label, value }` (handoff shape) |
+| StatCard (142:135) | title / titleAr → `title` · value → `value` · hasSuffix + suffix → `suffix` · hasIcon → `hasIcon` (+ `icon`; info: icon.info, default chevron, 17 Dec) · hasBadge → `badge` · tone → `tone` · hasTrend + trend + trendLabel / trendValue → `trend: { direction, label, value }` (handoff shape) |
 | ScoreCard (142:237) | title → `title` · hasMeta → `meta: { icon, label }[]` · tone → `tone` · state=selected → `isSelected` · (handoff) `score`, `progress`, `level` (Badge) |
 | RatingDisplay (1386:1859) | value → `value` · showValue → `showValue` · (handoff) `max`, `label` (name "Priority 4 out of 5") |
 | DateRange (1387:701) | startLabel / start, endLabel / end → same names · hasDuration → `duration` · (code) `startDateTime`, `endDateTime` |
@@ -972,7 +973,7 @@ Sources: Figma bindings read 13 Dec (cx-team connector); handoff §7 layout rule
 | SplitLayout (449:1153) | split → `split` · start / end slots → `start`, `end` |
 | AuthHero (719:19) | headline → `headline` · hasDescription + description → `description` · visual slot → `visual` · tone → `tone` |
 | AuthLayout (719:52) | form slot → `children` (in `<main>`) · (code) `hero` |
-| Panel (367:20) | hasHeader + title → `title` (h2) · hasDescription + description → `description` · hasActions + actions → `actions` · hasNumber → `number` (Badge) · density → `density` · content slot → `children` |
+| Panel (367:20) | hasHeader + title → `title` (h2) · hasDescription + description → `description` · hasActions + actions → `actions` · hasNumber → `number` (Badge) · hasIcon → `icon` + `tone` (FeaturedIcon, default info, 20 Dec) · density → `density` · content slot → `children` |
 | DetailItem (876:52) | label → `label` · value → `children` · valueType → `valueType` · score / scoreMax → same · hasLevel → `level` · hasNote + note → `note` · hasDivider → `hasDivider` · layout → `layout` · (code) `badge`, `surface` |
 | DetailSection (877:466) | columns → `columns` · items → `children` (DetailItems in one `dl`) |
 | FeedbackNote (1158:35) | title, message → same · hasMeta + meta → `meta` · hasStatus → `status` · hasResponse + responseTitle / responseText → `response: { title, text }` |
@@ -993,7 +994,7 @@ Sources: Figma bindings read 13 Dec; handoff §7 (ListTemplate, Library, Result)
 | DataPanel (399:2764) | content=[table,empty] → `content` + `empty` · (code) `filterBar`, `pagination`, `resultCount` (announced, aria-live) |
 | CardGrid (399:2027) | columns → `columns` · cards slot → `children` · hasPagination → `pagination` · (code) `label` |
 | LevelItem (528:38) | label → `label` · level → `level` (1–5) |
-| LibraryCard (818:6363) | kind → `kind` · (Figma fixed copy, code props) `title`, `badges`, `description`, `tags`, `meta`, `createdBy`, `updated`, `action`, `onMenu` |
+| LibraryCard (818:6363) | kind → `kind` (`pillar`, `model`, `scoreScale`, `levelScale`, `template` 17 Dec) · (Figma fixed copy, code props) `title`, `badges`, `description`, `tags`, `meta`, `createdBy` (label + name), `updated`, `action`, `image` (template), `onMenu` · separators are 1px section borders in `border.divider` (17 Dec) |
 | SummaryPanel (1690:243) | title → `title` · hasDescription + description → `description` · hasBadge → `badge` · value → `value` · visual → `visual` · footer slot → `footer` |
 | StatRow (398:2002) | count → number of `children` (3–6 StatCards) |
 
@@ -1041,7 +1042,7 @@ Sources: Figma bindings and text read 13 Dec (cx-team connector); handoff §7 Bu
 | GanttRow (1691:786) | barStyle, rowType, status → same · isExpanded → `isExpanded` + `onToggle` · title, caption → same · hasMeta + meta → `meta` · progress → `progress` (0–100) · (code) `start`, `end` (0–1 on the track) |
 | LaneHeader (1754:595) | title → `title` (h3) · hasMeta + meta → `meta` · hasLink → `href` + `linkLabel` · (code) `icon` |
 | GanttChart (1517:237) | layout → `layout` · lanes slot → editions: `lanes: EditionLane[]` (segments, cut-off dots, planned end) + `cutoffs`, `ticks`, `currentPeriod`, `today`, `strategyEnd`, `headers`; roadmap: GanttRows as `children` + `years`, `today` · (code) `label`, `legend` (`GanttLegend`) |
-| StructureTree (469:337) | title → `title` · hasCount → `count` · items slot → `nodes` (data) · content=empty → `empty` · hasAddAction → `addLabel` + `onAdd` · (code) `treeLabel`, `selectedId`, `onSelect`, `defaultExpanded` |
+| StructureTree (469:337) | title → `title` · hasCount → `count` · items slot → `nodes` (data; node `type` picks the TreeNodeIcon, 20 Dec) · content=empty → `empty` · hasAddAction → `addLabel` + `onAdd` · (code) `treeLabel`, `selectedId`, `onSelect`, `defaultExpanded` |
 | QuestionFields (475:117) | (fields as nodes) `question`, `helpText` (hasHelpText), `answerType` · hasEvidence + evidenceLabel → `evidenceLabel` + `evidence` (`EvidenceRow`s) |
 | NodeEditor (476:481) | title, hasDescription + description → same · hasDeleteAction → `deleteLabel` + `onDelete` · fields slot → `fields` · hasChildren + childrenTitle → `childrenTitle` · hasAddChildAction → `addChildLabel` · childItems slot / emptyText (content) → `childItems` / `emptyText` |
 | ScalePreview (528:83) | type → `type` · title, typeLine, rangeLine → same · levels slot → `levels` |

@@ -470,6 +470,7 @@
    * Added 14 Dec (Alaa, card decision 2B); confirm with front-end.
    */
   --nl-border-brand-subtle: var(--nl-color-primary-600);
+  --nl-border-divider: var(--nl-color-primary-700); /** Separator lines inside cards (LibraryCard sections). Light gray/100 #E6E6E6 (Insights #E5E7EB / #F0F0F0), Dark primary/700. Lighter than border.subtle; decorative, no contrast requirement. Added 17 Dec (Insights migration). */
   --nl-chart-series-1: var(--nl-color-primary-200); /** Series 1, navy (Insights “Current level” bars). */
   --nl-chart-series-2: var(--nl-color-secondary-800); /** Series 2, cyan (Insights “Target level” bars). */
   --nl-chart-series-3: var(--nl-color-secondary-500); /** Series 3, light cyan (Insights line chart). */

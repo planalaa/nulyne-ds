@@ -3,9 +3,9 @@
 figma: {"file":"RngKUPOsHTpz8bVBrAzQ7M","container":"90:155","name":"Select · docs","page":"Select","url":"https://www.figma.com/design/RngKUPOsHTpz8bVBrAzQ7M/?node-id=90-155"}
 covers: [{"set":"Select","id":"88:364"},{"set":"MenuItem","id":"89:322","section":"MenuItem · covered here"},{"set":"Menu","id":"89:399","section":"Menu · covered here"}]
 status: "stable"
-exported: "2026-12-16"
-source-hash: "sha256:4da0625d485922f0"
-body-hash: "sha256:1fafaf6a2d0d2b69"
+exported: "2026-12-21"
+source-hash: "sha256:0ec42ea11daef30c"
+body-hash: "sha256:4fd7d1654a80fc09"
 lint: []
 ---
 ## Overview
@@ -45,7 +45,7 @@ Rules: use Select for 5+ options (Radio for 2–4) · add the search header when
 
 ```jsx
 <Select hasMoreChip={false} value="Plan A" hasLeadingIcon={false} hasHelperText={false} placeholder="Select an option" hasLabel type="default" size="lg">Member of</Select>
-<Menu hasSearch hasActions hasTitle={false} selection="single">Select Language</Menu>
+<Menu hasActions hasTitle={false} selection="single">Select Language</Menu>
 ```
 
 Select  
@@ -74,7 +74,7 @@ MenuItem
 | Select · type (default · multi) · chip, moreChip (exposed) · hasMoreChip | multiple | multi: first selected value as Badge subtle info, “+n” Badge for the rest; opens Menu selection=multi (23 Nov) |
 | Select · label / labelAr / hasLabel / isRequired | label, isRequired | string; no label → aria-label |
 | Select · placeholder / value (+Ar) | placeholder, value / defaultValue | string; type=multi: placeholder = the filter name, kept visible next to the chips |
-| Select · helperText (+Ar) / hasHelperText | helperText, error | string → aria-describedby |
+| Select · helperText (+Ar) / hasHelperText — also the error message in state=error | helperText, error | string → aria-describedby |
 | Select · hasLeadingIcon + leadingIcon | leadingIcon | ReactNode |
 | — | options, multiple, searchable, onChange | array, boolean, boolean, fn |
 | Menu · selection / hasSearch / hasActions / hasTitle (+ title, titleAr) | multiple; searchable; (Select all / Clear shown when multiple) | boolean |
@@ -115,7 +115,7 @@ For a short list, show the options as Radio buttons. Users compare them at a gla
 ### Don't
 
 ```jsx
-<Menu hasSearch hasActions hasTitle={false} selection="single">Select Language</Menu>
+<Menu hasActions hasTitle={false} selection="single">Select Language</Menu>
 ```
 
 Don't add a search row to a short list. Searching 4 items is slower than reading them; add search from about 10 options.

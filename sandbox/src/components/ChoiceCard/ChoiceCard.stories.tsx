@@ -1,3 +1,4 @@
+import { Calendar } from 'lucide-react';
 import { Badge } from '../Badge';
 import preview from '../../../.storybook/preview';
 import { VariantMatrix } from '../shared/VariantMatrix';
@@ -26,3 +27,5 @@ export const ButtonType = meta.story({ args: { type: 'button', checked: true } }
 export const Tile = meta.story({ args: { type: 'tile', checked: true }, render: (args, { globals }) => <ChoiceCard {...args} {...copy(globals)} /> });
 export const WithDescriptionAndBadge = meta.story({ args: { hasDescription: true, hasBadge: true, badge: <Badge variant="outline">12 Participants</Badge> } });
 export const CompactWithStatus = meta.story({ args: { size: 'compact', hasDescription: true, hasStatus: true } });
+/** Figma `hasIcon` (20 Dec): type=button with a 16px leading icon, coloured like the label (selected, disabled follow). */
+export const ButtonWithIcon = meta.story({ args: { type: 'button', icon: Calendar }, render: (args, { globals }) => <div style={{ display: 'grid', gap: 'var(--nl-space-sm)', ...width }}><ChoiceCard {...args} {...copy(globals)} /><ChoiceCard {...args} {...copy(globals)} checked /><ChoiceCard {...args} {...copy(globals)} disabled /></div> });

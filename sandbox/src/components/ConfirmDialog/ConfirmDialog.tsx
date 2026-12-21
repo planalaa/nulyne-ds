@@ -1,4 +1,4 @@
-import { CircleCheck, Info, Trash2, TriangleAlert, type LucideIcon } from 'lucide-react';
+import { Check, Info, Trash2, TriangleAlert, type LucideIcon } from 'lucide-react';
 import { useId, useRef, type ReactNode } from 'react';
 import { Button } from '../Button';
 import { FeaturedIcon } from '../FeaturedIcon';
@@ -8,7 +8,7 @@ import type { ConfirmDialogVariantProps } from './ConfirmDialog.variants';
 import '../shared/Overlay.css';
 import './ConfirmDialog.css';
 
-const ICON: Record<ConfirmDialogVariantProps['tone'], LucideIcon> = { success: CircleCheck, warning: TriangleAlert, neutral: Info, error: Trash2 };
+const ICON: Record<ConfirmDialogVariantProps['tone'], LucideIcon> = { success: Check, warning: TriangleAlert, neutral: Info, error: Trash2 };
 const FEATURED = { success: 'success', warning: 'warning', neutral: 'brand', error: 'error' } as const;
 
 export interface ConfirmDialogProps {

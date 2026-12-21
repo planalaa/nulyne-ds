@@ -35,7 +35,7 @@ Cover · Getting started · Changelog · Review · v0.6 · — Foundations — (
 - Foundations approved by Mustafa 11 Nov. Components approved 17 Nov.
 - Patterns built. Templates built for Insights and every Strategy screen found in the 7 Dec rescan.
 - v0.6 is waiting for Mustafa's review (page "Review · v0.6").
-- Size: 468 variables (Primitives 192, Semantic 156, Component 120; 4 `border/*Subtle` added 14 Dec, `icon/strokeWidth` 16 Dec) · 172 component sets (Components pages 88, with 2,353 variants · Patterns pages 81, 22 of them on "Data display" · Foundations 3: Flag, Logo, LogoMark) + 17 template sets · 1,666 icons · 17 templates (LTR + RTL).
+- Size: 469 variables (Primitives 192, Semantic 157, Component 120; 4 `border/*Subtle` added 14 Dec, `icon/strokeWidth` 16 Dec, `border/divider` 17 Dec) · 172 component sets (Components pages 88, with 2,353 variants · Patterns pages 81, 22 of them on "Data display" · Foundations 3: Flag, Logo, LogoMark) + 17 template sets · 1,666 icons · 17 templates (LTR + RTL).
 - Desktop only, frame width 1728. No mobile yet.
 
 ## Templates

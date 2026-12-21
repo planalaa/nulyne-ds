@@ -4,7 +4,8 @@
  * border.accent; disabled bg.fieldDisabled + border.disabled, text disabled. Label font.body.md, description
  * font.body.xs text.secondary (Arabic 14/20). compact: padding space.xs / space.sm, gap space.sm, label
  * font.bodyStrong.sm, inline description font.body.sm, status font.bodyStrong.xs text.warning at the end.
- * button: centred, padding space.xsPlus / space.md, border.input; selected bg.primary + text.onPrimary.
+ * button: centred, padding space.xsPlus / space.md, border.input; selected bg.primary + text.onPrimary. Optional leading
+ * icon (Figma hasIcon, 20 Dec): 16 (no token), currentColor = the label colour, gap space.xs, label block hugs.
  * tile: icon (20, no token) over label font.body.sm, padding space.sm / space.md, gap space.2xsPlus,
  * border.input, text.secondary; selected bg.infoSubtle + border.info, text.infoStrong, icon.info. Tokens only.
  */
@@ -132,13 +133,22 @@
 .nl-choice-card--button {
   inline-size: 100%;
   justify-content: center;
+  gap: var(--nl-space-xs);
   padding: calc(var(--nl-space-xs-plus) - var(--nl-border-width-default)) calc(var(--nl-space-md) - var(--nl-border-width-default));
   border-color: var(--nl-border-input);
   text-align: center;
 }
 
 .nl-choice-card--button .nl-choice-card__text {
+  flex: none;
   align-items: center;
+}
+
+.nl-choice-card__button-icon {
+  flex: none;
+  inline-size: var(--sandbox-choice-card-icon);
+  block-size: var(--sandbox-choice-card-icon);
+  color: currentColor;
 }
 
 .nl-choice-card--button.nl-choice-card--selected,

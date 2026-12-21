@@ -36,3 +36,5 @@ export const AllVariants = meta.story({
 });
 export const Multi = meta.story({ render: (_a, { globals }) => <Live g={globals} type="multi" /> });
 export const Small = meta.story({ render: (_a, { globals }) => <Live g={globals} size="sm" /> });
+/** state=error: `error` with no text shows `helperText` as the error message, even without `hasHelperText` (Figma 20 Dec). */
+export const ErrorFromHelperText = meta.story({ render: (_a, { globals }) => <Live g={globals} error helperText={sample(globals, 'Please Select Pillar Type', 'يرجى اختيار نوع المحور')} /> });

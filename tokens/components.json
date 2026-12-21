@@ -1865,8 +1865,8 @@
   "statCard": {
     "infoLabel": {
       "$type": "color",
-      "$value": "{text.secondary}",
-      "$description": "Label colour in info StatCards",
+      "$value": "{text.info}",
+      "$description": "StatCard tone=info label. Light + Dark alias text/info (17 Dec, Alaa: match the Insights cyan label within AA; was text/secondary per 13 Dec). Same value as statCard/infoValue now — merge candidate for the front-end meeting.",
       "$extensions": {
         "com.figma": {
           "collection": "Component",

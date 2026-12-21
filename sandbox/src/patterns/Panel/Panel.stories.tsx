@@ -1,3 +1,4 @@
+import { ClipboardList } from 'lucide-react';
 import preview from '../../../.storybook/preview';
 import { Button } from '../../components/Button';
 import { VariantMatrix } from '../../components/shared/VariantMatrix';
@@ -18,3 +19,5 @@ export const Default = meta.story({});
 export const Numbered = meta.story({ render: (_a, { globals }) => panel(globals, 'comfortable', { number: 1, actions: undefined }) });
 /** Both Figma variants (without dir). */
 export const AllVariants = meta.story({ render: (_a, { globals }) => <VariantMatrix variants={figmaVariants} render={(p) => panel(globals, p.density)} /> });
+/** Figma `hasIcon` (20 Dec): FeaturedIcon (tone info by default) before the title. */
+export const WithIcon = meta.story({ render: (_a, { globals }) => panel(globals, 'compact', { icon: ClipboardList, actions: undefined }) });

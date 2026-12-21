@@ -4,10 +4,10 @@ AppShell|AppShell|370:253|2|content:S; dir=[ltr,rtl]|deps:Sidebar,Logo,SidebarIt
 SplitLayout|SplitLayout|449:1153|6|start:S; end:S; split=[listDetail,equal,mainAside]; dir=[ltr,rtl]|deps:Panel
 AuthLayout|AuthHero|719:19|4|visual:S; headline:T; headlineAr:T; description:T; descriptionAr:T; hasDescription:B=true; tone=[brand,secondary]; dir=[ltr,rtl]|deps:
 AuthLayout|AuthLayout|719:52|2|form:S; dir=[ltr,rtl]|deps:AuthHero,Logo
-Panel|Panel|367:20|4|actions:S; content:S; title:T; titleAr:T; description:T; descriptionAr:T; hasHeader:B=true; hasDescription:B=true; hasActions:B=false; hasNumber:B=false; density=[compact,comfortable]; dir=[ltr,rtl]|deps:Badge
+Panel|Panel|367:20|4|actions:S; content:S; title:T; titleAr:T; description:T; descriptionAr:T; hasHeader:B=true; hasDescription:B=true; hasActions:B=false; hasNumber:B=false; hasIcon:B=false; density=[compact,comfortable]; dir=[ltr,rtl]|deps:Badge,FeaturedIcon
 DataPanel|DataPanel|399:2764|4|content=[table,empty]; dir=[ltr,rtl]|deps:Panel,FilterBar,TextInput,Select,TableHeaderCell,Checkbox,TableCell,Avatar,Badge,IconButton,Pagination,PaginationItem,EmptyState,FeaturedIcon,Button
 CardGrid|CardGrid|399:2027|4|hasPagination:B=true; cards:S; columns=[2,3]; dir=[ltr,rtl]|deps:Card,CardHeader,Badge,CardText,CardMeta,CardMetaItem,CardDivider,CardProgress,ProgressBar,CardActions,Button,Pagination,PaginationItem
-LibraryCard|LibraryCard|818:6363|8|kind=[pillar,model,scoreScale,levelScale]; dir=[ltr,rtl]|deps:Card,CardHeader,IconButton,Badge,CardText,CardActions,Button,CardMeta,CardMetaItem,LevelItem
+LibraryCard|LibraryCard|818:6363|10|kind=[pillar,model,scoreScale,levelScale,template]; dir=[ltr,rtl]|deps:Card,CardHeader,IconButton,Badge,CardText,CardActions,Button,CardMeta,CardMetaItem,LevelItem
 DetailSection|DetailItem|876:52|22|label:T; labelAr:T; value:T; valueAr:T; hasDivider:B=true; score:T; scoreAr:T; scoreMax:T; scoreMaxAr:T; hasLevel:B=true; note:T; noteAr:T; hasNote:B=true; layout=[stacked,inline]; valueType=[text,badge,link,score,rating,textBadge]; dir=[ltr,rtl]; surface=[default,highlight]|deps:Badge,Link,Divider,RatingDisplay
 DetailSection|DetailSection|877:466|6|columns=[1,2,3]; dir=[ltr,rtl]|deps:Panel,DetailItem
 GroupedList|GroupedListGroup|943:41|4|title:T; titleAr:T; hasCount:B=true; items:S; isExpanded=[true,false]; dir=[ltr,rtl]|deps:Badge,QuestionItem

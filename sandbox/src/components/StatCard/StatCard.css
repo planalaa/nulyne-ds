@@ -2,7 +2,7 @@
  * StatCard — Figma 142:135. neutral: bg.surface + 1px border.subtle (inside, no shadow — card rule 14 Dec), radius.md, padding space.md, gap space.xs; title font.bodyStrong.md
  * text.secondary; value font.heading.sm text.primary + suffix font.bodyStrong.md (gap space.2xs, baseline); trend font.body.xs:
  * label statCard.trendLabel, value text.success / text.error. FeaturedIcon info at the top end.
- * info: bg.unread + 1px statCard.infoBorder, chevron + title font.body.md statCard.infoLabel, value font.title.sm statCard.infoValue.
+ * info: bg.unread + 1px statCard.infoBorder, icon (default chevron) icon.info + title font.body.md statCard.infoLabel (= text.info, 17 Dec), value font.title.sm statCard.infoValue.
  * Tokens only.
  */
 .nl-stat-card {
@@ -57,7 +57,7 @@
   flex-shrink: 0;
   inline-size: var(--nl-input-icon-size);
   block-size: var(--nl-input-icon-size);
-  color: var(--nl-stat-card-info-label);
+  color: var(--nl-icon-info);
 }
 
 
@@ -111,3 +111,8 @@
 /* Scores and percentages are Latin and keep Poppins in RTL (rules.md). */
 .nl-stat-card__value-row,
 .nl-stat-card__trend-value { font-family: var(--nl-font-family-poppins); }
+
+/* The default chevron mirrors in RTL (Figma rtl info variants use chevron-right). */
+[dir='rtl'] .nl-stat-card__chevron--default {
+  transform: scaleX(-1);
+}
