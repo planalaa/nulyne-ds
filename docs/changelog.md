@@ -2,6 +2,10 @@
 
 The design system's own version history is the Figma **Changelog** page (semantic versions; current v0.6). This file records what changed in this repo (tokens, code, docs), newest first. Each entry names its PR.
 
+## 21 Dec 2026 — Docs fixes re-exported (branch `sync/docs-2026-12-21b`, PR #22)
+- **Re-exported:** Modal (tone values, FeaturedIcon tones, Anatomy, Code line with `icon`), Panel (Code line `icon tone`, `hasNumber` row), LibraryCard (Separators row), ChoiceCard (`type` values, `badge`, `status`, `size` rows).
+- **Audit:** F201, F204 fixed in Figma · F210 mostly fixed (Modal 200:329, Button 211:1235, NodeEditor docs still stale) · F212 mostly fixed (ChoiceCard `badge` / `status` need `hasBadge` / `hasStatus` in code: decision open).
+
 ## 21 Dec 2026 — Docs follow-up to #21 (branch `sync/docs-2026-12-21b`)
 - **Docs re-exported:** Modal and Button (`tone=error`, not `intent=destructive`; focus rule), Panel and ChoiceCard (`hasIcon` rows).
 - **ConfirmDialog (F211, A):** only `tone=error` is destructive and starts focus on Cancel; neutral, success and warning start on the confirm button. New story `NonDestructiveFocus` (warning).

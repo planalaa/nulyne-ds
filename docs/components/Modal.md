@@ -4,8 +4,8 @@ figma: {"file":"RngKUPOsHTpz8bVBrAzQ7M","container":"200:259","name":"Modal · d
 covers: [{"set":"Modal","id":"199:326"},{"set":"ConfirmDialog","id":"199:433","section":"ConfirmDialog · covered here"},{"set":"Drawer","id":"199:510","section":"Drawer · covered here"}]
 status: "stable"
 exported: "2026-12-21"
-source-hash: "sha256:0ca40f413b71cb73"
-body-hash: "sha256:a6bbd7f15df81eeb"
+source-hash: "sha256:9c5b12fc67a27965"
+body-hash: "sha256:991adf8092e17981"
 lint: []
 ---
 ## Overview
@@ -31,7 +31,7 @@ Code: role="dialog" (Modal, Drawer) or role="alertdialog" (ConfirmDialog), aria-
 | Delete button | primary cyan "Delete User" | Button error (new: bg.error, hover bg.errorHover, pressed bg.errorPressed) | A destructive action must not look like Save (Alaa, 12 Nov). |
 | Close ✕ | 20, #B3B3B3 | IconButton ghost sm, icon.subtle | #B3B3B3 fails 3:1; a real button for keyboard users. |
 | Message | 12 #4D4D4D at 90% | body.sm text.secondary | Tokens; readable size. |
-| Confirm icon | 56 round yellow circle | FeaturedIcon (tone warning · error) | Reuses FeaturedIcon; tone follows the dialog tone. |
+| Confirm icon | 56 round yellow circle | FeaturedIcon (tone follows the dialog; neutral uses warning) | Reuses FeaturedIcon; tone follows the dialog tone. |
 | Shadow | form 0 6 16 / 5% · confirm none · drawer 2 layers | Modal elevation/card · ConfirmDialog none · Drawer elevation/2 | As Insights (Alaa, 12 Nov); drawer uses the nearest style. |
 | Backdrop | black at 20% | bg.backdrop (new: black/a20; dark black/a50) | Alaa, 12 Nov. |
 | Spacing | 24 / 32 / 16 / 19 / 12 | space.lg · space.xl · space.md · space.sm | Spacing tokens. |
@@ -54,7 +54,7 @@ Modal
 4  Footer: border.subtle on top, Cancel neutral + primary, full width, gap space.md  
   
 ConfirmDialog  
-5  FeaturedIcon (warning / error) · title.lg centred · body.sm text.secondary  
+5  FeaturedIcon (success / warning / error; neutral uses warning) · title.lg centred · body.sm text.secondary  
 6  Cancel neutral + primary or error, full width, gap space.lg
 
 ## Properties
@@ -65,7 +65,7 @@ ConfirmDialog
 | Modal / Drawer · title (+Ar) | title | string |
 | Modal / Drawer · body (slot) | children | form fields, text |
 | Modal · hasFooter · hasSecondaryAction | footer / secondaryAction | boolean |
-| ConfirmDialog · tone | tone | default · destructive · success |
+| ConfirmDialog · tone | tone | neutral · success · warning · error |
 | ConfirmDialog · title · message (+Ar) | title · message | string |
 | ConfirmDialog · icon (exposed FeaturedIcon) | icon | Lucide icon |
 | all · dir | — (follows page dir) | ltr · rtl |
@@ -91,7 +91,7 @@ Don't confirm a delete with a cyan "OK". It looks like Save, so users click it w
 ## ConfirmDialog
 
 ConfirmDialog: covered by this container (it has no docs container of its own). Confirm dialog. role="alertdialog"; initial focus on Cancel for tone=error (destructive); on the confirm action for neutral, success and warning. tone=error uses Button error.  
-Code: &lt;ConfirmDialog title message tone confirmLabel cancelLabel onConfirm onCancel open /&gt;
+Code: &lt;ConfirmDialog title message tone icon confirmLabel cancelLabel onConfirm onCancel open /&gt;
 
 ## Drawer
 
