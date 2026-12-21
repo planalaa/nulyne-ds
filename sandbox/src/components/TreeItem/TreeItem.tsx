@@ -15,7 +15,7 @@ export interface TreeItemProps extends Omit<HTMLAttributes<HTMLDivElement>, 'tit
   description?: ReactNode;
   /** Figma `hasChildren`. */
   hasChildren?: boolean;
-  /** Figma `hasLeadingIcon`; handoff `icon={<TreeNodeIcon type />}`. */
+  /** Figma `hasLeadingIcon`; handoff `icon={<TreeNodeIcon type />}`. The node's type, never its level (decision 20 Dec). */
   icon?: TreeNodeIconProps['type'];
   /** Figma `hasDragHandle` (builder level 1). */
   hasDragHandle?: boolean;

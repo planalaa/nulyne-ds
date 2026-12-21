@@ -1,6 +1,6 @@
 /*
  * Panel — Figma 367:20. bg.surface, 1px border.subtle (inside, no shadow — card rule 14 Dec), radius.md. compact: padding / gap space.md; comfortable:
- * space.lg. Header (space-between, gap space.md): title font.bodyStrong.lg text.primary (h2) + optional number Badge (gap
+ * space.lg. Header (space-between, gap space.md): title font.bodyStrong.lg text.primary (h2) + optional number Badge and FeaturedIcon (hasIcon, 20 Dec) before it (gap
  * space.sm), description font.body.sm text.secondary (gap space.3xs), actions on the end (gap space.sm). Tokens only.
  */
 .nl-panel {

@@ -1,7 +1,72 @@
-/* LibraryCard — Figma 818:6363. Card + CardHeader (badges below) + parts; rows padding space.xs / space.md; footer font.body.xs text.secondary, space-between. Tokens only. */
-.nl-library-card__badges { display: flex; flex-wrap: wrap; gap: var(--nl-space-xs); }
+/*
+ * LibraryCard — Figma 818:6363 (17 Dec). Card (content padding-bottom space.none) + CardHeader 16/16/4/16 + sections.
+ * Paddings are block-start / inline / block-end, all Semantic space tokens:
+ *   badges 8/16/8 (scoreScale 8/16/4), gap space.xs.
+ *   pillar: CardText 6/16/4 (space.2xsPlus) · tags 6/16/12 + solid border-bottom · counts 12/16/8 · created 10/16/12 (space.xsPlus) · CardActions 0/16/16.
+ *   model: CardText 16 · CardMeta 0/16/16 · created 12/16/12 + dashed border-top · CardActions 16 + dashed border-top.
+ *   scoreScale: CardMeta 8/16/16 · CardActions 16 + dashed border-top.
+ *   levelScale: levels 16 (gap space.xs) · updated 0/16/16 · CardActions 16 + dashed border-top.
+ *   template: image (169, no token) bg.neutralSubtle · CardHeader 16/16/0 · CardText 10/16/10 · footer 16 + dashed border-top
+ *     (CardMeta padding 0, secondary sm "Use" at the end).
+ * Separators: 1px border.divider (Figma dash 3/2; CSS dashed). "Created By:" text.secondary + name text.primary, gap space.2xsPlus.
+ * Tokens only.
+ */
+.nl-library-card { padding-block-end: var(--nl-space-none); }
+.nl-library-card--template { overflow: hidden; }
+
+.nl-library-card .nl-library-card__header { padding: var(--nl-space-md) var(--nl-space-md) var(--nl-space-2xs); }
+.nl-library-card--template .nl-library-card__header { padding-block-end: var(--nl-space-none); }
+
 .nl-library-card__row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--nl-space-xs); padding: var(--nl-space-xs) var(--nl-space-md); }
-.nl-library-card__row > ul { display: flex; flex-direction: column; gap: var(--nl-space-2xs); margin: 0; padding: 0; }
-.nl-library-card__footer { display: flex; justify-content: space-between; gap: var(--nl-space-sm); padding: var(--nl-space-xs) var(--nl-space-md); color: var(--nl-text-secondary); font-family: var(--nl-font-family-poppins); font-size: var(--nl-font-size-14); line-height: var(--nl-font-line-height-20); }
-[dir='rtl'] .nl-library-card__footer { font-family: var(--nl-font-family-ibm-plex-sans-arabic); font-size: var(--nl-font-size-14); line-height: var(--nl-font-line-height-20); }
+.nl-library-card--scoreScale .nl-library-card__badges { padding-block-end: var(--nl-space-2xs); }
+
+.nl-library-card .nl-library-card__text { padding: var(--nl-space-md); }
+.nl-library-card--pillar .nl-library-card__text { padding-block: var(--nl-space-2xs-plus) var(--nl-space-2xs); }
+.nl-library-card--template .nl-library-card__text { padding-block: var(--nl-space-xs-plus); }
+
+.nl-library-card .nl-library-card__tags {
+  padding-block: var(--nl-space-2xs-plus) var(--nl-space-sm);
+  border-block-end: var(--nl-border-width-default) solid var(--nl-border-divider);
+}
+.nl-library-card .nl-library-card__counts { padding-block: var(--nl-space-sm) var(--nl-space-xs); }
+
+.nl-library-card .nl-library-card__meta { padding: var(--nl-space-none) var(--nl-space-md) var(--nl-space-md); }
+.nl-library-card--scoreScale .nl-library-card__meta { padding-block-start: var(--nl-space-xs); }
+
+.nl-library-card__levels { padding: var(--nl-space-md); }
+.nl-library-card__levels > ul { display: flex; flex-direction: column; gap: var(--nl-space-xs); margin: 0; padding: 0; }
+
+.nl-library-card__info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--nl-space-xs);
+  padding: var(--nl-space-xs-plus) var(--nl-space-md) var(--nl-space-sm);
+  color: var(--nl-text-secondary);
+  font-family: var(--nl-font-family-poppins);
+  font-size: var(--nl-font-size-14);
+  line-height: var(--nl-font-line-height-20);
+}
+[dir='rtl'] .nl-library-card__info { font-family: var(--nl-font-family-ibm-plex-sans-arabic); }
+.nl-library-card--model .nl-library-card__info {
+  padding-block: var(--nl-space-sm);
+  border-block-start: var(--nl-border-width-default) dashed var(--nl-border-divider);
+}
+.nl-library-card--levelScale .nl-library-card__info { padding-block: var(--nl-space-none) var(--nl-space-md); }
+.nl-library-card__created-by { display: inline-flex; gap: var(--nl-space-2xs-plus); }
+.nl-library-card__created-by > :last-child { color: var(--nl-text-primary); }
+
+.nl-library-card .nl-library-card__actions { padding: var(--nl-space-md); border-block-start: var(--nl-border-width-default) dashed var(--nl-border-divider); }
+.nl-library-card--pillar .nl-library-card__actions { padding-block-start: var(--nl-space-none); border-block-start: none; }
 .nl-library-card .nl-card-actions .nl-button { inline-size: 100%; }
+
+.nl-library-card__image { block-size: var(--sandbox-library-card-image); background-color: var(--nl-bg-neutral-subtle); }
+.nl-library-card__footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--nl-space-sm);
+  padding: var(--nl-space-md);
+  border-block-start: var(--nl-border-width-default) dashed var(--nl-border-divider);
+}
+.nl-library-card__footer .nl-library-card__meta { padding: var(--nl-space-none); }

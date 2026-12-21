@@ -39,6 +39,8 @@ Everything in audit group (c) "Needs Ahmed and Hani", plus F113. Each line: the 
 - F16 Tooltip 8 slots named `list` → one `list` slot.
 
 ## 2. Tokens
+- **New 17 Dec (Insights migration) — confirm the names:** `border/divider` (Semantic, → `--nl-border-divider`; Light gray/100, Dark primary/700): separator lines inside cards (LibraryCard sections, CardDivider). `space.2xsPlus` / `space.xsPlus` (6 / 10) are now used by LibraryCard too (see §4).
+- **Merge candidate (17 Dec):** `statCard/infoLabel` now aliases `text/info`, the same as `statCard/infoValue` → keep both (they may diverge) or merge into one `statCard/infoText`.
 - **New 16 Dec — confirm the name:** `icon/strokeWidth` (Component, → `--nl-icon-stroke-width`, alias of `borderWidth/default`, 1px). Every icon draws a 1px stroke at any size (Mohamed's review comment). Code: Lucide `strokeWidth` from the token + `absoluteStrokeWidth`; where the size comes from CSS or the width is a `var()`, `absoluteStrokeWidth` has no effect and `nonScalingStroke` is needed (sandbox: one `LucideProvider`).
 - **New 14 Dec — confirm the names:** `border/successSubtle`, `border/errorSubtle`, `border/warningSubtle`, `border/brandSubtle` (→ `--nl-border-success-subtle` …). Borders for tinted cards (card decision 2B), next to the existing `border/accentSubtle` and `border/infoSubtle`.
 - **Minimum font size 14px (management, 16 Dec; F195):** `font/size/10`–`font/size/13` stay as primitives, but no text style uses them any more, and the 11 raised styles now equal body.md, bodyStrong.md or label.lg. Decide whether product code keeps the four sizes and the separate style names.
@@ -64,6 +66,7 @@ Everything in audit group (c) "Needs Ahmed and Hani", plus F113. Each line: the 
   | AlertItem info bar `1441:1891`, `1441:1898` fill | `border/info` #15A3C7 / #72CBE9 | `bg/progress` #4DB7D8 / #72CBE9 | 8.2 |
 
 ## 3. Component API
+- **New 20 Dec (Insights migration) — confirm the names:** Panel `icon` + `tone` (Figma `hasIcon`: a FeaturedIcon before the title; `tone` is the FeaturedIcon's tone, default info — or `iconTone`, as StatCard?) · ChoiceCard `icon` on `type="button"` (Figma `hasIcon`; code renders it only when given) · LibraryCard `kind="template"` + `image` · `error={true}` on TextInput / Select / Textarea shows `helperText` as the error message (Figma wires the error layer to `helperText`; code also keeps `error="text"`) · StructureTree node `type` (picks the TreeNodeIcon; never the depth).
 - **F113 MenuItem help button inside a `menuitem`:** screen readers in a menu may never reach it and arrow keys skip it → give a disabled item its reason through `aria-describedby` (the Tooltip text); no button inside the item.
 - **F132 Menu action mode:** add `selection=none` (items without a check) for row and overflow menus; code has it as `selection="none"`.
 - F70 Badge `variant=selectable` is a behaviour → split selectable chips into their own set (e.g. `FilterChip`).

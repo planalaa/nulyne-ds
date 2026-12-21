@@ -14,7 +14,7 @@ export interface ChoiceCardProps extends Omit<InputHTMLAttributes<HTMLInputEleme
   hasDescription?: boolean;
   /** Figma `description` / `descriptionAr`. */
   description?: ReactNode;
-  /** Figma `icon` (instance swap), for `type="tile"`. */
+  /** Figma `icon` (instance swap): `type="tile"` (default layers), and `type="button"` when given (Figma `hasIcon`, 20 Dec: 16, coloured like the label). */
   icon?: LucideIcon;
   /** Figma `hasBadge`. */
   hasBadge?: boolean;
@@ -42,7 +42,7 @@ export function ChoiceCard({
   label,
   hasDescription = false,
   description,
-  icon: Icon = Layers,
+  icon,
   hasBadge = false,
   badge,
   hasStatus = false,
@@ -64,12 +64,15 @@ export function ChoiceCard({
       {size === 'compact' && hasBadge && badge}
     </span>
   );
+  const ButtonIcon = icon;
   if (type === 'button')
     return (
       <button type="button" aria-pressed={checked} disabled={disabled} className={classes} onClick={onClick as never}>
+        {ButtonIcon && <ButtonIcon className="nl-choice-card__button-icon" aria-hidden="true" />}
         {text}
       </button>
     );
+  const Icon = icon ?? Layers;
   const inputType = type === 'checkbox' ? 'checkbox' : 'radio';
   const input = <input type={inputType} className={cx('nl-control__input', type === 'tile' && 'nl-choice-card__input')} checked={checked} disabled={disabled} onChange={onChange ?? (() => {})} onClick={onClick} {...rest} />;
   return (

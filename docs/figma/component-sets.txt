@@ -17,7 +17,7 @@ Select|Menu|89:399|4|hasSearch:B=true; hasActions:B=true; hasTitle:B=false; titl
 Controls|Checkbox|66:107|24|label:T; labelAr:T; hasLabel:B=true; checked=[false,true,indeterminate]; state=[default,hover,focus,disabled]; dir=[ltr,rtl]|deps:|icons:2
 Controls|Radio|66:164|16|label:T; labelAr:T; hasLabel:B=true; checked=[false,true]; state=[default,hover,focus,disabled]; dir=[ltr,rtl]|deps:|icons:0
 Controls|Toggle|66:229|16|label:T; labelAr:T; hasLabel:B=true; checked=[false,true]; state=[default,hover,focus,disabled]; dir=[ltr,rtl]|deps:|icons:0
-Controls|ChoiceCard|233:323|50|label:T; labelAr:T; description:T; descriptionAr:T; hasDescription:B=false; icon:I; hasBadge:B=false; hasStatus:B=false; status:T; statusAr:T; type=[radio,checkbox,button,tile]; state=[default,hover,focus,selected,disabled]; dir=[ltr,rtl]; size=[md,compact]|deps:Radio,Badge@Badge,Checkbox|icons:1
+Controls|ChoiceCard|233:323|50|label:T; labelAr:T; description:T; descriptionAr:T; hasDescription:B=false; icon:I; hasBadge:B=false; hasStatus:B=false; status:T; statusAr:T; hasIcon:B=false; type=[radio,checkbox,button,tile]; state=[default,hover,focus,selected,disabled]; dir=[ltr,rtl]; size=[md,compact]|deps:Radio,Badge@Badge,Checkbox|icons:1
 Controls|RatingOption|735:408|8|value:T; label:T; labelAr:T; state=[default,hover,selected,focus]; dir=[ltr,rtl]|deps:|icons:0
 Controls|RatingScale|735:459|2|title:T; titleAr:T; hasSummary:B=true; summary:T; summaryAr:T; dir=[ltr,rtl]|deps:RatingOption|icons:0
 Controls|ColorSwatch|790:565|20|label:T; labelAr:T; hasLabel:B=true; level=[1,2,3,4,5]; state=[default,focus]; dir=[ltr,rtl]|deps:|icons:0

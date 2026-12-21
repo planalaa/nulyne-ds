@@ -59,3 +59,5 @@ export const TypePhone = meta.story({ args: { type: 'phone' } });
 export const SizeMd = meta.story({ args: { size: 'md' } });
 export const SizeSm = meta.story({ args: { size: 'sm' } });
 export const SizeLg = meta.story({ args: { size: 'lg' } });
+/** state=error: `error` with no text shows `helperText` as the error message, even without `hasHelperText` (Figma 20 Dec). */
+export const ErrorFromHelperText = meta.story({ args: { error: true, helperText: 'Pillar Name Is Required' } });

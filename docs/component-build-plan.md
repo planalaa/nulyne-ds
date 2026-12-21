@@ -10,6 +10,16 @@ Source of truth for building the 88 component sets on the "— Components —" p
 ## Done (12 Dec)
 All 88 component sets are built in `sandbox/src/components/`, compared with Figma, reviewed and committed (batches 1–9), plus the FeaturedIcon helper and the exported Logo / LogoMark SVGs. Every Figma variant (without `dir`) exists in code: `npm run build` checks 89 variant files against the snapshot. Components page: 88 of 88. Final axe pass over every Storybook story: see "Wrap-up pass" below. Open after this step: the Data display page (22 sets, under Patterns) and the Figma fixes in the audit.
 
+## Insights migration sync (21 Dec, branch `sync/insights-migration-2026-12`)
+Source: `docs/ds-sync-log.md` (☐ rows 17–20 Dec) and `docs/code-sync-brief-2026-12-20.md`.
+- **Tokens:** `border/divider` (new Semantic), `statCard/infoLabel` → `text/info`. 469 variables; nothing else differs from Figma (all compared).
+- **CardDivider:** `border.divider`. **StatCard** info: icon `icon.info`, the icon can be swapped (`icon`; default chevron). **ConfirmDialog** success: already `icon.success` through FeaturedIcon (no change).
+- **ChoiceCard** `type="button"`: optional `icon` (16, no token: `--sandbox-choice-card-icon`), `currentColor`, gap `space.xs`. **Panel:** `icon` + `tone` (FeaturedIcon before the title, after the number).
+- **TextInput / Select / Textarea:** `error={true}` shows `helperText` as the error message (`fieldError` in `shared/FieldLabel.tsx`), also without `hasHelperText`.
+- **TreeItem / StructureTree:** the icon comes from the node `type`, never the level; StructureTree nodes take `type`.
+- **LibraryCard:** separators as 1px section borders in `border.divider`; paddings per kind (Figma section heights match exactly in Storybook); new `kind="template"` (image 169, no token: `--sandbox-library-card-image`; footer CardMeta + secondary sm "Use"). Snapshot: LibraryCard 10 variants, ChoiceCard and Panel `hasIcon`.
+- **Open:** Figma dash 3/2 (LibraryCard) and 4/4 (CardDivider) are CSS `dashed`. Template rows (BuilderTemplate, ResultTemplate, TakeAssessmentTemplate, LibraryTemplate, DashboardTemplate) have no code yet (templates plan, PR #3): carried to the template batches.
+
 ## Status
 `todo` → `built` (component, CSS, stories, sandbox:check pass) → `checked` (Figma comparison and reviewer done) → `committed` (batch commit).
 

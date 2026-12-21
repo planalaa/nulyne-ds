@@ -140,6 +140,8 @@
   --sandbox-detail-stacked-width: 320px; /* preview only: stacked DetailItem sample width */
   --sandbox-screen-height: 900px; /* preview only: AppShell / screen story height */
   --sandbox-library-card-width: 448px; /* preview only: LibraryCard / SummaryPanel sample width (Figma 448) */
+  --sandbox-library-card-image: 169px; /* no token: LibraryCard kind=template image area 169 (unbound in Figma) */
+  --sandbox-choice-card-icon: 16px; /* no token: ChoiceCard type=button leading icon 16 (unbound in Figma, 20 Dec) */
   --sandbox-viewport-height: 100vh; /* preview only: a screen fills the viewport */
   --sandbox-row-menu-width: 200px; /* no token: row action Menu width (not designed; Menu default is 320) */
   --sandbox-history-progress-width: 200px; /* no token: completion column in the history table (Figma ~200) */

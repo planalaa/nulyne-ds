@@ -1,7 +1,7 @@
 import { ChevronDown, type LucideIcon } from 'lucide-react';
 import { useId, type InputHTMLAttributes, type ReactNode, type Ref } from 'react';
 import { cx } from '../shared/cx';
-import { FieldLabel, FieldMessage } from '../shared/FieldLabel';
+import { FieldLabel, FieldMessage, fieldError } from '../shared/FieldLabel';
 import type { TextInputVariantProps } from './TextInput.variants';
 import './TextInput.css';
 import { IconButton } from '../IconButton';
@@ -27,8 +27,8 @@ export interface TextInputProps extends Omit<InputHTMLAttributes<HTMLInputElemen
   helperText?: ReactNode;
   /** Figma `hasHelperText`. */
   hasHelperText?: boolean;
-  /** Figma `state=error`: the message (handoff §5). Replaces the helper and sets aria-invalid. */
-  error?: string;
+  /** Figma `state=error`: the message, or `true` to show `helperText` as the error message (even without `hasHelperText`). Replaces the helper and sets aria-invalid. */
+  error?: string | boolean;
   /** Figma `type`: add-on box at the start, icon inside, or phone. */
   type?: TextInputVariantProps['type'];
   /** Figma `size`: field height 32 / 36 / 40; text is 14/20 at every size. */
@@ -79,7 +79,8 @@ export function TextInput({
   const inReadOnlyForm = useReadOnly();
   const inputId = id ?? autoId;
   const messageId = `${inputId}-message`;
-  const hasMessage = Boolean(error) || (hasHelperText && helperText != null);
+  const errorMessage = fieldError(error, helperText);
+  const hasMessage = errorMessage != null || (hasHelperText && helperText != null);
   return (
     <div className={cx('nl-field', 'nl-text-input', `nl-text-input--${type}`, `nl-text-input--${size}`, error && 'nl-text-input--error', disabled && 'nl-field--disabled nl-text-input--disabled', readOnly && 'nl-field--readonly nl-text-input--readonly', className)}>
       {hasLabel && <FieldLabel htmlFor={inputId} label={label} isRequired={isRequired} hasLabelMeta={hasLabelMeta} labelMeta={labelMeta} />}
@@ -116,7 +117,7 @@ export function TextInput({
           <span className="nl-text-input__action"><IconButton variant="ghost" size="sm" icon={TrailingIcon} aria-label={trailingIconLabel ?? ''} onClick={onTrailingIconClick} /></span>
         )}
       </div>
-      <FieldMessage id={messageId} error={error} hasHelperText={hasHelperText} helperText={helperText} />
+      <FieldMessage id={messageId} error={errorMessage} hasHelperText={hasHelperText} helperText={helperText} />
     </div>
   );
 }

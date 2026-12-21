@@ -3,7 +3,7 @@ import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode 
 import { Badge } from '../Badge';
 import { MenuItem } from '../MenuItem';
 import { cx } from '../shared/cx';
-import { FieldLabel, FieldMessage } from '../shared/FieldLabel';
+import { FieldLabel, FieldMessage, fieldError } from '../shared/FieldLabel';
 import type { SelectVariantProps } from './Select.variants';
 import './Select.css';
 
@@ -34,8 +34,8 @@ export interface SelectProps {
   hasHelperText?: boolean;
   /** Figma `helperText` / `helperTextAr`. */
   helperText?: ReactNode;
-  /** Figma `state=error`: the message. */
-  error?: string;
+  /** Figma `state=error`: the message, or `true` to show `helperText` as the error message (even without `hasHelperText`). Replaces the helper and sets aria-invalid. */
+  error?: string | boolean;
   /** Figma `state=disabled`. */
   disabled?: boolean;
   /** Figma `hasLeadingIcon`. */
@@ -86,7 +86,8 @@ export function Select({
   const multi = type === 'multi';
   const selected = multi ? (Array.isArray(value) ? value : []) : typeof value === 'string' ? [value] : [];
   const labelOf = (v: string) => options.find((o) => o.value === v)?.label;
-  const hasMessage = Boolean(error) || (hasHelperText && helperText != null);
+  const errorMessage = fieldError(error, helperText);
+  const hasMessage = errorMessage != null || (hasHelperText && helperText != null);
 
   useEffect(() => {
     if (!open) return;
@@ -192,7 +193,7 @@ export function Select({
           </div>
         )}
       </div>
-      <FieldMessage id={messageId} error={error} hasHelperText={hasHelperText} helperText={helperText} />
+      <FieldMessage id={messageId} error={errorMessage} hasHelperText={hasHelperText} helperText={helperText} />
     </div>
   );
 }
