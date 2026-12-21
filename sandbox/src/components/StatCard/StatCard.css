@@ -111,3 +111,8 @@
 /* Scores and percentages are Latin and keep Poppins in RTL (rules.md). */
 .nl-stat-card__value-row,
 .nl-stat-card__trend-value { font-family: var(--nl-font-family-poppins); }
+
+/* The default chevron mirrors in RTL (Figma rtl info variants use chevron-right). */
+[dir='rtl'] .nl-stat-card__chevron--default {
+  transform: scaleX(-1);
+}

@@ -23,8 +23,8 @@ export function FieldLabel({ htmlFor, label, isRequired, hasLabelMeta, labelMeta
  * in state=error the helperText layer is the error message, shown even when hasHelperText is false).
  */
 export function fieldError(error: string | boolean | undefined, helperText: ReactNode): ReactNode {
-  if (error === true) return helperText ?? undefined;
-  return error || undefined;
+  const message = error === true ? helperText : error;
+  return message == null || message === '' || message === false ? undefined : message;
 }
 
 /** Helper or error message under a field. The error replaces the helper. */

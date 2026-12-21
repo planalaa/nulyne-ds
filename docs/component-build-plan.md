@@ -18,6 +18,7 @@ Source: `docs/ds-sync-log.md` (☐ rows 17–20 Dec) and `docs/code-sync-brief-2
 - **TextInput / Select / Textarea:** `error={true}` shows `helperText` as the error message (`fieldError` in `shared/FieldLabel.tsx`), also without `hasHelperText`.
 - **TreeItem / StructureTree:** the icon comes from the node `type`, never the level; StructureTree nodes take `type`.
 - **LibraryCard:** separators as 1px section borders in `border.divider`; paddings per kind (Figma section heights match exactly in Storybook); new `kind="template"` (image 169, no token: `--sandbox-library-card-image`; footer CardMeta + secondary sm "Use"). Snapshot: LibraryCard 10 variants, ChoiceCard and Panel `hasIcon`.
+- **Reviewer (21 Dec, 3 runs):** code matches every synced binding. Fixed: StatCard RTL chevron mirrors; ConfirmDialog success `Check`; `fieldError` empty text. Figma-only, in the audit: F199–F201, F203–F208 (a), F202 (c), F209 (Alaa decides).
 - **Open:** Figma dash 3/2 (LibraryCard) and 4/4 (CardDivider) are CSS `dashed`. Template rows (BuilderTemplate, ResultTemplate, TakeAssessmentTemplate, LibraryTemplate, DashboardTemplate) have no code yet (templates plan, PR #3): carried to the template batches.
 
 ## Status
