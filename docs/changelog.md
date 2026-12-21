@@ -2,6 +2,11 @@
 
 The design system's own version history is the Figma **Changelog** page (semantic versions; current v0.6). This file records what changed in this repo (tokens, code, docs), newest first. Each entry names its PR.
 
+## 21 Dec 2026 — Last docs fixes re-exported (branch `sync/docs-2026-12-21b`, PR #22)
+- **Re-exported:** Modal (200:265 `tone=error`, 200:329 neutral uses warning), Button (211:1235 `tone=error`), NodeEditor (`tone=error`), Panel (Code line with `number`), ChoiceCard (Code line covers `type="button"`). Settings, TakeAssessment and ChangePackage are template pages, outside the docs export.
+- **Audit:** F210, F212 fixed in Figma; new F213 (the reviewer's three Code-line items), fixed; new F214 (4 "danger" texts on the Settings and ChangePackage template pages, open).
+- **Front-end meeting:** C10 — `has*` show / hide booleans in code (proposal: show when the prop is set).
+
 ## 21 Dec 2026 — Docs fixes re-exported (branch `sync/docs-2026-12-21b`, PR #22)
 - **Re-exported:** Modal (tone values, FeaturedIcon tones, Anatomy, Code line with `icon`), Panel (Code line `icon tone`, `hasNumber` row), LibraryCard (Separators row), ChoiceCard (`type` values, `badge`, `status`, `size` rows).
 - **Audit:** F201, F204 fixed in Figma · F210 mostly fixed (Modal 200:329, Button 211:1235, NodeEditor docs still stale) · F212 mostly fixed (ChoiceCard `badge` / `status` need `hasBadge` / `hasStatus` in code: decision open).

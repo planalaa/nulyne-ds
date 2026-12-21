@@ -4,8 +4,8 @@ figma: {"file":"RngKUPOsHTpz8bVBrAzQ7M","container":"200:259","name":"Modal · d
 covers: [{"set":"Modal","id":"199:326"},{"set":"ConfirmDialog","id":"199:433","section":"ConfirmDialog · covered here"},{"set":"Drawer","id":"199:510","section":"Drawer · covered here"}]
 status: "stable"
 exported: "2026-12-21"
-source-hash: "sha256:9c5b12fc67a27965"
-body-hash: "sha256:991adf8092e17981"
+source-hash: "sha256:064730d48859275d"
+body-hash: "sha256:07ff268a0fa1afa4"
 lint: []
 ---
 ## Overview
@@ -20,7 +20,7 @@ Header options (30 Nov, Alaa G3 B): hasIcon (exposed EntityTag size=lg, 32 lette
 Rules: one modal at a time, never a modal on a modal · title says the task ("Add Dimension"), the primary button says the result ("Save", "Delete User") · destructive actions always use ConfirmDialog tone=error with Button error and say what is lost · Esc and ✕ close; clicking the backdrop closes Modal and Drawer but not ConfirmDialog · long forms (more than ~6 fields) use Drawer or a page · RTL: Drawer opens from the left, buttons mirror.  
 Split modal (size xl, 30 Nov, Alaa option A): body = main panel + context panel (317, bg.page, start border). Main panel content padding: modal/splitContent/paddingBlock (80, → space/80) top and bottom, modal/splitContent/paddingInline (40, → space/40) start and end — as the Strategy reference. hasFooter is off; the footer row lives inside the main panel (padding space.lg): Cancel at the start, Back + Continue at the end. Height 800 when the content fits (as the reference); taller steps show at their full height (Alaa, 30 Nov), with the footer at the bottom of the main panel and the context panel running the full height. Used by ModalForm createStrategy* steps.
 
-Code: role="dialog" (Modal, Drawer) or role="alertdialog" (ConfirmDialog), aria-modal="true", aria-labelledby on the title; focus moves into the dialog (first field, or Cancel for destructive), is trapped while open and returns to the trigger on close.
+Code: role="dialog" (Modal, Drawer) or role="alertdialog" (ConfirmDialog), aria-modal="true", aria-labelledby on the title; focus moves into the dialog (first field, or Cancel for tone=error), is trapped while open and returns to the trigger on close.
 
 ## Changes from the reference
 
@@ -31,7 +31,7 @@ Code: role="dialog" (Modal, Drawer) or role="alertdialog" (ConfirmDialog), aria-
 | Delete button | primary cyan "Delete User" | Button error (new: bg.error, hover bg.errorHover, pressed bg.errorPressed) | A destructive action must not look like Save (Alaa, 12 Nov). |
 | Close ✕ | 20, #B3B3B3 | IconButton ghost sm, icon.subtle | #B3B3B3 fails 3:1; a real button for keyboard users. |
 | Message | 12 #4D4D4D at 90% | body.sm text.secondary | Tokens; readable size. |
-| Confirm icon | 56 round yellow circle | FeaturedIcon (tone follows the dialog; neutral uses warning) | Reuses FeaturedIcon; tone follows the dialog tone. |
+| Confirm icon | 56 round yellow circle | FeaturedIcon (tone follows the dialog; neutral uses warning) | Reuses FeaturedIcon; tone follows the dialog tone; neutral uses warning. |
 | Shadow | form 0 6 16 / 5% · confirm none · drawer 2 layers | Modal elevation/card · ConfirmDialog none · Drawer elevation/2 | As Insights (Alaa, 12 Nov); drawer uses the nearest style. |
 | Backdrop | black at 20% | bg.backdrop (new: black/a20; dark black/a50) | Alaa, 12 Nov. |
 | Spacing | 24 / 32 / 16 / 19 / 12 | space.lg · space.xl · space.md · space.sm | Spacing tokens. |

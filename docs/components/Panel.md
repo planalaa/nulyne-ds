@@ -4,8 +4,8 @@ figma: {"file":"RngKUPOsHTpz8bVBrAzQ7M","container":"408:2088","name":"Panel · 
 covers: [{"set":"Panel","id":"367:20"}]
 status: "stable"
 exported: "2026-12-21"
-source-hash: "sha256:23495eee4d3f5136"
-body-hash: "sha256:81facefa7791ea98"
+source-hash: "sha256:77b82c709b3cd6eb"
+body-hash: "sha256:891de95c25370dfd"
 lint: []
 ---
 ## Overview
@@ -20,7 +20,7 @@ Panel vs Card: the difference is role, not border. Both are white, radius.md, wi
 
 Rules: turn the header off (hasHeader) when the PageHeader already names what the panel holds, e.g. Roles and Permissions. Header actions are secondary (Button secondary / link sm, Link “View all”); the page’s primary action stays in the PageHeader. Panels stack with space.lg and sit on the 12-column grid.
 
-Code: &lt;Panel density="compact|comfortable" title description actions icon tone&gt;…&lt;/Panel&gt; renders &lt;section aria-labelledby={titleId}&gt; with the title as &lt;h2&gt;. Padding, gap and radius come from tokens; layout uses padding-inline so RTL mirrors without extra code.
+Code: &lt;Panel density="compact|comfortable" title description actions number icon tone&gt;…&lt;/Panel&gt; renders &lt;section aria-labelledby={titleId}&gt; with the title as &lt;h2&gt;. Padding, gap and radius come from tokens; layout uses padding-inline so RTL mirrors without extra code.
 
 ## Changes from the reference
 

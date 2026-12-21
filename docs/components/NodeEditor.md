@@ -3,9 +3,9 @@
 figma: {"file":"RngKUPOsHTpz8bVBrAzQ7M","container":"477:337","name":"NodeEditor · docs","page":"NodeEditor","url":"https://www.figma.com/design/RngKUPOsHTpz8bVBrAzQ7M/?node-id=477-337"}
 covers: [{"set":"NodeEditor","id":"476:481"}]
 status: "stable"
-exported: "2026-12-15"
-source-hash: "sha256:bd13886e6ee88d0d"
-body-hash: "sha256:b3703a05f3d2c649"
+exported: "2026-12-21"
+source-hash: "sha256:480c62969c8e1227"
+body-hash: "sha256:94402401ddee9c1c"
 lint: []
 ---
 ## Overview
@@ -44,7 +44,7 @@ Cards: padding space.lg, 1px border.subtle, radius.md outer corners, no shadow
 | dir | ltr \| rtl | ltr |  |
 | title / description (+Ar) | text | Pillar Details |  |
 | hasDescription | boolean | true |  |
-| hasDeleteAction · deleteAction | boolean · exposed IconButton | true | Deletes the selected item (confirm with ConfirmDialog destructive) |
+| hasDeleteAction · deleteAction | boolean · exposed IconButton | true | Deletes the selected item (confirm with ConfirmDialog tone=error) |
 | fields | slot | Name, Description, Type, Weight % | QuestionFields for a question |
 | hasChildren | boolean | true | Off for questions |
 | childrenTitle (+Ar) | text | Dimensions List |  |
